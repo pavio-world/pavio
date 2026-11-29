@@ -354,8 +354,8 @@ Every migration task follows the **Migration_Workflow** described in Notes. Ever
     - **Validates: Requirements 14.16, 14.17, 14.18**
     - Run `npm run test:property`; commit as `test(vouches): add top 8 property test`; close out: DEVLOG entry, push
 
-- [~] 37. Search properties in `tests/property/search.property.test.ts`
-  - [-] 37.1 Write property test for public-only search results
+- [x] 37. Search properties in `tests/property/search.property.test.ts`
+  - [x] 37.1 Write property test for public-only search results
     - **Property 9: Search returns only public fields and public items**
     - **Validates: Requirements 24.5, 24.2, 22.4**
 
@@ -368,15 +368,15 @@ Every migration task follows the **Migration_Workflow** described in Notes. Ever
     - **Validates: Requirements 14.22, 24.6, 24.7**
     - Run `npm run test:property`; commit as `test(search): add search property tests`; close out: DEVLOG entry, push
 
-- [ ] 38. Circle privacy property in `tests/property/circle-privacy.property.test.ts`
-  - [ ] 38.1 Write property test for circle private names
+- [x] 38. Circle privacy property in `tests/property/circle-privacy.property.test.ts`
+  - [x] 38.1 Write property test for circle private names
     - **Property 10: A circle private name never reaches a non-owner**
     - **Validates: Requirements 9.10, 9.11, 9.17, 22.8, 13.10**
     - Read every granted surface listed in the property as the non-owner and as `anon`
     - Run `npm run test:property`; commit as `test(privacy): add circle private name property test`; close out: DEVLOG entry, push
 
-- [ ] 39. Story label property in `tests/property/story-label.property.test.ts`
-  - [ ] 39.1 Write property test for story labels
+- [x] 39. Story label property in `tests/property/story-label.property.test.ts`
+  - [x] 39.1 Write property test for story labels
     - **Property 11: The story label follows the member-label rules and reveals nothing else**
     - **Validates: Requirements 13.4, 13.5, 13.6, 13.1, 13.9, 13.10, 13.8**
     - Run `npm run test:property`; commit as `test(stories): add story label property test`; close out: DEVLOG entry, push
@@ -411,44 +411,44 @@ Every migration task follows the **Migration_Workflow** described in Notes. Ever
     - **Validates: Requirements 16.2, 16.3, 16.4, 15.7**
     - Run `npm run test:property`; commit as `test(notifications): add signal property tests`; close out: DEVLOG entry, push
 
-- [ ] 43. Checkpoint: property suite
+- [x] 43. Checkpoint: property suite
   - Ensure all tests pass, ask the user if questions arise.
   - `npm run typecheck` and `npm run test:property` pass with zero failures; any shrunk counterexample found so far is kept as a regression test and noted in `DEVLOG.md` (Req 26.18).
 
-- [ ] 44. Build the demo seed in `supabase/seed/`
-  - [ ] 44.1 Create `supabase/seed/cast.ts`
+- [x] 44. Build the demo seed in `supabase/seed/`
+  - [x] 44.1 Create `supabase/seed/cast.ts`
     - Typed constants for the invented cast in the design's **Seed Design**: five people with tags and statuses, Kahawa Corner (owner Brian, manager Wanjiru) and Shamba Fresh Supplies (owner Otieno) with business details, relationships, circles with switches and member labels, content items (public writing, connections and circle gallery photos, active circle story, expired public story, business all-followers story), the seven vouches with audiences, Top 8 positions and the hidden one; a fixed uuid for every row except the automatic all followers circles; emails on `demo.pavio.world`
     - Commit as `feat(seed): add demo cast data`
     - _Requirements: 27.1, 27.2, 27.3, 27.4, 27.5, 27.6, 27.7_
 
-  - [ ] 44.2 Create `supabase/seed/seed.ts`
+  - [x] 44.2 Create `supabase/seed/seed.ts`
     - Load `.env.local`; require `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_DB_URL` with named errors; target guard on `tmglpalznmyonaynojyy` in both URLs before any write
     - Create missing auth users with `auth.admin.listUsers` and `auth.admin.createUser({ email_confirm: true, user_metadata: { demo: true } })` using the secret key (only allowed here)
     - Write data in one `pg` transaction as `postgres` using the idempotence rules in the design: upserts by fixed id, `where not exists` for relationships, memberships and links, accept with `status = 'pending'` guard, separate hide update, story `created_at` refresh and the 30-hour-old expired story; print the fingerprint
     - Add `seed` and `seed:verify` scripts to `package.json`; run `npm run typecheck`; commit as `feat(seed): add idempotent demo seed script`
     - _Requirements: 27.8, 27.9, 27.10, 27.11, 22.10_
 
-  - [ ] 44.3 Create `supabase/seed/verify.ts` and `supabase/seed/README.md`
+  - [x] 44.3 Create `supabase/seed/verify.ts` and `supabase/seed/README.md`
     - `verify.ts` runs the seed twice and fails unless both fingerprints (row counts, cast notification count, md5 over seeded columns excluding story times) are equal
     - `README.md` explains how to run it and what it creates
     - Run `npm run seed:verify` against `pavio`; confirm Amina's Search_Trust is 2; record the result in `DEVLOG.md`; commit as `feat(seed): add seed run-twice check`
     - Close out: DEVLOG entry, push
     - _Requirements: 27.9_
 
-- [ ] 45. Add performance checks on the seeded database
+- [x] 45. Add performance checks on the seeded database
   - Extend `07_content_can_view.test.sql` with a timed loop of `can_view` on a seeded row asserting p95 under 5 ms, and `14_search.test.sql` with a timed loop of `search_directory` asserting p95 under 200 ms
   - Run `supabase test db --linked`; commit as `test(search): add can_view and search latency checks`
   - Close out: DEVLOG entry, push
   - _Requirements: 20.16, 24.12_
 
-- [ ] 46. Final verification
-  - [ ] 46.1 Run every suite and check the database
+- [x] 46. Final verification
+  - [x] 46.1 Run every suite and check the database
     - `supabase test db --linked` passes with zero failures; `npm run typecheck` and `npm run test:property` pass
     - MCP `get_advisors` security reports nothing; performance "unused index" notices are listed for the PR notes
     - Search the repository for the secret key variable and confirm it appears only in `supabase/seed/`; confirm no `.env` file, build, coverage or log output is tracked
     - _Requirements: 22.9, 22.10, 25.11, 26.19, 28.10_
 
-  - [ ] 46.2 Time the property suite at both run counts
+  - [x] 46.2 Time the property suite at both run counts
     - Run `npm run test:property` with the default (25) and once with `PROPERTY_RUNS=100`; record both run times in `DEVLOG.md`
     - Commit as `docs(kiro): record property suite run times`; push
     - _Requirements: 26.17, 28.5, 28.11; DR-3_
