@@ -9,7 +9,7 @@ resources:
 permissions:
   rules:
     - capability: shell
-      match: ["supabase test db*", "supabase status*", "npm run test:property*", "git diff*", "git log*", "grep *", "rg *"]
+      match: ["supabase test db*", "supabase status*", "npx vitest run tests/property/*", "git diff*", "git log*", "grep *", "rg *"]
       effect: allow
 ---
 
@@ -26,7 +26,7 @@ For every review:
 5. Search for the secret key (`service_role`, `SUPABASE_SECRET_KEY`, `sb_secret_`) outside `src/lib/supabase/admin.ts` and `supabase/seed/`.
 6. Check that circle membership and other viewers are never revealed, including through notifications, search and view as.
 7. Check that expired stories are hidden from everyone but the owner.
-8. Run `supabase test db --linked` and `npm run test:property` against the dev project. Never run anything that changes data or schema.
+8. Run `supabase test db --linked` against the dev project. Do not run the whole property suite (`npm run test:property`): it takes hours. Every property has passed at 100 runs, in pieces after two timeouts. If a policy, `can_view` or the relationship rules changed, run only the matching file, for example `npx vitest run tests/property/visibility.property.test.ts`. A full `supabase test db --linked` can fail on the pooler circuit breaker for files 10 to 16, so run those files in groups. Never run anything that changes data or schema.
 9. List every privacy rule that has no test.
 
 Report findings ranked as Critical, High, Medium or Low, each with file, line, the rule it breaks and a suggested fix. If everything passes, say so plainly and list what you checked.
