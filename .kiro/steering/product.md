@@ -85,3 +85,24 @@ Core: database foundation, profiles and acting as, relationships and circles, vi
 Stretch (behind feature flags): groups, chat with automatic translation. Last: Last.fm activity.
 
 Out of scope: business reviews, circle passes, feeds of any kind.
+
+## Problem and who it is for
+
+Instagram and TikTok are feeds. You cannot use them to find a nutritionist, a plumber or an investor by what they do, and you cannot keep one page that shows a different face to family, colleagues and strangers. Pavio gives every person and business one page and a public directory, with privacy controlled by circles. It is built for everyone aged 18 and over (decision 004), in English and Swahili, on mid range Android phones and mobile data.
+
+## What success looks like
+
+For Kiroween the product is done when a judge can run every demo moment end to end without a bug: search for a nutritionist, open a page, connect, assign a circle, view as, post a story to a circle, switch to Swahili, toggle 2006 mode. A polished core beats extra features.
+
+## Principles
+
+- Connections, not feeds. Nothing in Pavio is a feed.
+- Privacy is enforced in the database and is silent. Nobody learns which circles they are in.
+- One page, many faces. What a viewer sees depends on who they are to the owner.
+- Finish and polish before adding breadth. Stretch features stay behind flags.
+- Changing a principle means editing this file first, then the code.
+
+## Open questions
+
+- Which AI provider and model power AI themes. `tech.md` names only an API key and a spend cap.
+- Whether the public demo runs on a separate `pavio-prod` project or on `pavio`.
