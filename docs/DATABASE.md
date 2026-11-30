@@ -1,0 +1,71 @@
+# Pavio: database
+
+The database is the backend. This is a readable map of what spec 00 built. The authority is the migrations in `supabase/migrations/` and the design in `.kiro/specs/00-database-foundation/design.md`. If this file disagrees with them, they win. Then fix this file.
+
+Hosted Supabase project `pavio`. Never guess a column name: read the migration or `src/lib/supabase/types.ts` first.
+
+## Conventions
+
+- `uuid` primary keys (`gen_random_uuid()`), `created_at` and `updated_at` timestamps, snake_case, plural table names.
+- Row Level Security on every table, policies in the same migration as the table. Four tables (`app_settings`, `relationships`, `reserved_handles`, `search_appearance_marks`) have RLS on and no policies, so the API cannot read or write them directly. They are closed on purpose (decision 003) and reached only through the functions below. Checked against the live database: none has a grant to `anon` or `authenticated`.
+- Fixed values use Postgres enums. Content details that vary by type go in `content_items.details` (jsonb).
+- Private helpers live in the `private` schema and are not callable through the API.
+
+## Enums
+
+- `profile_type`: person, business
+- `relationship_type`: connection, follow. `relationship_status`: pending, accepted, declined
+- `audience`: public, connections, circles, group
+- `content_type`: writing, gallery, status, story
+- `dot_colour`: terracotta, cherry, mustard, jade, lagoon, violet
+- `story_label_kind`: member_label, only_for_you, shared_with_you
+- `manager_role` and `notification_type` also exist. See the enum migration.
+
+## Tables by area
+
+| Area | Tables |
+|---|---|
+| Profiles | `profiles`, `business_details`, `profile_managers`, `languages`, `reserved_handles`, `app_settings` |
+| Relationships | `relationships` (one table, type and status) |
+| Circles | `circles`, `circle_members`, `item_circles` |
+| Content | `content_items`, `vouches` (own table, see decision 001), `story_views` |
+| Signals | `notifications`, `profile_views`, `search_appearances`, `search_appearance_marks` |
+| AI and integrations | `ai_usage`, `lastfm_links` |
+| Stretch | `groups`, `group_members`, `conversations`, `conversation_members`, `messages`, `message_translations` |
+
+## Functions the app calls
+
+Everything the app does with private data goes through these, not through ad hoc queries.
+
+- **Visibility:** `can_view` (the single decision), `view_as`, `page_items`, `story_label`, `item_audience`.
+- **Acting as:** `acts_as`, `my_profile_ids`, `my_profiles`, `add_profile_manager`, `remove_profile_manager`.
+- **Relationships:** `request_relationship`, `respond_to_connection`, `remove_relationship`, `my_relationships`, `relationship_counts`.
+- **Content and vouches:** `create_content_item`, `set_item_audience`, `create_vouch`, `set_top8`, `my_received_vouches`.
+- **Signals and search:** `record_profile_view`, `search_directory`.
+- **AI:** `ai_can_call`, `ai_record_call` (the second is service role only).
+
+Helpers such as `is_profile_owner`, `in_group`, `in_conversation`, `group_linked_circle` and `try_uuid` also exist in the `public` schema. This list is not complete. A function's grants in its migration are the truth about who may call it.
+
+## Storage
+
+Buckets `public-media` and `private-media`, with policies that check the owning profile folder. Details in `docs/SECURITY.md`.
+
+## Scheduled work
+
+`pg_cron` runs a weekly search summary. `pg_trgm` powers search. `pgtap` is enabled for tests.
+
+## Decisions
+
+See `docs/decisions/`: 001 vouches in their own table, 002 `can_view` core and wrapper, 003 relationships through RPC, 004 minimum age is 18.
+
+## How to change the database
+
+1. `supabase migration new <name>`, then apply it through the Supabase MCP, or with `supabase db push --linked`.
+2. Enable RLS and add policies in the same migration. Revoke grants that are not needed.
+3. `supabase migration fetch --yes`, then run the security advisor. It must show only the expected baseline (the 6 `anon` and 27 `authenticated` function warnings and leaked password protection). Fix anything new.
+4. Regenerate types, add or update the pgTAP file in `supabase/tests/`, and commit (see `git.md`).
+
+## Seed and tests
+
+- Demo data: `supabase/seed/` (invented people only). `npm run seed` then `npm run seed:verify`.
+- Tests: pgTAP in `supabase/tests/` (`supabase test db --linked`), property tests in `tests/property/` (slow, run only when privacy rules change).
