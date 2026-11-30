@@ -453,8 +453,8 @@ Every migration task follows the **Migration_Workflow** described in Notes. Ever
     - Commit as `docs(kiro): record property suite run times`; push
     - _Requirements: 26.17, 28.5, 28.11; DR-3_
 
-- [ ] 47. Privacy review and pull request
-  - [ ] 47.1 Run the privacy-reviewer agent
+- [~] 47. Privacy review and pull request
+  - [-] 47.1 Run the privacy-reviewer agent
     - Review every migration, policy, SQL function, the seed and the test harness; fix every Critical and High finding (schema fixes as new `fix_<what>` migrations through the Migration_Workflow, each with its test), rerun all suites, and keep the report for the PR
     - _Requirements: 28.8, 3.6_
 
