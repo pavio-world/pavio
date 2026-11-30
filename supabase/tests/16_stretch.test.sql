@@ -6,7 +6,7 @@ begin;
 -- Same login workaround as 01_schema.test.sql: run as postgres with extensions on the path.
 set local role postgres;
 set local search_path = public, extensions;
-select plan(304);
+select plan(308);
 
 -- =============================================================================================
 -- Groups (migration 11)
@@ -764,5 +764,39 @@ select is_empty($$ select 1 from public.message_translations
                                         '16f00000-0000-4000-8000-000000000002') $$,
   'deleting a conversation deletes the translations of its messages');
 
+-- ---------------------------------------------------------------------------------------------
+-- Group audience needs membership (privacy review H-1, migration fix_content_group_membership).
+-- Group g9 is owned by Gia; Hal is a member; Ivy is neither.
+-- ---------------------------------------------------------------------------------------------
+insert into public.groups (id, owner_profile_id, name) values
+  ('16d00000-0000-4000-8000-000000000009', '16b00000-0000-4000-8000-000000000001', 'H1 group');
+insert into public.group_members (group_id, profile_id) values
+  ('16d00000-0000-4000-8000-000000000009', '16b00000-0000-4000-8000-000000000002');
+select set_config('request.jwt.claims',
+  json_build_object('sub', '16161616-0000-4000-8000-000000000003', 'role', 'authenticated')::text, true);
+set local role authenticated;
+select throws_ok($$ insert into public.content_items (owner_profile_id, content_type, audience, details, group_id)
+                    values ('16b00000-0000-4000-8000-000000000003', 'status', 'group', '{"text": "x"}',
+                            '16d00000-0000-4000-8000-000000000009') $$,
+  'PT403', 'content.group_not_member', 'a non member cannot post into a group audience');
+set local role postgres;
+select set_config('request.jwt.claims',
+  json_build_object('sub', '16161616-0000-4000-8000-000000000002', 'role', 'authenticated')::text, true);
+set local role authenticated;
+select lives_ok($$ insert into public.content_items (owner_profile_id, content_type, audience, details, group_id)
+                   values ('16b00000-0000-4000-8000-000000000002', 'status', 'group', '{"text": "x"}',
+                           '16d00000-0000-4000-8000-000000000009') $$,
+  'a member can post into the group audience');
+set local role postgres;
+select set_config('request.jwt.claims',
+  json_build_object('sub', '16161616-0000-4000-8000-000000000001', 'role', 'authenticated')::text, true);
+set local role authenticated;
+select lives_ok($$ insert into public.content_items (owner_profile_id, content_type, audience, details, group_id)
+                   values ('16b00000-0000-4000-8000-000000000001', 'status', 'group', '{"text": "x"}',
+                           '16d00000-0000-4000-8000-000000000009') $$,
+  'the group owner can post into the group audience');
+set local role postgres;
+select is((select count(*)::int from public.content_items where group_id = '16d00000-0000-4000-8000-000000000009'),
+  2, 'only the member and owner posts exist');
 select * from finish();
 rollback;
