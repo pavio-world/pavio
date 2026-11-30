@@ -1,0 +1,32 @@
+# Pavio: progress
+
+Short, current state for a fresh session. The full history is in `DEVLOG.md`. Update this file at the end of every task and keep it under one page.
+
+Last updated: 30 November 2026
+
+## Where we are
+
+- **Spec 00, database foundation:** tasks 1 to 46 are done on branch `spec/00-database-foundation`, except the optional property tests 35.2, 37.2, 37.3, 40.1, 40.2, 41.1, 41.2, 42.1 and 42.2 (so parent tasks 40, 41 and 42 stay unchecked). The `acts_as` and acting on writes properties (40.1, 40.2) have no property test. The pgTAP suite passes (17 files), `npm run typecheck` is clean, and every property has passed at 100 runs, but not in a single clean run: two timeouts (Properties 2 and 8) were re-run alone and passed. No rule violation was found. **Task 47 has not been run:** the privacy-reviewer agent review (47.1) and opening the pull request (47.2). No pull request exists yet.
+- **Database:** 27 migrations applied to the hosted `pavio` project. Demo seed runs twice with identical results.
+- **App:** not started. `src/` holds only `src/lib/supabase/types.ts`. There is no Next.js app, no `admin.ts`, no UI yet.
+- **Deadline:** 4 December 2026, 2:00 pm Pacific (1:00 am 5 December, Nairobi).
+
+## Next
+
+1. Run task 47.1 (privacy-reviewer agent), fix every Critical and High finding, then task 47.2: open the pull request and stop. Dominic reviews and merges.
+2. After the merge, update local `main` and write the next spec (app foundation: Next.js, Supabase clients, auth, config, i18n, PWA shell) on its own branch.
+3. Build in the scope order from `product.md`.
+4. After the Next.js app is scaffolded, run `npx shadcn init`, map the `design-system.md` tokens into the theme, and add the shadcn skill. The shadcn MCP is already added. The `modern-web-guidance` and `emil-design-eng` skills are already in Kiro's catalogue, so nothing needs installing. See the Skills section in `AGENTS.md` for when to load them.
+
+## Open items
+
+- Property 8 in `tests/property/top8.property.test.ts` has thin timeout headroom at 100 runs. Raise its allowance in a later change. Not urgent.
+- Supabase Auth "leaked password protection" is flagged by the advisor. Pavio has no passwords (magic link and Google), so this is likely safe to ignore. Dominic decides.
+- If the Supabase MCP has no tools in a session, use the CLI: `supabase db advisors --linked`. It always shows the 6 `anon` and 27 `authenticated` function warnings plus leaked password protection. That is the expected baseline.
+- Four tables have RLS on and no policies: `app_settings`, `relationships`, `reserved_handles`, `search_appearance_marks`. Checked against the live database: none has a grant to `anon` or `authenticated`, so they are closed to the API on purpose (decision 003). The Supabase MCP advisor lists them at INFO level; the CLI advisor does not. Have the privacy-reviewer confirm in task 47.1.
+- A full `supabase test db --linked` can fail on the pooler circuit breaker for files 10 to 16. Run those files in groups.
+- `pavio-prod` has not been created. Decide before deployment whether the demo runs on it or on `pavio`.
+
+## Resume instruction
+
+Read `AGENTS.md`, then this file, then the spec you are on. Work one task at a time. Update this file when you stop.
