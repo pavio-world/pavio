@@ -455,3 +455,6 @@ Typecheck clean, `npm test` 216 passed (25 files), lint clean, build passes, Pla
 ## 2 Dec 2026 | 03-view-as | 2.1 Add the view-as types
 - Added `src/features/view-as/types.ts` (`ViewAsRow`, `ViewerKind`, `ViewerOption`, `SimulatedViewer`, `SectionGroups`, `PreviewState`), with `Enums` derived from the generated `Database` type and `StringKey` from `src/lib/i18n`.
 - Checked that the generated `view_as` `Returns` array assigns to `ViewAsRow[]` with no cast (temporary file, removed). typecheck, 25+ unit test files and lint pass.
+## 2 Dec 2026 | 03-view-as | 2.2 Map view_as.not_owner and add viewAsErrorKey
+- Added the Error_Map row `PT403 view_as.not_owner` to `src/lib/supabase/errors.ts` and `viewAsErrorKey` in `src/features/view-as/error-key.ts` (`alreadyDone` and `redirectHome` give `error.generic`). Added `viewAs.error.notOwner` to `en.ts` and `sw.ts`.
+- Extended `errors.test.ts` and added `error-key.test.ts`. typecheck, 222 unit tests and lint pass.

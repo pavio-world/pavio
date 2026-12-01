@@ -21,21 +21,21 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - If anything else is modified or the branch differs, **Needs Dominic**: show `git status` and wait. Never stash, reset or discard
     - _Requirements: 28.1_
 
-  - [-] 1.2 Commit the spec documents and push the branch
+  - [x] 1.2 Commit the spec documents and push the branch
     - Stage `.kiro/specs/03-view-as/requirements.md`, `design.md`, `tasks.md` and `.config.kiro` by path; check `git diff --staged`; commit as `docs(kiro): add spec 03 view as documents`
     - Ask Dominic in the same message whether to also commit `docs/kiro-prompts/03-view-as.md` as `docs(kiro): add spec 03 prompt`; do what he answers
     - Close-out, then `git push -u origin spec/03-view-as`
     - _Requirements: 28.1, 28.6_
 
 - [ ] 2. Types and the Error_Map row
-  - [~] 2.1 Add the view-as types
+  - [x] 2.1 Add the view-as types
     - Add `src/features/view-as/types.ts` with `ViewAsRow` (nullable fields spelled out, `section` as an open `string`, no field for a circle id, circle name or `hidden_by_subject`), `ViewerKind`, `ViewerOption`, `SimulatedViewer`, `SectionGroups` and `PreviewState`, as in design section 3; derive `Enums` from `Database["public"]["Enums"]` in `src/lib/supabase/types.ts`
     - Run `npm run typecheck`; assigning the generated `view_as` `Returns` rows to `ViewAsRow[]` must type check without a cast
     - Commit: `feat(view-as): add view as row and viewer types` (scope `view-as`)
     - Close-out
     - _Requirements: 8.4, 9.5, 15.7_
 
-  - [~] 2.2 Map `view_as.not_owner` and add `viewAsErrorKey`
+  - [-] 2.2 Map `view_as.not_owner` and add `viewAsErrorKey`
     - Edit `src/lib/supabase/errors.ts`: add the row `["PT403", "view_as.not_owner", { kind: "message", key: "viewAs.error.notOwner" }]` to the Error_Map; change nothing else in the file
     - Add `src/features/view-as/error-key.ts` with `viewAsErrorKey(error)`: runs `mapDbError`, returns `result.key` for `message`, `field` and `generic`, and `"error.generic"` for `alreadyDone` and `redirectHome`
     - Add `viewAs.error.notOwner` to `en.ts` and `sw.ts`

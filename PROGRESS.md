@@ -2,7 +2,7 @@
 
 Short, current state for a fresh session. The full history is in `DEVLOG.md`. Update this file at the end of every task and keep it under one page.
 
-Last updated: 2 December 2026 (spec 03 task 2.1)
+Last updated: 2 December 2026 (spec 03 task 2.2)
 
 ## Where we are
 
@@ -32,4 +32,4 @@ Last updated: 2 December 2026 (spec 03 task 2.1)
 ## Resume instruction
 
 Read `AGENTS.md`, then this file, then the spec you are on. Work one task at a time. Update this file when you stop.
-- **Spec 03, view as:** on branch `spec/03-view-as`. Tasks 1.1 and 1.2 are done: the spec documents are committed and the branch is pushed. `docs/kiro-prompts/03-view-as.md` is still uncommitted, waiting for Dominic's answer on whether to commit it as `docs(kiro): add spec 03 prompt`. Task 2.1 is done: `src/features/view-as/types.ts` holds the view-as types (`ViewAsRow[]` accepts the generated `view_as` rows without a cast). Next: task 2.2 (`view_as.not_owner` Error_Map row and `viewAsErrorKey`).
+- **Spec 03, view as:** on branch `spec/03-view-as`. Tasks 1.1 and 1.2 are done: the spec documents are committed and the branch is pushed. `docs/kiro-prompts/03-view-as.md` is still uncommitted, waiting for Dominic's answer on whether to commit it as `docs(kiro): add spec 03 prompt`. Task 2.1 is done: `src/features/view-as/types.ts` holds the view-as types (`ViewAsRow[]` accepts the generated `view_as` rows without a cast). Task 2.2 is done: the `view_as.not_owner` Error_Map row, `viewAsErrorKey` and `viewAs.error.notOwner` strings. Next: task 3.1 (Option_Builder).
