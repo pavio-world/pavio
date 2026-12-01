@@ -1,6 +1,8 @@
 import { SerwistProvider } from "@serwist/turbopack/react";
+import { cookies, headers } from "next/headers";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
 import type { ReactNode } from "react";
+import { parseThemeMode, THEME_COOKIE, THEME_SCRIPT } from "@/features/theme/theme";
 import "./globals.css";
 
 // next/font/google downloads at build time and serves from our own origin.
@@ -11,9 +13,17 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const mode = parseThemeMode((await cookies()).get(THEME_COOKIE)?.value);
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const dark = mode === "dark" ? " dark" : "";
   return (
-    <html lang="en" className={`${inter.variable} ${bricolage.variable}`}>
+    // suppressHydrationWarning: the theme script may add "dark" before React hydrates.
+    <html lang="en" className={`${inter.variable} ${bricolage.variable}${dark}`} suppressHydrationWarning>
+      <head>
+        {/* eslint-disable-next-line react/no-danger -- constant script string from theme.ts, no user content */}
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <SerwistProvider swUrl="/serwist/sw.js">{children}</SerwistProvider>
       </body>
