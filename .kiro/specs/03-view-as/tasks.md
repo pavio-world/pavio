@@ -147,7 +147,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 8.1, 8.2, 8.3, 8.5, 8.6, 8.8, 15.5, 17.2, 17.6, 20.2, 20.6, 20.7_
 
-  - [~] 8.2 Add the picker data reads
+  - [x] 8.2 Add the picker data reads
     - Add `src/features/view-as/picker/picker-data.ts` (`import "server-only"`), the only module outside `features/circles` that imports `@/features/circles/queries`: `listCircles(actingId)` plus one `from("circle_members").select("circle_id, member_profile_id").in("circle_id", ids)` for the ordinary circles; on any error log the code through `logDbError`, return no circles, and let the page show the picker without the Circle_Filter
     - Run `npm run typecheck`
     - Commit: `feat(view-as): add circle data reads for the viewer picker` (scope `view-as`)
