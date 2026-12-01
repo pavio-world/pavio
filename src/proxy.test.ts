@@ -111,3 +111,19 @@ describe("spec 02 app routes", () => {
     expect(new URL(res.headers.get("location")!).search).toBe(`?next=${encodeURIComponent(`/circles/${id}`)}`);
   });
 });
+describe("spec 03 view-as route", () => {
+  const id = "3f2c9a1e-8b7d-4c55-9e0a-1d2b3c4d5e6f";
+  // The no-store header is set for every path isAppRoute accepts, so the predicate covers it.
+  it.each(["/view-as", "/view-as/x"])("treats %s as an app route", (p) => expect(isAppRoute(p)).toBe(true));
+  it("does not treat /view-asx as an app route", () => expect(isAppRoute("/view-asx")).toBe(false));
+  it("redirects a signed out request with the exact path and query in next", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "test-key");
+    const target = `/view-as?viewer=${id}`;
+    const res = await proxy(new NextRequest(`http://localhost:3000${target}`));
+    expect(res.status).toBe(307);
+    const location = new URL(res.headers.get("location")!);
+    expect(location.pathname).toBe("/sign-in");
+    expect(location.search).toBe(`?next=${encodeURIComponent(target)}`);
+  });
+});
