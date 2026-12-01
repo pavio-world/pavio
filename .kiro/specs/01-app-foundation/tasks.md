@@ -182,7 +182,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 5.3, 5.11, 12.6_
 
-  - [-] 7.4 Build the sign in page with magic link and the Google button behind the flag
+  - [x] 7.4 Build the sign in page with magic link and the Google button behind the flag
     - Confirm with Dominic before writing: the design names both a server action (`features/auth/actions.ts` `sendMagicLink`) and a client component calling `signInWithOtp`. The plan defaults to the server action, so the Zod check runs on the server and the response stays the same in every case
     - Add `src/app/(public)/sign-in/page.tsx` and `src/features/auth/actions.ts`. `sendMagicLink` validates the email and the `next` path with Zod and calls `signInWithOtp` with `emailRedirectTo` set to `<NEXT_PUBLIC_SITE_URL>/auth/callback?next=<validated>`. It returns the same translated "check your email" result on success, on an Auth error and on a rate limit. An invalid email returns a translated validation message and sends no request
     - The page reads `process.env.AUTH_GOOGLE_ENABLED === "true"` on the server only and passes `googleEnabled`. When true, it shows "Continue with Google", which calls the `signInWithGoogle` action (`signInWithOAuth`, `redirectTo` set to the callback URL) and redirects to the URL it returns
@@ -191,7 +191,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 3.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.11, 5.15, 5.16, 12.5, 12.6, 12.7, 12.9_
 
-  - [~] 7.5 Add the auth callback route
+  - [-] 7.5 Add the auth callback route
     - Add `src/app/auth/callback/route.ts`. Exchange the code with `exchangeCodeForSession`. For a missing, expired or invalid code, redirect to `/sign-in?error=link_expired`. Otherwise redirect to the validated `next` path, or to `/home` by default. Task 8.6 adds routing by onboarding state
     - Log unexpected errors with no email address, token or code
     - Commit: `feat(auth): add auth callback route`
