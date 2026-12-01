@@ -175,7 +175,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 2.18, 2.21, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10_
 
-- [ ] 9. Requests screen
+- [x] 9. Requests screen
   - [x] 9.1 Add the grouping function with its tests
     - Add `src/features/relationships/group.ts` with `groupRelationships(rows, actingType)` returning `incoming`, `sent`, `connections`, `followers`, `following` as in design section 4; incoming `declined` connections are dropped; outgoing rows arrive as `pending` and land in `sent`
     - Add `src/features/relationships/group.test.ts`: one example per group, incoming `declined` dropped, followers only for a business acting profile and following only for a person
@@ -190,7 +190,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - In `group.test.ts`, `numRuns: 100`: every row lands in exactly one group or is dropped; a row is dropped only when it is an incoming declined connection; followers is non empty only for incoming `follow` rows of a business; an outgoing `declined` and an outgoing `pending` connection land in the same group and no group exposes a declined outgoing status
     - Commit: `test(relationships): property test grouping partitions rows`
 
-  - [-] 9.3 Build the Requests_Screen at `/connections`
+  - [x] 9.3 Build the Requests_Screen at `/connections`
     - Add `src/app/(app)/connections/page.tsx` (server): read once with `getMyRelationships(acting.profileId)`, call `groupRelationships`, render sections for incoming (Accept, Decline), sent (Withdraw), connections (Remove with `ConfirmDialog`), and followers (business, no action) or following (person, Unfollow); each row links to `/<other_handle>`; empty lists show a translated empty state with one next step; a static title
     - Add `src/features/relationships/request-lists.tsx` (client rows calling `respond` and `removeRelationship` through `useTransition`)
     - Add the `connections.*` keys (title, section headings, empty states) to both string files
@@ -199,7 +199,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 17.5_
 
 - [ ] 10. Circles
-  - [~] 10.1 Add the circle schemas and label helpers with tests
+  - [-] 10.1 Add the circle schemas and label helpers with tests
     - Add `src/features/circles/schema.ts`: `privateNameSchema` and `memberLabelSchema` (`z.string().trim().min(1).max(50)`), `saveLabelSchema` as a discriminated union on `show` so the label is required only when `show` is true
     - Add `src/features/circles/label.ts` with `prefillLabel(stored, fallbackName)`, `shownLabel(show, stored)` and `pickCandidates(rows, actingType, memberIds)` as in design section 5
     - Add `schema.test.ts` (blank, 50 and 51 characters, label required only with the switch on) and `label.test.ts` (prefill uses the stored label when non blank else the fallback; `shownLabel(false, x)` is null; candidates are accepted connections plus follows for a business, excluding members)
