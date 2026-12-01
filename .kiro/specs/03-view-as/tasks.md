@@ -163,7 +163,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - _Requirements: 4.1, 4.5, 4.8, 4.9, 4.10, 4.12, 4.13, 5.1, 5.6, 5.8, 5.9, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 14.4, 17.4_
 
 - [ ] 9. Banner, disabled button and the preview route
-  - [~] 9.1 Build the PreviewBanner and the disabled relationship button with tests
+  - [x] 9.1 Build the PreviewBanner and the disabled relationship button with tests
     - Add `src/features/view-as/preview-banner.tsx` (props `viewer`, `handle`, `lang`): a `<section aria-label>` (`viewAs.banner.label`), `sticky top-0 z-20`, a 2 px brand blue border, an eye icon from `lucide-react` with `aria-hidden`, the `bannerParts` text with the name in `<strong>`, the `viewAs.banner.note` line, a "Change viewer" `<a href="#viewer-picker">`, and a "Leave preview" `Button asChild` link to `/<handle>`; 44 px targets; no dismiss control; no circle data
     - Add `src/features/view-as/disabled-relationship-button.tsx` (props `pageType`, `lang`): a `<Button type="button" disabled aria-describedby="preview-button-note">` labelled `relationship.button.connect` on a person page and `relationship.button.follow` on a business page, and `<p id="preview-button-note">` with `viewAs.button.note`; it imports no action and never `relationship-button.tsx`
     - Add `preview-banner.test.ts` (labelled region, the prefix and the name, the note line, both links with their hrefs, no circle name, no dismiss button) and `disabled-relationship-button.test.ts` (**Property 4**: `disabled`, the same label and note for both viewer kinds, no `<a`, no `onclick`)
