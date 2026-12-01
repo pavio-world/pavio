@@ -452,3 +452,6 @@ Typecheck clean, `npm test` 216 passed (25 files), lint clean, build passes, Pla
 ## 2 Dec 2026 | 03-view-as | 1.2 Commit the spec documents and push the branch
 - Committed requirements, design, tasks and .config.kiro as `docs(kiro): add spec 03 view as documents` and pushed `spec/03-view-as`. No code changes, so the checks were not re-run.
 - `docs/kiro-prompts/03-view-as.md` left uncommitted until Dominic says whether to commit it.
+## 2 Dec 2026 | 03-view-as | 2.1 Add the view-as types
+- Added `src/features/view-as/types.ts` (`ViewAsRow`, `ViewerKind`, `ViewerOption`, `SimulatedViewer`, `SectionGroups`, `PreviewState`), with `Enums` derived from the generated `Database` type and `StringKey` from `src/lib/i18n`.
+- Checked that the generated `view_as` `Returns` array assigns to `ViewAsRow[]` with no cast (temporary file, removed). typecheck, 25+ unit test files and lint pass.
