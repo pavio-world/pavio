@@ -411,3 +411,7 @@ Added `src/features/circles/queries.ts` (`listCircles`, `getCircle`, `getMembers
 | `connections.empty.connected` | No connections yet. Open someone's page and press Connect. | Bado huna miunganisho. Fungua ukurasa wa mtu na ubonyeze Unganisha. |
 | `connections.empty.followers` | No followers yet. Share your page link so people can follow it. | Bado huna wafuasi. Shiriki kiungo cha ukurasa wako ili watu wakufuate. |
 | `connections.empty.following` | You follow no business pages yet. Open a business page and press Follow. | Hufuati ukurasa wowote wa biashara. Fungua ukurasa wa biashara na ubonyeze Fuata. |
+
+## 2 December 2026: spec 02 task 15.1, circle silence pgTAP test
+
+Added `supabase/tests/20_circle_silence.test.sql` (8 checks, no migration, rolls back). As Amy, with Ben an accepted connection, it runs the seven circle actions as direct table writes and, after each, compares the notification counts of Amy and Ben with a baseline taken after the connection fixtures (a first check proves the baseline is not zero). Gotcha: `authenticated` has no insert grant on `circles.id`, so the circle is created without an id and looked up by owner. Passed alone with `supabase test db --linked`.
