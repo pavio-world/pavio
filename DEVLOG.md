@@ -469,3 +469,5 @@ Typecheck clean, `npm test` 216 passed (25 files), lint clean, build passes, Pla
 - Added `src/features/view-as/group-rows.ts` (`groupRows`: one pass into `content`, `top8`, `received` or `other`; no row dropped, changed or reordered) and `group-rows.test.ts` (5 cases; the grouping half of Property 1). typecheck, 252 unit tests and lint pass.
 ## 2 Dec 2026 | 03-view-as | 4.2 Add the story label, excerpt and date helpers
 - Added `story-label.ts` (`storyLabelText`), `excerpt.ts` (`excerptOf` with the allow list and 140 code point cut, `formatCardDate` in Africa/Nairobi) and their tests, plus `viewAs.story.onlyForYou` and `viewAs.story.sharedWithYou` in `en.ts` and `sw.ts`. typecheck, 262 unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 4.3 Add the banner text and Preview_State_Function
+- Added `banner.ts` (`bannerParts`, `bannerText`: prefix plus name or "a stranger", no circle data) and `preview-state.ts` (`previewState`: error, empty, or the viewer kind, with `groupRows`), their tests, and `viewAs.banner.prefix` and `viewAs.banner.stranger` in `en.ts` and `sw.ts`. typecheck, 268 unit tests and lint pass.
