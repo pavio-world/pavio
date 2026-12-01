@@ -53,11 +53,12 @@ Numbers match the sheet's Legal checklist tab. "Agent" means the coding agent ca
 
 | # | Check | Who | Status |
 |---|---|---|---|
-| 4 | Record acceptance of the terms: user, document version, timestamp | Agent | Gap. No table exists. Needs a migration |
+| 4 | Record acceptance of the terms: user, document version, timestamp | Agent | Done in spec 01: the `terms_acceptances` table records the login, document name, version and time. Onboarding writes it |
 | 5 | Operator name, address and contact details | You | Open (company not registered) |
 | 6 | Collect only what is needed | Agent audits, you decide | To do |
 | 7 | Retention limits for expired stories, profile views, notifications and AI usage, with scheduled deletion | You decide, agent builds | Gap. Not decided |
 | 9 | Do not allow the AI provider to train on user data. Check its settings | You | Open until a provider is chosen |
+| New | A second native Swahili speaker checks every Swahili string before real users (Req 3.19). Dominic's review in spec 01 is the first check | You | To do |
 | 14 | No dark patterns | Agent audits | To do |
 | 19 | List every SDK, script and third party service and what it collects | Agent | To do |
 | 20 | Accept the data processing agreements of Supabase, Vercel, Resend and the AI provider, and keep copies | You | To do |
