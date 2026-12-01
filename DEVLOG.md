@@ -415,3 +415,6 @@ Added `src/features/circles/queries.ts` (`listCircles`, `getCircle`, `getMembers
 ## 2 December 2026: spec 02 task 15.1, circle silence pgTAP test
 
 Added `supabase/tests/20_circle_silence.test.sql` (8 checks, no migration, rolls back). As Amy, with Ben an accepted connection, it runs the seven circle actions as direct table writes and, after each, compares the notification counts of Amy and Ben with a baseline taken after the connection fixtures (a first check proves the baseline is not zero). Gotcha: `authenticated` has no insert grant on `circles.id`, so the circle is created without an id and looked up by owner. Passed alone with `supabase test db --linked`.
+
+## 2 December 2026: spec 02 task 15.2, source tree silence unit test
+Added `src/features/circles/silence.test.ts`: no file under `src/app/(public)`, `src/features/profiles` or `src/features/relationships` mentions `features/circles`, and no `console.*` call in `src/features/circles` prints `.message`. The design expected an existing circle href helper but there was none (the list page built URLs inline), so I added `circleHref(id)` in `src/features/circles/href.ts`, which parses with `uuidSchema` and throws otherwise, and used it on `/circles`. The detail page builds no circle URLs. Test checks are text based (regex), so an aliased import path would escape them.
