@@ -235,3 +235,6 @@ Asked Dominic to import the repository into Vercel, add the five environment var
 
 ## 1 Dec 2026 12:40 | 01-app-foundation | 20. STOP: review the Swahili strings
 Showed Dominic every Swahili string next to its English text in two groups, the interface strings and the legal strings. He corrected 19 strings in total: mainly handle wording ("Jina la mtumiaji"), "Masharti ya Matumizi", "Mwanga" for light, "Ondoka" for sign out, and the legal bodies for content, takedown, data collected and partners. The corrections are in sw.ts only, key parity with en.ts is enforced by its type, and the unit tests and type check pass. A second native speaker check is still pending before launch (Req 3.19), tracked in docs/LEGAL.md.
+
+## 1 Dec 2026 12:47 | 01-app-foundation | 21.1 Run the privacy-reviewer
+The privacy-reviewer audited the terms_acceptances migrations and policies, the reserved handles, the three clients, the acting as cookie, the proxy cache headers and the service worker rules. It found no Critical or High issues, three Medium and six Low. The Medium items are an open redirect through tab characters in the return path, a forgeable consent timestamp and version, and hand kept route lists that fail open. The report is saved in docs/reviews/01-privacy-review.md and the fixes belong to task 21.4.
