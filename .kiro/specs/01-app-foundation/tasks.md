@@ -451,18 +451,18 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Save the report to `docs/reviews/01-security-review.md`; commit as `docs(kiro): add spec 01 security review`
     - _Requirements: 16.2_
 
-  - [-] 21.3 Run the design-reviewer
+  - [x] 21.3 Run the design-reviewer
     - Start `npm run dev` (or `npm run start` after a build) as a background process. Screenshot the landing page, the sign in page, the onboarding flow and the app shell, in light and dark mode, at 360 px and 1440 px wide. Stop the process afterwards
     - Save the report and screenshots under `docs/reviews/01-design-review.md` (screenshots in `docs/reviews/01-design/`); commit as `docs(kiro): add spec 01 design review`
     - _Requirements: 2.16, 2.17, 2.18, 2.19, 16.3_
 
-  - [~] 21.4 Fix every Critical and High finding and re-run only the reviewer that reported it
+  - [-] 21.4 Fix every Critical and High finding and re-run only the reviewer that reported it
     - Fix each finding in its own atomic commit (`fix(<scope>): …`) with its test. Then re-run only the reviewer that reported the finding, and append its result to that review file
     - Close-out
     - _Requirements: 16.4, 16.8_
 
 - [ ] 22. Pull request
-  - [~] 22.1 Push and open the pull request
+  - [ ] 22.1 Push and open the pull request
     - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`, `npm run test:e2e`, the two touched pgTAP files and the advisors one last time
     - Push `spec/01-app-foundation`. Open a pull request into `main` titled `Spec 01: App foundation`, with the git.md headings Summary, Spec, Tasks completed, Database changes, Tests, Reviews and Notes
     - Include under **Database changes**: both migrations, the policies, the `01_schema.test.sql` edits (25 → 26 tables, 21 → 30 or 31 reserved words, both still exact sets), and the advisor results (baseline, nothing new)
@@ -471,7 +471,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Include under **Notes**: decisions 005 to 008, the deferred type generation now done, and the full Swahili string table from task 20
     - _Requirements: 3.15, 16.5, 16.6_
 
-  - [~] 22.2 STOP — ask Dominic: review and merge the pull request
+  - [ ] 22.2 STOP — ask Dominic: review and merge the pull request
     - Steps for Dominic:
       1. Review the pull request, including the Swahili table.
       2. Merge with a merge commit (not squash).
