@@ -434,3 +434,5 @@ Updated `docs/ARCHITECTURE.md` (seven routes, four feature folders), `docs/SECUR
 ## 3 December 2026: spec 02 task 17.2, decision records
 
 Wrote `docs/decisions/009-relationship-button.md` (the `decideButton` table, declined read as pending, TypeScript never decides who may connect) and `docs/decisions/010-create-business-definer-and-closed-insert-path.md` (why an insert policy cannot see the acting profile, the definer function and its three checks, the limit of 10 with its parallel call gap, the closed insert path and what future import or admin tools must do). Docs only, taken from design section 15.
+## 3 December 2026: spec 02 task 17.3, follower removal gap
+Added an entry to `docs/future-features.md`: a business owner cannot remove or block a follower, because only the follower can end a Follow (Spec 00 Req 8.14). No action is built in this spec. Docs only; no tests run.
