@@ -67,7 +67,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 5.1, 5.3, 5.4, 5.5, 5.8, 5.9, 6.8, 22.11_
 
-- [ ] 4. Rows, labels, banner text and preview state
+- [x] 4. Rows, labels, banner text and preview state
   - [x] 4.1 Add the Row_Grouper with tests
     - Add `src/features/view-as/group-rows.ts` with `groupRows(rows)`: one pass, rows go to `content`, `top8`, `received` or `other` by `section`, returned order kept inside each group; no row dropped, changed or reordered; no React or database import
     - Add `src/features/view-as/group-rows.test.ts`: all three sections; an empty list; an unknown section into `other`; order kept inside each group; rows in equals rows out
@@ -85,7 +85,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 10.7, 10.8, 10.10, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 22.9, 22.11_
 
-  - [~] 4.3 Add the banner text and Preview_State_Function with tests
+  - [x] 4.3 Add the banner text and Preview_State_Function with tests
     - Add `src/features/view-as/banner.ts` with `bannerParts(viewer, lang)` returning `{ prefix, who }` (`viewAs.banner.prefix`, then `viewAs.banner.stranger` or the display name) and `bannerText` joining them with a space; no circle data in the output
     - Add `src/features/view-as/preview-state.ts` with `previewState(input)` as in design section 9: an error input gives `{ kind: "error" }`, no rows gives `{ kind: "empty" }`, rows give `{ kind: viewer.kind }` with `groupRows(rows)`
     - Add `viewAs.banner.prefix` ("Previewing as" / "Unahakiki kama") and `viewAs.banner.stranger` ("a stranger" / "mgeni") to both string files
