@@ -154,7 +154,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 4.7, 4.8, 4.9, 4.13_
 
 - [ ] 7. Sign in
-  - [~] 7.1 STOP — ask Dominic: Supabase Auth URL configuration, magic link expiry and rate limits
+  - [x] 7.1 STOP — ask Dominic: Supabase Auth URL configuration, magic link expiry and rate limits
     - Steps for Dominic, in the Supabase dashboard for project `pavio` (ref `tmglpalznmyonaynojyy`):
       1. Authentication → URL Configuration → Site URL: set `https://pavio.world`.
       2. Same page → Redirect URLs: add `http://localhost:3000/auth/callback` and `https://pavio.world/auth/callback`.
@@ -165,7 +165,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - No commit
     - _Requirements: 13.2, 13.5, 13.6_
 
-  - [~] 7.2 STOP — ask Dominic: Resend as the Supabase SMTP provider and the support mailbox
+  - [x] 7.2 STOP — ask Dominic: Resend as the Supabase SMTP provider and the support mailbox
     - Steps for Dominic:
       1. In Resend, add and verify the domain `pavio.world`, adding the DNS records Resend shows at his DNS host.
       2. In Resend, create an API key with sending access only. Do not share it with the agent.
@@ -175,7 +175,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - No commit
     - _Requirements: 13.3, 13.5, 13.6_
 
-  - [~] 7.3 Add the auth schemas and `isSafeReturnPath`
+  - [-] 7.3 Add the auth schemas and `isSafeReturnPath`
     - Add `src/features/auth/schema.ts`: a Zod email schema, and `isSafeReturnPath(p)`, which accepts only a string that starts with a single `/` and does not start with `//` or `/\`
     - Add `src/features/auth/schema.test.ts`: accepts `/home` and `/home?x=1`; rejects `//evil.com`, `/\evil.com`, `http://evil.com`, `https://evil.com`, `javascript:alert(1)`, an empty string and `home`. Also cover the email schema's valid and invalid cases
     - Commits: `feat(auth): add email schema and safe return path check`; `test(auth): unit test safe return path and email validation`
