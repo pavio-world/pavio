@@ -60,6 +60,8 @@ export async function proxy(request: NextRequest) {
     });
     return redirect;
   }
+  // Layouts cannot set response headers, so signed in pages are marked here.
+  if (isAppRoute(pathname)) response.headers.set("Cache-Control", "private, no-store");
   return response;
 }
 
