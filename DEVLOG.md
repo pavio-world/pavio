@@ -448,3 +448,7 @@ Typecheck clean, `npm test` 216 passed (25 files), lint clean, build passes, Pla
 ## 1 Dec 2026 19:08 | 02-connections-circles | 19.1 Open the pull request
 - Pull request #4 "Spec 02: Connections and circles" is open: https://github.com/pavio-world/pavio/pull/4. Not merged.
 - The description says plainly that property groups 2 and 3 were not run (Dominic's instruction) and need a clean run before merge, the security review was a self review, the design review covered signed out screens only, and the Swahili strings need native review.
+
+## 2 Dec 2026 | 03-view-as | 1.2 Commit the spec documents and push the branch
+- Committed requirements, design, tasks and .config.kiro as `docs(kiro): add spec 03 view as documents` and pushed `spec/03-view-as`. No code changes, so the checks were not re-run.
+- `docs/kiro-prompts/03-view-as.md` left uncommitted until Dominic says whether to commit it.
