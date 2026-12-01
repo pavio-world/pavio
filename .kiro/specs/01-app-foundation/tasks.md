@@ -318,14 +318,14 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 10.10, 10.11, 10.12_
 
-- [-] 12. Add the draft Legal_Pages
+- [x] 12. Add the draft Legal_Pages
   - Add `src/app/(public)/terms/page.tsx` and `src/app/(public)/privacy/page.tsx`, with every string through `t()` in English and Swahili. Each page has a visible draft notice at the top, the clearly marked Operator_Placeholder for the operator name and address, the minimum age of 18 and the contact `support@pavio.world`. The version shown comes from `legal.termsVersion` and `legal.privacyVersion`
   - Commit: `feat(kiro): add draft terms and privacy pages in english and swahili`
   - Close-out
   - _Requirements: 5.15, 10.6, 10.7, 10.8, 10.9_
 
 - [ ] 13. PWA
-  - [~] 13.1 Add the manifest, icons, iPhone meta, robots and sitemap
+  - [-] 13.1 Add the manifest, icons, iPhone meta, robots and sitemap
     - Add `src/app/manifest.ts`: name from Site_Config, `start_url: "/"`, `display: "standalone"`, theme and background colours from the tokens, and the 192 and 512 icons copied from `branding/pavio-favicons-light/` into `public/icons/`
     - Copy `apple-touch-icon.png` and the favicon. Set `appleWebApp` metadata in the root layout
     - Add `src/app/robots.ts` and `src/app/sitemap.ts` covering only public routes
