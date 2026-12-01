@@ -198,7 +198,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 17.5_
 
-- [ ] 10. Circles
+- [x] 10. Circles
   - [x] 10.1 Add the circle schemas and label helpers with tests
     - Add `src/features/circles/schema.ts`: `privateNameSchema` and `memberLabelSchema` (`z.string().trim().min(1).max(50)`), `saveLabelSchema` as a discriminated union on `show` so the label is required only when `show` is true
     - Add `src/features/circles/label.ts` with `prefillLabel(stored, fallbackName)`, `shownLabel(show, stored)` and `pickCandidates(rows, actingType, memberIds)` as in design section 5
@@ -235,7 +235,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 6.1, 6.2, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 11.1, 17.5_
 
-  - [-] 10.6 Build the Circle_Detail_Screen at `/circles/[id]`
+  - [x] 10.6 Build the Circle_Detail_Screen at `/circles/[id]`
     - Add `src/app/(app)/circles/[id]/page.tsx`: check `id` with `uuidSchema`, `getCircle`; an invalid id, a missing circle and another owner's circle all call `notFound()`; show rename, the Member_Label_Switch "Show a label to people in this circle" (off by default; the field is hidden while off and pre filled with `prefillLabel` when turned on), the member list, the candidate picker from `pickCandidates(getMyRelationships(...))`, Remove per member, delete behind `ConfirmDialog`, and the translated line that removing a connection also removes them from every circle
     - For the All_Followers_Circle show only the label switch and field (pre filled with the translated name in the Interface_Language), the line that every follower is in it automatically, and no member list, rename, delete, add or remove controls
     - Put no Private_Name or label in the URL, title, metadata or any log line
@@ -245,7 +245,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 6.3, 6.4, 6.7, 7.1, 7.2, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 9.1, 9.2, 9.3, 9.4, 9.9, 9.10, 11.2, 11.3, 11.4, 11.5, 17.5_
 
 - [ ] 11. Business pages
-  - [~] 11.1 Add the Business_Fields schema with tests
+  - [x] 11.1 Add the Business_Fields schema with tests
     - Add `src/features/business/schema.ts` with `businessSchema` as in design section 11 (`handleSchema`, `displayNameSchema`, category, city at most 80, bio at most 1000, `dotColour` from `DOT_COLOURS`, empty optional values stored as null)
     - Add `src/features/business/schema.test.ts`: uppercase handle rejected, 80 and 81 character category and city, 1000 and 1001 character bio, empty optional values become null
     - Commits: `feat(business): add business fields schema`; `test(business): unit test business schema boundaries`
