@@ -194,7 +194,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7_
 
 - [ ] 11. Translations
-  - [~] 11.1 Check parity and list the new Swahili strings
+  - [x] 11.1 Check parity and list the new Swahili strings
     - Run the existing key parity unit test (`src/lib/i18n/index.test.ts`) and confirm `en.ts` and `sw.ts` have identical key sets and every new `viewAs.*` key is non empty; search `src/features/view-as`, `src/app/(app)/view-as` and the two edited profile files for any user visible literal that does not go through `t()` and move it into both files
     - Check the Swahili against the draft table in design section 14 and that it reads naturally for Kenyan readers (in particular "Top 8", "Uthibitisho", "Hadithi", "Ukurasani")
     - Write the list of every new Swahili string (key, English text, Swahili text) into a scratch section of `DEVLOG.md` for the pull request. The second native speaker check in `docs/LEGAL.md` stays open and is noted in the list
