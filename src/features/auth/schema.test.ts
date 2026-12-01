@@ -5,12 +5,19 @@ describe("isSafeReturnPath", () => {
   it("accepts same-origin paths", () => {
     expect(isSafeReturnPath("/home")).toBe(true);
     expect(isSafeReturnPath("/home?x=1")).toBe(true);
+    expect(isSafeReturnPath("/%09")).toBe(true); // encoded, stays a path on this origin
   });
 
   it("rejects anything that could leave the site", () => {
     for (const p of [
       "//evil.com",
       "/\\evil.com",
+      "/\t/evil.com",
+      "/\n/evil.com",
+      "/\r/evil.com",
+      "/\t\\evil.com",
+      "/a\\b",
+      "/%09/evil.com".replace("%09", "\t"),
       "http://evil.com",
       "https://evil.com",
       "javascript:alert(1)",
