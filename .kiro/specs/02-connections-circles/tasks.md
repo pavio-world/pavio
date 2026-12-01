@@ -348,23 +348,23 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Fix any failure at its cause; never weaken or delete a test. Ask Dominic if questions arise
     - _Requirements: 20.18_
 
-- [ ] 16. Property_Suite files, run once
-  - [-] 16.1 Run the first group: relationships and circle access
+- [x] 16. Property_Suite files, run once
+  - [x] 16.1 Run the first group: relationships and circle access
     - Never run `npm run test:property` or the whole suite. Run `npx vitest run tests/property/relationships.property.test.ts tests/property/circle-access.property.test.ts` as a long command with a long timeout (or as a background process and read its output); do not run it as a routine check
     - If a file times out, run it alone again and record the clean result; if a file fails, fix the cause and run it again, never weaken the test. Record each result for the pull request
     - No commit unless a fix was needed
     - _Requirements: 20.7, 20.8, 20.9, 20.10_
 
-  - [~] 16.2 Run the second group: circle privacy and visibility
+  - [x] 16.2 Run the second group: circle privacy and visibility
     - Run `npx vitest run tests/property/circle-privacy.property.test.ts tests/property/visibility.property.test.ts` with the same rules as task 16.1 and record the results
     - _Requirements: 20.8, 20.9, 20.10_
 
-  - [~] 16.3 Run the third group: search, story label and status replacement
+  - [x] 16.3 Run the third group: search, story label and status replacement
     - Run `npx vitest run tests/property/search.property.test.ts tests/property/story-label.property.test.ts tests/property/status-replacement.regression.test.ts` with the same rules and record the results; all seven files must have a clean result before the pull request
     - _Requirements: 20.8, 20.9, 20.10_
 
 - [ ] 17. Documents
-  - [~] 17.1 Update the project documents
+  - [-] 17.1 Update the project documents
     - `docs/ARCHITECTURE.md`: the new routes (`/[handle]`, `/connections`, `/circles`, `/circles/[id]`, `/business/new`, `/business/edit`, `/edit`) and the feature folders `features/relationships`, `circles`, `business`, `profiles`
     - `docs/SECURITY.md`: the new routes' caching, `create_business` as the only business creation path, the closed insert path; confirm the 28 `authenticated` warning count and the 34 total from task 3.2
     - `docs/DATABASE.md`: the reserved handles migration, `create_business`, the changed `profiles_authenticated_insert` policy
@@ -373,43 +373,43 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `docs(kiro): update architecture, security, database and progress for spec 02`
     - _Requirements: 18.13, 18.14, 21.1_
 
-  - [~] 17.2 Write the decision records
+  - [ ] 17.2 Write the decision records
     - Write `docs/decisions/009-relationship-button.md` (context, decision, consequences) with the `decideButton` table, the declined to pending rule and that TypeScript never decides who may connect, as in design section 15
     - Write `docs/decisions/010-create-business-definer-and-closed-insert-path.md` with why an insert policy cannot see the acting profile, the definer function and its checks, the Business_Limit of 10 and its parallel call limit, the closed insert path and the consequence for future import or admin tools
     - Commit: `docs(kiro): record relationship button and create_business decisions`
     - _Requirements: 2.22, 21.2_
 
-  - [~] 17.3 Record the follower removal gap
+  - [ ] 17.3 Record the follower removal gap
     - Add an entry to `docs/future-features.md`: a business owner cannot remove or block a follower, because only the follower can end a Follow (Spec 00 Req 8.14); no remove follower or block action is built in this spec
     - Commit: `docs(kiro): record follower removal gap in future features`
     - _Requirements: 22.1, 22.2_
 
 - [ ] 18. Reviews
-  - [~] 18.1 Run the privacy-reviewer
+  - [ ] 18.1 Run the privacy-reviewer
     - Invoke `privacy-reviewer` on the spec's migrations, policies, functions and server code. Ask it to verify explicitly: `20_circle_silence` passes and no migration touches circle tables, triggers or policies; a non owner cannot read a circle name through any new query, function or page; `create_business` and the policy change reveal nothing to a non owner; the profile page reads only `PUBLIC_PROFILE_COLUMNS`, `business_details.category` and `relationship_counts`; no `console.*` prints `error.message` for circle actions
     - Fix every Critical and High finding in new commits (atomic, Conventional); save the report under `docs/reviews/` for the pull request
     - _Requirements: 10.4, 21.3_
 
-  - [~] 18.2 Run the security-reviewer
+  - [ ] 18.2 Run the security-reviewer
     - Invoke `security-reviewer` on the app code (server actions, route handlers, proxy changes). Fix every Critical and High finding in new commits and save the report under `docs/reviews/`
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 21.3_
 
-  - [~] 18.3 Run the design-reviewer with screenshots
+  - [ ] 18.3 Run the design-reviewer with screenshots
     - Start the app (ask Dominic to run `npm run dev` himself if it is not running) and invoke `design-reviewer` on the profile page in every Button_State, the Requests_Screen, the Circles_Screen, the Circle_Detail_Screen, the Business_Create_Screen and the Person_Edit_Screen, in light and dark mode, at 360 px and 1440 px
     - Fix every Critical and High finding in new commits; save the report and screenshots under `docs/reviews/02-design/`
     - _Requirements: 21.3, 21.4_
 
-  - [~] 18.4 Re-run the checks after review fixes
+  - [ ] 18.4 Re-run the checks after review fixes
     - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build` and any pgTAP file or Property_Suite file whose area a fix touched; the advisors still show the New_Advisor_Baseline
     - _Requirements: 20.18_
 
 - [ ] 19. Pull request
-  - [~] 19.1 Open the pull request
+  - [ ] 19.1 Open the pull request
     - Push `spec/02-connections-circles`; open a pull request into `main` titled `Spec 02: Connections and circles` with the `git.md` headings: Summary, Spec (link to `.kiro/specs/02-connections-circles/`), Tasks completed (checklist), Database changes (the three migrations, the policy and function changes, advisor results at 6 `anon` and 28 `authenticated`), Tests (every suite and result, including the seven Property_Suite files and the skipped signed in E2E with its reason), Reviews (privacy, security and design reports with screenshots), Notes (decisions 009 and 010, the two writes in the business edit, the Business_Limit race, the PostgREST embed check, every new Swahili string with key and English text for Dominic's review, the open second native speaker check)
     - Use the `gh` CLI or the GitHub MCP tools; never push to `main`
     - _Requirements: 16.4, 21.5_
 
-  - [~] 19.2 **Needs Dominic:** review and merge, then stop
+  - [ ] 19.2 **Needs Dominic:** review and merge, then stop
     - Stop here. Tell Dominic the pull request is ready and ask him to review and merge it with a merge commit (not squash). Do not merge, do not start another spec, and do not touch `main`
     - After he merges: delete the branch and update local `main`, then update `PROGRESS.md` on the next spec's branch
     - _Requirements: 21.5, 21.6, 21.7_
