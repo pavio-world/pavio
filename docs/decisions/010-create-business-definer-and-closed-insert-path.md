@@ -1,6 +1,6 @@
 # 010: Create businesses through a definer function and close the direct insert
 
-Date: 3 December 2026
+Date: 1 December 2026
 
 Spec: 02-connections-circles (Requirements 13, 19 and 21.2, decisions g2, i, j and k)
 

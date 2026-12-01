@@ -1,6 +1,6 @@
 # 009: One pure function decides the relationship button
 
-Date: 3 December 2026
+Date: 1 December 2026
 
 Spec: 02-connections-circles (Requirement 2.22)
 
