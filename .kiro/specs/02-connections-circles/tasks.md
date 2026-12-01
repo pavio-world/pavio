@@ -329,13 +329,13 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 10.1, 10.2, 10.5, 20.6_
 
-  - [-] 15.2 Add the source tree silence unit test
+  - [x] 15.2 Add the source tree silence unit test
     - Add `src/features/circles/silence.test.ts`: reads the source tree and fails if any file under `src/app/(public)`, `src/features/profiles` or `src/features/relationships` imports from `features/circles`; asserts the only circle href helper accepts a uuid; asserts no `console.*` call in `src/features/circles` prints `error.message`
     - Commit: `test(circles): unit test that public code never imports circle code`
     - Close-out
     - _Requirements: 7.2, 7.3, 10.3, 17.2_
 
-  - [~] 15.3 Add the Playwright smoke test
+  - [x] 15.3 Add the Playwright smoke test
     - Add `tests/e2e/profile-and-gates.spec.ts` (360 px and 1440 px): `/amina` and `/kahawacorner` render their page; `/missinghandle`, `/ab` and a reserved word with no route (for example `/admin`) give the same Not_Found_Page and status 404; a signed out visit to a profile shows "Sign in to connect" with a link carrying `next=/<handle>`; `/connections`, `/circles`, `/circles/<uuid>`, `/business/new`, `/business/edit` and `/edit` redirect a signed out visitor to `/sign-in?next=<path>`
     - Do not add a signed in connect and accept test: seeded logins use email sign in links and no login can be made without the secret key outside `supabase/seed/`. Record this reason in the DEVLOG entry for this task
     - Run `npm run test:e2e`
