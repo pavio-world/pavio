@@ -343,7 +343,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out (include `npm run test:e2e`)
     - _Requirements: 20.12, 20.13, 20.14, 20.15, 20.16, 20.17_
 
-  - [~] 15.4 Checkpoint: all checks pass
+  - [-] 15.4 Checkpoint: all checks pass
     - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`, `npm run test:e2e`, and the touched pgTAP files in groups (`01`, `02`, `04`, `17`, `18`, `19`, `20`; a full run can trip the pooler circuit breaker for files 10 to 16). Confirm the advisors show the New_Advisor_Baseline and nothing new
     - Fix any failure at its cause; never weaken or delete a test. Ask Dominic if questions arise
     - _Requirements: 20.18_
