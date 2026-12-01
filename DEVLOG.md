@@ -143,3 +143,5 @@ Ran the privacy-reviewer agent over migrations, policies, functions, seed and te
 Switched to the branch `spec/01-app-foundation`. Committed `docs/kiro-prompts/01-app-foundation.md` as 711bcb4. The spec 00 tasks file had no changes, so nothing else needed committing.
 ## 1 Dec 2026 05:06 | 01-app-foundation | 1.2 Commit the spec 01 documents and push the branch
 Staged `requirements.md`, `design.md`, `tasks.md` and `.config.kiro` of spec 01 by path and committed them as 10ca186. The untracked `tasks.meta.json` was left out because it was not on the list. The branch was then pushed to origin with upstream tracking.
+## 1 Dec 2026 05:10 | 01-app-foundation | 2.1 Approve the libraries the scaffold needs
+Dominic approved every package on the list for the scaffold, Tailwind 4, shadcn and Serwist, each at an exact pinned version. He chose `next/font/google` for the fonts, so Bricolage Grotesque and Inter load through Next.js and are served from the app's own origin, and Dongle appears only inside the logo files. Nothing was installed and nothing was committed in this task.
