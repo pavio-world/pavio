@@ -76,14 +76,14 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 1.5, 1.6, 1.7, 1.14, 1.15, 1.16, 3.1, 3.3_
 
-  - [-] 3.2 Complete the Playwright config
+  - [x] 3.2 Complete the Playwright config
     - Extend `playwright.config.ts`: `testDir: "tests/e2e"`, `baseURL` `http://localhost:3000`, `webServer` running `npm run build && npm run start` with `reuseExistingServer` off in CI, and two Chromium projects: phone at 360 px wide and desktop at 1440 px wide
     - Confirm that `tsconfig.json` type checks `tests/e2e/` and that `npm run test:e2e` runs the registration test from task 2.3
     - Commit: `build(kiro): configure playwright for phone and desktop widths`
     - Close-out (also run `npm run test:e2e`)
     - _Requirements: 1.3, 1.5, 2.19_
 
-  - [~] 3.3 Finish the ESLint setup
+  - [x] 3.3 Finish the ESLint setup
     - In `eslint.config.mjs`, ignore `.next/`, `coverage/`, `playwright-report/`, `test-results/`, `supabase/.temp/` and `public/sw.js`; lint `src/`, `tests/` and `supabase/seed/`
     - Turn on `react/no-danger` as an error. The one constant theme script from task 4.3 gets a single `eslint-disable-next-line` comment that gives the reason. No user supplied content is ever rendered that way
     - Commit: `build(kiro): lint app, tests and seed with no-danger rule`
