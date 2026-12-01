@@ -264,7 +264,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 5.8, 5.9, 5.14, 6.1, 6.2, 6.3, 6.4, 6.6, 6.9, 6.10, 6.11, 6.12, 6.13, 6.14, 6.15, 6.17, 6.18, 6.19, 6.20, 6.21, 6.22, 6.23, 6.24, 12.6, 12.7, 12.9_
 
 - [ ] 9. Acting as
-  - [-] 9.1 Add the Acting_As_Helper and the signed-in language
+  - [x] 9.1 Add the Acting_As_Helper and the signed-in language
     - Add `src/features/acting-as/helper.ts` with `ACTING_COOKIE`, the `Managed` type, the pure `pickActingProfile(managed, cookieValue)` from the design, and the server-only `getActingContext()`, which reads `my_profiles()` through the Server_Client and the Acting_Cookie
     - Extend `getInterfaceLanguage()`: when signed in with a Person_Profile, return `parseLanguage` of the person profile's `preferred_language` from `my_profiles()`, even while acting as a business
     - Extend the language switch action: when signed in, update `profiles.preferred_language` only on the Person_Profile id from `my_profiles()` (role `person`), never on a business. When signed out, keep writing the cookie
@@ -272,7 +272,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 3.11, 3.12, 3.16, 3.17, 9.1, 9.2, 9.3, 9.4, 9.5_
 
-  - [~] 9.2 Write unit tests for `pickActingProfile`
+  - [x] 9.2 Write unit tests for `pickActingProfile`
     - Add `src/features/acting-as/helper.test.ts`: with a forged id, a malformed value (`"not-a-uuid"`, `""`) and a missing cookie, it returns the person profile; with a valid business id, it returns that business
     - Commit: `test(profiles): unit test acting as falls back to the person profile`
     - Close-out
