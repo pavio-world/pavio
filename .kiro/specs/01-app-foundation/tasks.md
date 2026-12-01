@@ -386,7 +386,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out (also run `npm run test:e2e`)
     - _Requirements: 14.9, 14.10, 14.11_
 
-  - [~] 16.2 Extend the service worker cache test
+  - [-] 16.2 Extend the service worker cache test
     - Extend `tests/e2e/sw-cache.spec.ts`: after the worker is active, visit `/home`, `/sign-in` and `/onboarding`, then assert through `caches.keys()` and `cache.keys()` that no `(app)`, `/auth`, `/sign-in` or `/onboarding` response is in any cache
     - Commit: `test(pwa): e2e test that signed in routes are never cached`
     - Close-out (also run `npm run test:e2e`)
