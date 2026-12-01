@@ -2,13 +2,13 @@
 
 import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
+import { t, type Lang, type StringKey } from "@/lib/i18n";
 import { parseThemeMode, THEME_COOKIE, type ThemeMode, writeThemeCookie } from "@/features/theme/theme";
 
-// shortcut: English labels, move to t() when task 5.1 adds the catalogue.
-const OPTIONS: { mode: ThemeMode; label: string }[] = [
-  { mode: "light", label: "Light" },
-  { mode: "dark", label: "Dark" },
-  { mode: "system", label: "System" },
+const OPTIONS: { mode: ThemeMode; label: StringKey }[] = [
+  { mode: "light", label: "theme.light" },
+  { mode: "dark", label: "theme.dark" },
+  { mode: "system", label: "theme.system" },
 ];
 
 function readMode(): ThemeMode {
@@ -22,7 +22,7 @@ const subscribe = (cb: () => void) => {
   return () => void listeners.delete(cb);
 };
 
-export function ThemeToggle() {
+export function ThemeToggle({ lang }: { lang: Lang }) {
   // The server snapshot is "system", so hydration matches and the cookie value shows right after.
   const mode = useSyncExternalStore(subscribe, readMode, () => "system" as ThemeMode);
 
@@ -34,7 +34,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <div role="group" aria-label="Theme" className="inline-flex gap-1">
+    <div role="group" aria-label={t("theme.label", lang)} className="inline-flex gap-1">
       {OPTIONS.map((o) => (
         <Button
           key={o.mode}
@@ -45,7 +45,7 @@ export function ThemeToggle() {
           className="min-h-11 min-w-11"
           onClick={() => choose(o.mode)}
         >
-          {o.label}
+          {t(o.label, lang)}
         </Button>
       ))}
     </div>
