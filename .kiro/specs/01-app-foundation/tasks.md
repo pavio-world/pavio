@@ -341,7 +341,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 11.5, 11.6, 11.7, 11.8, 11.9, 11.10_
 
 - [ ] 14. Reserved handles for the settled routes
-  - [-] 14.1 Add the `reserve_app_route_handles` migration, the exact word set and the per-word pgTAP checks
+  - [x] 14.1 Add the `reserve_app_route_handles` migration, the exact word set and the per-word pgTAP checks
     - Every top-level route and `public/` entry now exists. Confirm the list against the real tree and decision 008
     - Confirm the target is `pavio` (ref `tmglpalznmyonaynojyy`). **STOP — ask Dominic** if anything points at another project
     - Write and apply, through the Migration_Workflow, a new migration named `reserve_app_route_handles` that inserts `onboarding, offline, home, manifest, robots, sitemap, icons, favicon, brand`, plus `serwist` only if task 2.3 chose `@serwist/turbopack`. Edit no applied migration
@@ -352,7 +352,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 4.11, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7_
 
-  - [~] 14.2 Write the route coverage test
+  - [x] 14.2 Write the route coverage test
     - **Property 3: Every top-level route or public name that passes the handle format is reserved**
     - **Validates: Requirements 8.1, 8.2**
     - Add `src/lib/supabase/reserved-handles.test.ts` (unit project, no database), following the design's "Route coverage check". It parses every `insert into public.reserved_handles (word) values …;` in `supabase/migrations/*.sql`. It asserts that no migration deletes, updates or truncates `reserved_handles`. It reads the top-level entries of `src/app`: descend into `(group)` folders; skip dynamic, private, parallel and intercepting folders, dotfiles, test files and non-route files; use the file stem for other files. It reads the top-level entries of `public/` with extensions stripped. Each name matching `^[a-z][a-z0-9_]{2,29}$` must be reserved, and the failure lists every missing name. Sanity checks: the discovered names include `auth` and `onboarding`, and the reserved set includes `api`
