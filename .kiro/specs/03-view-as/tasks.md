@@ -76,7 +76,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 8.4, 9.1, 9.2, 9.4, 9.5, 22.4, 22.11_
 
-  - [~] 4.2 Add the story label, excerpt and date helpers with tests
+  - [x] 4.2 Add the story label, excerpt and date helpers with tests
     - Add `src/features/view-as/story-label.ts` with `storyLabelText(row, lang)` as in design section 8: `member_label` returns `story_label_text` when it has non blank text, else `null`; `only_for_you` and `shared_with_you` return the translated strings; a null kind returns `null`; no label is computed by the app
     - Add `src/features/view-as/excerpt.ts` with `excerptOf(row, max = 140)` using only the allow list of design section 7 (`details.title` for writing, `details.caption` for gallery, `details.text` for status and story, `body` for `top8` and `received`, `body` otherwise); a blank or non string source gives `null`; a longer value is cut at `max` code points with `Array.from` and ends with `…`; and `formatCardDate(iso, lang)` using `Intl.DateTimeFormat` with `dateStyle: "medium"` and `timeZone: "Africa/Nairobi"` (add the one line comment `shortcut: one fixed zone because no per user time zone is stored; upgrade when profiles get a time zone.`)
     - Add `viewAs.story.onlyForYou` and `viewAs.story.sharedWithYou` to `en.ts` and `sw.ts`
