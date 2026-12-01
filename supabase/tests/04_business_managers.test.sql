@@ -77,8 +77,10 @@ select is(current_user::text, 'authenticated', 'running as authenticated');
 select is(auth.uid(), '11111111-1111-4111-8111-111111111111'::uuid, 'auth.uid() is Olivia');
 
 -- The creating login becomes the owner (Req 6.7, 7.1).
-select lives_ok($$ insert into public.profiles (type, handle, display_name) values ('business', 'olivia_cafe', 'Olivia''s Cafe') $$,
+select lives_ok($$ select public.create_business('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'olivia_cafe', 'Olivia''s Cafe', null, null, null, 'terracotta') $$,
   'Olivia can create a business');
+-- create_business adds an empty details row; the business_details part below adds its own.
+delete from public.business_details where profile_id = (select id from public.profiles where handle = 'olivia_cafe');
 select is((select count(*)::int from public.profile_managers
            where profile_id = (select id from public.profiles where handle = 'olivia_cafe')),
   1, 'the new business has exactly one manager row');
@@ -153,7 +155,7 @@ select is_empty($$ select 1 from public.profile_managers where profile_id = 'd0d
 -- Creating then deleting a business in one transaction passes the deferred owner check
 -- (migration 5 deviation: profiles_business_has_owner skips a business that no longer exists).
 select lives_ok($$ do $d$ begin
-                     insert into public.profiles (type, handle, display_name) values ('business', 'temp_biz', 'T');
+                     perform public.create_business('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'temp_biz', 'T', null, null, null, 'terracotta');
                      delete from public.profiles where handle = 'temp_biz';
                      set constraints all immediate;
                      set constraints all deferred;
