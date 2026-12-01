@@ -65,7 +65,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 11.4, 11.11, 11.12, 15.8_
 
 - [ ] 3. Tooling and config
-  - [-] 3.1 Split Vitest into projects, add the test scripts and the config files
+  - [x] 3.1 Split Vitest into projects, add the test scripts and the config files
     - Rewrite `vitest.config.ts` with two projects: `unit` (`src/**/*.test.ts`, node environment) and `property` (`tests/property/**/*.test.ts` with the current `testTimeout: 300_000`, `hookTimeout: 120_000`, `fileParallelism: false`); keep `watch: false`
     - Add `"test": "vitest run --project unit"` and `"test:e2e": "playwright test"`. Leave `"test:property": "vitest run tests/property"` byte for byte unchanged: with projects, that path filter still selects exactly the property files. The design's `--project property` form is not needed
     - Prove Req 1.15 without running the suite: capture `npx vitest list tests/property` before and after the change and confirm the file and test lists are identical. Do not run `npm run test:property`
@@ -76,7 +76,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 1.5, 1.6, 1.7, 1.14, 1.15, 1.16, 3.1, 3.3_
 
-  - [~] 3.2 Complete the Playwright config
+  - [-] 3.2 Complete the Playwright config
     - Extend `playwright.config.ts`: `testDir: "tests/e2e"`, `baseURL` `http://localhost:3000`, `webServer` running `npm run build && npm run start` with `reuseExistingServer` off in CI, and two Chromium projects: phone at 360 px wide and desktop at 1440 px wide
     - Confirm that `tsconfig.json` type checks `tests/e2e/` and that `npm run test:e2e` runs the registration test from task 2.3
     - Commit: `build(kiro): configure playwright for phone and desktop widths`
