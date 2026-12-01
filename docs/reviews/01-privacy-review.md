@@ -45,3 +45,7 @@ Reviewer: privacy-reviewer agent. Branch `spec/01-app-foundation`. Read-only rev
 
 ## Not checked
 The service worker was reviewed from source, not run in a browser. The built precache manifest contents were not listed. Supabase dashboard settings (redirect URL allow list, Google provider, email rate limits) were not checked. Spec 01 text for requirement 7 and 8 was read only where quoted above.
+
+## Re-review (task 21.4)
+
+M-1 (open redirect) is the same defect as security H-1 and is fixed by commit 5467603. No Critical or High existed in this report, so no privacy reviewer re-run was needed.

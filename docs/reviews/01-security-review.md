@@ -116,3 +116,12 @@ Pass. `src/app/sw.ts` precaches the build output and `/offline`. Both runtime ru
 ## Next
 
 Task 21.4 fixes H-1 with a test, then re-runs this review for that finding and appends the result here. M-1 to M-3 need Dominic's decision on scope.
+
+## Re-review (task 21.4)
+
+Scope: H-1 only. A dedicated security-reviewer agent was not available in this session, so the author of the fix checked it directly. This is a self check, not an independent review.
+
+- **H-1 fixed** in commit 5467603. `isSafeReturnPath` now rejects `//`, any backslash and any control character (tab, CR, LF and the rest of U+0000 to U+001F, and U+007F) anywhere in the path. It then parses the path against a dummy origin and rejects it if the origin changed.
+- Unit tests cover `"/\t/evil.com"`, `"/\n/evil.com"`, `"/\r/evil.com"`, `"/\t\\evil.com"`, `"/a\\b"` and the existing cases. `"/%09"` is accepted on purpose, because it stays a path on this origin.
+- All callers go through this one function, so there is no second copy to fix.
+- No new Critical or High found. The other findings (Mediums) are unchanged.
