@@ -385,12 +385,12 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 22.1, 22.2_
 
 - [ ] 18. Reviews
-  - [-] 18.1 Run the privacy-reviewer
+  - [x] 18.1 Run the privacy-reviewer
     - Invoke `privacy-reviewer` on the spec's migrations, policies, functions and server code. Ask it to verify explicitly: `20_circle_silence` passes and no migration touches circle tables, triggers or policies; a non owner cannot read a circle name through any new query, function or page; `create_business` and the policy change reveal nothing to a non owner; the profile page reads only `PUBLIC_PROFILE_COLUMNS`, `business_details.category` and `relationship_counts`; no `console.*` prints `error.message` for circle actions
     - Fix every Critical and High finding in new commits (atomic, Conventional); save the report under `docs/reviews/` for the pull request
     - _Requirements: 10.4, 21.3_
 
-  - [ ] 18.2 Run the security-reviewer
+  - [-] 18.2 Run the security-reviewer
     - Invoke `security-reviewer` on the app code (server actions, route handlers, proxy changes). Fix every Critical and High finding in new commits and save the report under `docs/reviews/`
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 21.3_
 
