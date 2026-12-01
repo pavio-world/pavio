@@ -403,13 +403,13 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build` and any pgTAP file or Property_Suite file whose area a fix touched; the advisors still show the New_Advisor_Baseline
     - _Requirements: 20.18_
 
-- [ ] 19. Pull request
-  - [-] 19.1 Open the pull request
+- [x] 19. Pull request
+  - [x] 19.1 Open the pull request
     - Push `spec/02-connections-circles`; open a pull request into `main` titled `Spec 02: Connections and circles` with the `git.md` headings: Summary, Spec (link to `.kiro/specs/02-connections-circles/`), Tasks completed (checklist), Database changes (the three migrations, the policy and function changes, advisor results at 6 `anon` and 28 `authenticated`), Tests (every suite and result, including the seven Property_Suite files and the skipped signed in E2E with its reason), Reviews (privacy, security and design reports with screenshots), Notes (decisions 009 and 010, the two writes in the business edit, the Business_Limit race, the PostgREST embed check, every new Swahili string with key and English text for Dominic's review, the open second native speaker check)
     - Use the `gh` CLI or the GitHub MCP tools; never push to `main`
     - _Requirements: 16.4, 21.5_
 
-  - [ ] 19.2 **Needs Dominic:** review and merge, then stop
+  - [x] 19.2 **Needs Dominic:** review and merge, then stop
     - Stop here. Tell Dominic the pull request is ready and ask him to review and merge it with a merge commit (not squash). Do not merge, do not start another spec, and do not touch `main`
     - After he merges: delete the branch and update local `main`, then update `PROGRESS.md` on the next spec's branch
     - _Requirements: 21.5, 21.6, 21.7_
