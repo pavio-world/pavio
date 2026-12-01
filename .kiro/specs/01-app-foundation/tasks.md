@@ -440,7 +440,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
   - Close-out
   - _Requirements: 3.15, 3.18_
 
-- [ ] 21. Reviews (last, just before the pull request)
+- [x] 21. Reviews (last, just before the pull request)
   - [x] 21.1 Run the privacy-reviewer
     - Scope: sign in, the three clients, the cookies, `proxy.ts`, acting as, `terms_acceptances` (migration, policies, pgTAP) and the reserved handles migration
     - Save the report to `docs/reviews/01-privacy-review.md`; commit as `docs(kiro): add spec 01 privacy review`
@@ -456,13 +456,13 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Save the report and screenshots under `docs/reviews/01-design-review.md` (screenshots in `docs/reviews/01-design/`); commit as `docs(kiro): add spec 01 design review`
     - _Requirements: 2.16, 2.17, 2.18, 2.19, 16.3_
 
-  - [-] 21.4 Fix every Critical and High finding and re-run only the reviewer that reported it
+  - [x] 21.4 Fix every Critical and High finding and re-run only the reviewer that reported it
     - Fix each finding in its own atomic commit (`fix(<scope>): …`) with its test. Then re-run only the reviewer that reported the finding, and append its result to that review file
     - Close-out
     - _Requirements: 16.4, 16.8_
 
 - [ ] 22. Pull request
-  - [ ] 22.1 Push and open the pull request
+  - [-] 22.1 Push and open the pull request
     - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`, `npm run test:e2e`, the two touched pgTAP files and the advisors one last time
     - Push `spec/01-app-foundation`. Open a pull request into `main` titled `Spec 01: App foundation`, with the git.md headings Summary, Spec, Tasks completed, Database changes, Tests, Reviews and Notes
     - Include under **Database changes**: both migrations, the policies, the `01_schema.test.sql` edits (25 → 26 tables, 21 → 30 or 31 reserved words, both still exact sets), and the advisor results (baseline, nothing new)
