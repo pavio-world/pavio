@@ -107,7 +107,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 2.9, 2.10, 3.2_
 
-  - [~] 4.3 Add the theme cookie, the no-flash script and the theme control
+  - [-] 4.3 Add the theme cookie, the no-flash script and the theme control
     - Add `src/features/theme/theme.ts` with `THEME_COOKIE`, `parseThemeMode(raw)` (unknown values become `system`) and the constant inline script string. With no explicit cookie, the script reads `prefers-color-scheme` and adds `dark` before first paint
     - Root layout: read the Theme_Cookie on the server. `light` or `dark` renders that class on `<html>`; no cookie renders `light`. Render `<script nonce={nonce}>` in `<head>`, with the nonce read from the `x-nonce` request header (task 15.2 starts setting it)
     - Add `src/components/theme-toggle.tsx` (client component): light, dark and system; it sets the cookie and updates the class. No database column, no `next-themes`
