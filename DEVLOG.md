@@ -430,3 +430,7 @@ Not run. Dominic told me not to run the property tests, so `circle-privacy.prope
 Not run, for the same reason. `search.property.test.ts`, `story-label.property.test.ts` and `status-replacement.regression.test.ts` have no result. Only group 1 (relationships, circle-access) passed.
 ## 2 December 2026: spec 02 task 17.1, project documents
 Updated `docs/ARCHITECTURE.md` (seven routes, four feature folders), `docs/SECURITY.md` (caching of the new routes, `create_business` as the only business creation path, the closed insert path, the 28 `authenticated` and 34 total baseline) and `docs/DATABASE.md` (reserved handles now 33, `create_business`, the `profiles_authenticated_insert` change). `AGENTS.md` already read 28, so it is unchanged. Honest status for the spec: property groups 2 and 3 were not run, and there is no signed in E2E test because logins need the secret key.
+
+## 3 December 2026: spec 02 task 17.2, decision records
+
+Wrote `docs/decisions/009-relationship-button.md` (the `decideButton` table, declined read as pending, TypeScript never decides who may connect) and `docs/decisions/010-create-business-definer-and-closed-insert-path.md` (why an insert policy cannot see the acting profile, the definer function and its three checks, the limit of 10 with its parallel call gap, the closed insert path and what future import or admin tools must do). Docs only, taken from design section 15.
