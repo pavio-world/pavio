@@ -400,8 +400,8 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
 - [x] 17. Checkpoint: ensure all tests pass
   - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`, `npm run test:e2e` and `supabase test db --linked supabase/tests/01_schema.test.sql supabase/tests/17_terms_acceptances.test.sql`, and check the advisors against the Advisor_Baseline; ensure all tests pass, and ask the user if questions arise. Do not run the property suite
 
-- [ ] 18. Documents
-  - [-] 18.1 Update the project documents
+- [x] 18. Documents
+  - [x] 18.1 Update the project documents
     - `AGENTS.md`: the commands table lists `dev`, `build`, `start`, `lint`, `test` and `test:e2e`, and the "not scaffolded yet" sentence is removed
     - `docs/ARCHITECTURE.md` current state: the app, the three clients, `proxy.ts` session refresh and gate, acting as, and the service worker rules
     - `docs/DATABASE.md`: `terms_acceptances` (columns, constraints, policies) and the new reserved words
@@ -413,7 +413,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 3.19, 5.17, 15.1, 15.2, 15.3, 15.4, 15.5_
 
-  - [~] 18.2 Write the remaining decision records
+  - [x] 18.2 Write the remaining decision records
     - `docs/decisions/005-csp-nonce.md`: the per-request nonce, no `'unsafe-inline'` for scripts, and the accepted loss of static rendering for the landing and legal pages
     - `docs/decisions/006-session-handling.md`: `@supabase/ssr` with `proxy.ts` and `getClaims()`, the asset guard, and the Acting_Cookie validated against `my_profiles()` with no database column
     - Re-read 007 and 008 and update them only if a later task changed the outcome
