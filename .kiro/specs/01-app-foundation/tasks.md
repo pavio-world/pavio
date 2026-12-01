@@ -286,7 +286,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `test(profiles): property test acting profile is always managed`
     - _Requirements: 9.2, 9.3, 9.4, 14.3, 14.4_
 
-  - [~] 9.4 Add the switch action, the Profile_Switcher and Acting_Cookie deletion on sign out
+  - [-] 9.4 Add the switch action, the Profile_Switcher and Acting_Cookie deletion on sign out
     - Add `src/features/acting-as/actions.ts` `switchActingProfile(profileId)`. It validates the id with Zod (uuid) and checks it against `my_profiles()`. If the id is present, it writes the Acting_Cookie (`httpOnly`, `secure` in production, `sameSite: "lax"`, `path: "/"`). If not, it leaves the cookie unchanged and returns a typed failure with `t("error.generic", lang)`
     - Add `src/components/profile-switcher.tsx`, which lists each Managed_Profile with display name, handle and type and marks the acting one. With one Managed_Profile it shows that profile with no chooser. Use a native `<details>` or a popover where it fits; add a shadcn component only if the screen needs it
     - Update `src/app/auth/sign-out/route.ts` to delete the Acting_Cookie
