@@ -8,6 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test": "vitest run --project unit",
+    "test:e2e": "playwright test",
     "test:property": "vitest run tests/property",
     "typecheck": "tsc --noEmit",
     "seed": "tsx supabase/seed/seed.ts",
