@@ -441,12 +441,12 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
   - _Requirements: 3.15, 3.18_
 
 - [ ] 21. Reviews (last, just before the pull request)
-  - [-] 21.1 Run the privacy-reviewer
+  - [x] 21.1 Run the privacy-reviewer
     - Scope: sign in, the three clients, the cookies, `proxy.ts`, acting as, `terms_acceptances` (migration, policies, pgTAP) and the reserved handles migration
     - Save the report to `docs/reviews/01-privacy-review.md`; commit as `docs(kiro): add spec 01 privacy review`
     - _Requirements: 16.1_
 
-  - [~] 21.2 Run the security-reviewer
+  - [-] 21.2 Run the security-reviewer
     - Scope: the whole app, including the CSP nonce policy and headers, the return path check, Zod validation at every action and route, error logging, the `server-only` admin guard and the service worker caching rules
     - Save the report to `docs/reviews/01-security-review.md`; commit as `docs(kiro): add spec 01 security review`
     - _Requirements: 16.2_
