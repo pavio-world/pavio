@@ -57,6 +57,8 @@ export const sw: Record<keyof typeof en, string> = {
   "error.pageBody": "Hatukuweza kuonyesha ukurasa huu. Tafadhali jaribu tena.",
   "error.retry": "Jaribu tena",
   "error.backHome": "Rudi kwenye ukurasa wa mwanzo",
+  "offline.title": "Huna mtandao",
+  "offline.body": "Pavio inahitaji mtandao ili kuonyesha ukurasa huu. Angalia intaneti yako kisha ujaribu tena.",
   "legal.draftNotice": "Maandishi haya ni rasimu na yanasubiri ukaguzi wa kisheria.",
   "legal.versionLabel": "Toleo",
   "legal.operatorLabel": "Mwendeshaji",

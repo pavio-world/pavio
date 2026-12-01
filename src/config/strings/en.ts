@@ -55,6 +55,8 @@ export const en = {
   "error.pageBody": "We could not show this page. Please try again.",
   "error.retry": "Try again",
   "error.backHome": "Back to the start page",
+  "offline.title": "You are offline",
+  "offline.body": "Pavio needs a connection to show this page. Check your internet and try again.",
   "legal.draftNotice": "This text is a draft and is waiting for legal review.",
   "legal.versionLabel": "Version",
   "legal.operatorLabel": "Operator",
