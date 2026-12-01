@@ -14,4 +14,7 @@ export const en = {
   "auth.linkExpired": "That sign-in link has expired. Request a new one.",
   "auth.google": "Continue with Google",
   "auth.or": "or",
+  "onboarding.handleTaken": "That handle is not available. Try another.",
+  "onboarding.handleInvalid": "Use 3 to 30 characters: lowercase letters, numbers and underscores, starting with a letter.",
+  "error.generic": "Something went wrong. Please try again.",
 } as const;
