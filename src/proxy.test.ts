@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { isAssetPath, proxy } from "./proxy";
+import { isAssetPath, isProfilePath, proxy } from "./proxy";
 
 describe("isAssetPath", () => {
   it.each([
@@ -71,5 +71,21 @@ describe("csp nonce", () => {
     expect(res.status).toBe(307);
     expect(res.headers.get("content-security-policy")).toContain("'nonce-");
     expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+  });
+});
+
+describe("profile page caching", () => {
+  it.each(["/amina", "/Amina_K", "/abc"])("treats %s as a profile path", (p) =>
+    expect(isProfilePath(p)).toBe(true),
+  );
+  it.each(["/", "/ab", "/1abc", "/a-b", "/amina/edit", `/a${"b".repeat(30)}`])(
+    "does not treat %s as a profile path",
+    (p) => expect(isProfilePath(p)).toBe(false),
+  );
+  it("adds no no-store header for a signed out profile request", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "test-key");
+    const res = await proxy(new NextRequest("http://localhost:3000/amina"));
+    expect(res.headers.get("cache-control")).toBeNull();
   });
 });
