@@ -364,7 +364,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 20.8, 20.9, 20.10_
 
 - [ ] 17. Documents
-  - [-] 17.1 Update the project documents
+  - [x] 17.1 Update the project documents
     - `docs/ARCHITECTURE.md`: the new routes (`/[handle]`, `/connections`, `/circles`, `/circles/[id]`, `/business/new`, `/business/edit`, `/edit`) and the feature folders `features/relationships`, `circles`, `business`, `profiles`
     - `docs/SECURITY.md`: the new routes' caching, `create_business` as the only business creation path, the closed insert path; confirm the 28 `authenticated` warning count and the 34 total from task 3.2
     - `docs/DATABASE.md`: the reserved handles migration, `create_business`, the changed `profiles_authenticated_insert` policy
@@ -373,7 +373,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `docs(kiro): update architecture, security, database and progress for spec 02`
     - _Requirements: 18.13, 18.14, 21.1_
 
-  - [ ] 17.2 Write the decision records
+  - [-] 17.2 Write the decision records
     - Write `docs/decisions/009-relationship-button.md` (context, decision, consequences) with the `decideButton` table, the declined to pending rule and that TypeScript never decides who may connect, as in design section 15
     - Write `docs/decisions/010-create-business-definer-and-closed-insert-path.md` with why an insert policy cannot see the acting profile, the definer function and its checks, the Business_Limit of 10 and its parallel call limit, the closed insert path and the consequence for future import or admin tools
     - Commit: `docs(kiro): record relationship button and create_business decisions`
