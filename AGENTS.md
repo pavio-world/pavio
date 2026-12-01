@@ -20,6 +20,11 @@ The rules live in `.kiro/steering/`. Read them. This file only says where things
 
 | Purpose | Command |
 |---|---|
+| Run the app | `npm run dev` (development), `npm run start` (after a build) |
+| Build | `npm run build` |
+| Lint | `npm run lint` |
+| Unit tests (Vitest, unit project) | `npm test` |
+| End to end tests (Playwright, 360 px and 1440 px) | `npm run test:e2e` (set `E2E_PORT` to use a port other than 3000) |
 | Type check | `npm run typecheck` |
 | Database tests (pgTAP) | `supabase test db --linked` |
 | New migration file | `supabase migration new <name>` |
@@ -27,8 +32,6 @@ The rules live in `.kiro/steering/`. Read them. This file only says where things
 | Security and performance advisors | Supabase MCP `get_advisors`, or `supabase db advisors --linked` |
 | Regenerate types | `supabase gen types typescript --linked > src/lib/supabase/types.ts` |
 | Seed demo data | `npm run seed`, then `npm run seed:verify` |
-
-The Next.js app is not scaffolded yet, so there is no build, lint or app test command. Add them here when the app exists.
 
 Test notes:
 
