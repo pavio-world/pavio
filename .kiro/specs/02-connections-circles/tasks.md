@@ -227,7 +227,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.6, 6.7, 8.5, 8.6, 8.8, 9.1, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 10.1, 10.2, 17.1_
 
-  - [-] 10.5 Build the Circles_Screen at `/circles`
+  - [x] 10.5 Build the Circles_Screen at `/circles`
     - Add `src/app/(app)/circles/page.tsx` (server): the All_Followers_Circle first for a business (translated name, built in marker, follower count from `relationship_counts`), then the other circles in the order of `listCircles`, each linking to `/circles/<uuid>`; the create form; the translated line `circles.nothingToShare`; the empty state with a create action; a static title; render `private_name` only here and on the detail screen
     - Add `src/features/circles/circle-forms.tsx` (client): create form, field level error for `privateName`
     - Add the `circles.*` keys (title, create, nameLabel, allFollowers, builtIn, nothingToShare, empty, notFound) to both string files
@@ -235,7 +235,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 6.1, 6.2, 6.8, 6.9, 7.1, 7.2, 7.3, 7.4, 11.1, 17.5_
 
-  - [~] 10.6 Build the Circle_Detail_Screen at `/circles/[id]`
+  - [-] 10.6 Build the Circle_Detail_Screen at `/circles/[id]`
     - Add `src/app/(app)/circles/[id]/page.tsx`: check `id` with `uuidSchema`, `getCircle`; an invalid id, a missing circle and another owner's circle all call `notFound()`; show rename, the Member_Label_Switch "Show a label to people in this circle" (off by default; the field is hidden while off and pre filled with `prefillLabel` when turned on), the member list, the candidate picker from `pickCandidates(getMyRelationships(...))`, Remove per member, delete behind `ConfirmDialog`, and the translated line that removing a connection also removes them from every circle
     - For the All_Followers_Circle show only the label switch and field (pre filled with the translated name in the Interface_Language), the line that every follower is in it automatically, and no member list, rename, delete, add or remove controls
     - Put no Private_Name or label in the URL, title, metadata or any log line
