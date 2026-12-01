@@ -175,14 +175,14 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - No commit
     - _Requirements: 13.3, 13.5, 13.6_
 
-  - [-] 7.3 Add the auth schemas and `isSafeReturnPath`
+  - [x] 7.3 Add the auth schemas and `isSafeReturnPath`
     - Add `src/features/auth/schema.ts`: a Zod email schema, and `isSafeReturnPath(p)`, which accepts only a string that starts with a single `/` and does not start with `//` or `/\`
     - Add `src/features/auth/schema.test.ts`: accepts `/home` and `/home?x=1`; rejects `//evil.com`, `/\evil.com`, `http://evil.com`, `https://evil.com`, `javascript:alert(1)`, an empty string and `home`. Also cover the email schema's valid and invalid cases
     - Commits: `feat(auth): add email schema and safe return path check`; `test(auth): unit test safe return path and email validation`
     - Close-out
     - _Requirements: 5.3, 5.11, 12.6_
 
-  - [~] 7.4 Build the sign in page with magic link and the Google button behind the flag
+  - [-] 7.4 Build the sign in page with magic link and the Google button behind the flag
     - Confirm with Dominic before writing: the design names both a server action (`features/auth/actions.ts` `sendMagicLink`) and a client component calling `signInWithOtp`. The plan defaults to the server action, so the Zod check runs on the server and the response stays the same in every case
     - Add `src/app/(public)/sign-in/page.tsx` and `src/features/auth/actions.ts`. `sendMagicLink` validates the email and the `next` path with Zod and calls `signInWithOtp` with `emailRedirectTo` set to `<NEXT_PUBLIC_SITE_URL>/auth/callback?next=<validated>`. It returns the same translated "check your email" result on success, on an Auth error and on a rate limit. An invalid email returns a translated validation message and sends no request
     - The page reads `process.env.AUTH_GOOGLE_ENABLED === "true"` on the server only and passes `googleEnabled`. When true, it shows "Continue with Google", which calls the `signInWithGoogle` action (`signInWithOAuth`, `redirectTo` set to the callback URL) and redirects to the URL it returns
