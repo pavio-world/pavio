@@ -54,8 +54,8 @@ export async function createProfile(_prev: OnboardingResult, formData: FormData)
   if (error) {
     const mapped = mapDbError(error);
     if (mapped.kind === "redirectHome") redirect("/home");
-    if (mapped.kind === "field") return { fieldErrors: { handle: msg(mapped.key) } };
-    return { formError: msg(mapped.key) };
+    if (mapped.kind === "field") return { fieldErrors: { [mapped.field]: msg(mapped.key) } };
+    return { formError: msg(mapped.kind === "alreadyDone" ? "error.generic" : mapped.key) };
   }
   redirect(dest(formData.get("next")));
 }

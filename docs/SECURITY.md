@@ -46,6 +46,13 @@ Defined in `.env.example`. Real values live in `.env.local` for development and 
 
 The `(app)` routes are sent with `Cache-Control: private, no-store`.
 
+## Spec 02 routes and business creation
+
+- `/connections`, `/circles`, `/circles/[id]`, `/business/new`, `/business/edit` and `/edit` are `(app)` routes: `proxy.ts` sends `Cache-Control: private, no-store`, a signed out request is redirected to `/sign-in?next=<path>`, and the service worker treats them as network only (`src/lib/pwa/network-only.ts`). They are also disallowed in `robots.ts`.
+- `/[handle]` shows a button that depends on the session, so a signed in response is `private, no-store` (`isProfilePath` in `proxy.ts`). A signed out response is not marked. The page is noindex.
+- `create_business` is the only way to create a business page. It is a security definer function that checks `acts_as`, accepts only a person acting profile and allows at most 10 businesses per login. The `profiles_authenticated_insert` policy now allows only `type = 'person'`, so a direct business insert fails. Any future import or admin tool must call `create_business` or use the secret key in an allowed place.
+- Circle actions create no notification and log no database error message (checked by `20_circle_silence.test.sql` and `src/features/circles/silence.test.ts`).
+
 ## Content Security Policy and headers
 
 `src/proxy.ts` makes a fresh nonce for every request and sends `Content-Security-Policy` built by `buildCsp` in `src/lib/security/headers.ts`. Scripts allow `'self'`, the nonce and `'strict-dynamic'`, with no `'unsafe-inline'`. Styles allow `'self'` and the nonce. Images and connections allow the Supabase origin (`connect-src` also allows its `wss` host). `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` and `upgrade-insecure-requests` are set. Development adds `'unsafe-eval'` and `'unsafe-inline'` for styles.
@@ -61,7 +68,7 @@ Fonts (Inter and Bricolage Grotesque) load through `next/font/google`, which dow
 ## API surface
 
 - Row Level Security is on for every table. Default grants are revoked and each function grant is deliberate.
-- The Supabase advisor reports exactly 6 functions callable by `anon` and 27 callable by `authenticated`. That list is an allowlist. A new function is private until a migration grants it, because default execute grants are revoked (migration `setup_private_schema_and_privileges`). The advisor results are checked after every migration, and the baseline is exactly those 33 warnings.
+- The Supabase advisor reports exactly 6 functions callable by `anon` and 28 callable by `authenticated`. That list is an allowlist. A new function is private until a migration grants it, because default execute grants are revoked (migration `setup_private_schema_and_privileges`). The advisor results are checked after every migration, and the baseline is exactly those 34 warnings. Spec 02 task 3.2 raised `authenticated` from 27 to 28 (`create_business`); the advisor was re-checked in task 15.4 and shows only that baseline.
 - Security definer functions set `search_path = ''` and use fully qualified names.
 
 ## Storage

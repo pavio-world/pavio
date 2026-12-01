@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getActingContext } from "@/features/acting-as/helper";
 import { t } from "@/lib/i18n";
@@ -10,6 +11,11 @@ export default async function HomePage() {
       <h1 className="font-heading text-2xl">{t("home.title", lang)}</h1>
       <p className="mt-2">
         {t("switcher.label", lang)}: <strong>{ctx.acting.displayName}</strong> @{ctx.acting.handle}
+      </p>
+      <p className="mt-4">
+        <Link href="/business/new" className="inline-flex min-h-11 items-center text-brand-blue underline">
+          {t("home.newBusiness", lang)}
+        </Link>
       </p>
     </main>
   );

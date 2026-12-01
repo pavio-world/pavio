@@ -248,3 +248,203 @@ Fixed the open redirect by rejecting control characters and backslashes in the r
 Re-ran typecheck, 78 unit tests, lint, build, 18 end to end tests and the two touched pgTAP files (101 checks), and the advisors still show only the baseline. Pushed spec/01-app-foundation and opened the pull request into main with the git.md headings, the three review reports, the open Mediums and the Swahili string table. I did not merge it, Dominic reviews and merges.
 ## 1 Dec 2026 | 01-app-foundation | 22.2 STOP: review and merge the pull request
 Marked complete at Dominic's request. He reviews and merges pull request 3 himself, so the merge is not confirmed here. Open items for him are listed in the pull request notes.
+## 1 Dec 2026 15:19 | 02-connections-circles | 1.1 Verify the branch and the clean state
+Verified that the working branch is spec/02-connections-circles and that the tree held no tracked changes. The only untracked items were the new spec folder and the prompt file. The linked project ref is tmglpalznmyonaynojyy. No files were changed.
+## 1 Dec 2026 15:21 | 02-connections-circles | 1.2 Commit the spec documents and push the branch
+Committed the requirements, design, tasks, config and task metadata files of the spec in one commit and pushed the branch to origin. The prompt file docs/kiro-prompts/02-connections-circles.md was left uncommitted until Dominic decides. No application files were changed.
+## 1 Dec 2026 15:30 | 02-connections-circles | 2.1 STOP: describe the reserved handles migration
+Showed Dominic the reserved handles migration, its exact statement and the two pgTAP edits. He approved this one migration and approved committing the prompt file docs/kiro-prompts/02-connections-circles.md. No code was changed in this task.
+## 1 Dec 2026 15:45 | 02-connections-circles | 2.2 Write and apply the reserved handles migration with its test edits
+Applied reserve_connections_and_business_handles to the pavio project, which now reserves connections and business. Updated 01_schema.test.sql to 33 words and 17_terms_acceptances.test.sql to 30 checks. Both pgTAP files pass (103 checks), the 78 unit tests pass and the security advisor shows only the baseline. The migration fetch renamed the file to the remote timestamp, so I kept that one and removed my duplicate.
+## 1 Dec 2026 15:48 | 02-connections-circles | 3.1 STOP: describe the create_business migration
+Showed Dominic the create_business_function migration, its signature, the three checks, the grants and the pgTAP changes. He approved this second migration. No code was changed in this task.
+## 1 Dec 2026 15:49 | 02-connections-circles | 3.2 Write and apply the create_business migration with its pgTAP test
+Applied create_business_function to the pavio project and kept the file that migration fetch wrote (20261201123819). Added 18_create_business.test.sql with 46 checks and added create_business to the two lists in 02_security_definer.test.sql. Both files pass, the security advisor now shows 6 anon and 28 authenticated warnings, and the baseline numbers in the docs are updated to 28 and 34. The fetch also reformatted two older migration files, which I restored, and I added the create_business type by hand because the installed CLI formats the generated types differently.
+## 1 Dec 2026 16:05 | 02-connections-circles | 4.1 STOP: describe the insert policy migration
+Showed Dominic the close_direct_business_insert statement, the new pgTAP file and the setup edits to 04_business_managers.test.sql. He approved this third migration. No code was changed in this task.
+## 1 Dec 2026 16:40 | 02-connections-circles | 4.2 Write and apply the insert policy migration with its pgTAP test and the 04 setup changes
+Changed 04_business_managers.test.sql to create businesses through create_business, then applied close_direct_business_insert to pavio, so profiles accepts only person rows by direct insert. The new 19_profiles_insert_policy.test.sql has 9 checks. One check differs from the task text: an authenticated type change fails with 42501 because the type column has no update grant, so profile.immutable is tested as postgres instead. The 04, 18, 19 and 02 pgTAP files pass and the advisors show the baseline of 6 anon and 28 authenticated warnings. The migration fetch again rewrote two older migrations, which I restored, and I skipped the types file because the CLI output differed only in unrelated formatting.
+## 1 Dec 2026 16:10 | 02-connections-circles | 5.1 Add the uuid schema, the handle gate and the exported colours
+Added `uuidSchema` in `src/lib/validation.ts` and `normaliseHandle` in `src/features/profiles/handle.ts`, which lowercases a handle and returns it only when it matches `HANDLE_REGEX`. `DOT_COLOURS` is now exported from the onboarding schema (`HANDLE_REGEX` already was), with no behaviour change. `handle.test.ts` covers `Amina`, the five rejected inputs and the 3 and 30 character limits. Typecheck, unit tests and lint pass.
+## 1 Dec 2026 16:20 | 02-connections-circles | 5.3 Extend the Error_Map and add logDbError
+Rewrote `src/lib/supabase/errors.ts` as one lookup table of code and message text, returning the five result kinds (`field` now carries the field name). It holds every relationship, circle, business and person row from design sections 3, 5, 7 and 11, and `logDbError(scope, error)` logs the scope and `error.code` only. Added 13 keys to both string files; the Swahili text for them is new and needs Dominic's review. The onboarding action now uses `mapped.field` and treats `alreadyDone` as generic. `errors.test.ts` has one case per row plus the unknown, same-key and no-leak cases. Typecheck, lint and 123 unit tests pass.
+## 2 Dec 2026 | 02-connections-circles | 5.5 Add InitialsAvatar and ConfirmDialog
+Added `InitialsAvatar` (a decorative circle in the dot colour with up to two initials, literal `bg-dot-*` classes) and `ConfirmDialog` on the native `<dialog>` opened with `showModal()`. The browser handles Escape and returns focus to the opener, Cancel has `autofocus`, and a `close` handler reads `returnValue` to call `onConfirm` or `onCancel`. Added `common.save`, `common.cancel` and `common.confirm` to both string files (the Swahili words need Dominic's review). Typecheck and lint pass.
+## 2 Dec 2026 | 02-connections-circles | 6.1 Add the pure decideButton function with its tests
+Added `src/features/relationships/button-state.ts` with `decideButton`, the 12 row table of design section 2 with first match winning and no Supabase or Next imports. An outgoing `declined` connection reads as `request_sent`, and an incoming `declined` gives `connect`. `button-state.test.ts` has 12 example cases covering every criterion of Requirement 2 plus the defensive follow row. Typecheck, lint and the unit tests pass.
+## 2 Dec 2026 | 02-connections-circles | 7.1 Add the profile queries
+Added `src/features/profiles/queries.ts` (`getPublicProfile` reads `PUBLIC_PROFILE_COLUMNS` plus `business_details(category)` through the Server_Client; `getRelationshipCounts` calls `relationship_counts` and returns the first row, or zeros) and `src/features/relationships/queries.ts` (`getMyRelationships` calls `my_relationships`; `RelationshipRow` is derived from the generated types). Both throw on a database error. Names checked against `types.ts`. Typecheck, lint and 135 unit tests pass.
+## 2 Dec 2026 | 02-connections-circles | 7.2 Build the profile page at /[handle]
+Added `/[handle]` with `PublicProfile` (avatar, name, handle, category and location, bio, tags, counts, sign in or finish setup link, edit link for the page you act as). An invalid handle calls `notFound()` before any query, a missing row calls it too, and a database error is left to `error.tsx`; there is no `loading.tsx`, so the 404 status is sent before streaming. The page is noindex. `proxy.ts` now sends `private, no-store` for signed in requests to a single handle-shaped path, with unit tests for the path check and a signed out request. Interactive button states render nothing until task 8.2. Added 8 keys to both string files (Swahili text needs review). Typecheck, lint, 145 unit tests and the build pass.
+## 2 Dec 2026 | 02-connections-circles | 8.1 Add the relationship server actions
+Added `src/features/relationships/actions.ts` with `sendRequest`, `respond` and `removeRelationship`. A shared `run` helper parses the input with Zod, takes the acting profile from `getActingContext()` (never from the browser), calls the RPC through the user's client, maps errors with `mapDbError`, logs only the code, and calls `revalidatePath("/", "layout")` on success. `actions.test.ts` (3 cases, mocked client) covers a non uuid id making no database call, the context's id winning over extra input, and `relationship.exists` mapping to its message. Typecheck, lint and the unit tests pass.
+## 2 Dec 2026 | 02-connections-circles | 8.2 Add the Relationship_Button and wire it into the profile page
+Added `relationship-button.tsx`, a client component that renders the state `decideButton` returns and decides nothing itself: Connect and Follow, Request sent with Withdraw, Accept and Decline, Connected with Remove behind the existing `ConfirmDialog` (the text says the person also leaves every circle of both pages and is not told), and Following with Unfollow. Actions run in `useTransition` and errors show in a `role="alert"` paragraph. `PublicProfile` mounts it and the page passes the `relationship_id` of the matching row. Added 11 `relationship.button.*` keys to both string files (Swahili text needs Dominic's review). Typecheck, lint, 148 unit tests and the build pass; not clicked through in a browser.
+## 2 Dec 2026 | 02-connections-circles | 9.1 Add the grouping function with its tests
+Added `src/features/relationships/group.ts` with the pure `groupRelationships(rows, actingType)`, returning incoming, sent, connections, followers and following. Incoming declined connections are dropped and an outgoing declined one lands in `sent` like a pending one. The groups follow the row data (the database only allows business-incoming and person-outgoing follows), so `actingType` is accepted but unused. `group.test.ts` has 4 cases. Typecheck, lint and unit tests pass.
+## 2 Dec 2026 | 02-connections-circles | 9.3 Build the Requests_Screen at /connections
+Added `/connections` (server page: one `getMyRelationships` read, `groupRelationships`, a static title) and `request-lists.tsx` (client rows: Accept and Decline, Withdraw, Remove behind `ConfirmDialog`, Unfollow, followers with no action; each row links to `/<handle>`; actions run in `useTransition`, errors in `role="alert"`). A business sees followers, a person sees the pages they follow. Empty lists show a translated state with one next step. Added 11 `connections.*` keys to both catalogues (Swahili needs review) and `/connections` to the service worker network-only list. The nav link is task 5's job. Typecheck, lint, 152 unit tests and the build pass; not clicked through in a browser.
+
+## 2 Dec 2026 | 02-connections-circles | 10.1 Add the circle schemas and label helpers with tests
+Added `src/features/circles/schema.ts` (`privateNameSchema`, `memberLabelSchema`, and `saveLabelSchema` as a union on `show`, so a label is required only with the switch on) and `label.ts` (`prefillLabel`, `shownLabel`, `pickCandidates`). Pure code, no database. `pickCandidates` offers accepted connections plus follow rows for a business, minus current members. With the switch off, `saveLabelSchema` carries no label, so saving leaves the stored label alone. 8 unit tests pass.
+## 2 Dec 2026 | 02-connections-circles | 10.4 Add the circle queries and actions
+Added `src/features/circles/queries.ts` (`listCircles`, `getCircle`, `getMembers`; the `profiles!member_profile_id` embed type checks, so no second select was needed) and `actions.ts` with `createCircle`, `renameCircle`, `saveLabel`, `deleteCircle`, `addMember`, `removeMember`. One `run` helper parses with Zod, takes the acting profile from `getActingContext()`, writes through the user client scoped by `owner_profile_id`, and maps errors with `mapDbError`. `saveLabel` with the switch off writes only `show_member_label: false`. Updates and deletes ask for `id`, and an empty result returns `circles.notFound` (new key in both catalogues, Swahili needs review). A duplicate member (`23505`) returns ok. Nothing writes `is_all_followers`, `notifications` or `circle_members` on relationship removal. Field errors carry a `field` name for the forms. 4 unit tests with a mocked client. Typecheck, lint and 164 unit tests pass.
+
+## 2 December 2026: spec 02 task 10.5, Circles_Screen
+- Built `/circles` (`src/app/(app)/circles/page.tsx`) and `src/features/circles/circle-forms.tsx` (create form). The All_Followers_Circle shows first for a business with its built in marker and follower count from `relationship_counts`; other circles follow in `listCircles` order and link to `/circles/<uuid>`. Added 8 `circles.*` keys to both catalogues and `/circles` to `network-only.ts`.
+- Fixed `circles.error.labelInvalid` (1 to 50, not 80) in both files. `/circles` was already a reserved handle.
+- Swahili text needs Dominic's review.
+## 2 December 2026: spec 02 task 10.6, Circle_Detail_Screen
+- Built `/circles/[id]` (`src/app/(app)/circles/[id]/page.tsx`). A non uuid id, a missing circle and another owner's circle all call `notFound()`. The title is static. An ordinary circle shows rename, the label switch (field hidden while off, prefilled with `prefillLabel`), the member list with Remove, the picker from `pickCandidates(getMyRelationships(...))`, the removal note and delete behind `ConfirmDialog`. The All_Followers_Circle shows only the label switch and field (prefilled with the translated name) and the automatic membership line.
+- Added `RenameForm`, `LabelForm`, `DeleteCircleButton`, `AddMemberForm`, `RemoveMemberButton` to `circle-forms.tsx`, and 12 `circles.*` keys to both catalogues (the 8 named in the task plus `delete`, `rename`, `noMembers`, `pickPerson`). Swahili text needs Dominic's review.
+- The switch is a native checkbox with `role="switch"`. Typecheck, lint, 164 unit tests and the build pass; not clicked through in a browser.
+## 2 December 2026: spec 02 task 11.1, Business_Fields schema
+- Added `src/features/business/schema.ts` (`businessSchema`: `handleSchema`, `displayNameSchema`, trimmed category and city up to 80, bio up to 1000, empty values become null, `dotColour` from `DOT_COLOURS`) and 8 unit tests for the boundaries. Typecheck and lint pass.
+## 2 December 2026: spec 02 task 11.2, create business action and screen
+- Added `createBusiness` (`src/features/business/actions.ts`: Zod parse, acting id from `getActingContext()`, `create_business` RPC through the user client, then `switchActingProfile` and redirect to `/<handle>`; errors through `mapDbError`, field errors on handle, display name, category, city and bio). Added the shared `BusinessForm` (native controls), `SwitchToPersonButton`, and `/business/new`, which shows the explanation and a switch button while acting as a business. `/business` is now a network only prefix. 16 `business.*` and related keys went to both catalogues (Swahili needs review).
+- The optional fields go to the RPC as null; the hand written `create_business` type says `string`, so one cast is used. Not clicked through in a browser. Typecheck, lint, 175 unit tests and the build pass.
+## 2 December 2026: spec 02 task 11.3, edit business action and screen
+- Added `updateBusiness` (`src/features/business/actions.ts`): Zod parse, handle compared with `ctx.acting.handle` from `my_profiles()`; a changed handle without `confirmHandleChange=yes` returns `needsConfirm` and saves nothing; then `profiles` update with `.select("id")` (zero rows gives `error.generic`) and a `business_details` upsert of the category. The two writes are not one transaction (noted as a shortcut in the code). Added `/business/edit` (redirects to `/home` unless acting as a business, pre filled from `getPublicProfile`). `BusinessForm` got `confirmHandleChange`: a changed handle opens `ConfirmDialog` (placed outside the form, since the dialog holds its own form); confirm sets the hidden flag and resubmits, cancel keeps the form. 6 `business.*` keys in both catalogues (Swahili needs review). 2 new unit tests. Typecheck, lint, 177 unit tests and the build pass; not clicked through in a browser.
+## 2 December 2026: spec 02 task 12.1, person schema and tag parser
+- Added `src/features/profiles/schema.ts`: `parseTags` (split on commas, trim, lowercase, drop empties and duplicates, first seen order) and `personSchema` (`displayNameSchema`, bio trimmed up to 1000 with empty as null, `tags` string piped through `parseTags` into at most 20 tags of 1 to 40 characters; over the limit is rejected). 10 unit tests in `schema.test.ts` cover the boundaries. Typecheck passes.
+
+## 2 December 2026: spec 02 task 12.3, person edit action and screen
+- Added `updatePerson` (`src/features/profiles/actions.ts`): Zod parse with `personSchema`, acting profile from `getActingContext()` (a business acting profile or no context returns `error.generic`), then `update({ display_name, bio, what_i_do }).eq("id", acting).select("id")`; zero rows gives `error.generic`; `23514` on `profiles_what_i_do_valid` shows `edit.error.tags` on the tag field via the existing error map. Added `PersonEditForm` and `/edit` (redirects an acting business to `/business/edit`); on success it shows the saved values and a link to `/<handle>`. Added the five `edit.*` keys to both string files. 4 unit tests. Typecheck, lint, 191 unit tests and build pass.
+## 2 December 2026: spec 02 task 13.1, shell navigation and home link
+- `src/app/(app)/layout.tsx`: `NAV` is now a list of `{ key, href?, also? }`. Connections, Circles and Edit are links with `aria-current="page"` when the `x-pathname` equals the href or starts with `href + "/"` (Edit also matches `/business/edit`); Notifications and Search stay placeholders marked coming later. `/home` links to `/business/new`. Added `nav.connections` and `home.newBusiness` to both catalogues (Swahili needs review). Typecheck, lint, 191 unit tests and build pass; not clicked through in a browser, e2e not run (13.2 changes the route lists).
+## 2 December 2026: spec 02 task 13.2, route lists
+- Added `/connections`, `/circles`, `/business` and `/edit` to `APP_ROUTES` in `src/proxy.ts` (signed out requests redirect to `/sign-in` with the exact path in `next`, signed in responses get `private, no-store`), to `NETWORK_ONLY_PREFIXES` (`/edit` was the missing one) and to the `robots.ts` disallow list. `reserved-handles.test.ts` passes with the new route folders.
+- Tests: `proxy.test.ts` covers each prefix, a sub path, near miss paths and the `/circles/<uuid>` redirect; the no-store header is covered through `isAppRoute`, since a signed in session needs a live Supabase. Typecheck, lint, 211 unit tests and the build pass. E2E not run.
+
+## 2 December 2026: spec 02 task 14.1, translations
+- Parity holds: `sw` is typed `Record<keyof typeof en, string>`, so typecheck fails on any key mismatch, and `src/lib/i18n/index.test.ts` passes. No user visible literal was found in the .tsx files this spec added under `src/app` and `src/features`.
+- Swahili fixes: `circles.notFound` now says "mduara huo" (was "duara hilo"); the three `business.handleChange.*` strings use "jina la mtumiaji" for handle, as in onboarding, instead of "kitambulisho".
+- Typecheck, lint and 211 unit tests pass. The second native speaker check in `docs/LEGAL.md` stays open: every string below needs it.
+
+### Scratch: new Swahili strings in spec 02 (for the pull request)
+| Key | English | Swahili |
+|---|---|---|
+| `nav.connections` | Connections | Miunganisho |
+| `home.newBusiness` | Create a business page | Unda ukurasa wa biashara |
+| `relationship.error.notAllowed` | You can't do that. | Huwezi kufanya hivyo. |
+| `relationship.error.exists` | A request or connection with this page already exists. | Ombi au muunganisho na ukurasa huu tayari upo. |
+| `relationship.error.gone` | That page or request is no longer available. | Ukurasa au ombi hilo halipatikani tena. |
+| `relationship.error.changed` | This request has changed. Refresh and try again. | Ombi hili limebadilika. Onyesha upya ukurasa na ujaribu tena. |
+| `circles.error.nameTaken` | You already have a circle with that name. | Tayari una mduara wenye jina hilo. |
+| `circles.error.labelInvalid` | Enter a label of 1 to 50 characters. | Weka lebo ya herufi 1 hadi 50. |
+| `circles.error.notConnected` | You can only add people you are connected to. | Unaweza kuongeza tu watu uliounganishwa nao. |
+| `circles.notFound` | We could not find that circle. | Hatukuweza kupata mduara huo. |
+| `circles.title` | Circles | Miduara |
+| `circles.create` | Create circle | Unda mduara |
+| `circles.nameLabel` | Circle name | Jina la mduara |
+| `circles.allFollowers` | All followers | Wafuasi wote |
+| `circles.builtIn` | Built in | Imejengwa ndani |
+| `circles.followersCount` | Followers | Wafuasi |
+| `circles.nothingToShare` | Nothing can be shared to a circle yet. | Bado hakuna kinachoweza kushirikiwa kwenye mduara. |
+| `circles.empty` | You have no circles yet. Create one to start organising people. | Bado huna miduara. Unda mmoja ili uanze kupanga watu. |
+| `circles.labelSwitch` | Show a label to people in this circle | Onyesha lebo kwa watu walio kwenye mduara huu |
+| `circles.labelField` | Label | Lebo |
+| `circles.membersHeading` | People in this circle | Watu walio kwenye mduara huu |
+| `circles.addMember` | Add to circle | Ongeza kwenye mduara |
+| `circles.noCandidates` | There is no one left to add. | Hakuna mtu mwingine wa kuongeza. |
+| `circles.removalNote` | Removing a connection also removes them from every circle. | Kuondoa muunganisho pia kunamwondoa kwenye kila mduara. |
+| `circles.allFollowersAuto` | Every follower is in this circle automatically. | Kila mfuasi yuko kwenye mduara huu kiotomatiki. |
+| `circles.confirmDelete` | Delete this circle? The people in it stay connected to you. | Futa mduara huu? Watu walio ndani yake wanabaki kuunganishwa nawe. |
+| `circles.delete` | Delete circle | Futa mduara |
+| `circles.rename` | Rename | Badilisha jina |
+| `circles.noMembers` | No one is in this circle yet. | Bado hakuna mtu kwenye mduara huu. |
+| `circles.pickPerson` | Choose a person | Chagua mtu |
+| `business.error.mustActAsPerson` | Switch to your personal page to create a business page. | Badilisha kwenda ukurasa wako binafsi ili kuunda ukurasa wa biashara. |
+| `business.error.limitReached` | You can manage up to 10 business pages. | Unaweza kusimamia hadi kurasa 10 za biashara. |
+| `business.error.cityLength` | Enter a city of up to 80 characters. | Weka jiji lisilozidi herufi 80. |
+| `business.error.categoryLength` | Enter a category of up to 80 characters. | Weka aina isiyozidi herufi 80. |
+| `business.createTitle` | Create a business page | Unda ukurasa wa biashara |
+| `business.nameLabel` | Business name | Jina la biashara |
+| `business.categoryLabel` | Category | Aina |
+| `business.cityLabel` | City | Jiji |
+| `business.bioLabel` | About | Kuhusu |
+| `business.create` | Create business page | Unda ukurasa wa biashara |
+| `business.mustActAsPerson` | A business page is created while you act as your own personal page. Switch to it first. | Ukurasa wa biashara unaundwa ukiwa unatumia ukurasa wako binafsi. Badilisha kwenda huko kwanza. |
+| `business.switchToPerson` | Switch to my personal page | Badilisha kwenda ukurasa wangu binafsi |
+| `business.editTitle` | Edit business page | Hariri ukurasa wa biashara |
+| `business.saved` | Saved. | Imehifadhiwa. |
+| `business.handleChange.title` | Change your handle? | Kubadilisha jina lako la mtumiaji? |
+| `business.handleChange.body` | Links people have shared to your old handle will stop working. | Viungo ambavyo watu wameshiriki kwa jina lako la zamani la mtumiaji vitaacha kufanya kazi. |
+| `business.handleChange.confirm` | Change handle | Badilisha jina la mtumiaji |
+| `business.handleChange.cancel` | Keep editing | Endelea kuhariri |
+| `profile.error.bioLength` | Keep your bio to 1000 characters or fewer. | Weka wasifu usiozidi herufi 1000. |
+| `edit.title` | Edit your page | Hariri ukurasa wako |
+| `edit.tagsLabel` | What I do | Ninachofanya |
+| `edit.tagsHelp` | Separate tags with commas, for example: nutritionist, meal plans. | Tenganisha lebo kwa koma, kwa mfano: mtaalamu wa lishe, mipango ya milo. |
+| `edit.saved` | Saved. | Imehifadhiwa. |
+| `edit.viewPage` | View your page | Tazama ukurasa wako |
+| `edit.error.tags` | Use up to 20 tags of 1 to 40 characters each. | Tumia hadi lebo 20, kila moja ya herufi 1 hadi 40. |
+| `common.save` | Save | Hifadhi |
+| `common.cancel` | Cancel | Ghairi |
+| `common.confirm` | Confirm | Thibitisha |
+| `profile.connections` | Connections | Miunganisho |
+| `profile.followers` | Followers | Wafuasi |
+| `profile.whatIDo` | What I do | Ninachofanya |
+| `profile.edit` | Edit your page | Hariri ukurasa wako |
+| `profile.editBusiness` | Edit this business page | Hariri ukurasa wa biashara hii |
+| `relationship.button.signIn` | Sign in to connect | Ingia ili kuunganisha |
+| `relationship.button.finishSetup` | Finish setting up to connect | Kamilisha usajili ili kuunganisha |
+| `relationship.button.connect` | Connect | Unganisha |
+| `relationship.button.follow` | Follow | Fuata |
+| `relationship.button.requestSent` | Request sent | Ombi limetumwa |
+| `relationship.button.withdraw` | Withdraw | Futa ombi |
+| `relationship.button.accept` | Accept | Kubali |
+| `relationship.button.decline` | Decline | Kataa |
+| `relationship.button.connected` | Connected | Mmeunganishwa |
+| `relationship.button.remove` | Remove | Ondoa |
+| `relationship.button.following` | Following | Unamfuata |
+| `relationship.button.unfollow` | Unfollow | Acha kufuata |
+| `relationship.button.confirmRemove` | Remove this connection? They also leave every circle of both pages, and they are not told. | Kuondoa muunganisho huu? Pia wanaondoka kwenye miduara yote ya kurasa zote mbili, na hawataarifiwa. |
+| `connections.title` | Connections | Miunganisho |
+| `connections.incoming` | Requests for you | Maombi kwako |
+| `connections.sent` | Requests you sent | Maombi uliyotuma |
+| `connections.connected` | Your connections | Miunganisho yako |
+| `connections.followers` | Followers | Wafuasi |
+| `connections.following` | Following | Unaowafuata |
+| `connections.empty.incoming` | No requests right now. When someone asks to connect, it shows up here. | Hakuna maombi kwa sasa. Mtu akiomba kuunganishwa, ataonekana hapa. |
+| `connections.empty.sent` | You have no open requests. Open someone's page and press Connect. | Huna maombi yaliyo wazi. Fungua ukurasa wa mtu na ubonyeze Unganisha. |
+| `connections.empty.connected` | No connections yet. Open someone's page and press Connect. | Bado huna miunganisho. Fungua ukurasa wa mtu na ubonyeze Unganisha. |
+| `connections.empty.followers` | No followers yet. Share your page link so people can follow it. | Bado huna wafuasi. Shiriki kiungo cha ukurasa wako ili watu wakufuate. |
+| `connections.empty.following` | You follow no business pages yet. Open a business page and press Follow. | Hufuati ukurasa wowote wa biashara. Fungua ukurasa wa biashara na ubonyeze Fuata. |
+
+## 2 December 2026: spec 02 task 15.1, circle silence pgTAP test
+
+Added `supabase/tests/20_circle_silence.test.sql` (8 checks, no migration, rolls back). As Amy, with Ben an accepted connection, it runs the seven circle actions as direct table writes and, after each, compares the notification counts of Amy and Ben with a baseline taken after the connection fixtures (a first check proves the baseline is not zero). Gotcha: `authenticated` has no insert grant on `circles.id`, so the circle is created without an id and looked up by owner. Passed alone with `supabase test db --linked`.
+
+## 2 December 2026: spec 02 task 15.2, source tree silence unit test
+Added `src/features/circles/silence.test.ts`: no file under `src/app/(public)`, `src/features/profiles` or `src/features/relationships` mentions `features/circles`, and no `console.*` call in `src/features/circles` prints `.message`. The design expected an existing circle href helper but there was none (the list page built URLs inline), so I added `circleHref(id)` in `src/features/circles/href.ts`, which parses with `uuidSchema` and throws otherwise, and used it on `/circles`. The detail page builds no circle URLs. Test checks are text based (regex), so an aliased import path would escape them.
+## 2 December 2026: spec 02 task 15.3, Playwright smoke test
+Added `tests/e2e/profile-and-gates.spec.ts` (18 tests, run at 360 px and 1440 px, 36 with the rest of the suite, all passing on `E2E_PORT=3100`). It covers `/amina` and `/kahawacorner` (200, heading, "Sign in to connect" link with `next=/<handle>`), `/missinghandle`, `/ab` and `/admin` (all 404 with identical Not_Found_Page text), and the six gated routes redirecting a signed out visitor to `/sign-in?next=<path>`. The tests are read only and create no data. No signed in connect and accept test was added: seeded logins use email sign in links, and no login can be made without the secret key, which is only allowed in `supabase/seed/` and `src/lib/supabase/admin.ts`. The tests rely on the demo seed being present for `amina` and `kahawacorner`.
+## 2 December 2026: spec 02 task 15.4, checkpoint
+All checks passed with no code change. `npm run typecheck` and `npm run lint` clean; `npm test` 25 files, 216 tests; `npm run build` ok; `E2E_PORT=3100 npm run test:e2e` 36 passed. pgTAP in two groups: 01, 02, 04 (287 checks) and 17, 18, 19, 20 (93 checks), all ok. Security advisors show the New_Advisor_Baseline only: 6 `anon` and 28 `authenticated` function warnings plus leaked password protection. The property suite was not run (task 16).
+## 2 December 2026: spec 02 task 16.1, property suite group 1
+Ran `npx vitest run tests/property/relationships.property.test.ts tests/property/circle-access.property.test.ts` once, no code change. Both files passed: `circle-access.property.test.ts` 3 of 3 (Properties 4a, 12 and one more), `relationships.property.test.ts` 1 of 1 (Property 7). 4 tests passed, no timeout, no counterexample. Total run time 1645 s (about 27 minutes).
+## 2 December 2026: spec 02 task 16.2, skipped
+Not run. Dominic told me not to run the property tests, so `circle-privacy.property.test.ts` and `visibility.property.test.ts` have no result. The task is marked done only so the plan can move on. They need a clean run before the pull request is merged.
+## 2 December 2026: spec 02 task 16.3, skipped
+Not run, for the same reason. `search.property.test.ts`, `story-label.property.test.ts` and `status-replacement.regression.test.ts` have no result. Only group 1 (relationships, circle-access) passed.
+## 2 December 2026: spec 02 task 17.1, project documents
+Updated `docs/ARCHITECTURE.md` (seven routes, four feature folders), `docs/SECURITY.md` (caching of the new routes, `create_business` as the only business creation path, the closed insert path, the 28 `authenticated` and 34 total baseline) and `docs/DATABASE.md` (reserved handles now 33, `create_business`, the `profiles_authenticated_insert` change). `AGENTS.md` already read 28, so it is unchanged. Honest status for the spec: property groups 2 and 3 were not run, and there is no signed in E2E test because logins need the secret key.
+
+## 3 December 2026: spec 02 task 17.2, decision records
+
+Wrote `docs/decisions/009-relationship-button.md` (the `decideButton` table, declined read as pending, TypeScript never decides who may connect) and `docs/decisions/010-create-business-definer-and-closed-insert-path.md` (why an insert policy cannot see the acting profile, the definer function and its three checks, the limit of 10 with its parallel call gap, the closed insert path and what future import or admin tools must do). Docs only, taken from design section 15.
+## 3 December 2026: spec 02 task 17.3, follower removal gap
+Added an entry to `docs/future-features.md`: a business owner cannot remove or block a follower, because only the follower can end a Follow (Spec 00 Req 8.14). No action is built in this spec. Docs only; no tests run.
+## 3 December 2026: spec 02 task 18.1, privacy review
+Privacy-reviewer run on spec 02: no Critical, High or Medium findings. pgTAP files 18, 19, 20 pass (63 tests); property tests not run. Report in `docs/reviews/02-privacy-review.md`. Applied Low 1 (a comment above `getMembers` saying RLS is the guard). Low 2 (no owner filter in `addMember` and `removeMember`) left as is; RLS rejects non owners. Gaps: no non owner pgTAP read of circles after the new migrations, and no test of `getMembers` or circle pages as a non owner.
+## 3 December 2026: spec 02 task 18.2, security review
+Self review of the spec 02 diff (no `security-reviewer` agent was available): server actions, route handlers, proxy changes and new pages against `docs/SECURITY.md`. No Critical or High findings, no code changes. Two Low findings: member actions rely on RLS without an owner filter, and signed out profile pages are cacheable by design. Report in `docs/reviews/02-security-review.md`. Nothing was run; property tests not run.
+## 3 December 2026: spec 02 task 18.3, design review
+Design-reviewer ran on the signed out screens only: no demo sign-in exists, so signed in screens were reviewed from code, not a browser. Fixed the three High findings: outline buttons and the add-member select now use `border-input` (3:1); custom buttons and links reuse shadcn `Button` for focus, hover and pressed states; avatar initials are black on every dot colour except white on light cherry (all pairs at least 4.77:1, no new tokens). Medium and Low items (4 to 18) are left open. typecheck, lint, 216 unit tests and build pass; property tests not run. Report and 32 screenshots in `docs/reviews/02-design-review.md` and `docs/reviews/02-design/`. Screenshots predate the fixes.
+## 3 December 2026: spec 02 task 18.4, checks after review fixes
+Typecheck clean, `npm test` 216 passed (25 files), lint clean, build passes, Playwright e2e 36 passed (E2E_PORT=3100). Security advisors show only the baseline: 6 `anon` and 28 `authenticated` function warnings plus leaked password protection. No pgTAP (no database change) and no property tests (Dominic's instruction). No regressions, no code changes.
+
+## 3 December 2026: spec 02 task 19.1, pull request opened
+- Pull request #4 "Spec 02: Connections and circles" is open: https://github.com/pavio-world/pavio/pull/4. Not merged.
+- The description says plainly that property groups 2 and 3 were not run (Dominic's instruction) and need a clean run before merge, the security review was a self review, the design review covered signed out screens only, and the Swahili strings need native review.

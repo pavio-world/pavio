@@ -45,14 +45,22 @@ Hosted Supabase project `pavio`. Never guess a column name: read the migration o
 
 ## Reserved handles
 
-`reserved_handles` holds 31 words. Ten were added in spec 01 because they are top level routes or public file names: `onboarding`, `offline`, `home`, `manifest`, `robots`, `sitemap`, `icons`, `favicon`, `brand` and `serwist`. Every new top level route or public file needs a new migration that reserves its name. `src/lib/supabase/reserved-handles.test.ts` fails if one is missing.
+`reserved_handles` holds 33 words. Spec 02 added `connections` and `business` (migration `reserve_connections_and_business_handles`).
+
+Ten were added in spec 01 because they are top level routes or public file names: `onboarding`, `offline`, `home`, `manifest`, `robots`, `sitemap`, `icons`, `favicon`, `brand` and `serwist`. Every new top level route or public file needs a new migration that reserves its name. `src/lib/supabase/reserved-handles.test.ts` fails if one is missing.
+
+## Business creation (spec 02)
+
+- Migration `create_business_function` adds `create_business`, a security definer function (`search_path = ''`). It checks that the caller acts as a person profile, validates the fields, and creates the `profiles` row, the `business_details` row and the `profile_managers` row together. A login may have at most 10 businesses.
+- Migration `close_direct_business_insert` changes the policy `profiles_authenticated_insert` to `with check ((select auth.uid()) is not null and type = 'person')`. An insert policy cannot see the acting profile, so business rows can only come from `create_business`.
+- Tests: `18_create_business.test.sql` (46 checks), `19_profiles_insert_policy.test.sql` (9 checks), `20_circle_silence.test.sql` (8 checks).
 
 ## Functions the app calls
 
 Everything the app does with private data goes through these, not through ad hoc queries.
 
 - **Visibility:** `can_view` (the single decision), `view_as`, `page_items`, `story_label`, `item_audience`.
-- **Acting as:** `acts_as`, `my_profile_ids`, `my_profiles`, `add_profile_manager`, `remove_profile_manager`.
+- **Acting as:** `acts_as`, `my_profile_ids`, `my_profiles`, `add_profile_manager`, `remove_profile_manager`, `create_business` (the only way to create a business page: checks `acts_as`, person only, at most 10 businesses per login).
 - **Relationships:** `request_relationship`, `respond_to_connection`, `remove_relationship`, `my_relationships`, `relationship_counts`.
 - **Content and vouches:** `create_content_item`, `set_item_audience`, `create_vouch`, `set_top8`, `my_received_vouches`.
 - **Signals and search:** `record_profile_view`, `search_directory`.
@@ -76,7 +84,7 @@ See `docs/decisions/`: 001 vouches in their own table, 002 `can_view` core and w
 
 1. `supabase migration new <name>`, then apply it through the Supabase MCP, or with `supabase db push --linked`.
 2. Enable RLS and add policies in the same migration. Revoke grants that are not needed.
-3. `supabase migration fetch --yes`, then run the security advisor. It must show only the expected baseline (the 6 `anon` and 27 `authenticated` function warnings and leaked password protection). Fix anything new.
+3. `supabase migration fetch --yes`, then run the security advisor. It must show only the expected baseline (the 6 `anon` and 28 `authenticated` function warnings and leaked password protection). Fix anything new.
 4. Regenerate types, add or update the pgTAP file in `supabase/tests/`, and commit (see `git.md`).
 
 ## Seed and tests

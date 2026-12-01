@@ -52,3 +52,16 @@ Blog posts are `writing` items in `content_items`. Their title, body and optiona
 All three are small, and they touch only writing items. They fit best in the spec that builds the blog screens (the post list on the profile page, the post page and the editor), done as one migration with its pgTAP tests.
 
 If blogging grows further (comments, post search, series), consider moving writing to its own side table, `writing_posts`, with real columns, linked one to one to `content_items`. That keeps `can_view` and circle links in one place while giving blog posts proper columns.
+
+## Removing or blocking a follower
+
+**What:** A business owner can remove a follower from the business page, and can block a person so they cannot follow again.
+
+**Why:** Today only the follower can end a Follow (Spec 00 Req 8.14). A business owner has no way to remove an unwanted follower, such as a spammer or someone who harasses the business. Spec 02 builds no remove follower or block action.
+
+**Database change:**
+* A way for the business side to end a Follow, through the relationship functions (decision 003), checked with `acts_as` on the business profile.
+* For blocking, a place to record the block (a status on `relationships` or a small `blocks` table) and a check in the follow function that rejects a blocked person.
+* The follower is not told. This matches the silence rule in `privacy.md`.
+
+**Tests:** a business owner can remove a follower; a manager of another business cannot; the removed person cannot see anything that needed the follow; a blocked person cannot follow again; the follower receives no notification.

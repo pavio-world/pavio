@@ -42,6 +42,19 @@ The database layer, seed and tests exist, and the Next.js app foundation (spec 0
 - **`src/proxy.ts`** refreshes the session with `getClaims()`, skips asset paths (`isAssetPath`), sets a per request CSP nonce and the security headers, marks `(app)` routes `Cache-Control: private, no-store`, and redirects signed out requests for `/home` and `/onboarding` to `/sign-in?next=...`. It also passes the path to the `(app)` layout in `x-pathname`, and that layout sends users without a profile to `/onboarding`.
 - **Acting as:** `src/features/acting-as/helper.ts` reads `my_profiles()` and the `pavio_acting` cookie. The cookie is only a hint. An id that is not in `my_profiles()` falls back to the person profile. `switchActingProfile` validates the id on the server before writing the cookie.
 - **Service worker:** `@serwist/turbopack`, served from `/serwist/sw.js`. It precaches only `.next/static`, `public/` and `/offline`. Every runtime rule is NetworkOnly, so no signed in route, `/auth`, `/sign-in`, `/api`, Supabase response or signed URL is ever cached. A new `(app)` route must be added to `src/lib/pwa/network-only.ts`.
+- **Routes added by spec 02** (the profile and relationship screens):
+
+| Route | Group | What it is |
+|---|---|---|
+| `/[handle]` | public | Public profile page for a person or business. Invalid or unknown handles call `notFound()`. Noindex |
+| `/connections` | app | Requests for you, requests you sent, connections, followers and following |
+| `/circles` | app | List and create circles |
+| `/circles/[id]` | app | Rename, member label switch, members, delete |
+| `/business/new` | app | Create a business page through `create_business` |
+| `/business/edit` | app | Edit the business page being acted as |
+| `/edit` | app | Edit your person page (a business is redirected to `/business/edit`) |
+
+- **Feature folders** in `src/features/`: `relationships` (button state, queries, actions, request lists), `circles` (schemas, queries, actions, forms; never imported by public code), `business` (schema, actions, form) and `profiles` (public profile, queries, person edit, handle helpers).
 - **Top level routes** each need a word in `reserved_handles`. A unit test checks this.
 
 ## Decisions
@@ -54,6 +67,7 @@ Architecture decision records live in `docs/decisions/`. Add a new `NNN-title.md
 - 004 Minimum age is 18
 - 007 TypeScript 5.9.3, because typescript-eslint does not support 7.0
 - 008 Serwist through `@serwist/turbopack`
+- 009 and 010 (relationship button, `create_business`) are written in spec 02 task 17.2
 
 ## Kiro setup
 
