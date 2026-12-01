@@ -2,7 +2,7 @@
 
 Short, current state for a fresh session. The full history is in `DEVLOG.md`. Update this file at the end of every task and keep it under one page.
 
-Last updated: 3 December 2026 (spec 02 task 18.3)
+Last updated: 3 December 2026 (spec 02 task 18.4)
 
 ## Where we are
 
@@ -15,7 +15,7 @@ Last updated: 3 December 2026 (spec 02 task 18.3)
 
 ## Next
 
-1. Run task 47.1 (privacy-reviewer agent), fix every Critical and High finding, then task 47.2: open the pull request and stop. Dominic reviews and merges.
+1. Spec 02: open the pull request (task 19.1) and stop. Tasks 18.1 to 18.4 are done; the post-review checks all pass. Dominic reviews and merges.
 2. After the merge, update local `main` and write the next spec (app foundation: Next.js, Supabase clients, auth, config, i18n, PWA shell) on its own branch.
 3. Build in the scope order from `product.md`.
 4. After the Next.js app is scaffolded, run `npx shadcn init`, map the `design-system.md` tokens into the theme, and add the shadcn skill. The shadcn MCP is already added. The `modern-web-guidance` and `emil-design-eng` skills are already in Kiro's catalogue, so nothing needs installing. See the Skills section in `AGENTS.md` for when to load them.
