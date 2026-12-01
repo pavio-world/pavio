@@ -91,7 +91,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 1.5, 12.8_
 
 - [ ] 4. Design system
-  - [~] 4.1 Add the design tokens, the fonts and shadcn
+  - [x] 4.1 Add the design tokens, the fonts and shadcn
     - Load the `modern-web-guidance` skill before writing client side HTML, CSS or JavaScript, and prefer native browser features over packages
     - In `src/app/globals.css`, add the Tailwind 4 `@theme` tokens exactly as listed in the design: brand colours constant across modes, neutrals and dot colours under `:root` and `.dark`, `--radius-card: 12px` and `--radius-pill: 9999px`
     - Load the three fonts with the source Dominic approved in task 2.1 (no third party font host at runtime). Wire `--font-sans` (Inter) and `--font-heading` (Bricolage Grotesque); Dongle appears only inside the logo files
