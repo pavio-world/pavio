@@ -4,7 +4,7 @@ import type { Database } from "@/lib/supabase/types";
 type DotColour = Database["public"]["Enums"]["dot_colour"];
 
 // Same list as the database enum; the satisfies check fails the build if it drifts.
-const DOT_COLOURS = ["terracotta", "cherry", "mustard", "jade", "lagoon", "violet"] as const satisfies readonly DotColour[];
+export const DOT_COLOURS = ["terracotta", "cherry", "mustard", "jade", "lagoon", "violet"] as const satisfies readonly DotColour[];
 
 export const HANDLE_REGEX = /^[a-z][a-z0-9_]{2,29}$/;
 
