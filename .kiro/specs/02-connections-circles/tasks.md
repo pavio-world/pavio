@@ -294,7 +294,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 15.1, 15.2, 15.3, 15.6, 15.7, 15.8, 15.9, 15.10, 15.11, 15.12, 15.13, 15.14, 17.1_
 
-- [ ] 13. Navigation, routes and robots
+- [x] 13. Navigation, routes and robots
   - [x] 13.1 Update the shell navigation and the home page
     - Edit `src/app/(app)/layout.tsx`: `NAV` becomes a list of `{ key, href? }`; Connections (`/connections`, new key `nav.connections`), Circles (`/circles`) and Edit (`/edit`) render as links with `aria-current="page"` when the `x-pathname` equals the href or starts with `href + "/"` (Edit is current for `/edit` and `/business/edit`); Notifications and Search stay non link placeholders marked "coming later"
     - Edit `src/app/(app)/home/page.tsx`: add a link to `/business/new`
@@ -303,7 +303,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.10_
 
-  - [-] 13.2 Update the route lists
+  - [x] 13.2 Update the route lists
     - Edit `APP_ROUTES` in `src/proxy.ts` to add `/connections`, `/circles`, `/business` and `/edit`; the prefix match must redirect `/circles/<uuid>` with the exact path in `next`; extend `src/proxy.test.ts` for each prefix, a sub path and the `private, no-store` header
     - Edit `NETWORK_ONLY_PREFIXES` in `src/lib/pwa/network-only.ts` with the four prefixes and add four cases to `src/lib/pwa/network-only.test.ts`
     - Edit `src/app/robots.ts` to disallow the four prefixes (profile pages stay allowed so crawlers can read their `noindex`)
@@ -313,7 +313,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 5.6, 5.7, 5.8, 5.9, 17.5, 17.6, 18.5, 18.6_
 
 - [ ] 14. Translations
-  - [~] 14.1 Check parity and list the new Swahili strings
+  - [-] 14.1 Check parity and list the new Swahili strings
     - Run the existing key parity unit test and confirm `en.ts` and `sw.ts` have identical key sets; search `src/features` and `src/app` for any user visible literal added by this spec that does not go through `t()` and move it into both files
     - Check the Swahili text is natural for Kenyan readers (for example `business.error.limitReached` as a natural equivalent of "You can manage up to 10 business pages.")
     - Write the list of every new Swahili string (key, English text, Swahili text) to a scratch section of `DEVLOG.md` for the pull request, so Dominic can review it. The second native speaker check in `docs/LEGAL.md` stays open and is noted in the list
