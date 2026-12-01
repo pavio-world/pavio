@@ -298,7 +298,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
   - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e`; ensure all tests pass, and ask the user if questions arise
 
 - [ ] 11. App shell, landing page and error pages
-  - [-] 11.1 Build the App_Shell and the home screen
+  - [x] 11.1 Build the App_Shell and the home screen
     - Extend `src/app/(app)/layout.tsx`. The header shows the Acting_Profile's display name and handle, the Profile_Switcher, the language switcher, the theme toggle and a sign out form (`POST /auth/sign-out`). Add navigation placeholders for edit, circles, notifications and search, each marked "coming later" and not linked to any route
     - Add `src/app/(app)/home/page.tsx`, which shows only which profile the user is acting as
     - Send `Cache-Control: private, no-store` on every `(app)` response; set it in `proxy.ts` for `(app)` paths, because layouts cannot set response headers
@@ -306,7 +306,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 3.9, 10.3, 10.4, 10.5, 11.6, 11.10_
 
-  - [~] 11.2 Build the Landing_Page at `/`
+  - [-] 11.2 Build the Landing_Page at `/`
     - Replace `src/app/(public)/page.tsx`: the primary logo file, the tagline through `t()`, a sign in button, the language switcher and the theme toggle. For a signed-in user, call `getOnboardingState()`: onboarded users are redirected to `/home`, users who are not onboarded to `/onboarding`. This also covers the "button to home" case of Req 10.2. Add `src/app/(public)/layout.tsx` for the public chrome
     - Commit: `feat(kiro): add landing page with sign in and language switcher`
     - Close-out
