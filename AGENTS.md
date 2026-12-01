@@ -67,7 +67,7 @@ Load a skill only when the task needs it, one at a time.
 
 ## When a task is done
 
-1. `npm run typecheck` is clean. Any database change has its pgTAP test passing, and the security advisor shows only the 6 `anon` and 27 `authenticated` function warnings and the leaked password warning, and nothing new.
+1. `npm run typecheck` is clean. Any database change has its pgTAP test passing, and the security advisor shows only the 6 `anon` and 28 `authenticated` function warnings and the leaked password warning, and nothing new.
 2. `DEVLOG.md` has its entry (the build diary hook adds it).
 3. `PROGRESS.md` is updated: current task, what changed, blockers, next step.
 4. Atomic Conventional Commits as in `git.md`, staged by path, and the spec branch pushed.

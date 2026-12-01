@@ -61,7 +61,7 @@ Fonts (Inter and Bricolage Grotesque) load through `next/font/google`, which dow
 ## API surface
 
 - Row Level Security is on for every table. Default grants are revoked and each function grant is deliberate.
-- The Supabase advisor reports exactly 6 functions callable by `anon` and 27 callable by `authenticated`. That list is an allowlist. A new function is private until a migration grants it, because default execute grants are revoked (migration `setup_private_schema_and_privileges`). The advisor results are checked after every migration, and the baseline is exactly those 33 warnings.
+- The Supabase advisor reports exactly 6 functions callable by `anon` and 28 callable by `authenticated`. That list is an allowlist. A new function is private until a migration grants it, because default execute grants are revoked (migration `setup_private_schema_and_privileges`). The advisor results are checked after every migration, and the baseline is exactly those 34 warnings.
 - Security definer functions set `search_path = ''` and use fully qualified names.
 
 ## Storage

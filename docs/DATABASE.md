@@ -52,7 +52,7 @@ Hosted Supabase project `pavio`. Never guess a column name: read the migration o
 Everything the app does with private data goes through these, not through ad hoc queries.
 
 - **Visibility:** `can_view` (the single decision), `view_as`, `page_items`, `story_label`, `item_audience`.
-- **Acting as:** `acts_as`, `my_profile_ids`, `my_profiles`, `add_profile_manager`, `remove_profile_manager`.
+- **Acting as:** `acts_as`, `my_profile_ids`, `my_profiles`, `add_profile_manager`, `remove_profile_manager`, `create_business` (the only way to create a business page: checks `acts_as`, person only, at most 10 businesses per login).
 - **Relationships:** `request_relationship`, `respond_to_connection`, `remove_relationship`, `my_relationships`, `relationship_counts`.
 - **Content and vouches:** `create_content_item`, `set_item_audience`, `create_vouch`, `set_top8`, `my_received_vouches`.
 - **Signals and search:** `record_profile_view`, `search_directory`.
@@ -76,7 +76,7 @@ See `docs/decisions/`: 001 vouches in their own table, 002 `can_view` core and w
 
 1. `supabase migration new <name>`, then apply it through the Supabase MCP, or with `supabase db push --linked`.
 2. Enable RLS and add policies in the same migration. Revoke grants that are not needed.
-3. `supabase migration fetch --yes`, then run the security advisor. It must show only the expected baseline (the 6 `anon` and 27 `authenticated` function warnings and leaked password protection). Fix anything new.
+3. `supabase migration fetch --yes`, then run the security advisor. It must show only the expected baseline (the 6 `anon` and 28 `authenticated` function warnings and leaked password protection). Fix anything new.
 4. Regenerate types, add or update the pgTAP file in `supabase/tests/`, and commit (see `git.md`).
 
 ## Seed and tests
