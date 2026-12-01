@@ -21,7 +21,7 @@ export async function LegalPage({ doc }: { doc: keyof typeof SECTIONS }) {
         {t("legal.versionLabel", lang)}: {version}
       </p>
       <p className="mt-2 text-sm">
-        {t("legal.operatorLabel", lang)}: {t("legal.operatorPlaceholder", lang)}
+        {t("legal.operatorLabel", lang)}: {t("legal.operatorValue", lang)}
       </p>
       {SECTIONS[doc].map((s) => (
         <section key={s} className="mt-6">
@@ -31,7 +31,9 @@ export async function LegalPage({ doc }: { doc: keyof typeof SECTIONS }) {
       ))}
       <p className="mt-8">
         {t("legal.contactLabel", lang)}:{" "}
-        <a className="underline" href="mailto:support@pavio.world">support@pavio.world</a>
+        <a className="underline" href={`mailto:${t("legal.contactValue", lang)}`}>
+          {t("legal.contactValue", lang)}
+        </a>
       </p>
     </main>
   );
