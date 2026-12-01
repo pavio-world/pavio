@@ -322,14 +322,14 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6_
 
 - [ ] 15. Tests
-  - [-] 15.1 Add the circle silence pgTAP test
+  - [x] 15.1 Add the circle silence pgTAP test
     - Add `supabase/tests/20_circle_silence.test.sql` (`begin; select plan(n); ... rollback;`): as an owner with accepted connections, create, rename, label on, label off, add a member, remove a member and delete a circle, and after each action assert the `notifications` row count of every profile (owner and member) is unchanged
     - Run `supabase test db --linked supabase/tests/20_circle_silence.test.sql`; this test is required
     - Commit: `test(circles): add pgtap test that circle actions write no notifications`
     - Close-out
     - _Requirements: 10.1, 10.2, 10.5, 20.6_
 
-  - [~] 15.2 Add the source tree silence unit test
+  - [-] 15.2 Add the source tree silence unit test
     - Add `src/features/circles/silence.test.ts`: reads the source tree and fails if any file under `src/app/(public)`, `src/features/profiles` or `src/features/relationships` imports from `features/circles`; asserts the only circle href helper accepts a uuid; asserts no `console.*` call in `src/features/circles` prints `error.message`
     - Commit: `test(circles): unit test that public code never imports circle code`
     - Close-out
