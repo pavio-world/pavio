@@ -60,7 +60,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.10, 6.11, 22.1, 22.11_
 
-  - [~] 3.3 Add the Circle_Filter builder with tests
+  - [x] 3.3 Add the Circle_Filter builder with tests
     - Add `src/features/view-as/picker/circle-filter.ts` with `CircleFilterEntry = { key; label; memberIds }` and `buildCircleFilter(circles, members, options, allFollowersLabel)` as in design section 11: keys `c0`, `c1`, ... by position (no circle uuid leaves the server); the label is `allFollowersLabel` for the all followers circle and `private_name` otherwise; ordinary circle members are limited to Eligible_Viewers; the all followers circle gets the ids of the `follower` options; every circle is listed, including one with no eligible member. No React or database import
     - Add `src/features/view-as/picker/circle-filter.test.ts`: opaque keys, labels, members limited to Eligible_Viewers, the all followers circle with the translated label and the follower ids, an empty circle kept, and a profile in several circles appearing in each member list but only once in `options`
     - Commits: `feat(view-as): add circle filter builder` (scope `view-as`); `test(view-as): unit test circle filter builder`
