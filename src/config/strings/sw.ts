@@ -92,6 +92,7 @@ export const sw: Record<keyof typeof en, string> = {
   "circles.error.nameTaken": "Tayari una mduara wenye jina hilo.",
   "circles.error.labelInvalid": "Weka lebo ya herufi 1 hadi 80.",
   "circles.error.notConnected": "Unaweza kuongeza tu watu uliounganishwa nao.",
+  "circles.notFound": "Hatukuweza kupata duara hilo.",
   "business.error.mustActAsPerson": "Badilisha kwenda ukurasa wako binafsi ili kuunda ukurasa wa biashara.",
   "business.error.limitReached": "Unaweza kusimamia hadi kurasa 10 za biashara.",
   "business.error.cityLength": "Weka jiji lisilozidi herufi 80.",

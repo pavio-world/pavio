@@ -90,6 +90,7 @@ export const en = {
   "circles.error.nameTaken": "You already have a circle with that name.",
   "circles.error.labelInvalid": "Enter a label of 1 to 80 characters.",
   "circles.error.notConnected": "You can only add people you are connected to.",
+  "circles.notFound": "We could not find that circle.",
   "business.error.mustActAsPerson": "Switch to your personal page to create a business page.",
   "business.error.limitReached": "You can manage up to 10 business pages.",
   "business.error.cityLength": "Enter a city of up to 80 characters.",
