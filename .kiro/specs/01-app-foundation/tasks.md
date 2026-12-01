@@ -153,7 +153,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 4.7, 4.8, 4.9, 4.13_
 
-- [ ] 7. Sign in
+- [x] 7. Sign in
   - [x] 7.1 STOP — ask Dominic: Supabase Auth URL configuration, magic link expiry and rate limits
     - Steps for Dominic, in the Supabase dashboard for project `pavio` (ref `tmglpalznmyonaynojyy`):
       1. Authentication → URL Configuration → Site URL: set `https://pavio.world`.
@@ -206,7 +206,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 5.12, 5.13, 5.15_
 
-  - [~] 7.7 STOP — ask Dominic: Google OAuth client and the Google provider in Supabase Auth
+  - [x] 7.7 STOP — ask Dominic: Google OAuth client and the Google provider in Supabase Auth
     - Steps for Dominic:
       1. In Supabase → Authentication → Providers → Google for `pavio`, copy the "Callback URL (for OAuth)" shown there. It should be `https://tmglpalznmyonaynojyy.supabase.co/auth/v1/callback`.
       2. In Google Cloud Console, in a project he owns, set up the OAuth consent screen (app name Pavio, support email `support@pavio.world`, authorised domain `pavio.world`).
@@ -217,7 +217,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 5.5, 13.1, 13.5, 13.6_
 
 - [ ] 8. Onboarding and the `terms_acceptances` table
-  - [~] 8.1 Add the `create_terms_acceptances` migration with its pgTAP test and the schema test edit
+  - [-] 8.1 Add the `create_terms_acceptances` migration with its pgTAP test and the schema test edit
     - Confirm that `supabase/.temp/project-ref` holds `tmglpalznmyonaynojyy` and that the MCP project is `pavio`. **STOP — ask Dominic** if any command, link or MCP target points at another project (including `pavio-prod`)
     - Write the migration exactly as in the design's Data Models: the table, the case-sensitive `document_name` check, the unique `(user_id, document_name, document_version)` constraint, `on delete cascade` to `auth.users`, the `user_id` index, RLS, revoke all from `anon` and `authenticated`, grant `select, insert` to `authenticated`, and the two own-row policies. Apply it through the Migration_Workflow with the name `create_terms_acceptances`
     - Add `supabase/tests/17_terms_acceptances.test.sql` (`begin; select plan(n); … select * from finish(); rollback;`, with users simulated as in `00_canary.test.sql`). Prove: RLS on and the policies exist; a user reads and inserts only their own rows; a user cannot read or insert another login's rows; `anon` cannot read or write; update and delete are denied; a duplicate row is rejected; `Terms` and `TERMS` are rejected; the `user_id` index exists; `accepted_at` defaults to `now()`; deleting the `auth.users` row removes the login's rows
