@@ -446,12 +446,12 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Save the report to `docs/reviews/01-privacy-review.md`; commit as `docs(kiro): add spec 01 privacy review`
     - _Requirements: 16.1_
 
-  - [-] 21.2 Run the security-reviewer
+  - [x] 21.2 Run the security-reviewer
     - Scope: the whole app, including the CSP nonce policy and headers, the return path check, Zod validation at every action and route, error logging, the `server-only` admin guard and the service worker caching rules
     - Save the report to `docs/reviews/01-security-review.md`; commit as `docs(kiro): add spec 01 security review`
     - _Requirements: 16.2_
 
-  - [~] 21.3 Run the design-reviewer
+  - [-] 21.3 Run the design-reviewer
     - Start `npm run dev` (or `npm run start` after a build) as a background process. Screenshot the landing page, the sign in page, the onboarding flow and the app shell, in light and dark mode, at 360 px and 1440 px wide. Stop the process afterwards
     - Save the report and screenshots under `docs/reviews/01-design-review.md` (screenshots in `docs/reviews/01-design/`); commit as `docs(kiro): add spec 01 design review`
     - _Requirements: 2.16, 2.17, 2.18, 2.19, 16.3_
