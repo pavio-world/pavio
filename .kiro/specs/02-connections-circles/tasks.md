@@ -42,13 +42,13 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 18.1, 18.2, 18.3, 18.4, 18.5, 18.11_
 
-- [ ] 3. create_business migration
+- [x] 3. create_business migration
   - [x] 3.1 **Needs Dominic:** describe the create_business migration and wait for approval
     - Do not write or apply anything yet. Show Dominic: the migration name `create_business_function`; the signature `public.create_business(p_acting uuid, p_handle text, p_display_name text, p_category text, p_city text, p_bio text, p_dot_colour public.dot_colour) returns uuid`; `security definer`, `volatile`, `set search_path = ''`; the three checks that run before any insert (`acts_as(p_acting)` raising `PT403 acting.not_allowed`, acting profile must be a person raising `PT403 business.must_act_as_person`, Business_Limit of 10 raising `PT422 business.limit_reached`); that existing triggers add the owner row and the all followers circle; the grants (revoke from `public`, `anon`, `authenticated`; grant execute to `authenticated`); the pgTAP file `18_create_business.test.sql`; the `02_security_definer.test.sql` count change; and that the security advisor moves from 27 to 28 `authenticated` function warnings
     - **STOP** and wait for his approval of this migration, separately from the other two
     - _Requirements: 13.1, 13.2, 13.3, 18.7, 18.9_
 
-  - [-] 3.2 Write and apply the create_business migration with its pgTAP test
+  - [x] 3.2 Write and apply the create_business migration with its pgTAP test
     - Follow the Migration_Workflow with the name `create_business_function`, using the SQL in design section 7; no `exception` block; no `profile_managers` insert; no change to any existing policy, grant, trigger or function
     - Add `supabase/tests/18_create_business.test.sql` (`begin; select plan(n); ... rollback;`) with the blocks of design section 9: structure (definer, empty `search_path`, returns `uuid`, grants for `public`, `anon`, `authenticated`); success (profile of type `business` with null `owner_user_id`, exactly one owner row for the caller, one `business_details` row, one all followers circle, listed by `my_profiles()`); business acting as itself and as a managed business raises `PT403 business.must_act_as_person`; uncontrolled, random and null `p_acting` raise `PT403 acting.not_allowed`; table driven atomic failures (category 81, display name 81, bio 1001, city 81, reserved handle, duplicate handle, bad format) leave the counts of `profiles`, `business_details`, `profile_managers` and `circles` unchanged; `anon` call fails with `42501`; the limit case where a login with 9 businesses (one as `manager`) can create the 10th and the next call raises `PT422 business.limit_reached` with counts unchanged
     - Capture row counts as `postgres` into a temp table before each failing call and compare as `postgres` afterwards
@@ -59,13 +59,13 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 13.10, 13.13, 13.14, 13.15, 13.16, 13.17, 13.18, 13.19, 13.20, 13.21, 13.22, 13.23, 18.2, 18.12, 18.13, 18.14, 19.14_
 
-- [ ] 4. Insert policy migration
-  - [~] 4.1 **Needs Dominic:** describe the insert policy migration and wait for approval
+- [x] 4. Insert policy migration
+  - [x] 4.1 **Needs Dominic:** describe the insert policy migration and wait for approval
     - Do not write or apply anything yet, and do not start before task 3.2 is applied (Req 18.15). Show Dominic: the migration name `close_direct_business_insert`; the statement `alter policy profiles_authenticated_insert on public.profiles with check ((select auth.uid()) is not null and type = 'person');`; that no other policy, grant, trigger or function changes; the pgTAP file `19_profiles_insert_policy.test.sql` (direct business insert refused with `42501`, person insert still works, type update refused with `profile.immutable`); and the `04_business_managers.test.sql` setup edits (`olivia_cafe` and `temp_biz` through `create_business`, plus one `delete from public.business_details` after `olivia_cafe`, every assertion unchanged)
     - **STOP** and wait for his approval of this migration, separately from the create_business approval
     - _Requirements: 18.15, 18.16, 18.9_
 
-  - [~] 4.2 Write and apply the insert policy migration with its pgTAP test and the 04 setup changes
+  - [x] 4.2 Write and apply the insert policy migration with its pgTAP test and the 04 setup changes
     - Edit `supabase/tests/04_business_managers.test.sql` first, so it passes both before and after the policy change: the `olivia_cafe` `lives_ok` calls `public.create_business('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'olivia_cafe', 'Olivia''s Cafe', null, null, null, 'terracotta')` as Olivia; add one plain `delete from public.business_details where profile_id = (select id from public.profiles where handle = 'olivia_cafe');` straight after it while Olivia is still the owner; the `temp_biz` `do` block calls `create_business`, deletes the profile, then `set constraints all immediate; set constraints all deferred;`. Keep every assertion and the plan count unchanged
     - Add `supabase/tests/19_profiles_insert_policy.test.sql`: `pg_policies.with_check` contains `'person'` and not `'business'`; a direct `type = 'business'` insert by a login with a person profile raises `42501` and leaves no profile with that handle; a login without a person profile can still insert a person with `owner_user_id` equal to the login; an update setting `type = 'business'` on the owner's person profile raises `PT422 profile.immutable` and the type is still `person`
     - Follow the Migration_Workflow with the name `close_direct_business_insert`; run `04_business_managers`, `18_create_business`, `19_profiles_insert_policy` and `02_security_definer` pgTAP files; advisors show the New_Advisor_Baseline and nothing new
