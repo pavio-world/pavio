@@ -2,7 +2,7 @@
 
 Short, current state for a fresh session. The full history is in `DEVLOG.md`. Update this file at the end of every task and keep it under one page.
 
-Last updated: 3 December 2026 (spec 02 task 19.1)
+Last updated: 1 December 2026 (spec 02 task 19.1)
 
 ## Where we are
 
