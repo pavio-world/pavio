@@ -315,3 +315,99 @@ Added `src/features/circles/queries.ts` (`listCircles`, `getCircle`, `getMembers
 ## 2 December 2026: spec 02 task 13.2, route lists
 - Added `/connections`, `/circles`, `/business` and `/edit` to `APP_ROUTES` in `src/proxy.ts` (signed out requests redirect to `/sign-in` with the exact path in `next`, signed in responses get `private, no-store`), to `NETWORK_ONLY_PREFIXES` (`/edit` was the missing one) and to the `robots.ts` disallow list. `reserved-handles.test.ts` passes with the new route folders.
 - Tests: `proxy.test.ts` covers each prefix, a sub path, near miss paths and the `/circles/<uuid>` redirect; the no-store header is covered through `isAppRoute`, since a signed in session needs a live Supabase. Typecheck, lint, 211 unit tests and the build pass. E2E not run.
+
+## 2 December 2026: spec 02 task 14.1, translations
+- Parity holds: `sw` is typed `Record<keyof typeof en, string>`, so typecheck fails on any key mismatch, and `src/lib/i18n/index.test.ts` passes. No user visible literal was found in the .tsx files this spec added under `src/app` and `src/features`.
+- Swahili fixes: `circles.notFound` now says "mduara huo" (was "duara hilo"); the three `business.handleChange.*` strings use "jina la mtumiaji" for handle, as in onboarding, instead of "kitambulisho".
+- Typecheck, lint and 211 unit tests pass. The second native speaker check in `docs/LEGAL.md` stays open: every string below needs it.
+
+### Scratch: new Swahili strings in spec 02 (for the pull request)
+| Key | English | Swahili |
+|---|---|---|
+| `nav.connections` | Connections | Miunganisho |
+| `home.newBusiness` | Create a business page | Unda ukurasa wa biashara |
+| `relationship.error.notAllowed` | You can't do that. | Huwezi kufanya hivyo. |
+| `relationship.error.exists` | A request or connection with this page already exists. | Ombi au muunganisho na ukurasa huu tayari upo. |
+| `relationship.error.gone` | That page or request is no longer available. | Ukurasa au ombi hilo halipatikani tena. |
+| `relationship.error.changed` | This request has changed. Refresh and try again. | Ombi hili limebadilika. Onyesha upya ukurasa na ujaribu tena. |
+| `circles.error.nameTaken` | You already have a circle with that name. | Tayari una mduara wenye jina hilo. |
+| `circles.error.labelInvalid` | Enter a label of 1 to 50 characters. | Weka lebo ya herufi 1 hadi 50. |
+| `circles.error.notConnected` | You can only add people you are connected to. | Unaweza kuongeza tu watu uliounganishwa nao. |
+| `circles.notFound` | We could not find that circle. | Hatukuweza kupata mduara huo. |
+| `circles.title` | Circles | Miduara |
+| `circles.create` | Create circle | Unda mduara |
+| `circles.nameLabel` | Circle name | Jina la mduara |
+| `circles.allFollowers` | All followers | Wafuasi wote |
+| `circles.builtIn` | Built in | Imejengwa ndani |
+| `circles.followersCount` | Followers | Wafuasi |
+| `circles.nothingToShare` | Nothing can be shared to a circle yet. | Bado hakuna kinachoweza kushirikiwa kwenye mduara. |
+| `circles.empty` | You have no circles yet. Create one to start organising people. | Bado huna miduara. Unda mmoja ili uanze kupanga watu. |
+| `circles.labelSwitch` | Show a label to people in this circle | Onyesha lebo kwa watu walio kwenye mduara huu |
+| `circles.labelField` | Label | Lebo |
+| `circles.membersHeading` | People in this circle | Watu walio kwenye mduara huu |
+| `circles.addMember` | Add to circle | Ongeza kwenye mduara |
+| `circles.noCandidates` | There is no one left to add. | Hakuna mtu mwingine wa kuongeza. |
+| `circles.removalNote` | Removing a connection also removes them from every circle. | Kuondoa muunganisho pia kunamwondoa kwenye kila mduara. |
+| `circles.allFollowersAuto` | Every follower is in this circle automatically. | Kila mfuasi yuko kwenye mduara huu kiotomatiki. |
+| `circles.confirmDelete` | Delete this circle? The people in it stay connected to you. | Futa mduara huu? Watu walio ndani yake wanabaki kuunganishwa nawe. |
+| `circles.delete` | Delete circle | Futa mduara |
+| `circles.rename` | Rename | Badilisha jina |
+| `circles.noMembers` | No one is in this circle yet. | Bado hakuna mtu kwenye mduara huu. |
+| `circles.pickPerson` | Choose a person | Chagua mtu |
+| `business.error.mustActAsPerson` | Switch to your personal page to create a business page. | Badilisha kwenda ukurasa wako binafsi ili kuunda ukurasa wa biashara. |
+| `business.error.limitReached` | You can manage up to 10 business pages. | Unaweza kusimamia hadi kurasa 10 za biashara. |
+| `business.error.cityLength` | Enter a city of up to 80 characters. | Weka jiji lisilozidi herufi 80. |
+| `business.error.categoryLength` | Enter a category of up to 80 characters. | Weka aina isiyozidi herufi 80. |
+| `business.createTitle` | Create a business page | Unda ukurasa wa biashara |
+| `business.nameLabel` | Business name | Jina la biashara |
+| `business.categoryLabel` | Category | Aina |
+| `business.cityLabel` | City | Jiji |
+| `business.bioLabel` | About | Kuhusu |
+| `business.create` | Create business page | Unda ukurasa wa biashara |
+| `business.mustActAsPerson` | A business page is created while you act as your own personal page. Switch to it first. | Ukurasa wa biashara unaundwa ukiwa unatumia ukurasa wako binafsi. Badilisha kwenda huko kwanza. |
+| `business.switchToPerson` | Switch to my personal page | Badilisha kwenda ukurasa wangu binafsi |
+| `business.editTitle` | Edit business page | Hariri ukurasa wa biashara |
+| `business.saved` | Saved. | Imehifadhiwa. |
+| `business.handleChange.title` | Change your handle? | Kubadilisha jina lako la mtumiaji? |
+| `business.handleChange.body` | Links people have shared to your old handle will stop working. | Viungo ambavyo watu wameshiriki kwa jina lako la zamani la mtumiaji vitaacha kufanya kazi. |
+| `business.handleChange.confirm` | Change handle | Badilisha jina la mtumiaji |
+| `business.handleChange.cancel` | Keep editing | Endelea kuhariri |
+| `profile.error.bioLength` | Keep your bio to 1000 characters or fewer. | Weka wasifu usiozidi herufi 1000. |
+| `edit.title` | Edit your page | Hariri ukurasa wako |
+| `edit.tagsLabel` | What I do | Ninachofanya |
+| `edit.tagsHelp` | Separate tags with commas, for example: nutritionist, meal plans. | Tenganisha lebo kwa koma, kwa mfano: mtaalamu wa lishe, mipango ya milo. |
+| `edit.saved` | Saved. | Imehifadhiwa. |
+| `edit.viewPage` | View your page | Tazama ukurasa wako |
+| `edit.error.tags` | Use up to 20 tags of 1 to 40 characters each. | Tumia hadi lebo 20, kila moja ya herufi 1 hadi 40. |
+| `common.save` | Save | Hifadhi |
+| `common.cancel` | Cancel | Ghairi |
+| `common.confirm` | Confirm | Thibitisha |
+| `profile.connections` | Connections | Miunganisho |
+| `profile.followers` | Followers | Wafuasi |
+| `profile.whatIDo` | What I do | Ninachofanya |
+| `profile.edit` | Edit your page | Hariri ukurasa wako |
+| `profile.editBusiness` | Edit this business page | Hariri ukurasa wa biashara hii |
+| `relationship.button.signIn` | Sign in to connect | Ingia ili kuunganisha |
+| `relationship.button.finishSetup` | Finish setting up to connect | Kamilisha usajili ili kuunganisha |
+| `relationship.button.connect` | Connect | Unganisha |
+| `relationship.button.follow` | Follow | Fuata |
+| `relationship.button.requestSent` | Request sent | Ombi limetumwa |
+| `relationship.button.withdraw` | Withdraw | Futa ombi |
+| `relationship.button.accept` | Accept | Kubali |
+| `relationship.button.decline` | Decline | Kataa |
+| `relationship.button.connected` | Connected | Mmeunganishwa |
+| `relationship.button.remove` | Remove | Ondoa |
+| `relationship.button.following` | Following | Unamfuata |
+| `relationship.button.unfollow` | Unfollow | Acha kufuata |
+| `relationship.button.confirmRemove` | Remove this connection? They also leave every circle of both pages, and they are not told. | Kuondoa muunganisho huu? Pia wanaondoka kwenye miduara yote ya kurasa zote mbili, na hawataarifiwa. |
+| `connections.title` | Connections | Miunganisho |
+| `connections.incoming` | Requests for you | Maombi kwako |
+| `connections.sent` | Requests you sent | Maombi uliyotuma |
+| `connections.connected` | Your connections | Miunganisho yako |
+| `connections.followers` | Followers | Wafuasi |
+| `connections.following` | Following | Unaowafuata |
+| `connections.empty.incoming` | No requests right now. When someone asks to connect, it shows up here. | Hakuna maombi kwa sasa. Mtu akiomba kuunganishwa, ataonekana hapa. |
+| `connections.empty.sent` | You have no open requests. Open someone's page and press Connect. | Huna maombi yaliyo wazi. Fungua ukurasa wa mtu na ubonyeze Unganisha. |
+| `connections.empty.connected` | No connections yet. Open someone's page and press Connect. | Bado huna miunganisho. Fungua ukurasa wa mtu na ubonyeze Unganisha. |
+| `connections.empty.followers` | No followers yet. Share your page link so people can follow it. | Bado huna wafuasi. Shiriki kiungo cha ukurasa wako ili watu wakufuate. |
+| `connections.empty.following` | You follow no business pages yet. Open a business page and press Follow. | Hufuati ukurasa wowote wa biashara. Fungua ukurasa wa biashara na ubonyeze Fuata. |
