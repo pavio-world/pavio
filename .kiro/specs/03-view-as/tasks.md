@@ -193,7 +193,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7_
 
-- [ ] 11. Translations
+- [x] 11. Translations
   - [x] 11.1 Check parity and list the new Swahili strings
     - Run the existing key parity unit test (`src/lib/i18n/index.test.ts`) and confirm `en.ts` and `sw.ts` have identical key sets and every new `viewAs.*` key is non empty; search `src/features/view-as`, `src/app/(app)/view-as` and the two edited profile files for any user visible literal that does not go through `t()` and move it into both files
     - Check the Swahili against the draft table in design section 14 and that it reads naturally for Kenyan readers (in particular "Top 8", "Uthibitisho", "Hadithi", "Ukurasani")
@@ -202,14 +202,14 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 22.12_
 
-  - [~] 11.2 **Needs Dominic:** review the Swahili strings
+  - [x] 11.2 **Needs Dominic:** review the Swahili strings
     - Show Dominic the list from task 11.1 and ask him to approve or correct each string. Do not change any string he has not corrected. Apply his corrections to `sw.ts` only, keeping the key set identical, and run the parity test
     - **STOP** and wait for his answer before continuing to task 12
     - Commit: `fix(i18n): apply reviewed swahili strings for view as` (scope `i18n`; only if he changed any)
     - _Requirements: 19.3, 19.4, 19.5_
 
 - [ ] 12. Silence scan and Playwright tests
-  - [~] 12.1 Add the source scan test
+  - [x] 12.1 Add the source scan test
     - Add `src/features/view-as/silence.test.ts`, in the style of `src/features/circles/silence.test.ts`: read every non test source file under `src/features/view-as/` and `src/app/(app)/view-as/` and **fail on any match; there is no warn only mode**
     - Forbidden names by word boundary: `can_view`, `page_items`, `story_label`, `record_profile_view`, `content_items`, `item_circles`, `story_views`, `profile_views`, `search_appearances`, `notifications`, `admin`, and `from("vouches"` (`story_label_kind` and `story_label_text` must not match; comments in the scanned files avoid the forbidden names because the scan reads comments)
     - Forbidden imports: `relationships/actions`, `circles/actions`, `profiles/actions`, `business/actions`, `relationship-button`, `supabase/admin`; `@/features/circles` may be imported only by `picker/picker-data.ts`; `private_name`, `member_label`, `show_member_label` and `is_all_followers` may appear only under `picker/`

@@ -549,3 +549,6 @@ Typecheck clean, `npm test` 216 passed (25 files), lint clean, build passes, Pla
 | `viewAs.loading` | Loading preview… | Inapakia uhakiki… |
 | `viewAs.entry` | View as | Tazama kama |
 | `viewAs.notice.notEligible` | That person is not one of your connections or followers, so the preview shows a stranger. | Mtu huyo si mmoja wa miunganisho au wafuasi wako, kwa hiyo uhakiki unaonyesha mgeni. |
+
+## 2 Dec 2026 | 03-view-as | 12.1 Add the source scan test
+Added `src/features/view-as/silence.test.ts`: it scans every non test file under `src/features/view-as/` and `src/app/(app)/view-as/` for the forbidden names, imports, circle fields outside `picker/`, writes and memory (`cookies().set`, `localStorage`, `.insert(`), network calls, `console.*` printing `.message`, and checks the page contains `index: false`. A table of bad strings proves each rule fires before the real files are scanned. Two real matches were false positives and are handled in the rules, not by weakening them: `disabled-relationship-button` (the import rule uses a lookbehind so only `relationship-button` itself is banned) and the quoted `"member_label"` value of `story_label_kind` in `story-label.ts` (the circle field rule ignores that quoted literal; a `.member_label` field still fails). typecheck, lint and 344 unit tests pass.
