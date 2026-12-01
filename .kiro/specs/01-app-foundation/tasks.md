@@ -243,7 +243,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `test(profiles): property test handle schema matches database regex`
     - _Requirements: 6.7, 14.5_
 
-  - [~] 8.4 Add the Error_Map
+  - [-] 8.4 Add the Error_Map
     - Add `src/lib/supabase/errors.ts`, which returns `{ kind: "field" | "redirectHome" | "generic", key?: StringKey }`. It maps `PT422`/`profile.handle_reserved` and `23505` on `profiles_handle_uq` to `onboarding.handleTaken`, `23505` on `profiles_owner_user_uq` to `redirectHome`, `23514` on `profiles_handle_format` to `onboarding.handleInvalid`, and anything else to `error.generic`. Never return database text
     - Commit: `feat(profiles): add database error map for onboarding`
     - Close-out
