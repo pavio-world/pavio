@@ -139,7 +139,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - _Requirements: 2.2, 2.3, 2.6, 2.7, 18.1, 18.2, 18.3, 18.4, 18.5, 23.2_
 
 - [ ] 8. Server queries and the picker
-  - [~] 8.1 Add the view_as and display name queries
+  - [x] 8.1 Add the view_as and display name queries
     - Add `src/features/view-as/queries.ts` (`import "server-only"`) with `getViewAsRows(ownerId, viewerId)` and `getDisplayNames(ids)` as in design section 5. `getViewAsRows` calls `createClient()` from `src/lib/supabase/server.ts` and `rpc("view_as", { p_owner_profile_id, p_simulated_viewer })` once; the one commented cast on the stand in viewer argument is `// shortcut: generated Args types the stand-in viewer as string; the function accepts null for a stranger.`; on error it calls `logDbError("view-as.rows", error)` and returns `{ ok: false, messageKey: viewAsErrorKey(error) }`. `getDisplayNames` runs one `from("profiles").select("id, display_name").in("id", ids)`, returns an empty map on error after `logDbError`, and carries the comment `shortcut: .in() puts the ids in the URL, which holds about 150 uuids; chunk the ids or use a function if one page can pass that.`
     - The file calls no `can_view`, `page_items`, `story_label` or `record_profile_view` and selects from no `content_items`, `vouches`, `item_circles` or `story_views`; it logs scope and code only
     - Run `npm run typecheck`
