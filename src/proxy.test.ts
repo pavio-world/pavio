@@ -52,3 +52,24 @@ describe("pathname header", () => {
     expect(res.headers.get("x-middleware-request-x-pathname")).toBe("/sign-in");
   });
 });
+
+describe("csp nonce", () => {
+  it("gives each request a fresh nonce that appears in the response CSP", async () => {
+    const nonces = [];
+    for (let i = 0; i < 2; i++) {
+      const res = await proxy(new NextRequest("http://localhost:3000/sign-in"));
+      const nonce = res.headers.get("x-middleware-request-x-nonce")!;
+      expect(nonce).toBeTruthy();
+      expect(res.headers.get("content-security-policy")).toContain(`'nonce-${nonce}'`);
+      nonces.push(nonce);
+    }
+    expect(nonces[0]).not.toBe(nonces[1]);
+  });
+
+  it("also puts the CSP and static headers on a redirect", async () => {
+    const res = await proxy(new NextRequest("http://localhost:3000/home"));
+    expect(res.status).toBe(307);
+    expect(res.headers.get("content-security-policy")).toContain("'nonce-");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+  });
+});
