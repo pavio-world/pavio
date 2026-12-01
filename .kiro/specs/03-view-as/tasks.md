@@ -95,7 +95,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - _Requirements: 13.2, 13.3, 13.8, 15.2, 15.7, 22.6, 22.7, 22.11_
 
 - [ ] 5. Section renderer registry
-  - [~] 5.1 Build the Generic_Card and confirm JSX compiles under the unit project
+  - [x] 5.1 Build the Generic_Card and confirm JSX compiles under the unit project
     - Add `src/features/view-as/generic-card.tsx` (pure server component, plain props): an `<article>` with the translated type name, `<time dateTime>` with `formatCardDate`, for a `top8` row the line `viewAs.card.about` plus `subjectName`, for a `received` row `viewAs.card.from` plus `authorName`, a null name showing `viewAs.card.unknownName`, the `excerptOf` text as plain text in `<p class="whitespace-pre-line break-words">`, and the `storyLabelText` when present. It reads no `audience`, renders no storage path, signed URL, raw `details` or HTML, and has no inline `style` attribute
     - Add `src/features/view-as/generic-card.test.ts`: **this is the first component test and it confirms that `.tsx` files compile in the unit project** (`tsconfig` has `jsx: react-jsx`); render with `renderToStaticMarkup(createElement(GenericCard, props))`. If it fails to compile, make the one config change in `vitest.config.*` in the same commit and say so in the DEVLOG entry
     - Test cases: type, date and excerpt shown; the vouch name lines and the placeholder; a story label shown for each kind; a row whose `details` holds `image_path`, `cover_image_path` and `background` renders none of those values and no raw JSON; the markup contains no `audience` value
