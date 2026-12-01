@@ -104,7 +104,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 8.6, 8.8, 10.3, 10.7, 10.8, 10.9, 10.10, 11.1, 11.2, 11.4, 11.5_
 
-  - [~] 5.2 Add the registry and lookup with tests
+  - [x] 5.2 Add the registry and lookup with tests
     - Add `src/features/view-as/registry.ts` with `RendererProps` (`row`, `lang`, `authorName`, `subjectName`), `SectionRenderer`, `RegistryKey` (`writing`, `gallery`, `status`, `story`, `top8`, `received`), `Registry`, `RENDERERS` (empty in this spec) and `lookupRenderer(section, contentType, registry = RENDERERS)`: the key is the content type for a `content` row and the section name for `top8` and `received`; any other combination, and any key with no entry, returns the `GenericCard`. The file imports no Supabase client, no Server_Action and does not read `audience`. Add the one line comment `shortcut: RendererProps carries only row, language and two names; extend it additively when the first image renderer arrives.`
     - Add `src/features/view-as/registry.test.ts`: a registered key (passed through the `registry` argument) returns that entry; an unknown content type and an unknown section return the `GenericCard`; `RENDERERS` is empty
     - Commits: `feat(view-as): add section renderer registry` (scope `view-as`); `test(view-as): unit test registry lookup and fallback`
