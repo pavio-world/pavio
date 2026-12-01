@@ -263,7 +263,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 5.8, 5.9, 5.14, 6.1, 6.2, 6.3, 6.4, 6.6, 6.9, 6.10, 6.11, 6.12, 6.13, 6.14, 6.15, 6.17, 6.18, 6.19, 6.20, 6.21, 6.22, 6.23, 6.24, 12.6, 12.7, 12.9_
 
-- [ ] 9. Acting as
+- [x] 9. Acting as
   - [x] 9.1 Add the Acting_As_Helper and the signed-in language
     - Add `src/features/acting-as/helper.ts` with `ACTING_COOKIE`, the `Managed` type, the pure `pickActingProfile(managed, cookieValue)` from the design, and the server-only `getActingContext()`, which reads `my_profiles()` through the Server_Client and the Acting_Cookie
     - Extend `getInterfaceLanguage()`: when signed in with a Person_Profile, return `parseLanguage` of the person profile's `preferred_language` from `my_profiles()`, even while acting as a business
@@ -286,7 +286,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `test(profiles): property test acting profile is always managed`
     - _Requirements: 9.2, 9.3, 9.4, 14.3, 14.4_
 
-  - [-] 9.4 Add the switch action, the Profile_Switcher and Acting_Cookie deletion on sign out
+  - [x] 9.4 Add the switch action, the Profile_Switcher and Acting_Cookie deletion on sign out
     - Add `src/features/acting-as/actions.ts` `switchActingProfile(profileId)`. It validates the id with Zod (uuid) and checks it against `my_profiles()`. If the id is present, it writes the Acting_Cookie (`httpOnly`, `secure` in production, `sameSite: "lax"`, `path: "/"`). If not, it leaves the cookie unchanged and returns a typed failure with `t("error.generic", lang)`
     - Add `src/components/profile-switcher.tsx`, which lists each Managed_Profile with display name, handle and type and marks the acting one. With one Managed_Profile it shows that profile with no chooser. Use a native `<details>` or a popover where it fits; add a shadcn component only if the screen needs it
     - Update `src/app/auth/sign-out/route.ts` to delete the Acting_Cookie
@@ -294,7 +294,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 5.12, 9.6, 9.7, 9.8, 9.9, 9.10, 12.6, 12.7, 12.10_
 
-- [~] 10. Checkpoint: ensure all tests pass
+- [-] 10. Checkpoint: ensure all tests pass
   - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e`; ensure all tests pass, and ask the user if questions arise
 
 - [ ] 11. App shell, landing page and error pages
