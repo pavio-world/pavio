@@ -397,11 +397,11 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `test(auth): e2e magic link sign in with a seeded demo login`
     - _Requirements: 14.13_
 
-- [-] 17. Checkpoint: ensure all tests pass
+- [x] 17. Checkpoint: ensure all tests pass
   - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`, `npm run test:e2e` and `supabase test db --linked supabase/tests/01_schema.test.sql supabase/tests/17_terms_acceptances.test.sql`, and check the advisors against the Advisor_Baseline; ensure all tests pass, and ask the user if questions arise. Do not run the property suite
 
 - [ ] 18. Documents
-  - [~] 18.1 Update the project documents
+  - [-] 18.1 Update the project documents
     - `AGENTS.md`: the commands table lists `dev`, `build`, `start`, `lint`, `test` and `test:e2e`, and the "not scaffolded yet" sentence is removed
     - `docs/ARCHITECTURE.md` current state: the app, the three clients, `proxy.ts` session refresh and gate, acting as, and the service worker rules
     - `docs/DATABASE.md`: `terms_acceptances` (columns, constraints, policies) and the new reserved words
