@@ -360,7 +360,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 8.1, 8.2_
 
-- [ ] 15. Security headers and the CSP nonce
+- [x] 15. Security headers and the CSP nonce
   - [x] 15.1 Add the CSP builder and the static security headers
     - Add `src/lib/security/headers.ts` with `buildCsp(nonce, { dev })` and `securityHeaders()`, exactly as in the design. `script-src` is `'self' 'nonce-…' 'strict-dynamic'`, with `'unsafe-eval'` added in development only. `style-src` uses the nonce, with `'unsafe-inline'` added in development only. `img-src` and `connect-src` include the Supabase URL and its `wss://` form. Also set `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` and `upgrade-insecure-requests`. The static headers are HSTS, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff` and `Permissions-Policy`
     - Add `src/lib/security/headers.test.ts`. The production CSP has no `'unsafe-inline'` or `'unsafe-eval'` in `script-src`, contains the given nonce, and contains `frame-ancestors 'none'`, `object-src 'none'` and `base-uri 'self'`. Each static header is present
@@ -368,7 +368,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 12.1, 12.2, 12.3, 12.12_
 
-  - [-] 15.2 Generate the nonce in the proxy and render dynamically
+  - [x] 15.2 Generate the nonce in the proxy and render dynamically
     - In `src/proxy.ts`, for each matched request, generate `Buffer.from(crypto.randomUUID()).toString("base64")`, set the `x-nonce` request header, and write the CSP and static headers on the response, including redirects. Add the static headers in `next.config.ts` `headers()` too, so asset responses carry them
     - Confirm that the theme script and every Next.js inline script carry the nonce, and that the landing and legal pages render dynamically (they read `headers()`, or call `await connection()`). Confirm that `npm run build` reports them as dynamic
     - Confirm that only the three allowed `NEXT_PUBLIC_` variables are used (search with grep), and that only the four essential cookies are set
@@ -378,7 +378,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 2.21, 12.1, 12.3, 12.5, 12.10, 12.11, 12.13, 12.14_
 
 - [ ] 16. End to end tests
-  - [~] 16.1 Add the landing, auth gate and sign in e2e tests
+  - [x] 16.1 Add the landing, auth gate and sign in e2e tests
     - Add `tests/e2e/landing.spec.ts`: `/` loads in English, and after switching to Swahili it shows the Swahili tagline with `<html lang="sw">`
     - Add `tests/e2e/auth-gate.spec.ts`: a signed-out visit to `/home` ends at `/sign-in?next=%2Fhome`
     - Add `tests/e2e/sign-in.spec.ts`: the email field and the send button render
