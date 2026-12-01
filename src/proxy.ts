@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { buildCsp, securityHeaders } from "@/lib/security/headers";
 import type { Database } from "@/lib/supabase/types";
 
 const ASSET_PREFIXES = ["/_next/static", "/_next/image", "/brand", "/icons", "/serwist"];
@@ -19,11 +20,22 @@ export function isAppRoute(pathname: string): boolean {
   return APP_ROUTES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
+// Next.js reads the nonce from the request's CSP header and stamps its own inline scripts.
+function withSecurityHeaders(res: NextResponse, csp: string): NextResponse {
+  res.headers.set("Content-Security-Policy", csp);
+  Object.entries(securityHeaders()).forEach(([k, v]) => res.headers.set(k, v));
+  return res;
+}
+
 export async function proxy(request: NextRequest) {
   if (isAssetPath(request.nextUrl.pathname)) return NextResponse.next();
 
   // Always overwritten here, so a client-sent value is never trusted. The (app) layout reads it.
   request.headers.set("x-pathname", request.nextUrl.pathname);
+  const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
+  const csp = buildCsp(nonce, { dev: process.env.NODE_ENV !== "production" });
+  request.headers.set("x-nonce", nonce);
+  request.headers.set("Content-Security-Policy", csp);
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient<Database>(
@@ -58,11 +70,11 @@ export async function proxy(request: NextRequest) {
     response.headers.forEach((value, key) => {
       if (["cache-control", "expires", "pragma"].includes(key)) redirect.headers.set(key, value);
     });
-    return redirect;
+    return withSecurityHeaders(redirect, csp);
   }
   // Layouts cannot set response headers, so signed in pages are marked here.
   if (isAppRoute(pathname)) response.headers.set("Cache-Control", "private, no-store");
-  return response;
+  return withSecurityHeaders(response, csp);
 }
 
 export const config = {
