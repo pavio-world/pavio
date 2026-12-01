@@ -3,20 +3,22 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const ACTING = "11111111-1111-4111-8111-111111111111";
 const NEW_ID = "33333333-3333-4333-8333-333333333333";
 const rpc = vi.fn();
+const from = vi.fn();
 const redirect = vi.fn((path: string) => {
   throw new Error(`redirect:${path}`);
 });
 const switchActing = vi.fn<(id: string) => Promise<{ ok: boolean }>>(async () => ({ ok: true }));
+vi.mock("next/cache", () => ({ revalidatePath: () => {} }));
 vi.mock("next/navigation", () => ({ redirect: (p: string) => redirect(p) }));
 vi.mock("@/lib/i18n/server", () => ({ getInterfaceLanguage: async () => "en" }));
-vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ rpc }) }));
+vi.mock("@/lib/supabase/server", () => ({ createClient: async () => ({ rpc, from }) }));
 vi.mock("@/features/acting-as/actions", () => ({ switchActingProfile: (id: string) => switchActing(id) }));
 vi.mock("@/features/acting-as/helper", () => ({
-  getActingContext: async () => ({ managed: [], acting: { profileId: ACTING } }),
+  getActingContext: async () => ({ managed: [], acting: { profileId: ACTING, type: "business", handle: "kahawa" } }),
 }));
 
 import { en } from "@/config/strings/en";
-import { createBusiness } from "./actions";
+import { createBusiness, updateBusiness } from "./actions";
 
 function form(extra: Record<string, string> = {}) {
   const f = new FormData();
@@ -27,6 +29,7 @@ function form(extra: Record<string, string> = {}) {
 
 beforeEach(() => {
   rpc.mockReset();
+  from.mockReset();
   redirect.mockClear();
   switchActing.mockClear();
   vi.spyOn(console, "error").mockImplementation(() => {});
@@ -61,5 +64,26 @@ describe("createBusiness", () => {
     rpc.mockClear();
     expect((await createBusiness(null, form({ city: "x".repeat(81) })))?.fieldErrors?.city).toBe(en["business.error.cityLength"]);
     expect(rpc).not.toHaveBeenCalled();
+  });
+});
+
+describe("updateBusiness", () => {
+  const profileChain = (rows: unknown[]) => {
+    const select = vi.fn(async () => ({ data: rows, error: null }));
+    const eq = vi.fn(() => ({ select }));
+    const update = vi.fn(() => ({ eq }));
+    return { update, eq };
+  };
+  it("saves nothing for a changed handle without confirmation", async () => {
+    const chain = profileChain([{ id: ACTING }]);
+    from.mockReturnValue(chain);
+    const r = await updateBusiness(null, form({ handle: "newhandle" }));
+    expect(r?.needsConfirm).toBe(true);
+    expect(from).not.toHaveBeenCalled();
+  });
+  it("returns error.generic when no row was updated", async () => {
+    from.mockReturnValue(profileChain([]));
+    const r = await updateBusiness(null, form({ confirmHandleChange: "yes", handle: "newhandle" }));
+    expect(r?.formError).toBe(en["error.generic"]);
   });
 });
