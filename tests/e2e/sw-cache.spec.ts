@@ -7,5 +7,5 @@ test("the service worker registers and becomes ready", async ({ page, request })
 
   await page.goto("/");
   const scope = await page.evaluate(async () => (await navigator.serviceWorker.ready).scope);
-  expect(scope).toBe("http://localhost:3000/");
+  expect(scope).toBe(`${new URL(page.url()).origin}/`);
 });
