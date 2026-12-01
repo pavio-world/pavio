@@ -100,7 +100,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 1.17, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.17, 2.18_
 
-  - [~] 4.2 Copy the brand files and add the Logo component
+  - [x] 4.2 Copy the brand files and add the Logo component
     - Copy the `light`, `dark`, `white` and `black` versions of the `primary`, `secondary`, `wordmark` and `icon` files (`.svg` and `.png`) from `branding/` into `public/brand/`; leave `branding/` unchanged
     - Add `src/components/logo.tsx`, which renders the `light` file on light backgrounds and the `dark` file on dark backgrounds. Read the product name for the `alt` text from Site_Config
     - Commits: `chore(kiro): copy brand logo files into public`; `feat(kiro): add logo component that follows the theme`
