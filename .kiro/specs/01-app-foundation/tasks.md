@@ -361,7 +361,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 8.1, 8.2_
 
 - [ ] 15. Security headers and the CSP nonce
-  - [~] 15.1 Add the CSP builder and the static security headers
+  - [-] 15.1 Add the CSP builder and the static security headers
     - Add `src/lib/security/headers.ts` with `buildCsp(nonce, { dev })` and `securityHeaders()`, exactly as in the design. `script-src` is `'self' 'nonce-…' 'strict-dynamic'`, with `'unsafe-eval'` added in development only. `style-src` uses the nonce, with `'unsafe-inline'` added in development only. `img-src` and `connect-src` include the Supabase URL and its `wss://` form. Also set `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` and `upgrade-insecure-requests`. The static headers are HSTS, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff` and `Permissions-Policy`
     - Add `src/lib/security/headers.test.ts`. The production CSP has no `'unsafe-inline'` or `'unsafe-eval'` in `script-src`, contains the given nonce, and contains `frame-ancestors 'none'`, `object-src 'none'` and `base-uri 'self'`. Each static header is present
     - Commits: `feat(security): add csp builder and static security headers`; `test(security): unit test csp has no unsafe inline in production`
