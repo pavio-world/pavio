@@ -252,7 +252,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 12.2, 20.1_
 
-  - [-] 11.2 Build the Business_Create_Screen and `createBusiness`
+  - [x] 11.2 Build the Business_Create_Screen and `createBusiness`
     - Add `src/features/business/actions.ts` `createBusiness`: Zod parse, `getActingContext()`, `rpc("create_business", { p_acting: acting.profileId, p_handle, p_display_name, p_category, p_city, p_bio, p_dot_colour })` through the user client; on success `switchActingProfile(id)` then `redirect("/" + handle)`; errors through `mapDbError` (field errors on `handle`, `displayName`, `bio`, `city`, `category`; messages for `must_act_as_person`, `limit_reached` and `acting.not_allowed`; generic otherwise). The action inserts into no table itself
     - Add `src/features/business/business-form.tsx` (client, shared by create and edit) with native controls and translated labels
     - Add `src/app/(app)/business/new/page.tsx`: while the acting profile is a business show the translated message and a button calling `switchActingProfile` with the login's own person profile (`ctx.managed.find(m => m.role === "person")`) instead of the form
@@ -262,7 +262,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 12.1, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.9, 12.10, 12.11, 12.12, 12.13, 12.14, 12.15, 12.16, 12.17, 13.12, 17.1_
 
-  - [~] 11.3 Build the Business_Edit_Screen and `updateBusiness`
+  - [-] 11.3 Build the Business_Edit_Screen and `updateBusiness`
     - Add `updateBusiness` to `src/features/business/actions.ts`: parse `businessSchema` plus a hidden `confirmHandleChange`; compare the submitted handle with `ctx.acting.handle` from `my_profiles()` (not a form value); a different handle without `"yes"` returns `{ needsConfirm: true }` and saves nothing; `update({ handle, display_name, bio, city, dot_colour }).eq("id", acting).select("id")` (zero rows returns `error.generic`), then `business_details` `upsert({ profile_id, category }, { onConflict: "profile_id" })`
     - Add `src/app/(app)/business/edit/page.tsx`: redirect to `/home` unless the acting profile is a business; pre fill from the public profile and `business_details`; the form opens `ConfirmDialog` (Handle_Change_Dialog) when the handle differs from its initial value, confirm sets the flag and submits, cancel saves nothing and keeps the form; no opening hours, phone, website, address, photo, manager or delete controls
     - Extend `actions.test.ts`: a changed handle without confirmation saves nothing; zero updated rows returns `error.generic`
