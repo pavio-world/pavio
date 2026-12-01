@@ -146,7 +146,7 @@ export function AddMemberForm({ circleId, candidates, lang }: {
   return (
     <form className="flex flex-col gap-3" action={(d) => run(() => addMember({ circleId, profileId: String(d.get("profile") ?? "") }))}>
       <Label htmlFor="add-member">{t("circles.pickPerson", lang)}</Label>
-      <select id="add-member" name="profile" required defaultValue="" className="min-h-11 rounded-xl border bg-background px-3">
+      <select id="add-member" name="profile" required defaultValue="" className="min-h-11 rounded-xl border border-input bg-background px-3 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50">
         <option value="" disabled />
         {candidates.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
       </select>
