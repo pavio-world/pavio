@@ -390,11 +390,11 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Fix every Critical and High finding in new commits (atomic, Conventional); save the report under `docs/reviews/` for the pull request
     - _Requirements: 10.4, 21.3_
 
-  - [-] 18.2 Run the security-reviewer
+  - [x] 18.2 Run the security-reviewer
     - Invoke `security-reviewer` on the app code (server actions, route handlers, proxy changes). Fix every Critical and High finding in new commits and save the report under `docs/reviews/`
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 21.3_
 
-  - [ ] 18.3 Run the design-reviewer with screenshots
+  - [-] 18.3 Run the design-reviewer with screenshots
     - Start the app (ask Dominic to run `npm run dev` himself if it is not running) and invoke `design-reviewer` on the profile page in every Button_State, the Requests_Screen, the Circles_Screen, the Circle_Detail_Screen, the Business_Create_Screen and the Person_Edit_Screen, in light and dark mode, at 360 px and 1440 px
     - Fix every Critical and High finding in new commits; save the report and screenshots under `docs/reviews/02-design/`
     - _Requirements: 21.3, 21.4_
