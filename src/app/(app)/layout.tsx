@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
@@ -10,8 +11,17 @@ import { getActingContext } from "@/features/acting-as/helper";
 import { getOnboardingState } from "@/features/onboarding/queries";
 import { t, type StringKey } from "@/lib/i18n";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
-// Placeholders only: not links, because none of these routes exists yet.
-const NAV: StringKey[] = ["nav.edit", "nav.circles", "nav.notifications", "nav.search"];
+// Entries without href are placeholders: those routes do not exist yet.
+// `also` lists extra path prefixes that mark the entry as current.
+const NAV: { key: StringKey; href?: string; also?: string[] }[] = [
+  { key: "nav.connections", href: "/connections" },
+  { key: "nav.circles", href: "/circles" },
+  { key: "nav.edit", href: "/edit", also: ["/business/edit"] },
+  { key: "nav.notifications" },
+  { key: "nav.search" },
+];
+const isCurrent = (path: string, ...prefixes: string[]) =>
+  prefixes.some((p) => path === p || path.startsWith(`${p}/`));
 // Gate only: users who are not onboarded can reach nothing in (app) but /onboarding.
 // Data stays protected by RLS; this is routing, not security.
 export default async function AppLayout({ children }: { children: ReactNode }) {
@@ -37,11 +47,23 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         </div>
         <nav aria-label={t("shell.nav", lang)} className="basis-full">
           <ul className="flex flex-wrap gap-2">
-            {NAV.map((key) => (
-              <li key={key} className="min-h-11 content-center rounded-pill border px-3 text-muted-foreground">
-                {t(key, lang)} <span className="text-sm">({t("shell.comingLater", lang)})</span>
-              </li>
-            ))}
+            {NAV.map(({ key, href, also = [] }) =>
+              href ? (
+                <li key={key}>
+                  <Link
+                    href={href}
+                    aria-current={isCurrent(pathname, href, ...also) ? "page" : undefined}
+                    className="inline-flex min-h-11 items-center rounded-pill border px-3 text-brand-blue aria-[current=page]:bg-surface-subtle aria-[current=page]:font-medium"
+                  >
+                    {t(key, lang)}
+                  </Link>
+                </li>
+              ) : (
+                <li key={key} className="min-h-11 content-center rounded-pill border px-3 text-muted-foreground">
+                  {t(key, lang)} <span className="text-sm">({t("shell.comingLater", lang)})</span>
+                </li>
+              ),
+            )}
           </ul>
         </nav>
       </header>
