@@ -500,3 +500,52 @@ Typecheck clean, `npm test` 216 passed (25 files), lint clean, build passes, Pla
 - `/[handle]` sets `viewAsHref = "/view-as"` in the same branch as `editHref` (the Acting_Profile's own page, from `getActingContext()`); signed out, not onboarded and other managed profiles get `null`. `PublicProfile` takes `viewAsHref` and renders a 44 px link variant button next to the edit link. Added `viewAs.entry` ("View as" / "Tazama kama").
 - `PublicProfile` renders under the unit project without mocks, so `public-profile.test.ts` checks the link with `href="/view-as"` when set and no `/view-as` when `null`. The page condition itself is not unit tested (it needs a session).
 - typecheck, 305 unit tests, lint, build and e2e (36, on `E2E_PORT=3100` because 3000 was busy) pass.
+
+## 2 Dec 2026 | 03-view-as | 11.1 Check parity and list the new Swahili strings
+- Parity test (`src/lib/i18n/index.test.ts`) passes; `en.ts` and `sw.ts` each hold 39 `viewAs.*` keys, identical sets, none empty. A scan of `src/features/view-as`, `src/app/(app)/view-as`, `profile-header.tsx` and `public-profile.tsx` found no user visible literal outside `t()`, so no string files changed.
+- Swahili matches the design section 14 draft except `viewAs.error.notOwner` (en and sw both say "your own page" instead of "a page you manage", set in task 2.2). "Top 8", "Uthibitisho", "Hadithi" and "Ukurasani" read naturally.
+- The second native speaker check in `docs/LEGAL.md` stays open.
+
+### Scratch: new Swahili strings for the pull request (Dominic to review)
+
+| Key | English | Swahili |
+|---|---|---|
+| `viewAs.error.notOwner` | You can only preview your own page. | Unaweza kuhakiki ukurasa wako mwenyewe tu. |
+| `viewAs.story.onlyForYou` | Only for you | Kwa ajili yako tu |
+| `viewAs.story.sharedWithYou` | Shared with you | Imeshirikiwa nawe |
+| `viewAs.banner.prefix` | Previewing as | Unahakiki kama |
+| `viewAs.banner.stranger` | a stranger | mgeni |
+| `viewAs.type.writing` | Writing | Maandishi |
+| `viewAs.type.gallery` | Gallery | Picha |
+| `viewAs.type.status` | Status | Hali |
+| `viewAs.type.story` | Story | Hadithi |
+| `viewAs.type.top8` | Top 8 vouch | Uthibitisho wa Top 8 |
+| `viewAs.type.received` | Vouch received | Uthibitisho uliopokelewa |
+| `viewAs.type.other` | Item | Kipengee |
+| `viewAs.card.about` | About | Kuhusu |
+| `viewAs.card.from` | From | Kutoka kwa |
+| `viewAs.card.unknownName` | Someone | Mtu |
+| `viewAs.section.content` | On the page | Ukurasani |
+| `viewAs.section.top8` | Top 8 | Top 8 |
+| `viewAs.section.received` | Vouches received | Uthibitisho uliopokelewa |
+| `viewAs.section.other` | More | Mengineyo |
+| `viewAs.picker.legend` | Preview your page as | Hakiki ukurasa wako kama |
+| `viewAs.picker.viewerLabel` | Viewer | Mtazamaji |
+| `viewAs.picker.stranger` | A stranger | Mgeni |
+| `viewAs.picker.strangerNote` | Anyone who is not connected to you sees what a signed out visitor sees. | Mtu yeyote ambaye hajaunganishwa nawe huona kile anachokiona mgeni ambaye hajaingia. |
+| `viewAs.picker.noViewers` | You have no one to preview as yet. Your connections and followers will appear here. | Bado huna mtu wa kuhakiki kama yeye. Miunganisho na wafuasi wako wataonekana hapa. |
+| `viewAs.picker.circleLabel` | Narrow the list to a circle | Punguza orodha kwa mduara |
+| `viewAs.picker.circleAll` | Everyone | Wote |
+| `viewAs.picker.circleEmpty` | No one here yet. | Hakuna mtu hapa bado. |
+| `viewAs.picker.submit` | Show preview | Onyesha uhakiki |
+| `viewAs.kind.connection` | Connection | Muunganisho |
+| `viewAs.kind.follower` | Follower | Mfuasi |
+| `viewAs.empty` | This viewer sees nothing here yet. | Mtazamaji huyu haoni chochote hapa bado. |
+| `viewAs.banner.label` | Preview | Uhakiki |
+| `viewAs.banner.note` | This is a preview. Its buttons are turned off. | Huu ni uhakiki tu. Vitufe vyake vimezimwa. |
+| `viewAs.banner.change` | Change viewer | Badilisha mtazamaji |
+| `viewAs.banner.leave` | Leave preview | Ondoka kwenye uhakiki |
+| `viewAs.button.note` | Turned off in a preview. | Imezimwa kwenye uhakiki. |
+| `viewAs.loading` | Loading preview… | Inapakia uhakiki… |
+| `viewAs.entry` | View as | Tazama kama |
+| `viewAs.notice.notEligible` | That person is not one of your connections or followers, so the preview shows a stranger. | Mtu huyo si mmoja wa miunganisho au wafuasi wako, kwa hiyo uhakiki unaonyesha mgeni. |
