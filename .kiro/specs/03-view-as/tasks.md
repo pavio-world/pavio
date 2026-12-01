@@ -120,7 +120,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - _Requirements: 8.4, 9.2, 9.3, 9.4, 9.6, 15.1, 15.2, 15.3, 16.1, 16.2, 16.3_
 
 - [ ] 6. Shared profile header
-  - [~] 6.1 Extract `ProfileHeader` from `public-profile.tsx`
+  - [-] 6.1 Extract `ProfileHeader` from `public-profile.tsx`
     - Add `src/features/profiles/profile-header.tsx` (`ProfileHeader({ profile, counts, lang })`) holding the header block of `public-profile.tsx` moved unchanged: avatar, display name, handle, category and location, bio, tags and counts, with the same rules for empty values. `public-profile.tsx` renders `<main>`, `ProfileHeader`, the button and the edit link; keep the `Profile` type derived from `getPublicProfile`
     - Behaviour of `/[handle]` must not change for any viewer. Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e`; the existing `/amina` and `/kahawacorner` tests in `tests/e2e/profile-and-gates.spec.ts` must still pass
     - Commit: `refactor(profiles): extract profile header for reuse` (scope `profiles`)
