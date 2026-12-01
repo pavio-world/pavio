@@ -373,13 +373,13 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `docs(kiro): update architecture, security, database and progress for spec 02`
     - _Requirements: 18.13, 18.14, 21.1_
 
-  - [-] 17.2 Write the decision records
+  - [x] 17.2 Write the decision records
     - Write `docs/decisions/009-relationship-button.md` (context, decision, consequences) with the `decideButton` table, the declined to pending rule and that TypeScript never decides who may connect, as in design section 15
     - Write `docs/decisions/010-create-business-definer-and-closed-insert-path.md` with why an insert policy cannot see the acting profile, the definer function and its checks, the Business_Limit of 10 and its parallel call limit, the closed insert path and the consequence for future import or admin tools
     - Commit: `docs(kiro): record relationship button and create_business decisions`
     - _Requirements: 2.22, 21.2_
 
-  - [ ] 17.3 Record the follower removal gap
+  - [-] 17.3 Record the follower removal gap
     - Add an entry to `docs/future-features.md`: a business owner cannot remove or block a follower, because only the follower can end a Follow (Spec 00 Req 8.14); no remove follower or block action is built in this spec
     - Commit: `docs(kiro): record follower removal gap in future features`
     - _Requirements: 22.1, 22.2_
