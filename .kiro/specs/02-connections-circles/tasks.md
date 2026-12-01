@@ -12,7 +12,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
 
 ## Tasks
 
-- [ ] 1. Branch and working tree
+- [x] 1. Branch and working tree
   - [x] 1.1 Verify the branch and the clean state
     - Run `git branch --show-current` and confirm it prints `spec/02-connections-circles` (the branch already exists; do not create it)
     - Run `git status` and confirm the working tree is clean apart from the untracked `.kiro/specs/02-connections-circles/` files and `docs/kiro-prompts/02-connections-circles.md`; run `git log --oneline -3` and confirm the branch contains the merged Spec 01 work
@@ -20,19 +20,19 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - If anything else is modified or the branch differs, **Needs Dominic**: show `git status` and wait for his answer. Never stash, reset or discard
     - _Requirements: 21.5_
 
-  - [-] 1.2 Commit the spec documents and push the branch
+  - [x] 1.2 Commit the spec documents and push the branch
     - Stage `.kiro/specs/02-connections-circles/requirements.md`, `design.md`, `tasks.md` and `.config.kiro` by path; check `git diff --staged`; commit as `docs(kiro): add spec 02 connections and circles documents`
     - Ask Dominic in the same message whether to also commit `docs/kiro-prompts/02-connections-circles.md` as `docs(kiro): add spec 02 prompt`; do what he answers
     - Close-out: DEVLOG entry, PROGRESS.md update, `git push -u origin spec/02-connections-circles`
     - _Requirements: 21.1, 21.5_
 
-- [ ] 2. Reserved handles migration
-  - [~] 2.1 **Needs Dominic:** describe the reserved handles migration and wait for approval
+- [x] 2. Reserved handles migration
+  - [x] 2.1 **Needs Dominic:** describe the reserved handles migration and wait for approval
     - Do not write or apply anything yet. Show Dominic: the migration name `reserve_connections_and_business_handles`, the exact statement `insert into public.reserved_handles (word) values ('connections'), ('business');`, the reason (new top level routes `/connections` and `/business`; `circles` and `edit` are already reserved), and the test edits that go with it (`01_schema.test.sql` 31 to 33 words, `17_terms_acceptances.test.sql` plan 28 to 30)
     - **STOP** and wait for his approval of this one migration. One approval covers one migration only
     - _Requirements: 18.1, 18.9_
 
-  - [~] 2.2 Write and apply the reserved handles migration with its test edits
+  - [x] 2.2 Write and apply the reserved handles migration with its test edits
     - Follow the Migration_Workflow with the name `reserve_connections_and_business_handles`; the insert must match the pattern that `src/lib/supabase/reserved-handles.test.ts` parses
     - Edit `supabase/tests/01_schema.test.sql`: the `set_eq` list gets `'connections'` and `'business'` (33 words), the description names the two new words, and the plan stays 73
     - Edit `supabase/tests/17_terms_acceptances.test.sql`: add the two words to the `unnest(array[...])` list so each is rejected with `PT422 profile.handle_reserved`, and raise the plan from 28 to 30
@@ -43,12 +43,12 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 18.1, 18.2, 18.3, 18.4, 18.5, 18.11_
 
 - [ ] 3. create_business migration
-  - [~] 3.1 **Needs Dominic:** describe the create_business migration and wait for approval
+  - [x] 3.1 **Needs Dominic:** describe the create_business migration and wait for approval
     - Do not write or apply anything yet. Show Dominic: the migration name `create_business_function`; the signature `public.create_business(p_acting uuid, p_handle text, p_display_name text, p_category text, p_city text, p_bio text, p_dot_colour public.dot_colour) returns uuid`; `security definer`, `volatile`, `set search_path = ''`; the three checks that run before any insert (`acts_as(p_acting)` raising `PT403 acting.not_allowed`, acting profile must be a person raising `PT403 business.must_act_as_person`, Business_Limit of 10 raising `PT422 business.limit_reached`); that existing triggers add the owner row and the all followers circle; the grants (revoke from `public`, `anon`, `authenticated`; grant execute to `authenticated`); the pgTAP file `18_create_business.test.sql`; the `02_security_definer.test.sql` count change; and that the security advisor moves from 27 to 28 `authenticated` function warnings
     - **STOP** and wait for his approval of this migration, separately from the other two
     - _Requirements: 13.1, 13.2, 13.3, 18.7, 18.9_
 
-  - [~] 3.2 Write and apply the create_business migration with its pgTAP test
+  - [-] 3.2 Write and apply the create_business migration with its pgTAP test
     - Follow the Migration_Workflow with the name `create_business_function`, using the SQL in design section 7; no `exception` block; no `profile_managers` insert; no change to any existing policy, grant, trigger or function
     - Add `supabase/tests/18_create_business.test.sql` (`begin; select plan(n); ... rollback;`) with the blocks of design section 9: structure (definer, empty `search_path`, returns `uuid`, grants for `public`, `anon`, `authenticated`); success (profile of type `business` with null `owner_user_id`, exactly one owner row for the caller, one `business_details` row, one all followers circle, listed by `my_profiles()`); business acting as itself and as a managed business raises `PT403 business.must_act_as_person`; uncontrolled, random and null `p_acting` raise `PT403 acting.not_allowed`; table driven atomic failures (category 81, display name 81, bio 1001, city 81, reserved handle, duplicate handle, bad format) leave the counts of `profiles`, `business_details`, `profile_managers` and `circles` unchanged; `anon` call fails with `42501`; the limit case where a login with 9 businesses (one as `manager`) can create the 10th and the next call raises `PT422 business.limit_reached` with counts unchanged
     - Capture row counts as `postgres` into a temp table before each failing call and compare as `postgres` afterwards
