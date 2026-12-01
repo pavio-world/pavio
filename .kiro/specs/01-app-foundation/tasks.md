@@ -191,14 +191,14 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 3.9, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.11, 5.15, 5.16, 12.5, 12.6, 12.7, 12.9_
 
-  - [-] 7.5 Add the auth callback route
+  - [x] 7.5 Add the auth callback route
     - Add `src/app/auth/callback/route.ts`. Exchange the code with `exchangeCodeForSession`. For a missing, expired or invalid code, redirect to `/sign-in?error=link_expired`. Otherwise redirect to the validated `next` path, or to `/home` by default. Task 8.6 adds routing by onboarding state
     - Log unexpected errors with no email address, token or code
     - Commit: `feat(auth): add auth callback route`
     - Close-out
     - _Requirements: 5.7, 5.9, 5.10, 5.11, 12.9_
 
-  - [~] 7.6 Add sign out and the auth gate for `(app)` routes
+  - [x] 7.6 Add sign out and the auth gate for `(app)` routes
     - Add `src/app/auth/sign-out/route.ts` as a `POST` handler that calls `signOut()` and redirects to `/`. Task 9.4 adds deleting the Acting_Cookie
     - In `src/proxy.ts`, use the verified claims to redirect a request for an `(app)` route (`/home`, `/onboarding`) with no session to `/sign-in?next=<path>`. Copy the Supabase cookies and cache headers onto the redirect response
     - Add a unit test in `src/proxy.test.ts`: with no session, `/home` redirects to `/sign-in?next=%2Fhome`, and `/`, `/sign-in`, `/terms`, `/privacy` and `/offline` pass through
