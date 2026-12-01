@@ -495,3 +495,8 @@ Typecheck clean, `npm test` 216 passed (25 files), lint clean, build passes, Pla
 ## 2 Dec 2026 | 03-view-as | 9.2 Build the Preview_Screen at /view-as
 - Added `src/app/(app)/view-as/page.tsx`: the owner is always the Acting_Profile; relationships are read first (a failure shows only "Leave preview" and `error.generic`, with no `view_as` call); the raw `viewer` param goes through `resolveViewer`, so only an eligible option's id reaches `view_as`; `view_as`, header, counts and circle data load in parallel; the screen renders from `previewState` only. An invalid viewer shows `viewAs.notice.notEligible` above the picker. Added `loading.tsx` (async, translated); the async fallback compiled in the first build.
 - Added `viewAs.loading` and `viewAs.notice.notEligible` in English and Swahili. typecheck, 303 unit tests, lint and build pass. Not run: e2e (no route or proxy change in this task) and the signed in browser check (task 12.3).
+
+## 2 Dec 2026 | 03-view-as | 10.1 Show the View_As_Entry on your own page
+- `/[handle]` sets `viewAsHref = "/view-as"` in the same branch as `editHref` (the Acting_Profile's own page, from `getActingContext()`); signed out, not onboarded and other managed profiles get `null`. `PublicProfile` takes `viewAsHref` and renders a 44 px link variant button next to the edit link. Added `viewAs.entry` ("View as" / "Tazama kama").
+- `PublicProfile` renders under the unit project without mocks, so `public-profile.test.ts` checks the link with `href="/view-as"` when set and no `/view-as` when `null`. The page condition itself is not unit tested (it needs a session).
+- typecheck, 305 unit tests, lint, build and e2e (36, on `E2E_PORT=3100` because 3000 was busy) pass.
