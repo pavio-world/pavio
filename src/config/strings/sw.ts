@@ -2,6 +2,7 @@ import type { en } from "./en";
 
 export const sw: Record<keyof typeof en, string> = {
   "landing.tagline": "Nafasi yako duniani.",
+  "landing.signIn": "Ingia",
   "language.label": "Lugha",
   "language.invalid": "Lugha hiyo haipatikani.",
   "theme.label": "Mandhari",

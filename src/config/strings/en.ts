@@ -1,5 +1,6 @@
 export const en = {
   "landing.tagline": "Your place in the world.",
+  "landing.signIn": "Sign in",
   "language.label": "Language",
   "language.invalid": "That language is not available.",
   "theme.label": "Theme",
