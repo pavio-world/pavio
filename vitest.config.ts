@@ -7,6 +7,7 @@ export default defineConfig({
     watch: false,
     projects: [
       {
+        resolve: { tsconfigPaths: true },
         test: {
           name: "unit",
           include: ["src/**/*.test.ts"],
