@@ -458,3 +458,5 @@ Typecheck clean, `npm test` 216 passed (25 files), lint clean, build passes, Pla
 ## 2 Dec 2026 | 03-view-as | 2.2 Map view_as.not_owner and add viewAsErrorKey
 - Added the Error_Map row `PT403 view_as.not_owner` to `src/lib/supabase/errors.ts` and `viewAsErrorKey` in `src/features/view-as/error-key.ts` (`alreadyDone` and `redirectHome` give `error.generic`). Added `viewAs.error.notOwner` to `en.ts` and `sw.ts`.
 - Extended `errors.test.ts` and added `error-key.test.ts`. typecheck, 222 unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 3.1 Add the Option_Builder
+- Added `src/features/view-as/options.ts` (`buildViewerOptions`: accepted connections, plus incoming followers for a business; one option per profile; sorted by name then id) and `options.test.ts` (6 cases). typecheck, 228 unit tests and lint pass.

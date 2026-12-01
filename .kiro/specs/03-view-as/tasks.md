@@ -45,7 +45,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - _Requirements: 3.6, 15.5, 15.8, 19.7, 20.3, 20.4, 22.8_
 
 - [ ] 3. Viewer validation and picker logic
-  - [~] 3.1 Add the Option_Builder with tests
+  - [x] 3.1 Add the Option_Builder with tests
     - Add `src/features/view-as/options.ts` with `buildViewerOptions(rows, actingType)` as in design section 4: keep accepted connections (kind `connection`) and, for a business, incoming follows (kind `follower`); drop pending, declined, outgoing follows and incoming follows on a person page; map to `{ profileId, kind, displayName, handle }`; keep the first row per `profileId`; sort by display name (`localeCompare(b, "en")`) then `profileId`. Import `RelationshipRow` as a type only from `src/features/relationships/queries`; no database, network or React import
     - Add `src/features/view-as/options.test.ts`: a person with accepted, pending and declined connections and an outgoing follow; a business with accepted connections, incoming followers and a pending request; an incoming follow on a person page dropped; duplicates; order by name then id; a person with no connections and a business with no followers give an empty list
     - Commits: `feat(view-as): add viewer option builder` (scope `view-as`); `test(view-as): unit test viewer option builder`
