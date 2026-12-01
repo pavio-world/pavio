@@ -272,7 +272,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8, 14.9, 14.10, 17.1_
 
 - [ ] 12. Person edit
-  - [-] 12.1 Add `parseTags` and the person schema with tests
+  - [x] 12.1 Add `parseTags` and the person schema with tests
     - Add `src/features/profiles/schema.ts` with `parseTags(raw)` (split on commas, trim, lowercase, drop empties and duplicates, keep first seen order) and `personSchema` (`displayNameSchema`, bio trimmed at most 1000 with empty stored as null, tags piped into at most 20 tags of 1 to 40 characters; over the limit is rejected, not cut)
     - Add `src/features/profiles/schema.test.ts`: blank display name, 80 and 81 characters, bio 1000 and 1001, mixed case and spaced tags, empty tags between commas, duplicates, 20 and 21 tags, 40 and 41 character tags
     - Commits: `feat(profiles): add person edit schema and tag parser`; `test(profiles): unit test person schema and tag rule`
@@ -285,7 +285,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - In `src/features/profiles/schema.test.ts`, `numRuns: 100`: an accepted result has at most 20 tags, each 1 to 40 characters, lowercase, trimmed and distinct; joining with commas and parsing again returns the same list
     - Commit: `test(profiles): property test tag parsing`
 
-  - [~] 12.3 Build the Person_Edit_Screen and `updatePerson`
+  - [-] 12.3 Build the Person_Edit_Screen and `updatePerson`
     - Add `src/features/profiles/actions.ts` `updatePerson`: Zod parse, acting profile from `getActingContext()`, `update({ display_name, bio, what_i_do }).eq("id", acting).select("id")` and nothing else; zero rows returns `error.generic`; `23514` on `profiles_what_i_do_valid` shows `edit.error.tags` on the tag field; length errors show on their fields; ignore any profile id from the browser
     - Add `src/features/profiles/person-edit-form.tsx` (client) and `src/app/(app)/edit/page.tsx` (redirects an acting business to `/business/edit`; one comma separated tag field; on success shows the saved values and a link to `/<handle>`); no handle, photo, city, country, dot colour, theme or delete controls
     - Add `src/features/profiles/actions.test.ts` with a mocked client: only the three columns are sent; zero rows returns `error.generic`
