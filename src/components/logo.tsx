@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -15,13 +14,14 @@ type Props = { variant?: keyof typeof SIZES; className?: string };
 export function Logo({ variant = "primary", className }: Props) {
   const [width, height] = SIZES[variant];
   const img = (theme: "light" | "dark", extra: string) => (
-    <Image
+    // A plain img: next/image adds an inline style attribute, which the CSP blocks. The SVGs need no optimising.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
       src={`/brand/pavio-${theme}-${variant}.svg`}
       alt={theme === "light" ? site.name : ""}
       aria-hidden={theme === "light" ? undefined : true}
       width={width}
       height={height}
-      unoptimized
       className={cn("h-auto", extra, className)}
     />
   );
