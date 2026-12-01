@@ -138,7 +138,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out (run `npm run build`)
     - _Requirements: 2.2, 2.3, 2.6, 2.7, 18.1, 18.2, 18.3, 18.4, 18.5, 23.2_
 
-- [ ] 8. Server queries and the picker
+- [x] 8. Server queries and the picker
   - [x] 8.1 Add the view_as and display name queries
     - Add `src/features/view-as/queries.ts` (`import "server-only"`) with `getViewAsRows(ownerId, viewerId)` and `getDisplayNames(ids)` as in design section 5. `getViewAsRows` calls `createClient()` from `src/lib/supabase/server.ts` and `rpc("view_as", { p_owner_profile_id, p_simulated_viewer })` once; the one commented cast on the stand in viewer argument is `// shortcut: generated Args types the stand-in viewer as string; the function accepts null for a stranger.`; on error it calls `logDbError("view-as.rows", error)` and returns `{ ok: false, messageKey: viewAsErrorKey(error) }`. `getDisplayNames` runs one `from("profiles").select("id, display_name").in("id", ids)`, returns an empty map on error after `logDbError`, and carries the comment `shortcut: .in() puts the ids in the URL, which holds about 150 uuids; chunk the ids or use a function if one page can pass that.`
     - The file calls no `can_view`, `page_items`, `story_label` or `record_profile_view` and selects from no `content_items`, `vouches`, `item_circles` or `story_views`; it logs scope and code only
@@ -154,7 +154,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 5.2, 5.3, 5.5, 5.7, 17.4, 20.7_
 
-  - [~] 8.3 Build the ViewerPicker with tests
+  - [x] 8.3 Build the ViewerPicker with tests
     - Add `src/features/view-as/picker/viewer-picker.tsx` (`"use client"`, props `options`, `circles`, `selectedId`, `lang`) as in design section 11: a `<form method="get" action="/view-as" id="viewer-picker" tabIndex={-1}>` with a `<fieldset>` and `<legend>`; the `viewAs.picker.strangerNote` line; the `viewAs.picker.noViewers` line (a separate string) when `options` is empty; a circle `<select id="circle-filter">` with no `name`, shown only when there are circles, whose choice narrows one flat list to that circle's `memberIds` (key `circleKey` remounts the viewer select); a native `<select id="viewer-select" name="viewer">` whose first option is "A stranger", with `defaultValue` the `selectedId` when visible, else `""`; the `viewAs.picker.circleEmpty` `role="status"` line when the filter leaves nothing; a submit `<button>`. Controls are `min-h-11` and `w-full` with a brand blue focus ring; no inline `style`; no write action import
     - Add `src/features/view-as/picker/viewer-picker.test.ts` (markup tests): **Property 3** (the private names appear only as option text for the Owner and no circle uuid appears anywhere); **Property 4** (the form has `method="get"` and exactly one named control, `viewer`); the selected option; the filter hidden when there are no circles; the `noViewers` line with only "A stranger"; the strangerNote line always present; the circle filter select has no `name` attribute
     - Add the `viewAs.picker.*` (legend, viewerLabel, stranger, strangerNote, noViewers, circleLabel, circleAll, circleEmpty, submit) and `viewAs.kind.*` (connection, follower) keys to both string files
