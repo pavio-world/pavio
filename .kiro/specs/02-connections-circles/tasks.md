@@ -139,7 +139,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `test(relationships): property test decision table matches the model`
 
 - [ ] 7. Public profile page
-  - [-] 7.1 Add the profile queries
+  - [x] 7.1 Add the profile queries
     - Add `src/features/profiles/queries.ts` with `getPublicProfile(handle)` (`from("profiles").select(PUBLIC_PROFILE_COLUMNS + ", business_details(category)").eq("handle", h).maybeSingle()` through the Server_Client) and `getRelationshipCounts(profileId)` (`rpc("relationship_counts", { p_profile_id })`)
     - Add `src/features/relationships/queries.ts` with `getMyRelationships(actingId)` (`rpc("my_relationships", { p_acting })`) and the `RelationshipRow` type
     - Regenerated types from tasks 2.2 and 3.2 must already cover the RPC names; no data access code is written from a guessed column name
@@ -147,7 +147,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 1.6, 1.7, 1.11, 3.1_
 
-  - [~] 7.2 Build the profile page at `/[handle]`
+  - [x] 7.2 Build the profile page at `/[handle]`
     - Add `src/features/profiles/public-profile.tsx` (server component) showing, in order, `InitialsAvatar`, display name (always), handle, business category and location when present, bio when present, "what I do" tags when present, counts (connections for a person; followers and connections for a business), then the button slot. Empty fields and their headings are omitted
     - Add `src/app/(public)/[handle]/page.tsx`: `normaliseHandle` first (a `null` calls `notFound()` before any database call), `getPublicProfile` (no row calls `notFound()`, same call for missing, invalid and hidden), `getRelationshipCounts`, `getOnboardingInfo()` for the viewer state, and for an onboarded viewer `getActingContext()` plus `getMyRelationships`, then pick the row whose `other_profile_id` is the page id and call `decideButton`. Add `export const metadata = { robots: { index: false, follow: false } }` with a static title. Add no `loading.tsx` under `[handle]`, so `notFound()` returns 404 before streaming
     - Show an edit link to `/edit` on the viewer's own person page and to `/business/edit` on the business page they act as
