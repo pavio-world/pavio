@@ -8,4 +8,12 @@ export const sw: Record<keyof typeof en, string> = {
   "theme.light": "Nuru",
   "theme.dark": "Giza",
   "theme.system": "Mfumo",
+  "auth.title": "Ingia kwenye Pavio",
+  "auth.emailLabel": "Barua pepe",
+  "auth.sendLink": "Nitumie kiungo cha kuingia",
+  "auth.checkEmail": "Angalia barua pepe yako kwa kiungo cha kuingia.",
+  "auth.emailInvalid": "Weka barua pepe halali.",
+  "auth.linkExpired": "Kiungo hicho cha kuingia kimeisha muda. Omba kipya.",
+  "auth.google": "Endelea na Google",
+  "auth.or": "au",
 };

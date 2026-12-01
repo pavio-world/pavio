@@ -6,4 +6,12 @@ export const en = {
   "theme.light": "Light",
   "theme.dark": "Dark",
   "theme.system": "System",
+  "auth.title": "Sign in to Pavio",
+  "auth.emailLabel": "Email",
+  "auth.sendLink": "Email me a sign-in link",
+  "auth.checkEmail": "Check your email for a sign-in link.",
+  "auth.emailInvalid": "Enter a valid email address.",
+  "auth.linkExpired": "That sign-in link has expired. Request a new one.",
+  "auth.google": "Continue with Google",
+  "auth.or": "or",
 } as const;
