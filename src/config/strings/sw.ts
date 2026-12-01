@@ -101,4 +101,11 @@ export const sw: Record<keyof typeof en, string> = {
   "common.save": "Hifadhi",
   "common.cancel": "Ghairi",
   "common.confirm": "Thibitisha",
+  "profile.connections": "Miunganisho",
+  "profile.followers": "Wafuasi",
+  "profile.whatIDo": "Ninachofanya",
+  "profile.edit": "Hariri ukurasa wako",
+  "profile.editBusiness": "Hariri ukurasa wa biashara hii",
+  "relationship.button.signIn": "Ingia ili kuunganisha",
+  "relationship.button.finishSetup": "Kamilisha usajili ili kuunganisha",
 };

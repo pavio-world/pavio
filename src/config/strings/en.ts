@@ -99,4 +99,11 @@ export const en = {
   "common.save": "Save",
   "common.cancel": "Cancel",
   "common.confirm": "Confirm",
+  "profile.connections": "Connections",
+  "profile.followers": "Followers",
+  "profile.whatIDo": "What I do",
+  "profile.edit": "Edit your page",
+  "profile.editBusiness": "Edit this business page",
+  "relationship.button.signIn": "Sign in to connect",
+  "relationship.button.finishSetup": "Finish setting up to connect",
 } as const;
