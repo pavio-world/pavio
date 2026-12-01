@@ -248,3 +248,7 @@ Fixed the open redirect by rejecting control characters and backslashes in the r
 Re-ran typecheck, 78 unit tests, lint, build, 18 end to end tests and the two touched pgTAP files (101 checks), and the advisors still show only the baseline. Pushed spec/01-app-foundation and opened the pull request into main with the git.md headings, the three review reports, the open Mediums and the Swahili string table. I did not merge it, Dominic reviews and merges.
 ## 1 Dec 2026 | 01-app-foundation | 22.2 STOP: review and merge the pull request
 Marked complete at Dominic's request. He reviews and merges pull request 3 himself, so the merge is not confirmed here. Open items for him are listed in the pull request notes.
+## 1 Dec 2026 15:19 | 02-connections-circles | 1.1 Verify the branch and the clean state
+Verified that the working branch is spec/02-connections-circles and that the tree held no tracked changes. The only untracked items were the new spec folder and the prompt file. The linked project ref is tmglpalznmyonaynojyy. No files were changed.
+## 1 Dec 2026 15:21 | 02-connections-circles | 1.2 Commit the spec documents and push the branch
+Committed the requirements, design, tasks, config and task metadata files of the spec in one commit and pushed the branch to origin. The prompt file docs/kiro-prompts/02-connections-circles.md was left uncommitted until Dominic decides. No application files were changed.
