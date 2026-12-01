@@ -318,7 +318,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 10.10, 10.11, 10.12_
 
-- [~] 12. Add the draft Legal_Pages
+- [-] 12. Add the draft Legal_Pages
   - Add `src/app/(public)/terms/page.tsx` and `src/app/(public)/privacy/page.tsx`, with every string through `t()` in English and Swahili. Each page has a visible draft notice at the top, the clearly marked Operator_Placeholder for the operator name and address, the minimum age of 18 and the contact `support@pavio.world`. The version shown comes from `legal.termsVersion` and `legal.privacyVersion`
   - Commit: `feat(kiro): add draft terms and privacy pages in english and swahili`
   - Close-out
