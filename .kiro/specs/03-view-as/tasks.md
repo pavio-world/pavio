@@ -52,7 +52,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 4.2, 4.3, 4.4, 4.5, 4.6, 4.11, 22.2, 22.3, 22.11_
 
-  - [~] 3.2 Add the Viewer_Resolver with tests
+  - [x] 3.2 Add the Viewer_Resolver with tests
     - Add `src/features/view-as/resolve-viewer.ts` with `resolveViewer(raw: unknown, options)` returning `{ viewer, invalid }` and `simulatedViewerId(viewer): string | null`, as in design section 4: absent or `""` gives the stranger with `invalid: false`; a non string (including an array), a string that fails `uuidSchema` from `src/lib/validation.ts`, or a uuid (compared in lower case) that equals no option's `profileId` gives the stranger with `invalid: true`; a match returns the option object from the list, so the id that reaches the database is the database's own value, never the raw string. No database, network or React import
     - Add `src/features/view-as/resolve-viewer.test.ts`: an accepted connection; a business follower; an unknown uuid; the uuid of a pending connection and of a declined one; an outgoing follow; a malformed value; an empty string (stranger, no notice); an absent value; an array value; the Acting_Profile's own id; the id of another managed profile; an upper case uuid that matches (the returned id is the option's id in its stored case); `simulatedViewerId` for a stranger and for an option. Check that every case except the first two and the upper case match returns the stranger
     - **Property 2 (An invalid simulated viewer never reaches view_as)** is checked here by the table above, as example tests

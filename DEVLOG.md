@@ -460,3 +460,5 @@ Typecheck clean, `npm test` 216 passed (25 files), lint clean, build passes, Pla
 - Extended `errors.test.ts` and added `error-key.test.ts`. typecheck, 222 unit tests and lint pass.
 ## 2 Dec 2026 | 03-view-as | 3.1 Add the Option_Builder
 - Added `src/features/view-as/options.ts` (`buildViewerOptions`: accepted connections, plus incoming followers for a business; one option per profile; sorted by name then id) and `options.test.ts` (6 cases). typecheck, 228 unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 3.2 Add the Viewer_Resolver
+- Added `src/features/view-as/resolve-viewer.ts` (`resolveViewer`, `simulatedViewerId`): absent or empty gives the stranger with no notice; non string, malformed or non eligible ids give the stranger with a notice; a match returns the option object, so the raw string never reaches the database. Added `resolve-viewer.test.ts` (Property 2 as example tests). typecheck, 241 unit tests and lint pass.
