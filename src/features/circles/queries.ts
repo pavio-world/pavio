@@ -27,6 +27,7 @@ export async function getCircle(id: string, acting: string) {
   return data;
 }
 
+// RLS is the guard: only the circle owner can read circle_members, so no owner filter here.
 export async function getMembers(circleId: string) {
   const supabase = await createClient();
   const { data, error } = await supabase
