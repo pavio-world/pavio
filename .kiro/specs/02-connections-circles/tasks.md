@@ -176,7 +176,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 2.18, 2.21, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10_
 
 - [ ] 9. Requests screen
-  - [-] 9.1 Add the grouping function with its tests
+  - [x] 9.1 Add the grouping function with its tests
     - Add `src/features/relationships/group.ts` with `groupRelationships(rows, actingType)` returning `incoming`, `sent`, `connections`, `followers`, `following` as in design section 4; incoming `declined` connections are dropped; outgoing rows arrive as `pending` and land in `sent`
     - Add `src/features/relationships/group.test.ts`: one example per group, incoming `declined` dropped, followers only for a business acting profile and following only for a person
     - Commits: `feat(relationships): add relationship grouping function`; `test(relationships): unit test relationship grouping`
@@ -190,7 +190,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - In `group.test.ts`, `numRuns: 100`: every row lands in exactly one group or is dropped; a row is dropped only when it is an incoming declined connection; followers is non empty only for incoming `follow` rows of a business; an outgoing `declined` and an outgoing `pending` connection land in the same group and no group exposes a declined outgoing status
     - Commit: `test(relationships): property test grouping partitions rows`
 
-  - [~] 9.3 Build the Requests_Screen at `/connections`
+  - [-] 9.3 Build the Requests_Screen at `/connections`
     - Add `src/app/(app)/connections/page.tsx` (server): read once with `getMyRelationships(acting.profileId)`, call `groupRelationships`, render sections for incoming (Accept, Decline), sent (Withdraw), connections (Remove with `ConfirmDialog`), and followers (business, no action) or following (person, Unfollow); each row links to `/<other_handle>`; empty lists show a translated empty state with one next step; a static title
     - Add `src/features/relationships/request-lists.tsx` (client rows calling `respond` and `removeRelationship` through `useTransition`)
     - Add the `connections.*` keys (title, section headings, empty states) to both string files
