@@ -167,7 +167,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.9, 3.11, 3.14, 17.1, 17.2_
 
-  - [~] 8.2 Add the Relationship_Button and wire it into the profile page
+  - [-] 8.2 Add the Relationship_Button and wire it into the profile page
     - Add `src/features/relationships/relationship-button.tsx` (client component) that receives the state, the page profile id and the relationship id and decides nothing itself: `connect` and `follow` buttons, `request_sent` text with Withdraw, `respond` with Accept and Decline, `connected` text with Remove behind `ConfirmDialog` (the text says the person also leaves every circle of both profiles and is not told), `following` text with Unfollow; use `useTransition` and show action errors with `role="alert"`
     - Mount it in `public-profile.tsx` for the interactive states
     - Add the remaining `relationship.button.*` keys (connect, follow, requestSent, withdraw, accept, decline, connected, remove, following, unfollow, confirmRemove) to both string files
