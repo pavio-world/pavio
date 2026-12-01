@@ -312,8 +312,8 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 5.6, 5.7, 5.8, 5.9, 17.5, 17.6, 18.5, 18.6_
 
-- [ ] 14. Translations
-  - [-] 14.1 Check parity and list the new Swahili strings
+- [x] 14. Translations
+  - [x] 14.1 Check parity and list the new Swahili strings
     - Run the existing key parity unit test and confirm `en.ts` and `sw.ts` have identical key sets; search `src/features` and `src/app` for any user visible literal added by this spec that does not go through `t()` and move it into both files
     - Check the Swahili text is natural for Kenyan readers (for example `business.error.limitReached` as a natural equivalent of "You can manage up to 10 business pages.")
     - Write the list of every new Swahili string (key, English text, Swahili text) to a scratch section of `DEVLOG.md` for the pull request, so Dominic can review it. The second native speaker check in `docs/LEGAL.md` stays open and is noted in the list
@@ -322,7 +322,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6_
 
 - [ ] 15. Tests
-  - [~] 15.1 Add the circle silence pgTAP test
+  - [-] 15.1 Add the circle silence pgTAP test
     - Add `supabase/tests/20_circle_silence.test.sql` (`begin; select plan(n); ... rollback;`): as an owner with accepted connections, create, rename, label on, label off, add a member, remove a member and delete a circle, and after each action assert the `notifications` row count of every profile (owner and member) is unchanged
     - Run `supabase test db --linked supabase/tests/20_circle_silence.test.sql`; this test is required
     - Commit: `test(circles): add pgtap test that circle actions write no notifications`
