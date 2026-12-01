@@ -26,12 +26,26 @@ Hosted Supabase project `pavio`. Never guess a column name: read the migration o
 | Area | Tables |
 |---|---|
 | Profiles | `profiles`, `business_details`, `profile_managers`, `languages`, `reserved_handles`, `app_settings` |
+| Legal | `terms_acceptances` (added by spec 01, 26 tables in total) |
 | Relationships | `relationships` (one table, type and status) |
 | Circles | `circles`, `circle_members`, `item_circles` |
 | Content | `content_items`, `vouches` (own table, see decision 001), `story_views` |
 | Signals | `notifications`, `profile_views`, `search_appearances`, `search_appearance_marks` |
 | AI and integrations | `ai_usage`, `lastfm_links` |
 | Stretch | `groups`, `group_members`, `conversations`, `conversation_members`, `messages`, `message_translations` |
+
+## Terms acceptances
+
+`terms_acceptances` records which version of which document a login accepted. It is keyed by login, not profile, because acceptance happens before a profile exists.
+
+- Columns: `id` (uuid, primary key), `user_id` (references `auth.users`, on delete cascade), `document_name`, `document_version`, `accepted_at` (default now) and `created_at`.
+- Constraints: `terms_acceptances_name_valid` (`document_name` is `terms` or `privacy`) and `terms_acceptances_uq` unique on (`user_id`, `document_name`, `document_version`). Index on `user_id`.
+- RLS is on. `authenticated` has `select` and `insert` only, and `anon` has nothing. Policies `terms_acceptances_authenticated_select` and `terms_acceptances_authenticated_insert` both check `(select auth.uid()) = user_id`. There is no update or delete policy, so a record cannot be changed or removed by the user.
+- Tests: `supabase/tests/17_terms_acceptances.test.sql`.
+
+## Reserved handles
+
+`reserved_handles` holds 31 words. Ten were added in spec 01 because they are top level routes or public file names: `onboarding`, `offline`, `home`, `manifest`, `robots`, `sitemap`, `icons`, `favicon`, `brand` and `serwist`. Every new top level route or public file needs a new migration that reserves its name. `src/lib/supabase/reserved-handles.test.ts` fails if one is missing.
 
 ## Functions the app calls
 
@@ -56,7 +70,7 @@ Buckets `public-media` and `private-media`, with policies that check the owning 
 
 ## Decisions
 
-See `docs/decisions/`: 001 vouches in their own table, 002 `can_view` core and wrapper, 003 relationships through RPC, 004 minimum age is 18.
+See `docs/decisions/`: 001 vouches in their own table, 002 `can_view` core and wrapper, 003 relationships through RPC, 004 minimum age is 18, 007 TypeScript 5.9.3, 008 Serwist through `@serwist/turbopack`.
 
 ## How to change the database
 
