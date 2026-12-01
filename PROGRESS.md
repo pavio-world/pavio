@@ -2,13 +2,13 @@
 
 Short, current state for a fresh session. The full history is in `DEVLOG.md`. Update this file at the end of every task and keep it under one page.
 
-Last updated: 1 December 2026 (task 3.3)
+Last updated: 1 December 2026 (task 4.1)
 
 ## Where we are
 
 - **Spec 00, database foundation:** tasks 1 to 46 are done on branch `spec/00-database-foundation`, except the optional property tests 35.2, 37.2, 37.3, 40.1, 40.2, 41.1, 41.2, 42.1 and 42.2 (so parent tasks 40, 41 and 42 stay unchecked). The `acts_as` and acting on writes properties (40.1, 40.2) have no property test. The pgTAP suite passes (17 files), `npm run typecheck` is clean, and every property has passed at 100 runs, but not in a single clean run: two timeouts (Properties 2 and 8) were re-run alone and passed. No rule violation was found. **Task 47 has not been run:** the privacy-reviewer agent review (47.1) and opening the pull request (47.2). No pull request exists yet.
 - **Database:** 27 migrations applied to the hosted `pavio` project. Demo seed runs twice with identical results.
-- **Spec 01, app foundation:** on branch `spec/01-app-foundation`. Tasks 1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2 and 3.3 are done (`react/no-danger` is an error; `npm run lint` covers `src`, `tests` and `supabase/seed`) (Playwright runs the e2e tests at phone 360 px and desktop 1440 px) (Vitest has `unit` and `property` projects; `npm test` runs the unit project; `src/config/site.ts` and `flags.ts` exist). The Next.js app is scaffolded and the repository is on TypeScript 5.9.3 because typescript-eslint does not support 7.0 (decision 007). The Serwist check chose `@serwist/turbopack` (decision 008): the worker is served from `/serwist/sw.js`, so `serwist` is a reserved top-level segment (task 14) and is excluded in the `proxy.ts` matcher and `isAssetPath` (task 6.2). Next is task 4.1.
+- **Spec 01, app foundation:** on branch `spec/01-app-foundation`. Tasks 1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2, 3.3 and 4.1 are done (Pavio tokens are in `src/app/globals.css`, Inter and Bricolage Grotesque load through `next/font/google`, shadcn is initialised with only `button`, and `cn` lives in `src/lib/utils.ts`) (`react/no-danger` is an error; `npm run lint` covers `src`, `tests` and `supabase/seed`) (Playwright runs the e2e tests at phone 360 px and desktop 1440 px) (Vitest has `unit` and `property` projects; `npm test` runs the unit project; `src/config/site.ts` and `flags.ts` exist). The Next.js app is scaffolded and the repository is on TypeScript 5.9.3 because typescript-eslint does not support 7.0 (decision 007). The Serwist check chose `@serwist/turbopack` (decision 008): the worker is served from `/serwist/sw.js`, so `serwist` is a reserved top-level segment (task 14) and is excluded in the `proxy.ts` matcher and `isAssetPath` (task 6.2). Next is task 4.2.
 - **App:** minimal scaffold only (root layout, placeholder home page). No `admin.ts`, no UI yet.
 - **Deadline:** 4 December 2026, 2:00 pm Pacific (1:00 am 5 December, Nairobi).
 
