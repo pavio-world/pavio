@@ -112,8 +112,8 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 1.8, 1.10, 3.8, 6.4, 14.7_
 
-- [ ] 6. Relationship button decision
-  - [-] 6.1 Add the pure `decideButton` function with its tests
+- [x] 6. Relationship button decision
+  - [x] 6.1 Add the pure `decideButton` function with its tests
     - Add `src/features/relationships/button-state.ts` with the types `ProfileType`, `ButtonViewer`, `ButtonPage`, `ButtonRelationship`, `ButtonState` and `decideButton(viewer, page, relationship)` implementing the 12 row table of design section 2, first match wins, with an outgoing `declined` treated as `request_sent`; no imports from Supabase or Next
     - Add `src/features/relationships/button-state.test.ts` with an example case for every criterion of Requirement 2: signed out, needs setup, managed page, business on person page, follow, following, connect, request sent for `pending` and `declined`, respond, connected, incoming `declined` giving `connect`
     - Commits: `feat(relationships): add pure relationship button decision function`; `test(relationships): unit test every button state`
@@ -139,7 +139,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `test(relationships): property test decision table matches the model`
 
 - [ ] 7. Public profile page
-  - [~] 7.1 Add the profile queries
+  - [-] 7.1 Add the profile queries
     - Add `src/features/profiles/queries.ts` with `getPublicProfile(handle)` (`from("profiles").select(PUBLIC_PROFILE_COLUMNS + ", business_details(category)").eq("handle", h).maybeSingle()` through the Server_Client) and `getRelationshipCounts(profileId)` (`rpc("relationship_counts", { p_profile_id })`)
     - Add `src/features/relationships/queries.ts` with `getMyRelationships(actingId)` (`rpc("my_relationships", { p_acting })`) and the `RelationshipRow` type
     - Regenerated types from tasks 2.2 and 3.2 must already cover the RPC names; no data access code is written from a guessed column name
