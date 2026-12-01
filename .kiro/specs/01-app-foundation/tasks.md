@@ -325,7 +325,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
   - _Requirements: 5.15, 10.6, 10.7, 10.8, 10.9_
 
 - [ ] 13. PWA
-  - [-] 13.1 Add the manifest, icons, iPhone meta, robots and sitemap
+  - [x] 13.1 Add the manifest, icons, iPhone meta, robots and sitemap
     - Add `src/app/manifest.ts`: name from Site_Config, `start_url: "/"`, `display: "standalone"`, theme and background colours from the tokens, and the 192 and 512 icons copied from `branding/pavio-favicons-light/` into `public/icons/`
     - Copy `apple-touch-icon.png` and the favicon. Set `appleWebApp` metadata in the root layout
     - Add `src/app/robots.ts` and `src/app/sitemap.ts` covering only public routes
@@ -333,7 +333,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 11.1, 11.2, 11.3_
 
-  - [~] 13.2 Finish the service worker caching rules and the Offline_Page
+  - [-] 13.2 Finish the service worker caching rules and the Offline_Page
     - Add `src/app/(public)/offline/page.tsx` (translated)
     - In `src/app/sw.ts`, precache only the static build assets, the brand and icon files, the fonts and `/offline`. Do not cache navigations at run time. Add explicit `NetworkOnly` rules for `/api/*`, the `(app)` routes, `/auth/*`, `/sign-in`, `/onboarding`, the Supabase URL, and any URL with `?token=` or `/object/sign/`. Add a document fallback to `/offline`
     - Commits: `feat(pwa): add offline page`; `feat(pwa): precache static assets only and keep signed in traffic network only`
