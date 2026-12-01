@@ -134,7 +134,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 3.9, 3.10, 3.14, 12.6, 12.7, 12.10_
 
 - [ ] 6. Supabase clients and session refresh
-  - [~] 6.1 Regenerate the types and add the three clients and the column list
+  - [x] 6.1 Regenerate the types and add the three clients and the column list
     - Run `supabase gen types typescript --linked > src/lib/supabase/types.ts` (generation was deferred from Spec 00); commit only if there is a diff
     - Add `src/lib/supabase/client.ts` (`createBrowserClient<Database>` with the URL and the publishable key only), `server.ts` (`createServerClient<Database>` from `cookies()`, with a read-only `setAll` wrapped in try/catch for server components) and `admin.ts` (first line `import "server-only"`, reads `SUPABASE_SECRET_KEY`, `persistSession: false`, `autoRefreshToken: false`). Install `@supabase/ssr` 0.12.7 and `server-only`
     - Add `src/lib/supabase/columns.ts` with `PUBLIC_PROFILE_COLUMNS`, exactly the 14 columns granted to `anon` and `authenticated`
