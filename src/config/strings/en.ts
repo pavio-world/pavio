@@ -201,4 +201,9 @@ export const en = {
   "viewAs.kind.connection": "Connection",
   "viewAs.kind.follower": "Follower",
   "viewAs.empty": "This viewer sees nothing here yet.",
+  "viewAs.banner.label": "Preview",
+  "viewAs.banner.note": "This is a preview. Its buttons are turned off.",
+  "viewAs.banner.change": "Change viewer",
+  "viewAs.banner.leave": "Leave preview",
+  "viewAs.button.note": "Turned off in a preview.",
 } as const;

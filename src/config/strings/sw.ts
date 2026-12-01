@@ -203,4 +203,9 @@ export const sw: Record<keyof typeof en, string> = {
   "viewAs.kind.connection": "Muunganisho",
   "viewAs.kind.follower": "Mfuasi",
   "viewAs.empty": "Mtazamaji huyu haoni chochote hapa bado.",
+  "viewAs.banner.label": "Uhakiki",
+  "viewAs.banner.note": "Huu ni uhakiki tu. Vitufe vyake vimezimwa.",
+  "viewAs.banner.change": "Badilisha mtazamaji",
+  "viewAs.banner.leave": "Ondoka kwenye uhakiki",
+  "viewAs.button.note": "Imezimwa kwenye uhakiki.",
 };

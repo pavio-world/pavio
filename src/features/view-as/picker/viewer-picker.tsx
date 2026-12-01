@@ -27,7 +27,7 @@ export function ViewerPicker({ options, circles, selectedId, lang }: Props) {
       id="viewer-picker"
       tabIndex={-1}
       aria-labelledby="viewer-picker-legend"
-      className="outline-none"
+      className="scroll-mt-24 outline-none"
     >
       <fieldset className="flex flex-col gap-3">
         <legend id="viewer-picker-legend" className="mb-2 font-medium">
