@@ -377,7 +377,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 2.21, 12.1, 12.3, 12.5, 12.10, 12.11, 12.13, 12.14_
 
-- [ ] 16. End to end tests
+- [x] 16. End to end tests
   - [x] 16.1 Add the landing, auth gate and sign in e2e tests
     - Add `tests/e2e/landing.spec.ts`: `/` loads in English, and after switching to Swahili it shows the Swahili tagline with `<html lang="sw">`
     - Add `tests/e2e/auth-gate.spec.ts`: a signed-out visit to `/home` ends at `/sign-in?next=%2Fhome`
@@ -386,7 +386,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out (also run `npm run test:e2e`)
     - _Requirements: 14.9, 14.10, 14.11_
 
-  - [-] 16.2 Extend the service worker cache test
+  - [x] 16.2 Extend the service worker cache test
     - Extend `tests/e2e/sw-cache.spec.ts`: after the worker is active, visit `/home`, `/sign-in` and `/onboarding`, then assert through `caches.keys()` and `cache.keys()` that no `(app)`, `/auth`, `/sign-in` or `/onboarding` response is in any cache
     - Commit: `test(pwa): e2e test that signed in routes are never cached`
     - Close-out (also run `npm run test:e2e`)
@@ -397,7 +397,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `test(auth): e2e magic link sign in with a seeded demo login`
     - _Requirements: 14.13_
 
-- [~] 17. Checkpoint: ensure all tests pass
+- [-] 17. Checkpoint: ensure all tests pass
   - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`, `npm run test:e2e` and `supabase test db --linked supabase/tests/01_schema.test.sql supabase/tests/17_terms_acceptances.test.sql`, and check the advisors against the Advisor_Baseline; ensure all tests pass, and ask the user if questions arise. Do not run the property suite
 
 - [ ] 18. Documents
