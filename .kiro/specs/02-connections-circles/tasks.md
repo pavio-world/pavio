@@ -160,7 +160,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12, 1.13, 1.14, 1.15, 1.16, 2.18, 2.19, 2.20_
 
 - [ ] 8. Relationship actions
-  - [-] 8.1 Add the relationship server actions
+  - [x] 8.1 Add the relationship server actions
     - Add `src/features/relationships/actions.ts` (`"use server"`) with `sendRequest({ targetId, kind })`, `respond({ relationshipId, accept })` and `removeRelationship({ relationshipId })`, each: Zod parse (`uuidSchema`, `z.enum(["connection","follow"])`, `z.boolean()`), `getActingContext()` for the acting profile (never an id from the browser), `createClient()` as the user, then `request_relationship({ p_from, p_to, p_type })`, `respond_to_connection({ p_relationship_id, p_accept })` or `remove_relationship({ p_relationship_id })`; map errors with `mapDbError`, log with `logDbError`, and `revalidatePath("/", "layout")` on success. Return `{ ok: true } | { ok: false; message }` with a translated message
     - Add `src/features/relationships/actions.test.ts` with a mocked Supabase client: a non uuid id returns `error.generic` without calling the database; the acting id passed to the RPC is the context's profile id and ignores any extra field in the input; a `PT409 relationship.exists` error returns the `exists` message
     - Commits: `feat(relationships): add connect, respond and remove server actions`; `test(relationships): unit test relationship actions`
