@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getActingContext } from "@/features/acting-as/helper";
 import { CreateCircleForm } from "@/features/circles/circle-forms";
+import { circleHref } from "@/features/circles/href";
 import { listCircles } from "@/features/circles/queries";
 import { getRelationshipCounts } from "@/features/profiles/queries";
 import { t } from "@/lib/i18n";
@@ -28,7 +29,7 @@ export default async function CirclesPage() {
       <ul className="flex flex-col gap-2">
         {allFollowers && counts && (
           <li>
-            <Link href={`/circles/${allFollowers.id}`} className={row}>
+            <Link href={circleHref(allFollowers.id)} className={row}>
               <strong className="flex-1">{t("circles.allFollowers", lang)}</strong>
               <span className="rounded-pill border px-2 text-sm">{t("circles.builtIn", lang)}</span>
               <span className="text-sm text-muted-foreground">
@@ -39,7 +40,7 @@ export default async function CirclesPage() {
         )}
         {others.map((c) => (
           <li key={c.id}>
-            <Link href={`/circles/${c.id}`} className={row}>
+            <Link href={circleHref(c.id)} className={row}>
               <strong>{c.private_name}</strong>
             </Link>
           </li>
