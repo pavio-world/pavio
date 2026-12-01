@@ -306,13 +306,13 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 3.9, 10.3, 10.4, 10.5, 11.6, 11.10_
 
-  - [-] 11.2 Build the Landing_Page at `/`
+  - [x] 11.2 Build the Landing_Page at `/`
     - Replace `src/app/(public)/page.tsx`: the primary logo file, the tagline through `t()`, a sign in button, the language switcher and the theme toggle. For a signed-in user, call `getOnboardingState()`: onboarded users are redirected to `/home`, users who are not onboarded to `/onboarding`. This also covers the "button to home" case of Req 10.2. Add `src/app/(public)/layout.tsx` for the public chrome
     - Commit: `feat(kiro): add landing page with sign in and language switcher`
     - Close-out
     - _Requirements: 3.2, 3.9, 5.15, 10.1, 10.2_
 
-  - [~] 11.3 Add the shared not found page and the friendly error page
+  - [x] 11.3 Add the shared not found page and the friendly error page
     - Add `src/app/not-found.tsx` (status 404, translated, the one shared response for "missing" and "not allowed") and `src/app/error.tsx` (translated, a link back to `/`, no error detail)
     - Commit: `feat(kiro): add shared not found and friendly error pages`
     - Close-out
