@@ -464,3 +464,6 @@ Typecheck clean, `npm test` 216 passed (25 files), lint clean, build passes, Pla
 - Added `src/features/view-as/resolve-viewer.ts` (`resolveViewer`, `simulatedViewerId`): absent or empty gives the stranger with no notice; non string, malformed or non eligible ids give the stranger with a notice; a match returns the option object, so the raw string never reaches the database. Added `resolve-viewer.test.ts` (Property 2 as example tests). typecheck, 241 unit tests and lint pass.
 ## 2 Dec 2026 | 03-view-as | 3.3 Add the Circle_Filter builder
 - Added `src/features/view-as/picker/circle-filter.ts` (`buildCircleFilter`: positional keys `c0`, `c1`, no circle uuid; private name or translated all followers label; ordinary members limited to Eligible_Viewers; follower ids for all followers; empty circles kept) and `circle-filter.test.ts` (6 cases). typecheck, 247 unit tests and lint pass.
+
+## 2 Dec 2026 | 03-view-as | 4.1 Add the Row_Grouper
+- Added `src/features/view-as/group-rows.ts` (`groupRows`: one pass into `content`, `top8`, `received` or `other`; no row dropped, changed or reordered) and `group-rows.test.ts` (5 cases; the grouping half of Property 1). typecheck, 252 unit tests and lint pass.
