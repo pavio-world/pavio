@@ -199,7 +199,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 17.5_
 
 - [ ] 10. Circles
-  - [-] 10.1 Add the circle schemas and label helpers with tests
+  - [x] 10.1 Add the circle schemas and label helpers with tests
     - Add `src/features/circles/schema.ts`: `privateNameSchema` and `memberLabelSchema` (`z.string().trim().min(1).max(50)`), `saveLabelSchema` as a discriminated union on `show` so the label is required only when `show` is true
     - Add `src/features/circles/label.ts` with `prefillLabel(stored, fallbackName)`, `shownLabel(show, stored)` and `pickCandidates(rows, actingType, memberIds)` as in design section 5
     - Add `schema.test.ts` (blank, 50 and 51 characters, label required only with the switch on) and `label.test.ts` (prefill uses the stored label when non blank else the fallback; `shownLabel(false, x)` is null; candidates are accepted connections plus follows for a business, excluding members)
@@ -219,7 +219,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - In `label.test.ts`, `numRuns: 100`: `pickCandidates` returns exactly the accepted connections, plus follow rows when the acting profile is a business, and none already in the member set
     - Commit: `test(circles): property test member picker eligibility`
 
-  - [~] 10.4 Add the circle queries and actions
+  - [-] 10.4 Add the circle queries and actions
     - Add `src/features/circles/queries.ts` with `listCircles(acting)` (select `id, private_name, show_member_label, member_label, is_all_followers, created_at`, `.eq("owner_profile_id", acting)`, ordered by `created_at` then `id`), `getCircle(id, acting)` (`maybeSingle`) and `getMembers(circleId)` (`circle_members` with `member:profiles!member_profile_id(handle, display_name)`; if the generated types disagree with the embed, use a second `profiles` select by id list)
     - Add `src/features/circles/actions.ts` with `createCircle`, `renameCircle`, `saveLabel`, `deleteCircle`, `addMember`, `removeMember`, each: Zod parse, acting profile from `getActingContext()`, user client, writes scoped with `.eq("owner_profile_id", acting)`; `renameCircle` updates only `private_name`; `saveLabel` with the switch off updates only `show_member_label: false` and keeps the stored label; updates and deletes use `.select("id")` and an empty result returns the translated not found message; errors go through `mapDbError` and `logDbError`; never write `is_all_followers`; never touch `notifications`; never delete `circle_members` on relationship removal
     - Add `src/features/circles/actions.test.ts` with a mocked client: `saveLabel` off sends only `show_member_label`; `renameCircle` sends only `private_name`; `23505` on `circle_members_circle_member_key` returns ok
