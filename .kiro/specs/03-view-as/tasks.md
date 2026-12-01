@@ -111,7 +111,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 22.5, 22.11_
 
-  - [~] 5.3 Build the SectionList with tests
+  - [x] 5.3 Build the SectionList with tests
     - Add `src/features/view-as/section-list.tsx` (server component, props `groups`, `names`, `lang`): in the order `content`, `top8`, `received` render a `<section aria-labelledby>` with an `<h2>` from `viewAs.section.*`, always shown; an empty section shows `viewAs.empty` and no count or hint; a section with rows shows a `<ul>` with one `<li>` per row, each rendered by `lookupRenderer(row.section, row.content_type)`; a fourth `viewAs.section.other` section appears only when `other` has rows, rendered by the Generic_Card
     - Add `viewAs.section.*` (content, top8, received, other) and `viewAs.empty` to both string files
     - Add `src/features/view-as/section-list.test.ts`: **Property 1 (the preview renders exactly the rows view_as returns)**: one `<li>` per row for a mixed list, three headings with empty lines for an empty list, `other` only when non empty, no count or placeholder for rows the database did not return, and two renders that differ only in absent rows being identical; **Property 3 (no private circle name or circle id in anything rendered for a simulated viewer)**: render with rows that carry story labels and check the markup holds no `private_name` or circle uuid supplied to the test
