@@ -96,4 +96,7 @@ export const en = {
   "business.error.categoryLength": "Enter a category of up to 80 characters.",
   "profile.error.bioLength": "Keep your bio to 1000 characters or fewer.",
   "edit.error.tags": "Use up to 20 tags of 1 to 40 characters each.",
+  "common.save": "Save",
+  "common.cancel": "Cancel",
+  "common.confirm": "Confirm",
 } as const;

@@ -98,4 +98,7 @@ export const sw: Record<keyof typeof en, string> = {
   "business.error.categoryLength": "Weka aina isiyozidi herufi 80.",
   "profile.error.bioLength": "Weka wasifu usiozidi herufi 1000.",
   "edit.error.tags": "Tumia hadi lebo 20, kila moja ya herufi 1 hadi 40.",
+  "common.save": "Hifadhi",
+  "common.cancel": "Ghairi",
+  "common.confirm": "Thibitisha",
 };
