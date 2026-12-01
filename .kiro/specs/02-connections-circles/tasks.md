@@ -271,7 +271,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8, 14.9, 14.10, 17.1_
 
-- [ ] 12. Person edit
+- [x] 12. Person edit
   - [x] 12.1 Add `parseTags` and the person schema with tests
     - Add `src/features/profiles/schema.ts` with `parseTags(raw)` (split on commas, trim, lowercase, drop empties and duplicates, keep first seen order) and `personSchema` (`displayNameSchema`, bio trimmed at most 1000 with empty stored as null, tags piped into at most 20 tags of 1 to 40 characters; over the limit is rejected, not cut)
     - Add `src/features/profiles/schema.test.ts`: blank display name, 80 and 81 characters, bio 1000 and 1001, mixed case and spaced tags, empty tags between commas, duplicates, 20 and 21 tags, 40 and 41 character tags
@@ -285,7 +285,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - In `src/features/profiles/schema.test.ts`, `numRuns: 100`: an accepted result has at most 20 tags, each 1 to 40 characters, lowercase, trimmed and distinct; joining with commas and parsing again returns the same list
     - Commit: `test(profiles): property test tag parsing`
 
-  - [-] 12.3 Build the Person_Edit_Screen and `updatePerson`
+  - [x] 12.3 Build the Person_Edit_Screen and `updatePerson`
     - Add `src/features/profiles/actions.ts` `updatePerson`: Zod parse, acting profile from `getActingContext()`, `update({ display_name, bio, what_i_do }).eq("id", acting).select("id")` and nothing else; zero rows returns `error.generic`; `23514` on `profiles_what_i_do_valid` shows `edit.error.tags` on the tag field; length errors show on their fields; ignore any profile id from the browser
     - Add `src/features/profiles/person-edit-form.tsx` (client) and `src/app/(app)/edit/page.tsx` (redirects an acting business to `/business/edit`; one comma separated tag field; on success shows the saved values and a link to `/<handle>`); no handle, photo, city, country, dot colour, theme or delete controls
     - Add `src/features/profiles/actions.test.ts` with a mocked client: only the three columns are sent; zero rows returns `error.generic`
@@ -295,7 +295,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 15.1, 15.2, 15.3, 15.6, 15.7, 15.8, 15.9, 15.10, 15.11, 15.12, 15.13, 15.14, 17.1_
 
 - [ ] 13. Navigation, routes and robots
-  - [~] 13.1 Update the shell navigation and the home page
+  - [-] 13.1 Update the shell navigation and the home page
     - Edit `src/app/(app)/layout.tsx`: `NAV` becomes a list of `{ key, href? }`; Connections (`/connections`, new key `nav.connections`), Circles (`/circles`) and Edit (`/edit`) render as links with `aria-current="page"` when the `x-pathname` equals the href or starts with `href + "/"` (Edit is current for `/edit` and `/business/edit`); Notifications and Search stay non link placeholders marked "coming later"
     - Edit `src/app/(app)/home/page.tsx`: add a link to `/business/new`
     - Add `nav.connections` and the home link text to both string files
