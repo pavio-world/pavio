@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colours: the same in light and dark mode. */
+  --color-brand-blue: #2850f0;
+  --color-brand-terracotta: #c8553d;
+  --color-terracotta-text: #a83f2b;
+  --color-link-on-dark: #609af8;
+
+  /* Neutrals and dot colours: light values here, dark values under .dark. */
+  --color-canvas: #faf7f2;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1ece3;
+  --color-text: #1c1a17;
+  --color-text-secondary: #57524a;
+  --color-border: #ddd5c7;
+  --color-border-input: #8a8175;
+
+  --color-dot-terracotta: #c8553d;
+  --color-dot-cherry: #b3263b;
+  --color-dot-mustard: #93751a;
+  --color-dot-jade: #348965;
+  --color-dot-lagoon: #208497;
+  --color-dot-violet: #9662bc;
+
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+  --color-canvas: #151413;
+  --color-surface: #1f1d1b;
+  --color-surface-subtle: #2a2724;
+  --color-text: #f4efe6;
+  --color-text-secondary: #b5aea4;
+  --color-border: #38342f;
+  --color-border-input: #6e685f;
+
+  --color-dot-terracotta: #d17461;
+  --color-dot-cherry: #e0566a;
+  --color-dot-mustard: #ad8a1f;
+  --color-dot-jade: #3c9f76;
+  --color-dot-lagoon: #259ab1;
+  --color-dot-violet: #a77bc6;
+}
+
+/* shadcn variables, mapped onto the Pavio tokens. */
+:root {
+  color-scheme: light;
+  --background: var(--color-canvas);
+  --foreground: var(--color-text);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-text);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-text);
+  --primary: var(--color-brand-blue);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-surface-subtle);
+  --secondary-foreground: var(--color-text);
+  --muted: var(--color-surface-subtle);
+  --muted-foreground: var(--color-text-secondary);
+  --accent: var(--color-surface-subtle);
+  --accent-foreground: var(--color-text);
+  --destructive: #9e2626;
+  --border: var(--color-border);
+  --input: var(--color-border-input);
+  --ring: var(--color-brand-blue);
+  --radius: var(--radius-card);
+}
+
+.dark {
+  color-scheme: dark;
+  --destructive: #e57373;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+}
