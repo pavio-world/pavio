@@ -363,7 +363,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Run `npx vitest run tests/property/search.property.test.ts tests/property/story-label.property.test.ts tests/property/status-replacement.regression.test.ts` with the same rules and record the results; all seven files must have a clean result before the pull request
     - _Requirements: 20.8, 20.9, 20.10_
 
-- [ ] 17. Documents
+- [x] 17. Documents
   - [x] 17.1 Update the project documents
     - `docs/ARCHITECTURE.md`: the new routes (`/[handle]`, `/connections`, `/circles`, `/circles/[id]`, `/business/new`, `/business/edit`, `/edit`) and the feature folders `features/relationships`, `circles`, `business`, `profiles`
     - `docs/SECURITY.md`: the new routes' caching, `create_business` as the only business creation path, the closed insert path; confirm the 28 `authenticated` warning count and the 34 total from task 3.2
@@ -379,13 +379,13 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `docs(kiro): record relationship button and create_business decisions`
     - _Requirements: 2.22, 21.2_
 
-  - [-] 17.3 Record the follower removal gap
+  - [x] 17.3 Record the follower removal gap
     - Add an entry to `docs/future-features.md`: a business owner cannot remove or block a follower, because only the follower can end a Follow (Spec 00 Req 8.14); no remove follower or block action is built in this spec
     - Commit: `docs(kiro): record follower removal gap in future features`
     - _Requirements: 22.1, 22.2_
 
 - [ ] 18. Reviews
-  - [ ] 18.1 Run the privacy-reviewer
+  - [-] 18.1 Run the privacy-reviewer
     - Invoke `privacy-reviewer` on the spec's migrations, policies, functions and server code. Ask it to verify explicitly: `20_circle_silence` passes and no migration touches circle tables, triggers or policies; a non owner cannot read a circle name through any new query, function or page; `create_business` and the policy change reveal nothing to a non owner; the profile page reads only `PUBLIC_PROFILE_COLUMNS`, `business_details.category` and `relationship_counts`; no `console.*` prints `error.message` for circle actions
     - Fix every Critical and High finding in new commits (atomic, Conventional); save the report under `docs/reviews/` for the pull request
     - _Requirements: 10.4, 21.3_
