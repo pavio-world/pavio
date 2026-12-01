@@ -128,3 +128,15 @@ Focus screenshots: ![focus light](01-design/sign-in-focus-email-360-light-en.png
 1. Remove the English tagline from the logo on pages that show a translated tagline (High 1).
 2. Make the language and theme switchers one quiet row and centre the sign-in layout (Medium 1 and 3).
 3. Brand the 404 and offline pages and give each page its own title (Medium 4 and 6, Low 2).
+
+## Re-review (High 1 and High 2)
+
+Scope: `/`, `/terms`, `/privacy` at 360 and 1440 px, light and dark, English and Swahili (24 combinations). Production build served on port 3230 (`next dev` could not start because another dev server already holds this project on port 3000). The 24 screenshots in `01-design/` were overwritten with the new renders (`landing-*`, `terms-*`, `privacy-*`).
+
+**High 1, landing tagline duplicated: fixed.** The landing page renders `pavio-{light,dark}-secondary.svg` (no tagline text in the file) above the translated h1. In all 8 landing combinations the tagline appears once ("Your place in the world." or "Nafasi yako duniani."), the logo matches the theme, and nothing overflows. `/sign-in` was out of scope and was not re-checked.
+
+**High 2, legal operator placeholder: fixed.** All 16 legal combinations show "Azan AI Limited, P.O. Box 19601 00100, Nairobi, Kenya" and `support@pavio.world`. The draft banner remains, as intended. There is no horizontal overflow, and the Swahili text wraps cleanly at 360 px.
+
+**New Critical or High:** none.
+
+Still open from the first review (unchanged, not new): Medium 2 (the draft banner is a bright cream box in dark mode) and Low 1 (the mailto link is a small target).
