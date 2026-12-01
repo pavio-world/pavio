@@ -3,7 +3,7 @@
 begin;
 set local role postgres;
 set local search_path = public, extensions;
-select plan(18);
+select plan(28);
 
 insert into auth.users (id, email) values
   ('00a00000-0000-4000-8000-0000000000a1', 'a.terms@example.invalid'),
@@ -20,6 +20,12 @@ select has_index('public', 'terms_acceptances', 'terms_acceptances_user_id_idx',
 select is((select column_default from information_schema.columns
   where table_schema = 'public' and table_name = 'terms_acceptances' and column_name = 'accepted_at'),
   'now()', 'accepted_at defaults to now()');
+
+-- Reserved app route handles (Spec 01 Req 8.5, 8.6): one check per word.
+select throws_ok(
+  format($$ insert into public.profiles (type, handle, display_name) values ('business', %L, 'T') $$, w),
+  'PT422', 'profile.handle_reserved', 'reserved handle ' || w || ' is rejected')
+from unnest(array['onboarding', 'offline', 'home', 'manifest', 'robots', 'sitemap', 'icons', 'favicon', 'brand', 'serwist']) as w;
 
 -- Signed in as A.
 select set_config('request.jwt.claims',
