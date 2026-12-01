@@ -126,7 +126,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 3.4, 3.5, 3.6, 3.7, 3.8, 3.13, 14.1, 14.2, 14.6_
 
-  - [~] 5.2 Add the language switcher for signed-out visitors
+  - [x] 5.2 Add the language switcher for signed-out visitors
     - Add `src/components/language-switcher.tsx` and a server action that validates the language with Zod and writes the Language_Cookie (`httpOnly`, `sameSite: "lax"`, `path: "/"`, `secure` in production). On invalid input it returns a typed failure with a translated message
     - The root layout sets `<html lang>` from `getInterfaceLanguage()`
     - Commit: `feat(i18n): add language switcher storing the choice in a cookie`
