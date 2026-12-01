@@ -45,7 +45,15 @@ Hosted Supabase project `pavio`. Never guess a column name: read the migration o
 
 ## Reserved handles
 
-`reserved_handles` holds 31 words. Ten were added in spec 01 because they are top level routes or public file names: `onboarding`, `offline`, `home`, `manifest`, `robots`, `sitemap`, `icons`, `favicon`, `brand` and `serwist`. Every new top level route or public file needs a new migration that reserves its name. `src/lib/supabase/reserved-handles.test.ts` fails if one is missing.
+`reserved_handles` holds 33 words. Spec 02 added `connections` and `business` (migration `reserve_connections_and_business_handles`).
+
+Ten were added in spec 01 because they are top level routes or public file names: `onboarding`, `offline`, `home`, `manifest`, `robots`, `sitemap`, `icons`, `favicon`, `brand` and `serwist`. Every new top level route or public file needs a new migration that reserves its name. `src/lib/supabase/reserved-handles.test.ts` fails if one is missing.
+
+## Business creation (spec 02)
+
+- Migration `create_business_function` adds `create_business`, a security definer function (`search_path = ''`). It checks that the caller acts as a person profile, validates the fields, and creates the `profiles` row, the `business_details` row and the `profile_managers` row together. A login may have at most 10 businesses.
+- Migration `close_direct_business_insert` changes the policy `profiles_authenticated_insert` to `with check ((select auth.uid()) is not null and type = 'person')`. An insert policy cannot see the acting profile, so business rows can only come from `create_business`.
+- Tests: `18_create_business.test.sql` (46 checks), `19_profiles_insert_policy.test.sql` (9 checks), `20_circle_silence.test.sql` (8 checks).
 
 ## Functions the app calls
 
