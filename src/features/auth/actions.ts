@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { getInterfaceLanguage, t } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
+import { getInterfaceLanguage } from "@/lib/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { emailSchema, isSafeReturnPath } from "./schema";
 

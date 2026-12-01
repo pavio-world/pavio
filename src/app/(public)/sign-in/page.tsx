@@ -3,7 +3,8 @@ import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SignInForm } from "@/features/auth/sign-in-form";
 import { isSafeReturnPath } from "@/features/auth/schema";
-import { getInterfaceLanguage, t } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
+import { getInterfaceLanguage } from "@/lib/i18n/server";
 
 export default async function SignInPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const { next, error } = await searchParams;

@@ -15,9 +15,3 @@ export function t(key: StringKey, lang: Lang): string {
 export function parseLanguage(raw: string | null | undefined): Lang {
   return raw === "sw" ? "sw" : "en";
 }
-
-// Server only. shortcut: cookie only, task 9.1 adds the signed-in preferred_language branch.
-export async function getInterfaceLanguage(): Promise<Lang> {
-  const { cookies } = await import("next/headers");
-  return parseLanguage((await cookies()).get(LANGUAGE_COOKIE)?.value);
-}

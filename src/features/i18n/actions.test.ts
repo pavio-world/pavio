@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 const set = vi.fn();
-vi.mock("next/headers", () => ({ cookies: async () => ({ set, get: () => undefined }) }));
+vi.mock("next/headers", () => ({ cookies: async () => ({ set, get: () => undefined, getAll: () => [] }) }));
 
 import { setLanguage } from "./actions";
 

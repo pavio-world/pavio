@@ -4,7 +4,8 @@ import { Logo } from "@/components/logo";
 import { isSafeReturnPath } from "@/features/auth/schema";
 import { OnboardingForm, TermsOnlyForm } from "@/features/onboarding/onboarding-form";
 import { getOnboardingState } from "@/features/onboarding/queries";
-import { getInterfaceLanguage, t } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
+import { getInterfaceLanguage } from "@/lib/i18n/server";
 export default async function OnboardingPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const [{ next }, lang, state] = await Promise.all([searchParams, getInterfaceLanguage(), getOnboardingState()]);
   const safeNext = isSafeReturnPath(next) ? next : undefined;

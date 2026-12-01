@@ -1,7 +1,8 @@
 "use server";
 import { redirect } from "next/navigation";
 import { isSafeReturnPath } from "@/features/auth/schema";
-import { getInterfaceLanguage, t, type StringKey } from "@/lib/i18n";
+import { t, type StringKey } from "@/lib/i18n";
+import { getInterfaceLanguage } from "@/lib/i18n/server";
 import { mapDbError } from "@/lib/supabase/errors";
 import { createClient } from "@/lib/supabase/server";
 import { getOnboardingInfo } from "./queries";

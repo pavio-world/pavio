@@ -2,7 +2,7 @@ import { SerwistProvider } from "@serwist/turbopack/react";
 import { cookies, headers } from "next/headers";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
 import type { ReactNode } from "react";
-import { getInterfaceLanguage } from "@/lib/i18n";
+import { getInterfaceLanguage } from "@/lib/i18n/server";
 import { parseThemeMode, THEME_COOKIE, THEME_SCRIPT } from "@/features/theme/theme";
 import "./globals.css";
 
