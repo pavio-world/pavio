@@ -421,7 +421,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 15.6, 15.7, 15.8_
 
-- [~] 19. STOP — ask Dominic: connect Vercel and set the environment variables (no production deploy)
+- [x] 19. STOP — ask Dominic: connect Vercel and set the environment variables (no production deploy)
   - Steps for Dominic:
     1. In Vercel, import the GitHub repository `pavio` into a new project, framework Next.js. If decision 008 chose webpack, confirm that the build command is `npm run build`.
     2. Under Settings → Environment Variables, add the variables listed in `docs/SECURITY.md` and `docs/DEPLOYMENT.md` for Preview (and Development if he wants): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`, `SUPABASE_SECRET_KEY` and `AUTH_GOOGLE_ENABLED`. Do not add `SUPABASE_DB_URL`. He types the values himself.
@@ -430,7 +430,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
   - The agent deploys nothing. No commit
   - _Requirements: 13.4, 13.5, 13.6, 13.7_
 
-- [~] 20. STOP — ask Dominic: review the Swahili strings
+- [x] 20. STOP — ask Dominic: review the Swahili strings
   - Generate a two-column table (key, English, Swahili) of every key in `src/config/strings/en.ts` and `sw.ts`, and show it to Dominic
   - Steps for Dominic:
     1. Read every row.
