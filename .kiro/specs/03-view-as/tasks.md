@@ -182,8 +182,8 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out (include `npm run build`)
     - _Requirements: 2.1, 2.4, 2.5, 2.8, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 4.7, 4.13, 5.2, 6.4, 6.5, 6.9, 8.1, 8.2, 8.7, 12.1, 12.2, 12.3, 15.1, 15.2, 15.4, 15.5, 15.6, 15.8, 16.4, 16.5, 17.1, 17.4, 17.7, 20.1, 20.2, 20.7_
 
-- [ ] 10. View as entry on the profile page
-  - [~] 10.1 Show the View_As_Entry on your own page
+- [x] 10. View as entry on the profile page
+  - [x] 10.1 Show the View_As_Entry on your own page
     - Edit `src/app/(public)/[handle]/page.tsx`: in the same branch that sets `editHref` (`ctx.acting.profileId === profile.id`) also set `viewAsHref = "/view-as"`, from the same `getActingContext()` result and never from the `pavio_acting` cookie value; a managed profile that is not the Acting_Profile, a signed out visitor and a user who is not onboarded get none
     - Edit `src/features/profiles/public-profile.tsx`: add the prop `viewAsHref: string | null` and render, next to the edit link, `<Button asChild variant="link"><Link href={viewAsHref}>{t("viewAs.entry", lang)}</Link></Button>` (`h-11`, 44 px); nothing else on the page changes for any other viewer
     - Add `viewAs.entry` ("View as" / "Tazama kama") to both string files
