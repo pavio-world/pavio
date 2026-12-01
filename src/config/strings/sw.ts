@@ -51,4 +51,10 @@ export const sw: Record<keyof typeof en, string> = {
   "nav.search": "Tafuta",
   "home.title": "Nyumbani",
   "error.generic": "Hitilafu imetokea. Tafadhali jaribu tena.",
+  "error.notFoundTitle": "Ukurasa haujapatikana",
+  "error.notFoundBody": "Ukurasa huu haupo, au huwezi kuufungua.",
+  "error.pageTitle": "Hitilafu imetokea",
+  "error.pageBody": "Hatukuweza kuonyesha ukurasa huu. Tafadhali jaribu tena.",
+  "error.retry": "Jaribu tena",
+  "error.backHome": "Rudi kwenye ukurasa wa mwanzo",
 };

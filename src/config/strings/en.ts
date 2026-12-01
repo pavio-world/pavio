@@ -49,4 +49,10 @@ export const en = {
   "nav.search": "Search",
   "home.title": "Home",
   "error.generic": "Something went wrong. Please try again.",
+  "error.notFoundTitle": "Page not found",
+  "error.notFoundBody": "This page does not exist, or you cannot open it.",
+  "error.pageTitle": "Something went wrong",
+  "error.pageBody": "We could not show this page. Please try again.",
+  "error.retry": "Try again",
+  "error.backHome": "Back to the start page",
 } as const;
