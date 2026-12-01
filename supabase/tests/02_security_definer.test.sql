@@ -105,7 +105,7 @@ select is_empty(
   'every public function sets search_path'
 );
 
--- The public security definer functions are exactly these 28 (prosecdef true); try_uuid is invoker.
+-- The public security definer functions are exactly these 29 (prosecdef true); try_uuid is invoker.
 select bag_eq(
   $$ select p.proname::text from pg_catalog.pg_proc p
      where p.pronamespace = 'public'::regnamespace and p.prosecdef $$,
@@ -114,8 +114,8 @@ select bag_eq(
         'respond_to_connection', 'remove_relationship', 'my_relationships', 'add_profile_manager',
         'remove_profile_manager', 'create_content_item', 'create_vouch', 'set_item_audience',
         'item_audience', 'set_top8', 'my_received_vouches', 'record_profile_view', 'ai_can_call',
-        'in_group', 'in_conversation', 'group_linked_circle', 'ai_record_call'],
-  'the public security definer functions are exactly the 28 of the design'
+        'in_group', 'in_conversation', 'group_linked_circle', 'ai_record_call', 'create_business'],
+  'the public security definer functions are exactly the 29 of the design'
 );
 
 -- try_uuid is the one public function that is not security definer; it is a plain invoker helper.
@@ -256,7 +256,7 @@ select bag_eq(
         'respond_to_connection', 'remove_relationship', 'my_relationships', 'add_profile_manager',
         'remove_profile_manager', 'create_content_item', 'create_vouch', 'set_item_audience',
         'item_audience', 'set_top8', 'my_received_vouches', 'record_profile_view', 'ai_can_call',
-        'in_group', 'in_conversation', 'group_linked_circle'],
+        'in_group', 'in_conversation', 'group_linked_circle', 'create_business'],
   'the public security definer functions executable by authenticated equal the DR-4 authenticated allowlist'
 );
 
