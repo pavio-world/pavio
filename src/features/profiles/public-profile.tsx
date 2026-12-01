@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { InitialsAvatar } from "@/components/initials-avatar";
 import type { ButtonState } from "@/features/relationships/button-state";
 import { RelationshipButton } from "@/features/relationships/relationship-button";
@@ -26,13 +27,17 @@ export function PublicProfile({ profile, counts, buttonState, editHref, lang, re
   ];
   const cta =
     buttonState === "sign_in" ? (
-      <Link className="inline-flex min-h-11 items-center rounded-pill bg-primary px-4 text-primary-foreground" href={`/sign-in?next=/${profile.handle}`}>
-        {t("relationship.button.signIn", lang)}
-      </Link>
+      <Button asChild>
+        <Link href={`/sign-in?next=/${profile.handle}`}>
+          {t("relationship.button.signIn", lang)}
+        </Link>
+      </Button>
     ) : buttonState === "finish_setup" ? (
-      <Link className="inline-flex min-h-11 items-center rounded-pill bg-primary px-4 text-primary-foreground" href={`/onboarding?next=/${profile.handle}`}>
-        {t("relationship.button.finishSetup", lang)}
-      </Link>
+      <Button asChild>
+        <Link href={`/onboarding?next=/${profile.handle}`}>
+          {t("relationship.button.finishSetup", lang)}
+        </Link>
+      </Button>
     ) : buttonState === "none" ? null : (
       <RelationshipButton state={buttonState} pageId={profile.id} relationshipId={relationshipId} lang={lang} />
     );
@@ -70,9 +75,9 @@ export function PublicProfile({ profile, counts, buttonState, editHref, lang, re
       </dl>
       {cta}
       {editHref && (
-        <Link className="inline-flex min-h-11 items-center underline" href={editHref}>
-          {t(editHref === "/edit" ? "profile.edit" : "profile.editBusiness", lang)}
-        </Link>
+        <Button asChild variant="link" className="self-start">
+          <Link href={editHref}>{t(editHref === "/edit" ? "profile.edit" : "profile.editBusiness", lang)}</Link>
+        </Button>
       )}
     </main>
   );

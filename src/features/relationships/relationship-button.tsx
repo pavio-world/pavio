@@ -1,5 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
+import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { t, type Lang } from "@/lib/i18n";
 import { removeRelationship, respond, sendRequest, type ActionResult } from "./actions";
@@ -12,8 +13,6 @@ type Props = {
   lang: Lang;
 };
 
-const btn = "inline-flex min-h-11 items-center rounded-pill border px-4";
-const primary = "inline-flex min-h-11 items-center rounded-pill bg-primary px-4 text-primary-foreground";
 
 // Decides nothing: the state comes from decideButton on the server.
 export function RelationshipButton({ state, pageId, relationshipId, lang }: Props) {
@@ -31,16 +30,16 @@ export function RelationshipButton({ state, pageId, relationshipId, lang }: Prop
   const answer = (accept: boolean) => relationshipId && run(() => respond({ relationshipId, accept }));
   const send = (kind: "connection" | "follow") => run(() => sendRequest({ targetId: pageId, kind }));
 
-  const b = (key: Parameters<typeof t>[0], onClick: () => unknown, cls = btn) => (
-    <button type="button" className={cls} disabled={pending} onClick={() => void onClick()}>
+  const b = (key: Parameters<typeof t>[0], onClick: () => unknown, primary = false) => (
+    <Button type="button" variant={primary ? "default" : "outline"} disabled={pending} onClick={() => void onClick()}>
       {t(key, lang)}
-    </button>
+    </Button>
   );
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      {state === "connect" && b("relationship.button.connect", () => send("connection"), primary)}
-      {state === "follow" && b("relationship.button.follow", () => send("follow"), primary)}
+      {state === "connect" && b("relationship.button.connect", () => send("connection"), true)}
+      {state === "follow" && b("relationship.button.follow", () => send("follow"), true)}
       {state === "request_sent" && (
         <>
           <span>{t("relationship.button.requestSent", lang)}</span>
@@ -49,7 +48,7 @@ export function RelationshipButton({ state, pageId, relationshipId, lang }: Prop
       )}
       {state === "respond" && (
         <>
-          {b("relationship.button.accept", () => answer(true), primary)}
+          {b("relationship.button.accept", () => answer(true), true)}
           {b("relationship.button.decline", () => answer(false))}
         </>
       )}
