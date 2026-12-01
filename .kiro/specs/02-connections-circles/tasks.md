@@ -73,7 +73,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 13.12, 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9, 19.10, 19.11, 19.12, 19.13, 18.17_
 
-- [ ] 5. Shared helpers
+- [x] 5. Shared helpers
   - [x] 5.1 Add the uuid schema, the handle gate and the exported colours
     - Add `src/lib/validation.ts` with `uuidSchema = z.string().uuid()`
     - Add `src/features/profiles/handle.ts` with `normaliseHandle(raw)`: lowercase, then return it only when it matches `HANDLE_REGEX`, else `null`; export `HANDLE_REGEX` and `DOT_COLOURS` from `src/features/onboarding/schema.ts` if they are not exported yet, with no behaviour change
@@ -104,7 +104,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - In `src/lib/supabase/errors.test.ts`, with fast-check `numRuns: 100`: for any code and message, `mapDbError` returns one of the five kinds, every returned key is a key of the string catalogue, and no returned value contains the input message
     - Commit: `test(profiles): property test error map totality`
 
-  - [-] 5.5 Add `InitialsAvatar` and `ConfirmDialog`
+  - [x] 5.5 Add `InitialsAvatar` and `ConfirmDialog`
     - Add `src/components/initials-avatar.tsx`: a circle in the profile's dot colour showing the first letters of the display name, using a lookup object of literal Tailwind classes (`bg-dot-terracotta` and the other five) so the classes are generated; decorative, with the name as text next to it
     - Add `src/components/confirm-dialog.tsx` (client component) on the native `<dialog>` element with `showModal()`, translated title, body, confirm and cancel text passed as props, focus returned to the opener, and Escape to cancel; no new package
     - Add `common.save`, `common.cancel`, `common.confirm` to both string files if they are missing
@@ -113,7 +113,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 1.8, 1.10, 3.8, 6.4, 14.7_
 
 - [ ] 6. Relationship button decision
-  - [~] 6.1 Add the pure `decideButton` function with its tests
+  - [-] 6.1 Add the pure `decideButton` function with its tests
     - Add `src/features/relationships/button-state.ts` with the types `ProfileType`, `ButtonViewer`, `ButtonPage`, `ButtonRelationship`, `ButtonState` and `decideButton(viewer, page, relationship)` implementing the 12 row table of design section 2, first match wins, with an outgoing `declined` treated as `request_sent`; no imports from Supabase or Next
     - Add `src/features/relationships/button-state.test.ts` with an example case for every criterion of Requirement 2: signed out, needs setup, managed page, business on person page, follow, following, connect, request sent for `pending` and `declined`, respond, connected, incoming `declined` giving `connect`
     - Commits: `feat(relationships): add pure relationship button decision function`; `test(relationships): unit test every button state`
