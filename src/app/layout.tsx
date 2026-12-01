@@ -1,5 +1,7 @@
 import { SerwistProvider } from "@serwist/turbopack/react";
+import type { Metadata, Viewport } from "next";
 import { cookies, headers } from "next/headers";
+import { site } from "@/config/site";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
@@ -13,6 +15,14 @@ const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   display: "swap",
 });
+
+export const metadata: Metadata = {
+  title: site.name,
+  icons: { icon: "/favicon.ico", apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: site.name, statusBarStyle: "default" },
+};
+
+export const viewport: Viewport = { themeColor: site.colours.blue };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const mode = parseThemeMode((await cookies()).get(THEME_COOKIE)?.value);
