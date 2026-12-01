@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { isAssetPath, proxy } from "./proxy";
 
 describe("isAssetPath", () => {
@@ -24,5 +24,25 @@ describe("proxy", () => {
   it("writes no cookies for an asset path", async () => {
     const res = await proxy(new NextRequest("http://localhost:3000/brand/x.svg"));
     expect(res.headers.get("set-cookie")).toBeNull();
+  });
+});
+
+describe("app route gate", () => {
+  beforeAll(() => {
+    // Placeholder values: with no cookies, getClaims finds no session and makes no network call.
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "test-key");
+  });
+
+  it("redirects a signed out request for /home to sign in", async () => {
+    const res = await proxy(new NextRequest("http://localhost:3000/home"));
+    expect(res.status).toBe(307);
+    const location = new URL(res.headers.get("location")!);
+    expect(location.pathname + location.search).toBe("/sign-in?next=%2Fhome");
+  });
+
+  it.each(["/", "/sign-in", "/terms", "/privacy", "/offline"])("passes %s through", async (p) => {
+    const res = await proxy(new NextRequest(`http://localhost:3000${p}`));
+    expect(res.headers.get("location")).toBeNull();
   });
 });
