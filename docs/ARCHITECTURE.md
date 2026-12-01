@@ -36,7 +36,13 @@ The stack is in `tech.md`. Use it. Beyond it, these are already in the project: 
 
 ## Current state
 
-Only the database layer exists, plus seed and tests. `src/` holds `src/lib/supabase/types.ts`. The app, clients, auth, config files and UI are still to be built.
+The database layer, seed and tests exist, and the Next.js app foundation (spec 01) is built: tokens and fonts, English and Swahili strings, sign in, onboarding, the app shell and the PWA shell. Pages beyond the shell come from later specs.
+
+- **Three Supabase clients** in `src/lib/supabase/`: `client.ts` (browser), `server.ts` (server components, actions and route handlers, built from the user's session cookie so RLS applies) and `admin.ts` (secret key, `server-only`, imported by nothing yet).
+- **`src/proxy.ts`** refreshes the session with `getClaims()`, skips asset paths (`isAssetPath`), sets a per request CSP nonce and the security headers, marks `(app)` routes `Cache-Control: private, no-store`, and redirects signed out requests for `/home` and `/onboarding` to `/sign-in?next=...`. It also passes the path to the `(app)` layout in `x-pathname`, and that layout sends users without a profile to `/onboarding`.
+- **Acting as:** `src/features/acting-as/helper.ts` reads `my_profiles()` and the `pavio_acting` cookie. The cookie is only a hint. An id that is not in `my_profiles()` falls back to the person profile. `switchActingProfile` validates the id on the server before writing the cookie.
+- **Service worker:** `@serwist/turbopack`, served from `/serwist/sw.js`. It precaches only `.next/static`, `public/` and `/offline`. Every runtime rule is NetworkOnly, so no signed in route, `/auth`, `/sign-in`, `/api`, Supabase response or signed URL is ever cached. A new `(app)` route must be added to `src/lib/pwa/network-only.ts`.
+- **Top level routes** each need a word in `reserved_handles`. A unit test checks this.
 
 ## Decisions
 
@@ -46,6 +52,8 @@ Architecture decision records live in `docs/decisions/`. Add a new `NNN-title.md
 - 002 `can_view` as a core function with a wrapper
 - 003 Relationships changed only through RPC
 - 004 Minimum age is 18
+- 007 TypeScript 5.9.3, because typescript-eslint does not support 7.0
+- 008 Serwist through `@serwist/turbopack`
 
 ## Kiro setup
 
