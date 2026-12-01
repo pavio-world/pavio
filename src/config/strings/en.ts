@@ -88,7 +88,7 @@ export const en = {
   "relationship.error.gone": "That page or request is no longer available.",
   "relationship.error.changed": "This request has changed. Refresh and try again.",
   "circles.error.nameTaken": "You already have a circle with that name.",
-  "circles.error.labelInvalid": "Enter a label of 1 to 80 characters.",
+  "circles.error.labelInvalid": "Enter a label of 1 to 50 characters.",
   "circles.error.notConnected": "You can only add people you are connected to.",
   "circles.notFound": "We could not find that circle.",
   "business.error.mustActAsPerson": "Switch to your personal page to create a business page.",

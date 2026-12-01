@@ -90,7 +90,7 @@ export const sw: Record<keyof typeof en, string> = {
   "relationship.error.gone": "Ukurasa au ombi hilo halipatikani tena.",
   "relationship.error.changed": "Ombi hili limebadilika. Onyesha upya ukurasa na ujaribu tena.",
   "circles.error.nameTaken": "Tayari una mduara wenye jina hilo.",
-  "circles.error.labelInvalid": "Weka lebo ya herufi 1 hadi 80.",
+  "circles.error.labelInvalid": "Weka lebo ya herufi 1 hadi 50.",
   "circles.error.notConnected": "Unaweza kuongeza tu watu uliounganishwa nao.",
   "circles.notFound": "Hatukuweza kupata duara hilo.",
   "business.error.mustActAsPerson": "Badilisha kwenda ukurasa wako binafsi ili kuunda ukurasa wa biashara.",
