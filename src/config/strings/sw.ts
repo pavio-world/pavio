@@ -38,5 +38,8 @@ export const sw: Record<keyof typeof en, string> = {
   "dotColour.jade": "Jedi",
   "dotColour.lagoon": "Ziwa",
   "dotColour.violet": "Zambarau",
+  "switcher.label": "Unatenda kama",
+  "switcher.person": "Mtu",
+  "switcher.business": "Biashara",
   "error.generic": "Hitilafu imetokea. Tafadhali jaribu tena.",
 };

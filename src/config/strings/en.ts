@@ -36,5 +36,8 @@ export const en = {
   "dotColour.jade": "Jade",
   "dotColour.lagoon": "Lagoon",
   "dotColour.violet": "Violet",
+  "switcher.label": "Acting as",
+  "switcher.person": "Person",
+  "switcher.business": "Business",
   "error.generic": "Something went wrong. Please try again.",
 } as const;
