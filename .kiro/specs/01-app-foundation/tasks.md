@@ -90,7 +90,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 1.5, 12.8_
 
-- [ ] 4. Design system
+- [x] 4. Design system
   - [x] 4.1 Add the design tokens, the fonts and shadcn
     - Load the `modern-web-guidance` skill before writing client side HTML, CSS or JavaScript, and prefer native browser features over packages
     - In `src/app/globals.css`, add the Tailwind 4 `@theme` tokens exactly as listed in the design: brand colours constant across modes, neutrals and dot colours under `:root` and `.dark`, `--radius-card: 12px` and `--radius-pill: 9999px`
@@ -107,7 +107,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 2.9, 2.10, 3.2_
 
-  - [-] 4.3 Add the theme cookie, the no-flash script and the theme control
+  - [x] 4.3 Add the theme cookie, the no-flash script and the theme control
     - Add `src/features/theme/theme.ts` with `THEME_COOKIE`, `parseThemeMode(raw)` (unknown values become `system`) and the constant inline script string. With no explicit cookie, the script reads `prefers-color-scheme` and adds `dark` before first paint
     - Root layout: read the Theme_Cookie on the server. `light` or `dark` renders that class on `<html>`; no cookie renders `light`. Render `<script nonce={nonce}>` in `<head>`, with the nonce read from the `x-nonce` request header (task 15.2 starts setting it)
     - Add `src/components/theme-toggle.tsx` (client component): light, dark and system; it sets the cookie and updates the class. No database column, no `next-themes`
@@ -117,7 +117,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 2.11, 2.12, 2.13, 2.14, 2.15, 2.20, 2.21, 12.10, 12.13, 14.6_
 
 - [ ] 5. Translations
-  - [~] 5.1 Add the string catalogue and the T_Helper
+  - [x] 5.1 Add the string catalogue and the T_Helper
     - Add `src/config/strings/en.ts` (`as const`, flat quoted keys) and `src/config/strings/sw.ts` typed `Record<keyof typeof en, string>`. Add keys as each later task needs them, always to both files (the `check-i18n` hook checks this on save)
     - Add `src/lib/i18n/index.ts` with `StringKey`, `Lang`, `t(key, lang)` (falls back to the key), `LANGUAGE_COOKIE` and `parseLanguage(raw)` (unknown values become `en`). `getInterfaceLanguage()` reads only the Language_Cookie, defaulting to `en`, for now; task 9.1 adds the signed-in branch
     - Move the tagline into the catalogue under `landing.tagline` and read it in Site_Config consumers through `t()`, so no component holds a copy of it
