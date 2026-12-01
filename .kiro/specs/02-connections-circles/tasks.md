@@ -244,7 +244,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 6.3, 6.4, 6.7, 7.1, 7.2, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 9.1, 9.2, 9.3, 9.4, 9.9, 9.10, 11.2, 11.3, 11.4, 11.5, 17.5_
 
-- [ ] 11. Business pages
+- [x] 11. Business pages
   - [x] 11.1 Add the Business_Fields schema with tests
     - Add `src/features/business/schema.ts` with `businessSchema` as in design section 11 (`handleSchema`, `displayNameSchema`, category, city at most 80, bio at most 1000, `dotColour` from `DOT_COLOURS`, empty optional values stored as null)
     - Add `src/features/business/schema.test.ts`: uppercase handle rejected, 80 and 81 character category and city, 1000 and 1001 character bio, empty optional values become null
@@ -262,7 +262,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 12.1, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.9, 12.10, 12.11, 12.12, 12.13, 12.14, 12.15, 12.16, 12.17, 13.12, 17.1_
 
-  - [-] 11.3 Build the Business_Edit_Screen and `updateBusiness`
+  - [x] 11.3 Build the Business_Edit_Screen and `updateBusiness`
     - Add `updateBusiness` to `src/features/business/actions.ts`: parse `businessSchema` plus a hidden `confirmHandleChange`; compare the submitted handle with `ctx.acting.handle` from `my_profiles()` (not a form value); a different handle without `"yes"` returns `{ needsConfirm: true }` and saves nothing; `update({ handle, display_name, bio, city, dot_colour }).eq("id", acting).select("id")` (zero rows returns `error.generic`), then `business_details` `upsert({ profile_id, category }, { onConflict: "profile_id" })`
     - Add `src/app/(app)/business/edit/page.tsx`: redirect to `/home` unless the acting profile is a business; pre fill from the public profile and `business_details`; the form opens `ConfirmDialog` (Handle_Change_Dialog) when the handle differs from its initial value, confirm sets the flag and submits, cancel saves nothing and keeps the form; no opening hours, phone, website, address, photo, manager or delete controls
     - Extend `actions.test.ts`: a changed handle without confirmation saves nothing; zero updated rows returns `error.generic`
@@ -272,7 +272,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8, 14.9, 14.10, 17.1_
 
 - [ ] 12. Person edit
-  - [~] 12.1 Add `parseTags` and the person schema with tests
+  - [-] 12.1 Add `parseTags` and the person schema with tests
     - Add `src/features/profiles/schema.ts` with `parseTags(raw)` (split on commas, trim, lowercase, drop empties and duplicates, keep first seen order) and `personSchema` (`displayNameSchema`, bio trimmed at most 1000 with empty stored as null, tags piped into at most 20 tags of 1 to 40 characters; over the limit is rejected, not cut)
     - Add `src/features/profiles/schema.test.ts`: blank display name, 80 and 81 characters, bio 1000 and 1001, mixed case and spaced tags, empty tags between commas, duplicates, 20 and 21 tags, 40 and 41 character tags
     - Commits: `feat(profiles): add person edit schema and tag parser`; `test(profiles): unit test person schema and tag rule`
