@@ -13,6 +13,12 @@ export function isAssetPath(pathname: string): boolean {
   );
 }
 
+const APP_ROUTES = ["/home", "/onboarding"];
+
+export function isAppRoute(pathname: string): boolean {
+  return APP_ROUTES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
+
 export async function proxy(request: NextRequest) {
   if (isAssetPath(request.nextUrl.pathname)) return NextResponse.next();
 
@@ -38,8 +44,20 @@ export async function proxy(request: NextRequest) {
   );
 
   // getClaims verifies the token; never use getSession() on the server.
-  await supabase.auth.getClaims();
-
+  const { data } = await supabase.auth.getClaims();
+  const { pathname, search } = request.nextUrl;
+  if (!data?.claims && isAppRoute(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/sign-in";
+    url.search = `?next=${encodeURIComponent(pathname + search)}`;
+    const redirect = NextResponse.redirect(url);
+    // Keep any cookies and cache headers Supabase set (for example clearing a dead session).
+    response.cookies.getAll().forEach((c) => redirect.cookies.set(c));
+    response.headers.forEach((value, key) => {
+      if (["cache-control", "expires", "pragma"].includes(key)) redirect.headers.set(key, value);
+    });
+    return redirect;
+  }
   return response;
 }
 
