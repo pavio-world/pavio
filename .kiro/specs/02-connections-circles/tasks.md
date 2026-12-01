@@ -88,7 +88,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - In `src/features/profiles/handle.test.ts`, with fast-check `numRuns: 100` and the tag `Feature: 02-connections-circles, Property 9`: for any string, `normaliseHandle` returns the lowercased string when it matches the pattern and `null` otherwise
     - Commit: `test(profiles): property test the handle gate`
 
-  - [-] 5.3 Extend the Error_Map and add `logDbError`
+  - [x] 5.3 Extend the Error_Map and add `logDbError`
     - Edit `src/lib/supabase/errors.ts` so `DbErrorResult` becomes the five kinds of design section "TypeScript types" (`field` with a `field` name, `message`, `alreadyDone`, `redirectHome`, `generic`), keeping the existing onboarding callers working
     - Add every row of the two Error_Map tables in design sections 3, 5, 7 and 11: the relationship errors (`acting.not_allowed`, `relationship.exists`, `relationship.not_found`, `relationship.profile_not_found`, `relationship.bad_transition`, `relationship.self`, `relationship.managed_page`, `relationship.business_to_person`, `relationship.follow_shape`, `relationship.connection_shape`, `relationship.only_target_responds`), the circle errors (`circles_owner_name_uq`, `circle.label_required`, `circles_member_label_length`, `circles_label_when_shown`, `circle.member_not_connected`, `circle.self`, `circle_members_circle_member_key` as `alreadyDone`, `circle.all_followers_fixed` as generic), and the business and person errors (`business.must_act_as_person`, `business.limit_reached`, `profiles_bio_length`, `profiles_city_length`, `business_details_category_length`, `profiles_what_i_do_valid`, plus the existing handle and display name rows)
     - Add `logDbError(scope, error)` that logs the scope and `error.code` only, never `error.message`
@@ -104,7 +104,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - In `src/lib/supabase/errors.test.ts`, with fast-check `numRuns: 100`: for any code and message, `mapDbError` returns one of the five kinds, every returned key is a key of the string catalogue, and no returned value contains the input message
     - Commit: `test(profiles): property test error map totality`
 
-  - [~] 5.5 Add `InitialsAvatar` and `ConfirmDialog`
+  - [-] 5.5 Add `InitialsAvatar` and `ConfirmDialog`
     - Add `src/components/initials-avatar.tsx`: a circle in the profile's dot colour showing the first letters of the display name, using a lookup object of literal Tailwind classes (`bg-dot-terracotta` and the other five) so the classes are generated; decorative, with the name as text next to it
     - Add `src/components/confirm-dialog.tsx` (client component) on the native `<dialog>` element with `showModal()`, translated title, body, confirm and cancel text passed as props, focus returned to the opener, and Escape to cancel; no new package
     - Add `common.save`, `common.cancel`, `common.confirm` to both string files if they are missing
