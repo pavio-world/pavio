@@ -2,14 +2,14 @@
 
 Short, current state for a fresh session. The full history is in `DEVLOG.md`. Update this file at the end of every task and keep it under one page.
 
-Last updated: 1 December 2026
+Last updated: 1 December 2026 (task 2.2)
 
 ## Where we are
 
 - **Spec 00, database foundation:** tasks 1 to 46 are done on branch `spec/00-database-foundation`, except the optional property tests 35.2, 37.2, 37.3, 40.1, 40.2, 41.1, 41.2, 42.1 and 42.2 (so parent tasks 40, 41 and 42 stay unchecked). The `acts_as` and acting on writes properties (40.1, 40.2) have no property test. The pgTAP suite passes (17 files), `npm run typecheck` is clean, and every property has passed at 100 runs, but not in a single clean run: two timeouts (Properties 2 and 8) were re-run alone and passed. No rule violation was found. **Task 47 has not been run:** the privacy-reviewer agent review (47.1) and opening the pull request (47.2). No pull request exists yet.
 - **Database:** 27 migrations applied to the hosted `pavio` project. Demo seed runs twice with identical results.
-- **Spec 01, app foundation:** on branch `spec/01-app-foundation`. Tasks 1.1 and 1.2 are done (spec documents committed and pushed). Next is task 2.1, which stops to ask Dominic to approve extra libraries.
-- **App:** not started. `src/` holds only `src/lib/supabase/types.ts`. There is no Next.js app, no `admin.ts`, no UI yet.
+- **Spec 01, app foundation:** on branch `spec/01-app-foundation`. Tasks 1.1, 1.2, 2.1 and 2.2 are done. The Next.js app is scaffolded and the repository is on TypeScript 5.9.3 because typescript-eslint does not support 7.0 (decision 007). Next is task 2.3, the Serwist check.
+- **App:** minimal scaffold only (root layout, placeholder home page). No `admin.ts`, no UI yet.
 - **Deadline:** 4 December 2026, 2:00 pm Pacific (1:00 am 5 December, Nairobi).
 
 ## Next
