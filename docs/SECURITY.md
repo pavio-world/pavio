@@ -6,6 +6,9 @@ Privacy rules and how visibility is decided are in `.kiro/steering/privacy.md`. 
 
 - Supabase Auth with email magic link and Google. Pavio stores no passwords.
 - Session and token lifetimes are the Supabase defaults. Do not change them without writing a decision record.
+- Magic link (email OTP) expiry is 3600 seconds. The OTP rate limit is 360 per hour. Emails sent per hour is 100, raised from the built in default of 2 once Resend became the SMTP provider (sender `hi@pavio.world`, name Pavio, domain `pavio.world` verified in Resend).
+- Google sign in is configured in Supabase. The "Continue with Google" button shows only when `AUTH_GOOGLE_ENABLED=true` is read on the server, and `signInWithGoogle` checks the flag again.
+- `src/proxy.ts` verifies the session with `getClaims()` on every request that is not an asset path. Never use `getSession()` on the server.
 - A login is not an identity. Every action is performed as a profile, and every rule checks the profile being acted as (`acts_as`), never only `auth.uid()`.
 - Roles: `anon` (signed out), `authenticated` (signed in), and `service_role` (the secret key, which bypasses RLS). A person can manage several profiles through `profile_managers`, with a manager role.
 
@@ -27,9 +30,33 @@ Defined in `.env.example`. Real values live in `.env.local` for development and 
 | `NEXT_PUBLIC_SITE_URL` | public | app | Used for links and redirects. |
 | `SUPABASE_DB_URL` | local only | property tests | Direct database connection. Points only at `pavio`, never `pavio-prod`. Never set in Vercel. |
 | `SUPABASE_SECRET_KEY` | server only | `admin.ts`, seed | Bypasses RLS. Needed in Vercel, because `src/lib/ai/` records usage through `admin.ts`. Never `NEXT_PUBLIC_`. |
+| `AUTH_GOOGLE_ENABLED` | server only | `/sign-in` | `true` shows the Google button. Default `false`. |
 | `AI_API_KEY` | server only | `src/lib/ai/` | Never sent to the browser. |
 | `AI_MONTHLY_SPEND_CAP_USD` | server only | `src/lib/ai/` | Global monthly cap. |
 | `LASTFM_API_KEY` | server only | Last.fm route handler | Built last. |
+
+## Cookies
+
+| Cookie | Set by | Attributes | Holds |
+|---|---|---|---|
+| `sb-...` (Supabase session) | `@supabase/ssr` in `proxy.ts`, server client | Set by the library. Responses that refresh it carry `Cache-Control`, `Expires` and `Pragma` headers so no shared cache stores them | The session |
+| `pavio_acting` | `switchActingProfile` | `httpOnly`, `secure` in production, `sameSite=lax`, `path=/`, session lifetime | The profile id being acted as. A hint only: it is checked against `my_profiles()` on every read |
+| `pavio_lang` | `setLanguage` (signed out only) | `httpOnly`, `secure` in production, `sameSite=lax`, `path=/`, one year | `en` or `sw` |
+| `pavio_theme` | `writeThemeCookie` in the browser | `sameSite=lax`, `path=/`, one year, `secure` on https, not httpOnly because the toggle writes it | `light`, `dark` or `system` |
+
+The `(app)` routes are sent with `Cache-Control: private, no-store`.
+
+## Content Security Policy and headers
+
+`src/proxy.ts` makes a fresh nonce for every request and sends `Content-Security-Policy` built by `buildCsp` in `src/lib/security/headers.ts`. Scripts allow `'self'`, the nonce and `'strict-dynamic'`, with no `'unsafe-inline'`. Styles allow `'self'` and the nonce. Images and connections allow the Supabase origin (`connect-src` also allows its `wss` host). `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` and `upgrade-insecure-requests` are set. Development adds `'unsafe-eval'` and `'unsafe-inline'` for styles.
+
+Static headers on every response, also set in `next.config.ts` so asset responses carry them: `Strict-Transport-Security` (two years, includeSubDomains, preload), `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff` and `Permissions-Policy` (camera, microphone, geolocation and browsing-topics off).
+
+The one inline script is the theme no flash script. It carries the nonce, and the `react/no-danger` lint rule is an error everywhere else.
+
+## Fonts and TypeScript
+
+Fonts (Inter and Bricolage Grotesque) load through `next/font/google`, which downloads them at build time and serves them from Pavio's own origin, so `font-src 'self'` holds. TypeScript is pinned to 5.9.3 (decision 007). The service worker is built with `@serwist/turbopack` (decision 008).
 
 ## API surface
 

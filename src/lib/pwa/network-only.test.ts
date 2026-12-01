@@ -1,0 +1,24 @@
+import { describe, expect, it } from "vitest";
+import { isNetworkOnly } from "./network-only";
+
+const u = (s: string) => new URL(s, "https://pavio.world");
+
+describe("isNetworkOnly", () => {
+  it.each([
+    "/api/x",
+    "/auth/callback",
+    "/sign-in",
+    "/onboarding",
+    "/home",
+    "/terms?token=abc",
+    "/storage/v1/object/sign/bucket/file",
+  ])("is network only for %s", (path) => expect(isNetworkOnly(u(path))).toBe(true));
+
+  it("is network only for the Supabase host", () =>
+    expect(isNetworkOnly(new URL("https://abc.supabase.co/rest/v1/x"), "abc.supabase.co")).toBe(true));
+
+  it.each(["/", "/terms", "/offline", "/homepage", "/_next/static/a.js"])(
+    "is not network only for %s",
+    (path) => expect(isNetworkOnly(u(path))).toBe(false),
+  );
+});

@@ -73,8 +73,9 @@ select set_eq('select code, name from public.languages',
   'languages holds en and sw');
 select set_eq('select word from public.reserved_handles',
   array['api', 'app', 'admin', 'auth', 'login', 'logout', 'signup', 'settings', 'search', 'circles',
-        'notifications', 'edit', 'help', 'about', 'terms', 'privacy', 'pavio', 'www', 'static', '_next', 'demo'],
-  'reserved_handles holds the 21 words of Req 4.5');
+        'notifications', 'edit', 'help', 'about', 'terms', 'privacy', 'pavio', 'www', 'static', '_next', 'demo',
+        'onboarding', 'offline', 'home', 'manifest', 'robots', 'sitemap', 'icons', 'favicon', 'brand', 'serwist'],
+  'reserved_handles holds the 21 words of Req 4.5 and the 10 app route words of Req 8.5');
 select results_eq(
   'select monthly_spend_cap_usd, ai_daily_call_limit, max_cost_per_call_usd from public.app_settings',
   $$values (10.00::numeric(10,2), 20, 0.0500::numeric(10,4))$$,
@@ -116,8 +117,8 @@ select set_eq(
         'conversation_members', 'conversations', 'group_members', 'groups', 'item_circles', 'languages',
         'lastfm_links', 'message_translations', 'messages', 'notifications', 'profile_managers',
         'profile_views', 'profiles', 'relationships', 'reserved_handles', 'search_appearance_marks',
-        'search_appearances', 'story_views', 'vouches'],
-  'the public schema holds exactly the 25 tables of the design'
+        'search_appearances', 'story_views', 'terms_acceptances', 'vouches'],
+  'the public schema holds exactly the 26 tables of the design'
 );
 
 -- RLS enabled on every table in public (Req 3.5, 22.1, 25.5).

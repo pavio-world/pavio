@@ -13,7 +13,7 @@ General information, not legal advice. A Kenyan lawyer should review the final d
 ## Open questions
 
 - **Abuse reporting and blocking.** Pavio has gallery uploads and public pages, so users can post abusive content, and there is no way to report it or block a user. Decide before public launch. Blocking touches the relationship rules in `privacy.md`, so it needs its own spec.
-- **Operator.** Pavio is meant to become its own company, not yet registered. The privacy policy and terms need the operator's name and address. Use a clearly marked placeholder until a lawyer confirms who the operator is before incorporation.
+- **Operator.** Settled: Azan AI Limited, P.O. Box 19601 00100, Nairobi, Kenya, contact `support@pavio.world`. Both appear on the terms and privacy pages. The page text itself is still a draft until a lawyer reviews it.
 - **AI provider.** Not chosen yet. Choose before writing the privacy policy, because it must name the provider, and check that provider's data use and training settings.
 - **ODPC registration.** Check the Office of the Data Protection Commissioner's current rules for the company once it exists.
 
@@ -53,11 +53,12 @@ Numbers match the sheet's Legal checklist tab. "Agent" means the coding agent ca
 
 | # | Check | Who | Status |
 |---|---|---|---|
-| 4 | Record acceptance of the terms: user, document version, timestamp | Agent | Gap. No table exists. Needs a migration |
-| 5 | Operator name, address and contact details | You | Open (company not registered) |
+| 4 | Record acceptance of the terms: user, document version, timestamp | Agent | Done in spec 01: the `terms_acceptances` table records the login, document name, version and time. Onboarding writes it |
+| 5 | Operator name, address and contact details | You | Done in spec 01: operator and contact shown on the terms and privacy pages (`legal.operatorValue`, `legal.contactValue`) |
 | 6 | Collect only what is needed | Agent audits, you decide | To do |
 | 7 | Retention limits for expired stories, profile views, notifications and AI usage, with scheduled deletion | You decide, agent builds | Gap. Not decided |
 | 9 | Do not allow the AI provider to train on user data. Check its settings | You | Open until a provider is chosen |
+| New | A second native Swahili speaker checks every Swahili string before real users (Req 3.19). Dominic's review in spec 01 is the first check | You | To do |
 | 14 | No dark patterns | Agent audits | To do |
 | 19 | List every SDK, script and third party service and what it collects | Agent | To do |
 | 20 | Accept the data processing agreements of Supabase, Vercel, Resend and the AI provider, and keep copies | You | To do |

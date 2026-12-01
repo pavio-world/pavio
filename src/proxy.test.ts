@@ -1,0 +1,75 @@
+import { NextRequest } from "next/server";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import { isAssetPath, proxy } from "./proxy";
+
+describe("isAssetPath", () => {
+  it.each([
+    "/_next/static/x",
+    "/_next/image",
+    "/brand/x.svg",
+    "/icons/x.png",
+    "/manifest.webmanifest",
+    "/serwist/sw.js",
+    "/favicon.ico",
+    "/robots.txt",
+    "/sitemap.xml",
+  ])("is true for %s", (p) => expect(isAssetPath(p)).toBe(true));
+
+  it.each(["/", "/home", "/sign-in", "/brandon"])("is false for %s", (p) =>
+    expect(isAssetPath(p)).toBe(false),
+  );
+});
+
+describe("proxy", () => {
+  it("writes no cookies for an asset path", async () => {
+    const res = await proxy(new NextRequest("http://localhost:3000/brand/x.svg"));
+    expect(res.headers.get("set-cookie")).toBeNull();
+  });
+});
+
+describe("app route gate", () => {
+  beforeAll(() => {
+    // Placeholder values: with no cookies, getClaims finds no session and makes no network call.
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "test-key");
+  });
+
+  it("redirects a signed out request for /home to sign in", async () => {
+    const res = await proxy(new NextRequest("http://localhost:3000/home"));
+    expect(res.status).toBe(307);
+    const location = new URL(res.headers.get("location")!);
+    expect(location.pathname + location.search).toBe("/sign-in?next=%2Fhome");
+  });
+
+  it.each(["/", "/sign-in", "/terms", "/privacy", "/offline"])("passes %s through", async (p) => {
+    const res = await proxy(new NextRequest(`http://localhost:3000${p}`));
+    expect(res.headers.get("location")).toBeNull();
+  });
+});
+describe("pathname header", () => {
+  it("passes the real path to server components and ignores a forged one", async () => {
+    const res = await proxy(new NextRequest("http://localhost:3000/sign-in", { headers: { "x-pathname": "/onboarding" } }));
+    expect(res.headers.get("x-middleware-request-x-pathname")).toBe("/sign-in");
+  });
+});
+
+describe("csp nonce", () => {
+  it("gives each request a fresh nonce that appears in the response CSP", async () => {
+    const nonces = [];
+    for (let i = 0; i < 2; i++) {
+      const res = await proxy(new NextRequest("http://localhost:3000/sign-in"));
+      const nonce = res.headers.get("x-middleware-request-x-nonce")!;
+      expect(nonce).toBeTruthy();
+      expect(res.headers.get("content-security-policy")).toContain(`'nonce-${nonce}'`);
+      nonces.push(nonce);
+    }
+    expect(nonces[0]).not.toBe(nonces[1]);
+  });
+
+  it("also puts the CSP and static headers on a redirect", async () => {
+    const res = await proxy(new NextRequest("http://localhost:3000/home"));
+    expect(res.status).toBe(307);
+    expect(res.headers.get("content-security-policy")).toContain("'nonce-");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+  });
+});

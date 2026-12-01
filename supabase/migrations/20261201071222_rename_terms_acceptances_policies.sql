@@ -1,0 +1,3 @@
+alter policy terms_acceptances_select_own on public.terms_acceptances rename to terms_acceptances_authenticated_select;
+alter policy terms_acceptances_insert_own on public.terms_acceptances rename to terms_acceptances_authenticated_insert;
+;

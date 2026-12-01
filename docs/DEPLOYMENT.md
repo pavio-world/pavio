@@ -14,9 +14,9 @@ Hosting is Vercel at `pavio.world`, with Supabase for the database, auth and sto
 ## Deploy steps
 
 1. All spec pull requests are merged into `main`. Production builds from `main`.
-2. In the Vercel project, set the environment variables from `docs/SECURITY.md`. Never set `SUPABASE_DB_URL`.
-3. In Supabase Auth, set the site URL to `https://pavio.world` and allow the redirect URLs for magic link and Google. Update the Google OAuth redirect to match.
-4. Configure Resend as the Supabase SMTP provider and verify the sending domain.
+2. In the Vercel project, set the environment variables from `docs/SECURITY.md`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`, `SUPABASE_SECRET_KEY` and `AUTH_GOOGLE_ENABLED`. Add the AI and Last.fm variables when those features ship. Never set `SUPABASE_DB_URL`. Set `NEXT_PUBLIC_SITE_URL` to the URL of each environment.
+3. In Supabase Auth, set the site URL to `https://pavio.world` and allow the redirect URLs for magic link and Google (`https://pavio.world/auth/callback`, plus `http://localhost:3000/auth/callback` for development and the preview URL pattern). The Google OAuth client redirect points at the Supabase callback URL, and `AUTH_GOOGLE_ENABLED=true` turns the button on.
+4. Resend is the Supabase SMTP provider, with `pavio.world` verified and the sender `hi@pavio.world` (name Pavio). Check that Supabase emails sent per hour is 100 and that the magic link expiry is 3600 seconds.
 5. Point the `pavio.world` domain at Vercel.
 6. Only when Dominic asks, apply any pending migrations to the production project, in order, then run the security advisor and fix anything beyond the expected baseline.
 7. Load the demo accounts (Amina, Brian and the cafe) with the seed, only when Dominic asks, and only invented data.
