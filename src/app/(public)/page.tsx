@@ -13,7 +13,7 @@ export default async function LandingPage() {
   const lang = await getInterfaceLanguage();
   return (
     <main className="mx-auto flex min-h-[70dvh] w-full max-w-sm flex-col items-center justify-center gap-6 p-4 text-center">
-      <Logo className="w-64" />
+      <Logo variant="secondary" className="w-64" />
       <h1 className="font-heading text-2xl">{t("landing.tagline", lang)}</h1>
       <Button asChild size="lg">
         <Link href="/sign-in">{t("landing.signIn", lang)}</Link>
