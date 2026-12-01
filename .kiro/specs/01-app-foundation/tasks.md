@@ -12,7 +12,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
 
 ## Tasks
 
-- [ ] 1. Branch, working tree and spec documents
+- [x] 1. Branch, working tree and spec documents
   - [x] 1.1 Confirm the branch and the working tree
     - Run `git branch --show-current` and confirm it prints `spec/01-app-foundation`, then run `git fetch` and `git log --oneline -1 origin/main` and confirm the branch starts from the current `origin/main` (Dominic already verified this)
     - Run `git status` and confirm that the only changes are the untracked `.kiro/specs/01-app-foundation/` files plus two unrelated changes: the modified `.kiro/specs/00-database-foundation/tasks.md` and the untracked `docs/kiro-prompts/01-app-foundation.md`
@@ -23,14 +23,14 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
       4. Do what he answers. Never stash, reset or discard either file without his say.
     - _Requirements: 16.5_
 
-  - [-] 1.2 Commit the spec 01 documents and push the branch
+  - [x] 1.2 Commit the spec 01 documents and push the branch
     - Stage `.kiro/specs/01-app-foundation/requirements.md`, `design.md`, `tasks.md` and `.config.kiro` by path; check `git diff --staged`; commit as `docs(kiro): add spec 01 app foundation documents`
     - Do not edit `requirements.md`, `design.md` or `.config.kiro`
     - Close-out (no code checks exist yet): DEVLOG entry, PROGRESS.md update, `git push -u origin spec/01-app-foundation`
     - _Requirements: 15.2, 16.5_
 
 - [ ] 2. Toolchain checks: TypeScript 7 and Serwist (these settle the route list)
-  - [~] 2.1 STOP — ask Dominic: approve the libraries the scaffold needs that are not on the approved list
+  - [x] 2.1 STOP — ask Dominic: approve the libraries the scaffold needs that are not on the approved list
     - Before installing anything, work out which packages the scaffold, Tailwind 4, shadcn and Serwist need beyond the Approved_Libraries. Likely candidates: `react-dom` (19.3.1, paired with `react`), `@types/react`, `@types/react-dom`, `@tailwindcss/postcss` and `postcss` (Tailwind 4 with Next.js), `tw-animate-css` (added by `npx shadcn init`), `esbuild` (if `@serwist/turbopack` lists it as a peer dependency), and any font source package
     - Steps for Dominic:
       1. Read the list, with one line per package saying why it is needed and the exact version.
@@ -40,7 +40,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - No commit
     - _Requirements: 1.8, 1.9, 2.4, 2.5_
 
-  - [~] 2.2 Scaffold Next.js into the existing repository and run the TypeScript 7 check
+  - [x] 2.2 Scaffold Next.js into the existing repository and run the TypeScript 7 check
     - Do not run `create-next-app` or any generator that overwrites `package.json`, `tsconfig.json`, `vitest.config.ts`, `.gitignore` or `.kiro/`; merge by hand
     - Install `next` 16.4.x, `react` and `react-dom` 19.3.1, `eslint` 10.16.0 and `eslint-config-next` (all pinned to exact versions)
     - Merge into `tsconfig.json`: `"jsx"`, the `next` plugin, `"paths": { "@/*": ["./src/*"] }`, `"strict": true`, and `include` covering `src/`, `tests/property/`, `tests/e2e/`, `supabase/seed/`, `vitest.config.ts`, `next-env.d.ts` and `.next/types/**/*.ts`
@@ -54,7 +54,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out (typecheck, build, lint; no unit tests yet)
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.10, 1.11, 1.12, 1.13, 12.4, 15.8_
 
-  - [~] 2.3 Run the Serwist check: `@serwist/turbopack` first, webpack fallback second
+  - [-] 2.3 Run the Serwist check: `@serwist/turbopack` first, webpack fallback second
     - Install `@serwist/turbopack` and `serwist` 9.6.0, wrap `next.config.ts` with `withSerwist`, add `src/app/sw.ts` (a minimal precache only service worker for now) and `src/app/serwist/[path]/route.ts` (`createSerwistRoute`), and register the worker from the root layout
     - Run `npm run build`. Start `npm run start` as a background process, confirm the service worker script is served with status 200 and a JavaScript content type, and confirm in headless Chromium (install `@playwright/test` 1.65.1 here and add a minimal `playwright.config.ts` with a `webServer`) that `navigator.serviceWorker.ready` resolves. Stop the background process
     - If the build, the served script or the registration is not clean: remove `@serwist/turbopack` and the `serwist/` route, install `@serwist/next` 9.6.0, set the `build` script to `next build --webpack`, emit `public/sw.js`, and repeat the same checks
