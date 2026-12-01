@@ -11,11 +11,12 @@ type Props = {
   counts: { connections: number; followers: number };
   buttonState: ButtonState;
   editHref: string | null;
+  viewAsHref: string | null;
   lang: Lang;
   relationshipId: string | null;
 };
 
-export function PublicProfile({ profile, counts, buttonState, editHref, lang, relationshipId }: Props) {
+export function PublicProfile({ profile, counts, buttonState, editHref, viewAsHref, lang, relationshipId }: Props) {
   const cta =
     buttonState === "sign_in" ? (
       <Button asChild>
@@ -40,6 +41,11 @@ export function PublicProfile({ profile, counts, buttonState, editHref, lang, re
       {editHref && (
         <Button asChild variant="link" className="self-start">
           <Link href={editHref}>{t(editHref === "/edit" ? "profile.edit" : "profile.editBusiness", lang)}</Link>
+        </Button>
+      )}
+      {viewAsHref && (
+        <Button asChild variant="link" className="h-11 self-start">
+          <Link href={viewAsHref}>{t("viewAs.entry", lang)}</Link>
         </Button>
       )}
     </main>

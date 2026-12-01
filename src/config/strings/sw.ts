@@ -209,5 +209,6 @@ export const sw: Record<keyof typeof en, string> = {
   "viewAs.banner.leave": "Ondoka kwenye uhakiki",
   "viewAs.button.note": "Imezimwa kwenye uhakiki.",
   "viewAs.loading": "Inapakia uhakiki…",
+  "viewAs.entry": "Tazama kama",
   "viewAs.notice.notEligible": "Mtu huyo si mmoja wa miunganisho au wafuasi wako, kwa hiyo uhakiki unaonyesha mgeni.",
 };

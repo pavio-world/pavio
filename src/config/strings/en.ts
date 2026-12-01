@@ -207,5 +207,6 @@ export const en = {
   "viewAs.banner.leave": "Leave preview",
   "viewAs.button.note": "Turned off in a preview.",
   "viewAs.loading": "Loading preview…",
+  "viewAs.entry": "View as",
   "viewAs.notice.notEligible": "That person is not one of your connections or followers, so the preview shows a stranger.",
 } as const;
