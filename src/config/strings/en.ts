@@ -173,4 +173,6 @@ export const en = {
   "viewAs.error.notOwner": "You can only preview your own page.",
   "viewAs.story.onlyForYou": "Only for you",
   "viewAs.story.sharedWithYou": "Shared with you",
+  "viewAs.banner.prefix": "Previewing as",
+  "viewAs.banner.stranger": "a stranger",
 } as const;

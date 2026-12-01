@@ -175,4 +175,6 @@ export const sw: Record<keyof typeof en, string> = {
   "viewAs.error.notOwner": "Unaweza kuhakiki ukurasa wako mwenyewe tu.",
   "viewAs.story.onlyForYou": "Kwa ajili yako tu",
   "viewAs.story.sharedWithYou": "Imeshirikiwa nawe",
+  "viewAs.banner.prefix": "Unahakiki kama",
+  "viewAs.banner.stranger": "mgeni",
 };
