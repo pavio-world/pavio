@@ -144,7 +144,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.10, 4.11, 4.12, 5.17_
 
-  - [~] 6.2 Add `src/proxy.ts` for the session refresh
+  - [x] 6.2 Add `src/proxy.ts` for the session refresh
     - Export `proxy` from `src/proxy.ts`, as the installed Next.js version documents. Create the Server_Client bound to the request and response cookies, call `await supabase.auth.getClaims()` (never `getSession()`), and return the response `@supabase/ssr` built, so the refreshed cookies and their cache headers reach the browser
     - Use the design's matcher, including the prefetch `missing` rules. Add `serwist` to the exclusions only if task 2.3 chose Turbopack
     - Export `isAssetPath(pathname)` from `src/proxy.ts` and return `NextResponse.next()` early for those paths before any client is created (the second guard)
