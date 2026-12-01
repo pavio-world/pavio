@@ -7,7 +7,7 @@ import { t, type Lang } from "@/lib/i18n";
 
 const LANGS: Lang[] = ["en", "sw"];
 // Each language is named in itself so a visitor can find theirs.
-const NAMES: Record<Lang, string> = { en: "English", sw: "Kiswahili" };
+export const LANGUAGE_NAMES: Record<Lang, string> = { en: "English", sw: "Kiswahili" };
 
 export function LanguageSwitcher({ lang }: { lang: Lang }) {
   const [state, action] = useActionState(setLanguage, null);
@@ -25,7 +25,7 @@ export function LanguageSwitcher({ lang }: { lang: Lang }) {
           aria-pressed={lang === l}
           className="min-h-11 min-w-11"
         >
-          {NAMES[l]}
+          {LANGUAGE_NAMES[l]}
         </Button>
       ))}
       {state && !state.ok && <p role="alert">{state.message}</p>}

@@ -46,3 +46,9 @@ describe("app route gate", () => {
     expect(res.headers.get("location")).toBeNull();
   });
 });
+describe("pathname header", () => {
+  it("passes the real path to server components and ignores a forged one", async () => {
+    const res = await proxy(new NextRequest("http://localhost:3000/sign-in", { headers: { "x-pathname": "/onboarding" } }));
+    expect(res.headers.get("x-middleware-request-x-pathname")).toBe("/sign-in");
+  });
+});

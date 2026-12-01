@@ -22,6 +22,8 @@ export function isAppRoute(pathname: string): boolean {
 export async function proxy(request: NextRequest) {
   if (isAssetPath(request.nextUrl.pathname)) return NextResponse.next();
 
+  // Always overwritten here, so a client-sent value is never trusted. The (app) layout reads it.
+  request.headers.set("x-pathname", request.nextUrl.pathname);
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient<Database>(
