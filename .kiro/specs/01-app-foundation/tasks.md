@@ -324,7 +324,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
   - Close-out
   - _Requirements: 5.15, 10.6, 10.7, 10.8, 10.9_
 
-- [ ] 13. PWA
+- [x] 13. PWA
   - [x] 13.1 Add the manifest, icons, iPhone meta, robots and sitemap
     - Add `src/app/manifest.ts`: name from Site_Config, `start_url: "/"`, `display: "standalone"`, theme and background colours from the tokens, and the 192 and 512 icons copied from `branding/pavio-favicons-light/` into `public/icons/`
     - Copy `apple-touch-icon.png` and the favicon. Set `appleWebApp` metadata in the root layout
@@ -333,7 +333,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 11.1, 11.2, 11.3_
 
-  - [-] 13.2 Finish the service worker caching rules and the Offline_Page
+  - [x] 13.2 Finish the service worker caching rules and the Offline_Page
     - Add `src/app/(public)/offline/page.tsx` (translated)
     - In `src/app/sw.ts`, precache only the static build assets, the brand and icon files, the fonts and `/offline`. Do not cache navigations at run time. Add explicit `NetworkOnly` rules for `/api/*`, the `(app)` routes, `/auth/*`, `/sign-in`, `/onboarding`, the Supabase URL, and any URL with `?token=` or `/object/sign/`. Add a document fallback to `/offline`
     - Commits: `feat(pwa): add offline page`; `feat(pwa): precache static assets only and keep signed in traffic network only`
@@ -341,7 +341,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 11.5, 11.6, 11.7, 11.8, 11.9, 11.10_
 
 - [ ] 14. Reserved handles for the settled routes
-  - [~] 14.1 Add the `reserve_app_route_handles` migration, the exact word set and the per-word pgTAP checks
+  - [-] 14.1 Add the `reserve_app_route_handles` migration, the exact word set and the per-word pgTAP checks
     - Every top-level route and `public/` entry now exists. Confirm the list against the real tree and decision 008
     - Confirm the target is `pavio` (ref `tmglpalznmyonaynojyy`). **STOP — ask Dominic** if anything points at another project
     - Write and apply, through the Migration_Workflow, a new migration named `reserve_app_route_handles` that inserts `onboarding, offline, home, manifest, robots, sitemap, icons, favicon, brand`, plus `serwist` only if task 2.3 chose `@serwist/turbopack`. Edit no applied migration
