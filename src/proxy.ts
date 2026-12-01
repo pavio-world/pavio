@@ -20,6 +20,11 @@ export function isAppRoute(pathname: string): boolean {
   return APP_ROUTES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
+// One path segment in the handle format (the page lowercases it, so any case matches).
+export function isProfilePath(pathname: string): boolean {
+  return /^\/[a-z][a-z0-9_]{2,29}$/i.test(pathname);
+}
+
 // Next.js reads the nonce from the request's CSP header and stamps its own inline scripts.
 function withSecurityHeaders(res: NextResponse, csp: string): NextResponse {
   res.headers.set("Content-Security-Policy", csp);
@@ -73,7 +78,10 @@ export async function proxy(request: NextRequest) {
     return withSecurityHeaders(redirect, csp);
   }
   // Layouts cannot set response headers, so signed in pages are marked here.
-  if (isAppRoute(pathname)) response.headers.set("Cache-Control", "private, no-store");
+  // Profile pages show a button that depends on the session, so a signed in response is never shared.
+  if (isAppRoute(pathname) || (data?.claims && isProfilePath(pathname))) {
+    response.headers.set("Cache-Control", "private, no-store");
+  }
   return withSecurityHeaders(response, csp);
 }
 
