@@ -185,4 +185,9 @@ export const en = {
   "viewAs.card.about": "About",
   "viewAs.card.from": "From",
   "viewAs.card.unknownName": "Someone",
+  "viewAs.section.content": "On the page",
+  "viewAs.section.top8": "Top 8",
+  "viewAs.section.received": "Vouches received",
+  "viewAs.section.other": "More",
+  "viewAs.empty": "This viewer sees nothing here yet.",
 } as const;

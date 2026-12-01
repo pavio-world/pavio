@@ -187,4 +187,9 @@ export const sw: Record<keyof typeof en, string> = {
   "viewAs.card.about": "Kuhusu",
   "viewAs.card.from": "Kutoka kwa",
   "viewAs.card.unknownName": "Mtu",
+  "viewAs.section.content": "Ukurasani",
+  "viewAs.section.top8": "Top 8",
+  "viewAs.section.received": "Uthibitisho uliopokelewa",
+  "viewAs.section.other": "Mengineyo",
+  "viewAs.empty": "Mtazamaji huyu haoni chochote hapa bado.",
 };
