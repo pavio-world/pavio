@@ -321,7 +321,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6_
 
-- [ ] 15. Tests
+- [x] 15. Tests
   - [x] 15.1 Add the circle silence pgTAP test
     - Add `supabase/tests/20_circle_silence.test.sql` (`begin; select plan(n); ... rollback;`): as an owner with accepted connections, create, rename, label on, label off, add a member, remove a member and delete a circle, and after each action assert the `notifications` row count of every profile (owner and member) is unchanged
     - Run `supabase test db --linked supabase/tests/20_circle_silence.test.sql`; this test is required
@@ -343,13 +343,13 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out (include `npm run test:e2e`)
     - _Requirements: 20.12, 20.13, 20.14, 20.15, 20.16, 20.17_
 
-  - [-] 15.4 Checkpoint: all checks pass
+  - [x] 15.4 Checkpoint: all checks pass
     - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build`, `npm run test:e2e`, and the touched pgTAP files in groups (`01`, `02`, `04`, `17`, `18`, `19`, `20`; a full run can trip the pooler circuit breaker for files 10 to 16). Confirm the advisors show the New_Advisor_Baseline and nothing new
     - Fix any failure at its cause; never weaken or delete a test. Ask Dominic if questions arise
     - _Requirements: 20.18_
 
 - [ ] 16. Property_Suite files, run once
-  - [~] 16.1 Run the first group: relationships and circle access
+  - [-] 16.1 Run the first group: relationships and circle access
     - Never run `npm run test:property` or the whole suite. Run `npx vitest run tests/property/relationships.property.test.ts tests/property/circle-access.property.test.ts` as a long command with a long timeout (or as a background process and read its output); do not run it as a routine check
     - If a file times out, run it alone again and record the clean result; if a file fails, fix the cause and run it again, never weaken the test. Record each result for the pull request
     - No commit unless a fix was needed
