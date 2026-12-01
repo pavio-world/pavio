@@ -172,4 +172,5 @@ export const sw: Record<keyof typeof en, string> = {
   "connections.empty.connected": "Bado huna miunganisho. Fungua ukurasa wa mtu na ubonyeze Unganisha.",
   "connections.empty.followers": "Bado huna wafuasi. Shiriki kiungo cha ukurasa wako ili watu wakufuate.",
   "connections.empty.following": "Hufuati ukurasa wowote wa biashara. Fungua ukurasa wa biashara na ubonyeze Fuata.",
+  "viewAs.error.notOwner": "Unaweza kuhakiki ukurasa wako mwenyewe tu.",
 };

@@ -170,4 +170,5 @@ export const en = {
   "connections.empty.connected": "No connections yet. Open someone's page and press Connect.",
   "connections.empty.followers": "No followers yet. Share your page link so people can follow it.",
   "connections.empty.following": "You follow no business pages yet. Open a business page and press Follow.",
+  "viewAs.error.notOwner": "You can only preview your own page.",
 } as const;
