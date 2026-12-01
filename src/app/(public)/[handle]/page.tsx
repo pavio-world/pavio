@@ -26,6 +26,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ handle
 
   let viewer: ButtonViewer = { kind: "signed_out" };
   let rel = null;
+  let row: Awaited<ReturnType<typeof getMyRelationships>>[number] | undefined;
   let editHref: string | null = null;
   if (info.userId) {
     viewer = { kind: "needs_setup" };
@@ -37,7 +38,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ handle
         actingType: ctx.acting.type,
         managedIds: ctx.managed.map((m) => m.profileId),
       };
-      const row = (await getMyRelationships(ctx.acting.profileId)).find(
+      row = (await getMyRelationships(ctx.acting.profileId)).find(
         (r) => r.other_profile_id === profile.id,
       );
       rel = row
@@ -54,6 +55,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ handle
       buttonState={decideButton(viewer, { id: profile.id, type: profile.type }, rel)}
       editHref={editHref}
       lang={lang}
+      relationshipId={row?.relationship_id ?? null}
     />
   );
 }

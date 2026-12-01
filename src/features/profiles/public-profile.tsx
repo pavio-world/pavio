@@ -1,7 +1,7 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { InitialsAvatar } from "@/components/initials-avatar";
 import type { ButtonState } from "@/features/relationships/button-state";
+import { RelationshipButton } from "@/features/relationships/relationship-button";
 import { t, type Lang } from "@/lib/i18n";
 import type { getPublicProfile } from "./queries";
 
@@ -12,11 +12,10 @@ type Props = {
   buttonState: ButtonState;
   editHref: string | null;
   lang: Lang;
-  // Interactive states are mounted by the relationship button (task 8.2).
-  button?: ReactNode;
+  relationshipId: string | null;
 };
 
-export function PublicProfile({ profile, counts, buttonState, editHref, lang, button }: Props) {
+export function PublicProfile({ profile, counts, buttonState, editHref, lang, relationshipId }: Props) {
   const isBusiness = profile.type === "business";
   const details = profile.business_details as { category: string | null } | { category: string | null }[] | null;
   const category = (Array.isArray(details) ? details[0] : details)?.category ?? null;
@@ -35,7 +34,7 @@ export function PublicProfile({ profile, counts, buttonState, editHref, lang, bu
         {t("relationship.button.finishSetup", lang)}
       </Link>
     ) : buttonState === "none" ? null : (
-      button
+      <RelationshipButton state={buttonState} pageId={profile.id} relationshipId={relationshipId} lang={lang} />
     );
 
   return (
