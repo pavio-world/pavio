@@ -219,7 +219,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - In `label.test.ts`, `numRuns: 100`: `pickCandidates` returns exactly the accepted connections, plus follow rows when the acting profile is a business, and none already in the member set
     - Commit: `test(circles): property test member picker eligibility`
 
-  - [-] 10.4 Add the circle queries and actions
+  - [x] 10.4 Add the circle queries and actions
     - Add `src/features/circles/queries.ts` with `listCircles(acting)` (select `id, private_name, show_member_label, member_label, is_all_followers, created_at`, `.eq("owner_profile_id", acting)`, ordered by `created_at` then `id`), `getCircle(id, acting)` (`maybeSingle`) and `getMembers(circleId)` (`circle_members` with `member:profiles!member_profile_id(handle, display_name)`; if the generated types disagree with the embed, use a second `profiles` select by id list)
     - Add `src/features/circles/actions.ts` with `createCircle`, `renameCircle`, `saveLabel`, `deleteCircle`, `addMember`, `removeMember`, each: Zod parse, acting profile from `getActingContext()`, user client, writes scoped with `.eq("owner_profile_id", acting)`; `renameCircle` updates only `private_name`; `saveLabel` with the switch off updates only `show_member_label: false` and keeps the stored label; updates and deletes use `.select("id")` and an empty result returns the translated not found message; errors go through `mapDbError` and `logDbError`; never write `is_all_followers`; never touch `notifications`; never delete `circle_members` on relationship removal
     - Add `src/features/circles/actions.test.ts` with a mocked client: `saveLabel` off sends only `show_member_label`; `renameCircle` sends only `private_name`; `23505` on `circle_members_circle_member_key` returns ok
@@ -227,7 +227,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.6, 6.7, 8.5, 8.6, 8.8, 9.1, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 10.1, 10.2, 17.1_
 
-  - [~] 10.5 Build the Circles_Screen at `/circles`
+  - [-] 10.5 Build the Circles_Screen at `/circles`
     - Add `src/app/(app)/circles/page.tsx` (server): the All_Followers_Circle first for a business (translated name, built in marker, follower count from `relationship_counts`), then the other circles in the order of `listCircles`, each linking to `/circles/<uuid>`; the create form; the translated line `circles.nothingToShare`; the empty state with a create action; a static title; render `private_name` only here and on the detail screen
     - Add `src/features/circles/circle-forms.tsx` (client): create form, field level error for `privateName`
     - Add the `circles.*` keys (title, create, nameLabel, allFollowers, builtIn, nothingToShare, empty, notFound) to both string files
