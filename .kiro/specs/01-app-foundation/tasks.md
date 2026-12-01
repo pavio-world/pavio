@@ -29,7 +29,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out (no code checks exist yet): DEVLOG entry, PROGRESS.md update, `git push -u origin spec/01-app-foundation`
     - _Requirements: 15.2, 16.5_
 
-- [ ] 2. Toolchain checks: TypeScript 7 and Serwist (these settle the route list)
+- [x] 2. Toolchain checks: TypeScript 7 and Serwist (these settle the route list)
   - [x] 2.1 STOP — ask Dominic: approve the libraries the scaffold needs that are not on the approved list
     - Before installing anything, work out which packages the scaffold, Tailwind 4, shadcn and Serwist need beyond the Approved_Libraries. Likely candidates: `react-dom` (19.3.1, paired with `react`), `@types/react`, `@types/react-dom`, `@tailwindcss/postcss` and `postcss` (Tailwind 4 with Next.js), `tw-animate-css` (added by `npx shadcn init`), `esbuild` (if `@serwist/turbopack` lists it as a peer dependency), and any font source package
     - Steps for Dominic:
@@ -54,7 +54,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out (typecheck, build, lint; no unit tests yet)
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.10, 1.11, 1.12, 1.13, 12.4, 15.8_
 
-  - [-] 2.3 Run the Serwist check: `@serwist/turbopack` first, webpack fallback second
+  - [x] 2.3 Run the Serwist check: `@serwist/turbopack` first, webpack fallback second
     - Install `@serwist/turbopack` and `serwist` 9.6.0, wrap `next.config.ts` with `withSerwist`, add `src/app/sw.ts` (a minimal precache only service worker for now) and `src/app/serwist/[path]/route.ts` (`createSerwistRoute`), and register the worker from the root layout
     - Run `npm run build`. Start `npm run start` as a background process, confirm the service worker script is served with status 200 and a JavaScript content type, and confirm in headless Chromium (install `@playwright/test` 1.65.1 here and add a minimal `playwright.config.ts` with a `webServer`) that `navigator.serviceWorker.ready` resolves. Stop the background process
     - If the build, the served script or the registration is not clean: remove `@serwist/turbopack` and the `serwist/` route, install `@serwist/next` 9.6.0, set the `build` script to `next build --webpack`, emit `public/sw.js`, and repeat the same checks
@@ -65,7 +65,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 11.4, 11.11, 11.12, 15.8_
 
 - [ ] 3. Tooling and config
-  - [~] 3.1 Split Vitest into projects, add the test scripts and the config files
+  - [-] 3.1 Split Vitest into projects, add the test scripts and the config files
     - Rewrite `vitest.config.ts` with two projects: `unit` (`src/**/*.test.ts`, node environment) and `property` (`tests/property/**/*.test.ts` with the current `testTimeout: 300_000`, `hookTimeout: 120_000`, `fileParallelism: false`); keep `watch: false`
     - Add `"test": "vitest run --project unit"` and `"test:e2e": "playwright test"`. Leave `"test:property": "vitest run tests/property"` byte for byte unchanged: with projects, that path filter still selects exactly the property files. The design's `--project property` form is not needed
     - Prove Req 1.15 without running the suite: capture `npx vitest list tests/property` before and after the change and confirm the file and test lists are identical. Do not run `npm run test:property`
