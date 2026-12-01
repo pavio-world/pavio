@@ -243,7 +243,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `test(profiles): property test handle schema matches database regex`
     - _Requirements: 6.7, 14.5_
 
-  - [-] 8.4 Add the Error_Map
+  - [x] 8.4 Add the Error_Map
     - Add `src/lib/supabase/errors.ts`, which returns `{ kind: "field" | "redirectHome" | "generic", key?: StringKey }`. It maps `PT422`/`profile.handle_reserved` and `23505` on `profiles_handle_uq` to `onboarding.handleTaken`, `23505` on `profiles_owner_user_uq` to `redirectHome`, `23514` on `profiles_handle_format` to `onboarding.handleInvalid`, and anything else to `error.generic`. Never return database text
     - Commit: `feat(profiles): add database error map for onboarding`
     - Close-out
@@ -254,7 +254,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `test(profiles): unit test onboarding error map`
     - _Requirements: 6.12, 6.13, 6.14, 6.15, 6.16_
 
-  - [~] 8.6 Build the onboarding flow and route by onboarding state
+  - [-] 8.6 Build the onboarding flow and route by onboarding state
     - Add `src/features/onboarding/queries.ts` with `getOnboardingState()`, which returns `needsProfile`, `needsTerms` or `onboarded`. It reads `my_profiles()` and the user's own `terms_acceptances` rows for `legal.termsVersion` and `legal.privacyVersion`
     - Add `src/features/onboarding/actions.ts`. `createProfile` validates with the shared schema and rejects an unticked box on the server. It upserts both acceptance rows with `ignoreDuplicates` and stops with the generic error if that step fails. It then inserts the `profiles` row with `type: 'person'` and the granted columns `handle, display_name, preferred_language, dot_colour`, maps errors through the Error_Map, and redirects to `/home` or the validated `next` path. `acceptTermsOnly` inserts only the missing rows. No new database function
     - Add `src/app/(app)/layout.tsx` holding only the gate for now: signed-in users who are not Onboarded_Users go to `/onboarding` from any other `(app)` route. Add `src/app/(app)/onboarding/page.tsx`: the full form (handle, display name, language pre-selected to the current Interface_Language, dot colour pre-selected to `terracotta`, an unticked Terms_Checkbox with links to `/terms` and `/privacy`, and a create button disabled until the box is ticked) or the terms-only step, plus the language switcher. An Onboarded_User who opens `/onboarding` is redirected to `/home`. Add the shadcn `checkbox` component and any radio control the form uses
