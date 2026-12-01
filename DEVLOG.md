@@ -139,3 +139,5 @@ No test, timeout, migration or code changed. All times were measured on Dominic'
 ## 30 November 2026: Spec 00, task 47.1 privacy review
 
 Ran the privacy-reviewer agent over migrations, policies, functions, seed and tests. No Critical findings. One High: an API caller could post an item into any group's audience. Fixed with migration `fix_content_group_membership` (trigger raises `content.group_not_member`) and 4 pgTAP assertions in `16_stretch`. All 17 pgTAP files pass, advisors at baseline. Report in `docs/reviews/00-privacy-review.md`. Medium items (vouch default audience, anonymous search count) are left for Dominic.
+## 1 Dec 2026 05:00 | 01-app-foundation | 1.1 Confirm the branch and the working tree
+Switched to the branch `spec/01-app-foundation`. Committed `docs/kiro-prompts/01-app-foundation.md` as 711bcb4. The spec 00 tasks file had no changes, so nothing else needed committing.
