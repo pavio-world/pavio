@@ -217,7 +217,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 5.5, 13.1, 13.5, 13.6_
 
 - [ ] 8. Onboarding and the `terms_acceptances` table
-  - [-] 8.1 Add the `create_terms_acceptances` migration with its pgTAP test and the schema test edit
+  - [x] 8.1 Add the `create_terms_acceptances` migration with its pgTAP test and the schema test edit
     - Confirm that `supabase/.temp/project-ref` holds `tmglpalznmyonaynojyy` and that the MCP project is `pavio`. **STOP — ask Dominic** if any command, link or MCP target points at another project (including `pavio-prod`)
     - Write the migration exactly as in the design's Data Models: the table, the case-sensitive `document_name` check, the unique `(user_id, document_name, document_version)` constraint, `on delete cascade` to `auth.users`, the `user_id` index, RLS, revoke all from `anon` and `authenticated`, grant `select, insert` to `authenticated`, and the two own-row policies. Apply it through the Migration_Workflow with the name `create_terms_acceptances`
     - Add `supabase/tests/17_terms_acceptances.test.sql` (`begin; select plan(n); … select * from finish(); rollback;`, with users simulated as in `00_canary.test.sql`). Prove: RLS on and the policies exist; a user reads and inserts only their own rows; a user cannot read or insert another login's rows; `anon` cannot read or write; update and delete are denied; a duplicate row is rejected; `Terms` and `TERMS` are rejected; the `user_id` index exists; `accepted_at` defaults to `now()`; deleting the `auth.users` row removes the login's rows
@@ -228,7 +228,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 4.11, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 7.11, 7.12, 7.13, 7.14, 7.15, 14.7, 14.8_
 
-  - [~] 8.2 Add the shared onboarding Zod schema
+  - [x] 8.2 Add the shared onboarding Zod schema
     - Add `src/features/onboarding/schema.ts`: handle `^[a-z][a-z0-9_]{2,29}$`; display name trimmed to 1 to 80 characters; language `en` or `sw`; dot colour from the `Database` enum `dot_colour`; terms `z.literal(true)`. No date of birth
     - Add `src/features/onboarding/schema.test.ts`: the handle boundaries (3 and 30 characters accepted, 2 and 31 rejected, a leading digit, an uppercase letter and a hyphen rejected); display names that are blank or only spaces are rejected, and 80 characters after trimming is accepted; terms `false` is rejected
     - Commits: `feat(profiles): add shared onboarding schema`; `test(profiles): unit test onboarding schema boundaries`
