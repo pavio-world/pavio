@@ -216,7 +216,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - No commit
     - _Requirements: 5.5, 13.1, 13.5, 13.6_
 
-- [ ] 8. Onboarding and the `terms_acceptances` table
+- [x] 8. Onboarding and the `terms_acceptances` table
   - [x] 8.1 Add the `create_terms_acceptances` migration with its pgTAP test and the schema test edit
     - Confirm that `supabase/.temp/project-ref` holds `tmglpalznmyonaynojyy` and that the MCP project is `pavio`. **STOP — ask Dominic** if any command, link or MCP target points at another project (including `pavio-prod`)
     - Write the migration exactly as in the design's Data Models: the table, the case-sensitive `document_name` check, the unique `(user_id, document_name, document_version)` constraint, `on delete cascade` to `auth.users`, the `user_id` index, RLS, revoke all from `anon` and `authenticated`, grant `select, insert` to `authenticated`, and the two own-row policies. Apply it through the Migration_Workflow with the name `create_terms_acceptances`
@@ -254,7 +254,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `test(profiles): unit test onboarding error map`
     - _Requirements: 6.12, 6.13, 6.14, 6.15, 6.16_
 
-  - [-] 8.6 Build the onboarding flow and route by onboarding state
+  - [x] 8.6 Build the onboarding flow and route by onboarding state
     - Add `src/features/onboarding/queries.ts` with `getOnboardingState()`, which returns `needsProfile`, `needsTerms` or `onboarded`. It reads `my_profiles()` and the user's own `terms_acceptances` rows for `legal.termsVersion` and `legal.privacyVersion`
     - Add `src/features/onboarding/actions.ts`. `createProfile` validates with the shared schema and rejects an unticked box on the server. It upserts both acceptance rows with `ignoreDuplicates` and stops with the generic error if that step fails. It then inserts the `profiles` row with `type: 'person'` and the granted columns `handle, display_name, preferred_language, dot_colour`, maps errors through the Error_Map, and redirects to `/home` or the validated `next` path. `acceptTermsOnly` inserts only the missing rows. No new database function
     - Add `src/app/(app)/layout.tsx` holding only the gate for now: signed-in users who are not Onboarded_Users go to `/onboarding` from any other `(app)` route. Add `src/app/(app)/onboarding/page.tsx`: the full form (handle, display name, language pre-selected to the current Interface_Language, dot colour pre-selected to `terracotta`, an unticked Terms_Checkbox with links to `/terms` and `/privacy`, and a create button disabled until the box is ticked) or the terms-only step, plus the language switcher. An Onboarded_User who opens `/onboarding` is redirected to `/home`. Add the shadcn `checkbox` component and any radio control the form uses
@@ -264,7 +264,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 5.8, 5.9, 5.14, 6.1, 6.2, 6.3, 6.4, 6.6, 6.9, 6.10, 6.11, 6.12, 6.13, 6.14, 6.15, 6.17, 6.18, 6.19, 6.20, 6.21, 6.22, 6.23, 6.24, 12.6, 12.7, 12.9_
 
 - [ ] 9. Acting as
-  - [~] 9.1 Add the Acting_As_Helper and the signed-in language
+  - [-] 9.1 Add the Acting_As_Helper and the signed-in language
     - Add `src/features/acting-as/helper.ts` with `ACTING_COOKIE`, the `Managed` type, the pure `pickActingProfile(managed, cookieValue)` from the design, and the server-only `getActingContext()`, which reads `my_profiles()` through the Server_Client and the Acting_Cookie
     - Extend `getInterfaceLanguage()`: when signed in with a Person_Profile, return `parseLanguage` of the person profile's `preferred_language` from `my_profiles()`, even while acting as a business
     - Extend the language switch action: when signed in, update `profiles.preferred_language` only on the Person_Profile id from `my_profiles()` (role `person`), never on a business. When signed out, keep writing the cookie
