@@ -74,7 +74,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 13.12, 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9, 19.10, 19.11, 19.12, 19.13, 18.17_
 
 - [ ] 5. Shared helpers
-  - [-] 5.1 Add the uuid schema, the handle gate and the exported colours
+  - [x] 5.1 Add the uuid schema, the handle gate and the exported colours
     - Add `src/lib/validation.ts` with `uuidSchema = z.string().uuid()`
     - Add `src/features/profiles/handle.ts` with `normaliseHandle(raw)`: lowercase, then return it only when it matches `HANDLE_REGEX`, else `null`; export `HANDLE_REGEX` and `DOT_COLOURS` from `src/features/onboarding/schema.ts` if they are not exported yet, with no behaviour change
     - Add `src/features/profiles/handle.test.ts`: `Amina` becomes `amina`, `ab`, `1abc`, `a-b`, an empty string and a 31 character string return `null`, 3 and 30 characters pass
