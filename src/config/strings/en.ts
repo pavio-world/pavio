@@ -39,5 +39,13 @@ export const en = {
   "switcher.label": "Acting as",
   "switcher.person": "Person",
   "switcher.business": "Business",
+  "shell.nav": "Main",
+  "shell.comingLater": "coming later",
+  "shell.signOut": "Sign out",
+  "nav.edit": "Edit",
+  "nav.circles": "Circles",
+  "nav.notifications": "Notifications",
+  "nav.search": "Search",
+  "home.title": "Home",
   "error.generic": "Something went wrong. Please try again.",
 } as const;

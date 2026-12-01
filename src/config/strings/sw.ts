@@ -41,5 +41,13 @@ export const sw: Record<keyof typeof en, string> = {
   "switcher.label": "Unatenda kama",
   "switcher.person": "Mtu",
   "switcher.business": "Biashara",
+  "shell.nav": "Kuu",
+  "shell.comingLater": "inakuja baadaye",
+  "shell.signOut": "Toka",
+  "nav.edit": "Hariri",
+  "nav.circles": "Miduara",
+  "nav.notifications": "Arifa",
+  "nav.search": "Tafuta",
+  "home.title": "Nyumbani",
   "error.generic": "Hitilafu imetokea. Tafadhali jaribu tena.",
 };
