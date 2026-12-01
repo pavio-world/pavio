@@ -294,11 +294,11 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out
     - _Requirements: 5.12, 9.6, 9.7, 9.8, 9.9, 9.10, 12.6, 12.7, 12.10_
 
-- [-] 10. Checkpoint: ensure all tests pass
+- [x] 10. Checkpoint: ensure all tests pass
   - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e`; ensure all tests pass, and ask the user if questions arise
 
 - [ ] 11. App shell, landing page and error pages
-  - [~] 11.1 Build the App_Shell and the home screen
+  - [-] 11.1 Build the App_Shell and the home screen
     - Extend `src/app/(app)/layout.tsx`. The header shows the Acting_Profile's display name and handle, the Profile_Switcher, the language switcher, the theme toggle and a sign out form (`POST /auth/sign-out`). Add navigation placeholders for edit, circles, notifications and search, each marked "coming later" and not linked to any route
     - Add `src/app/(app)/home/page.tsx`, which shows only which profile the user is acting as
     - Send `Cache-Control: private, no-store` on every `(app)` response; set it in `proxy.ts` for `(app)` paths, because layouts cannot set response headers
