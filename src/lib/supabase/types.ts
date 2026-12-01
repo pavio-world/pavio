@@ -1094,6 +1094,18 @@ export type Database = {
         Args: { p_item_id: string; p_viewer_profile_id: string }
         Returns: boolean
       }
+      create_business: {
+        Args: {
+          p_acting: string
+          p_bio: string
+          p_category: string
+          p_city: string
+          p_display_name: string
+          p_dot_colour: Database["public"]["Enums"]["dot_colour"]
+          p_handle: string
+        }
+        Returns: string
+      }
       create_content_item: {
         Args: {
           p_audience?: Database["public"]["Enums"]["audience"]
