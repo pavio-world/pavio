@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { isAssetPath, isProfilePath, proxy } from "./proxy";
+import { isAppRoute, isAssetPath, isProfilePath, proxy } from "./proxy";
 
 describe("isAssetPath", () => {
   it.each([
@@ -87,5 +87,27 @@ describe("profile page caching", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "test-key");
     const res = await proxy(new NextRequest("http://localhost:3000/amina"));
     expect(res.headers.get("cache-control")).toBeNull();
+  });
+});
+describe("spec 02 app routes", () => {
+  const prefixes = ["/connections", "/circles", "/business", "/edit"];
+  const id = "3f2c9a1e-8b7d-4c55-9e0a-1d2b3c4d5e6f";
+  // The no-store header is set for every path isAppRoute accepts, so the predicate covers it.
+  it.each(prefixes.flatMap((p) => [p, `${p}/x`]))("treats %s as an app route", (p) =>
+    expect(isAppRoute(p)).toBe(true),
+  );
+  it.each(["/editor", "/circlesx", "/businesses"])("does not treat %s as an app route", (p) =>
+    expect(isAppRoute(p)).toBe(false),
+  );
+  it.each(prefixes)("redirects a signed out request for %s to sign in", async (p) => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "test-key");
+    const res = await proxy(new NextRequest(`http://localhost:3000${p}`));
+    expect(res.status).toBe(307);
+    expect(new URL(res.headers.get("location")!).search).toBe(`?next=${encodeURIComponent(p)}`);
+  });
+  it("keeps the exact sub path in next", async () => {
+    const res = await proxy(new NextRequest(`http://localhost:3000/circles/${id}`));
+    expect(new URL(res.headers.get("location")!).search).toBe(`?next=${encodeURIComponent(`/circles/${id}`)}`);
   });
 });
