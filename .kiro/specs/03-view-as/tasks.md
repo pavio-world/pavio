@@ -35,7 +35,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 8.4, 9.5, 15.7_
 
-  - [-] 2.2 Map `view_as.not_owner` and add `viewAsErrorKey`
+  - [x] 2.2 Map `view_as.not_owner` and add `viewAsErrorKey`
     - Edit `src/lib/supabase/errors.ts`: add the row `["PT403", "view_as.not_owner", { kind: "message", key: "viewAs.error.notOwner" }]` to the Error_Map; change nothing else in the file
     - Add `src/features/view-as/error-key.ts` with `viewAsErrorKey(error)`: runs `mapDbError`, returns `result.key` for `message`, `field` and `generic`, and `"error.generic"` for `alreadyDone` and `redirectHome`
     - Add `viewAs.error.notOwner` to `en.ts` and `sw.ts`
