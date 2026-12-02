@@ -705,3 +705,6 @@ Dominic approved the revoke in chat and it was applied to pavio. Test 21 needed 
 
 ## 2026-12-02 18:43 | 05-vouches-top8 | 4.1 Check the vouch_received notification on real rows
 Ran a rolled back script on pavio that created public, connections and circles vouches. All 13 assertions held: the notification data holds only actor handle, name and type, and no vouch text, audience or circle. No files changed and no fixture rows remain.
+
+## 2026-12-02 18:58 | 05-vouches-top8 | 4.2 Check column exposure in a rolled back transaction
+Probed vouches column access as author and subject in a rolled back transaction. audience, hidden_by_subject and updated_at all raise 42501 and item_circles returns no rows to the subject. No files changed and nothing was left behind.
