@@ -950,3 +950,6 @@ Added a content scope to mapDbError in errors.ts, with six content.error keys in
 
 ## 2026-12-03 02:01 | 06-writing-gallery-status | 6.1 Upload pipeline with sharp
 Added image-pipeline.ts, which fixes orientation, resizes, re-encodes to WebP and strips metadata, plus sharp as a direct dependency and a 4 MB server action body limit in next.config.ts. A smoke test confirmed EXIF is removed. The Vercel body limit and the linux sharp install size are still unchecked for decision 023.
+
+## 2026-12-03 02:03 | 06-writing-gallery-status | 6.3 Storage helpers and signPageMedia
+Added content/storage.ts with upload, remove, public URL, signed URL and orphan cleanup helpers, and profiles/page-media.ts with signPageMedia. All helpers use the request client, never the admin key. Decision: removeUnreferenced reads referenced paths through the page_items RPC so only queries.ts and actions.ts name content_items. Typecheck and the 810 unit tests pass.
