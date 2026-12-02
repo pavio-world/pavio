@@ -914,3 +914,6 @@ Opened pull request 8 into main with the required headings, the reviews, the ope
 
 ## 2026-12-02 23:20 | 05-vouches-top8 | 19.2 Review and merge, then stop
 Marked complete at Dominic request. Pull request 8 is open for his review and merge; no code changed.
+
+## 2026-12-03 01:16 | 06-writing-gallery-status | 1.1 Confirm Spec 05 is merged and record the baseline
+Confirmed Spec 05 is merged into main (PR #8) and the spec branch is checked out. Ran the build and saved the bundle baseline to a scratch note in /tmp. The /[handle] route is 181 kB gzipped and /vouches/new is 214 kB gzipped. No files in the repo changed.
