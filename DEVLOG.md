@@ -729,3 +729,6 @@ Added eight vouch.error keys in English and Swahili and a scope argument to mapD
 
 ## 2026-12-02 19:07 | 05-vouches-top8 | 5.6 Add the Card_Profile_Helper with tests
 Added getCardProfiles in features/profiles/card-profiles.ts with four mocked client tests. It makes one query on four public columns and logs only a scope and code on failure. getDisplayNames stays until task 9.3.
+
+## 2026-12-02 19:09 | 05-vouches-top8 | 5.7 Add the view models with tests
+Added view-models.ts with the four card and row models and 16 example tests, including the key set checks that keep audience, circle and hidden fields out of the models. The design named no written or received row types, so structural ones were defined here. Typecheck caught a wrong dot colour name in the first test draft.
