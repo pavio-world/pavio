@@ -35,6 +35,18 @@ describe("WrittenList", () => {
     expect(html).not.toContain("Feature vouch for Amina");
   });
 
+  it("shows the replace control only on a non featured row of a full Top 8", () => {
+    expect(html).not.toContain("<details");
+    const eight = Array.from({ length: 8 }, (_, i) => row(`f${i}`, `Person${i}`, i + 1));
+    const full = renderToStaticMarkup(
+      createElement(WrittenList, { rows: [...eight, row("x", "Xena", null)], lang: "en" }),
+    );
+    expect(full.match(/<details/g)).toHaveLength(1);
+    expect(full).toContain("Replace in my Top 8");
+    expect(full).toContain('aria-label="Replace a featured vouch with the one for Xena"');
+    expect(full.match(/<option/g)).toHaveLength(8);
+  });
+
   it("shows no hidden, audience or circle text", () => {
     expect(html).not.toMatch(/hidden|audience|circle/i);
   });

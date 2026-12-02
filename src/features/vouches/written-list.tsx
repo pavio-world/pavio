@@ -10,6 +10,58 @@ type Op = "feature" | "unfeature" | "up" | "down";
 const btn =
   "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border-input px-4 text-sm font-medium hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-50";
 
+function ReplaceControl({
+  inId,
+  name,
+  featured,
+  pending,
+  lang,
+  onSwap,
+}: {
+  inId: string;
+  name: string;
+  featured: WrittenRowModel[];
+  pending: boolean;
+  lang: Lang;
+  onSwap: (outId: string) => void;
+}) {
+  const [outId, setOutId] = useState(featured[0]?.id ?? "");
+  const selectId = `replace-${inId}`;
+  return (
+    <details className="w-full">
+      <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-border-input px-4 text-sm font-medium hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-brand-blue">
+        {t("vouch.action.replace", lang)}
+      </summary>
+      <div className="mt-2 flex flex-col gap-2">
+        <label htmlFor={selectId} className="text-sm">
+          {t("vouch.action.replaceWhich", lang)}
+        </label>
+        <select
+          id={selectId}
+          value={outId}
+          onChange={(e) => setOutId(e.target.value)}
+          className="min-h-11 rounded-xl border border-border-input bg-surface px-3 text-base"
+        >
+          {featured.map((f) => (
+            <option key={f.id} value={f.id}>
+              {f.position}. {f.name ?? t("viewAs.card.unknownName", lang)}
+            </option>
+          ))}
+        </select>
+        <button
+          type="button"
+          className={`${btn} self-start`}
+          disabled={pending || !outId}
+          aria-label={`${t("vouch.aria.replace", lang)} ${name}`}
+          onClick={() => onSwap(outId)}
+        >
+          {t("common.confirm", lang)}
+        </button>
+      </div>
+    </details>
+  );
+}
+
 // The action revalidates /vouches on success and failure, so the list re-renders from the stored order.
 // Models carry no audience or circle, only `narrowed`.
 export function WrittenList({ rows, lang }: { rows: WrittenRowModel[]; lang: Lang }) {
@@ -22,6 +74,12 @@ export function WrittenList({ rows, lang }: { rows: WrittenRowModel[]; lang: Lan
   function run(op: Op, vouchId: string) {
     start(async () => setResult(await saveTop8({ op, vouchId })));
   }
+
+  function swapIn(outId: string, inId: string) {
+    start(async () => setResult(await saveTop8({ op: "swap", outId, inId })));
+  }
+
+  const full = featured.length >= 8;
 
   return (
     <>
@@ -71,9 +129,21 @@ export function WrittenList({ rows, lang }: { rows: WrittenRowModel[]; lang: Lan
                     </button>
                   </>
                 ) : (
-                  <button type="button" className={btn} disabled={pending} aria-label={aria("feature")} onClick={() => run("feature", r.id)}>
-                    {t("vouch.action.feature", lang)}
-                  </button>
+                  <>
+                    <button type="button" className={btn} disabled={pending} aria-label={aria("feature")} onClick={() => run("feature", r.id)}>
+                      {t("vouch.action.feature", lang)}
+                    </button>
+                    {full && (
+                      <ReplaceControl
+                        inId={r.id}
+                        name={name}
+                        featured={featured}
+                        pending={pending}
+                        lang={lang}
+                        onSwap={(outId) => swapIn(outId, r.id)}
+                      />
+                    )}
+                  </>
                 )}
               </div>
               <div className="flex items-center justify-between gap-2 text-sm text-text-secondary">
