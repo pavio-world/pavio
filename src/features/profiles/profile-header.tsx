@@ -32,17 +32,6 @@ export function ProfileHeader({ profile, counts, lang }: Props) {
       {(category || location) && (
         <p className="text-muted-foreground">{[category, location].filter(Boolean).join(" · ")}</p>
       )}
-      {profile.bio && <p className="whitespace-pre-line break-words">{profile.bio}</p>}
-      {profile.what_i_do.length > 0 && (
-        <section aria-labelledby="what-i-do">
-          <h2 id="what-i-do" className="mb-2 font-heading text-lg">{t("profile.whatIDo", lang)}</h2>
-          <ul className="flex flex-wrap gap-2">
-            {profile.what_i_do.map((tag) => (
-              <li key={tag} className="rounded-pill border px-3 py-1 break-all">{tag}</li>
-            ))}
-          </ul>
-        </section>
-      )}
       <dl className="flex gap-6">
         {stats.map((s) => (
           <div key={s.label}>
