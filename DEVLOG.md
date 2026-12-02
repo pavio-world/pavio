@@ -693,3 +693,6 @@ Added a Spec 05 line to PROGRESS.md naming the branch, the two planned migration
 
 ## 2026-12-02 16:49 | 05-vouches-top8 | 2.1 Write the migration and the pgTAP test edits
 Wrote the reserve_vouches_handle migration and added the vouches word to the pgTAP lists in 01_schema and 17_terms_acceptances. The files are committed in task 2.2 together with the apply, because the tests fail until the migration is live.
+
+## 2026-12-02 17:03 | 05-vouches-top8 | 2.2 Apply the migration and verify
+Applied the reserved handle migration to pavio and committed it with the two pgTAP edits. Docker was not running, so the pgTAP files were run through psql and passed; the DATABASE.md count is now 34. migration fetch stripped blank lines from two old migrations, which were restored and not committed.
