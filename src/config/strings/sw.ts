@@ -199,6 +199,7 @@ export const sw: Record<keyof typeof en, string> = {
   "search.suggest.cafe": "mkahawa",
   "search.backHome": "Rudi nyumbani",
   "search.pager": "Kurasa za matokeo",
+  "search.entry.notFound": "Tafuta mtu",
   "search.prev": "Iliyotangulia",
   "search.next": "Inayofuata",
   "search.error.badPage": "Ukurasa huo wa matokeo haupatikani. Rudi kwenye ukurasa wa kwanza.",

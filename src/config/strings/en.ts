@@ -197,6 +197,7 @@ export const en = {
   "search.suggest.cafe": "cafe",
   "search.backHome": "Back to home",
   "search.pager": "Pages of results",
+  "search.entry.notFound": "Search for someone",
   "search.prev": "Previous",
   "search.next": "Next",
   "search.error.badPage": "That page of results is not available. Go back to the first page.",
