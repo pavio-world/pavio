@@ -902,3 +902,6 @@ The privacy-reviewer passed with no Critical or High findings. The report is app
 
 ## 2026-12-02 21:33 | 05-vouches-top8 | 18.2 Run the security-reviewer
 No security-reviewer agent was available, so a documented self review was written to docs/reviews/05-security-review.md. It found no Critical or High issues. One Medium remains open: the proxy matcher skips handles that start with an asset name such as brand or icon, so those profile pages miss the no-store header.
+
+## 2026-12-02 22:27 | 05-vouches-top8 | 18.3 Run the design-reviewer with screenshots
+The design-reviewer found one High issue: small blue links failed contrast in dark mode at 2.8 to 1. They now use the link-on-dark token, with an underline on Show all. Six Medium and eight Low findings are recorded as open recommendations in docs/reviews/05-design/.
