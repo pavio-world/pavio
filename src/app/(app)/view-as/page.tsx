@@ -4,6 +4,9 @@ import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { getActingContext } from "@/features/acting-as/helper";
 import { getCardProfiles } from "@/features/profiles/card-profiles";
+import { signPageMedia } from "@/features/profiles/page-media";
+import { ProfileSections } from "@/features/profiles/profile-sections";
+import { parseAll, parseTab } from "@/features/profiles/tabs";
 import { ProfileHeader } from "@/features/profiles/profile-header";
 import { getPublicProfile, getRelationshipCounts } from "@/features/profiles/queries";
 import { getMyRelationships } from "@/features/relationships/queries";
@@ -16,7 +19,6 @@ import { previewState } from "@/features/view-as/preview-state";
 import { PreviewBanner } from "@/features/view-as/preview-banner";
 import { getViewAsRows } from "@/features/view-as/queries";
 import { resolveViewer, simulatedViewerId } from "@/features/view-as/resolve-viewer";
-import { SectionList } from "@/features/view-as/section-list";
 import { t } from "@/lib/i18n";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
 import { logDbError } from "@/lib/supabase/errors";
@@ -26,7 +28,7 @@ export const metadata: Metadata = { title: "Pavio", robots: { index: false, foll
 export default async function ViewAsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ viewer?: string | string[] }>;
+  searchParams: Promise<{ viewer?: string | string[]; tab?: string | string[]; all?: string | string[] }>;
 }) {
   const [ctx, lang, sp] = await Promise.all([getActingContext(), getInterfaceLanguage(), searchParams]);
   if (!ctx) redirect("/onboarding");
@@ -76,7 +78,7 @@ export default async function ViewAsPage({
         .filter((id): id is string => !!id),
     ),
   ];
-  const profiles = await getCardProfiles(ids);
+  const [profiles, media] = await Promise.all([getCardProfiles(ids), signPageMedia(rows)]);
   const state = previewState(
     result.ok ? { viewer, rows } : { viewer, errorKey: result.messageKey },
   );
@@ -103,12 +105,24 @@ export default async function ViewAsPage({
         <>
           <ProfileHeader profile={profile} counts={counts} lang={lang} />
           <DisabledRelationshipButton pageType={profile.type} lang={lang} />
-          <SectionList
+          <ProfileSections
+            tab={parseTab(sp.tab)}
+            all={parseAll(sp.all)}
+            tabHref={(k, more) =>
+              `/view-as?${new URLSearchParams({
+                ...(typeof sp.viewer === "string" ? { viewer: sp.viewer } : {}),
+                tab: k,
+                ...(more ? { all: "1" } : {}),
+              })}`
+            }
             groups={state.groups}
             profiles={profiles}
+            media={media}
+            now={new Date().toISOString()}
             lang={lang}
-            sections={["status", "writing", "gallery", "content", "top8", "received", "other"]}
-            showEmpty
+            pageType={profile.type}
+            about={{ bio: profile.bio, whatIDo: profile.what_i_do ?? [] }}
+            owner={null}
           />
         </>
       )}

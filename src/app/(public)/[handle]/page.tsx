@@ -7,8 +7,9 @@ import { getCardProfiles, type CardProfile } from "@/features/profiles/card-prof
 import { getPageRows } from "@/features/profiles/page-rows";
 import { isPrefetchRequest } from "@/features/search/decision";
 import { groupRows } from "@/features/view-as/group-rows";
-import { SectionList } from "@/features/view-as/section-list";
-import { OwnerPrompt } from "@/features/vouches/owner-prompt";
+import { signPageMedia } from "@/features/profiles/page-media";
+import { ProfileSections } from "@/features/profiles/profile-sections";
+import { parseAll, parseTab } from "@/features/profiles/tabs";
 import { getVouchState } from "@/features/vouches/queries";
 import { t } from "@/lib/i18n";
 import { getActingContext } from "@/features/acting-as/helper";
@@ -30,13 +31,16 @@ export default async function ProfilePage({
   searchParams,
 }: {
   params: Promise<{ handle: string }>;
-  searchParams: Promise<{ vouch?: string | string[] }>;
+  searchParams: Promise<{ vouch?: string | string[]; tab?: string | string[]; all?: string | string[] }>;
 }) {
   const handle = normaliseHandle((await params).handle);
   if (!handle) notFound();
   const profile = await getPublicProfile(handle);
   if (!profile) notFound();
-  const notice = noticeSchema.safeParse((await searchParams).vouch).data;
+  const sp = await searchParams;
+  const notice = noticeSchema.safeParse(sp.vouch).data;
+  const tab = parseTab(sp.tab);
+  const all = parseAll(sp.all);
   const prefetch = isPrefetchRequest(await headers());
 
   const [counts, info, lang] = await Promise.all([
@@ -92,20 +96,20 @@ export default async function ProfilePage({
       if (r.subject_profile_id) ids.add(r.subject_profile_id);
     }
     const profiles = ids.size ? await getCardProfiles([...ids]) : new Map<string, CardProfile>();
-    sections = (
-      <SectionList
+    const media = await signPageMedia(pageRows.rows);
+    sections = prefetch ? null : (
+      <ProfileSections
+        tab={tab}
+        all={all}
+        tabHref={(k, more) => `/${profile.handle}?tab=${k}${more ? "&all=1" : ""}`}
         groups={groups}
         profiles={profiles}
+        media={media}
+        now={new Date().toISOString()}
         lang={lang}
-        sections={["top8", "received"]}
-        showEmpty={false}
-        headings={{
-          top8: profile.type === "business" ? "vouch.section.top8Business" : "vouch.section.top8",
-          received: "vouch.section.received",
-        }}
-        top8Prompt={
-          viewerId === profile.id ? <OwnerPrompt pageType={profile.type} lang={lang} /> : undefined
-        }
+        pageType={profile.type}
+        about={{ bio: profile.bio, whatIDo: profile.what_i_do ?? [] }}
+        owner={viewerId === profile.id ? { pageType: profile.type } : null}
       />
     );
   }
