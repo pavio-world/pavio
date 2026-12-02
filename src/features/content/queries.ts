@@ -70,6 +70,21 @@ export async function getMyPhotos(acting: string, page = 1): Promise<MyPhoto[]> 
     return { id: r.id, caption: text(d, "caption"), imagePath: text(d, "image_path"), createdAt: r.created_at };
   });
 }
+// Null for a missing, non gallery or not owned item alike.
+export async function getMyPhotoForEdit(id: string, acting: string): Promise<MyPhoto | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("content_items")
+    .select("id, details, created_at")
+    .eq("id", id)
+    .eq("content_type", "gallery")
+    .eq("owner_profile_id", acting)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  const d = details(data.details);
+  return { id: data.id, caption: text(d, "caption"), imagePath: text(d, "image_path"), createdAt: data.created_at };
+}
 export type MyStatus = {
   id: string;
   text: string;

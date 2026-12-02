@@ -10,9 +10,9 @@ import { createClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/types";
 import { LIMITS, newObjectName, sniffImage, targetEdge } from "./image";
 import { BadImageError, processImage } from "./image-pipeline";
-import { getMyPostForEdit } from "./queries";
-import { idSchema, postSchema, readPostForm } from "./schema";
-import { removeFiles, uploadImage } from "./storage";
+import { getMyPhotoForEdit, getMyPostForEdit } from "./queries";
+import { idSchema, photoSchema, postSchema, readPhotoForm, readPostForm } from "./schema";
+import { removeFiles, removeUnreferenced, uploadImage } from "./storage";
 
 export type ContentActionResult = { ok: true } | { ok: false; message: string };
 
@@ -159,5 +159,117 @@ export async function deletePost(input: { id: string }): Promise<ContentActionRe
   if ((data?.length ?? 0) === 0) return gone();
   if (current.coverImagePath) await removeFiles(supabase, "public-media", [current.coverImagePath]);
   refresh(id.data);
+  return { ok: true };
+}
+
+const refreshGallery = () => revalidatePath("/", "layout"); // the profile Gallery tab lists photos
+
+export async function uploadPhoto(fd: FormData): Promise<ContentActionResult> {
+  const parsed = photoSchema.safeParse(readPhotoForm(fd));
+  const file = fd.get("photo");
+  if (!parsed.success || !(file instanceof File) || file.size === 0) return say("content.error.invalid");
+  if (file.size > LIMITS.uploadBytes) return say("content.error.tooLarge");
+  const ctx = await getActingContext();
+  if (!ctx) return generic();
+  const acting = ctx.acting.profileId;
+
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (!sniffImage(bytes)) return say("content.error.badImage");
+  let data: Buffer;
+  try {
+    data = (await processImage(bytes, { maxEdge: targetEdge("gallery") })).data;
+  } catch (e) {
+    if (e instanceof BadImageError) return say("content.error.badImage");
+    throw e;
+  }
+
+  const supabase = await createClient();
+  const path = newObjectName(acting, "gallery");
+  if (!(await uploadImage(supabase, "private-media", path, data))) return generic();
+
+  const { caption, audience } = parsed.data;
+  const { error } = await supabase.rpc("create_content_item", {
+    p_owner: acting,
+    p_type: "gallery",
+    p_details: { image_path: path, ...(caption ? { caption } : {}) },
+    p_audience: audience,
+    ...(parsed.data.audience === "circles" ? { p_circle_ids: parsed.data.circleIds } : {}),
+  });
+  if (error) {
+    await removeFiles(supabase, "private-media", [path]);
+    return fail("content.photo.create", error);
+  }
+  await removeUnreferenced(supabase, acting, "gallery");
+  refreshGallery();
+  return { ok: true };
+}
+
+export async function updatePhoto(fd: FormData): Promise<ContentActionResult> {
+  const id = idSchema.safeParse(fd.get("id"));
+  const parsed = photoSchema.safeParse(readPhotoForm(fd));
+  if (!id.success || !parsed.success) return say("content.error.invalid");
+  const ctx = await getActingContext();
+  if (!ctx) return generic();
+  const acting = ctx.acting.profileId;
+
+  let current;
+  try {
+    current = await getMyPhotoForEdit(id.data, acting);
+  } catch (e) {
+    logDbError("content.photo.load", e as DbErr);
+    return generic();
+  }
+  if (!current?.imagePath) return gone();
+
+  const supabase = await createClient();
+  const { caption } = parsed.data;
+  const { data, error } = await supabase
+    .from("content_items")
+    .update({ details: { image_path: current.imagePath, ...(caption ? { caption } : {}) } })
+    .eq("id", id.data)
+    .eq("owner_profile_id", acting)
+    .select("id");
+  if (error) return fail("content.photo.update", error);
+  if ((data?.length ?? 0) === 0) return gone();
+
+  const { error: audienceError } = await supabase.rpc("set_item_audience", {
+    p_item_id: id.data,
+    p_audience: parsed.data.audience,
+    ...(parsed.data.audience === "circles" ? { p_circle_ids: parsed.data.circleIds } : {}),
+  });
+  if (audienceError) return fail("content.photo.audience", audienceError);
+  refreshGallery();
+  return { ok: true };
+}
+
+export async function deletePhoto(input: { id: string }): Promise<ContentActionResult> {
+  const id = idSchema.safeParse(input?.id);
+  if (!id.success) return gone();
+  const ctx = await getActingContext();
+  if (!ctx) return generic();
+  const acting = ctx.acting.profileId;
+
+  let current;
+  try {
+    current = await getMyPhotoForEdit(id.data, acting);
+  } catch (e) {
+    logDbError("content.photo.load", e as DbErr);
+    return generic();
+  }
+  if (!current) return gone(); // same answer for missing and not owned
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("content_items")
+    .delete()
+    .eq("id", id.data)
+    .eq("owner_profile_id", acting)
+    .select("id");
+  if (error) return fail("content.photo.delete", error);
+  if ((data?.length ?? 0) === 0) return gone();
+  // Row is gone; a failed file removal is logged by name and left for removeUnreferenced.
+  if (current.imagePath) await removeFiles(supabase, "private-media", [current.imagePath]);
+  await removeUnreferenced(supabase, acting, "gallery");
+  refreshGallery();
   return { ok: true };
 }
