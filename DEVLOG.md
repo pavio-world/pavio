@@ -711,3 +711,6 @@ Probed vouches column access as author and subject in a rolled back transaction.
 
 ## 2026-12-02 18:59 | 05-vouches-top8 | 4.3 Draft the privacy review file
 Added docs/reviews/05-privacy-review.md with the pre implementation checks: the updated_at leak and its fix, the notification check and the column exposure check. PROGRESS.md was updated. The file cites decision 017, which a later task creates.
+
+## 2026-12-02 19:01 | 05-vouches-top8 | 5.1 Add the Vouch_Schema with tests
+Added src/features/vouches/schema.ts and schema.test.ts with 24 example tests. The schema also exports a Top8Op type for the later actions. Typecheck and lint are clean.
