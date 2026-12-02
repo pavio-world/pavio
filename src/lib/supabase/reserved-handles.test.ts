@@ -73,6 +73,11 @@ describe("route coverage of reserved handles", () => {
     expect(reserved.has("api")).toBe(true);
   });
 
+  it("covers the vouches route folder", () => {
+    expect(discovered).toContain("vouches");
+    expect(reserved.has("vouches")).toBe(true);
+  });
+
   it("reserves every top level route or public name that passes the handle format", () => {
     const missing = discovered.filter((n) => HANDLE_FORMAT.test(n) && !reserved.has(n));
     expect(missing, `not in reserved_handles: ${missing.join(", ")}`).toEqual([]);
