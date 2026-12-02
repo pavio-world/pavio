@@ -302,7 +302,7 @@ Every task ends with the **Close-out** in Notes. A string is added to `en.ts` an
     - _Requirements: 19.1, 21.4_
 
 - [ ] 16. Pull request
-  - [-] 16.1 Open the pull request
+  - [x] 16.1 Open the pull request
     - Push `spec/04-search-directory` with every commit staged by path as in `git.md`; open a pull request into `main` titled `Spec 04: Search and the directory` with the headings **Summary**, **Spec** (link to `.kiro/specs/04-search-directory/`), **Tasks completed** (the checklist), **Database changes** (none: no migration, no policy or function change; advisors at 6 `anon` and 28 `authenticated` plus leaked password protection), **Tests** (every suite and its result, no property tests run, the signed in e2e skipped with its reason, any demo data skip), **Reviews** (privacy, security and design reports with screenshots) and **Notes** (decisions 014 to 016, the list of every new Swahili string with key and English text for Dominic's review and the open second native speaker check, the known limits of the requirements)
     - Use the `gh` CLI or the GitHub MCP tools; never push to `main`
     - _Requirements: 15.4, 21.5_
