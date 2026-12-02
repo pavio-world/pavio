@@ -920,3 +920,6 @@ Confirmed Spec 05 is merged into main (PR #8) and the spec branch is checked out
 
 ## 2026-12-03 01:24 | 06-writing-gallery-status | 2.1 Reserve write and gallery
 Added a migration that reserves the handles write and gallery, and extended the word lists in pgTAP files 01 and 17 to 36 words. Added a reserved-handles unit test for the two new route words. Docker was not running, so pgTAP files 01 and 17 were run directly with psql and passed. supabase migration fetch rewrote two older migrations, which were restored with git checkout.
+
+## 2026-12-03 01:39 | 06-writing-gallery-status | 3.1 Write the expiry migration and pgTAP file 22
+Wrote the status photo, place and expiry migration and pgTAP file 22 (43 tests). Neither is applied or committed yet, by design, until Dominic approves the plan in task 3.2. The migration SQL was checked on a throwaway local Postgres; the pgTAP file has not run, so its plan count may need a fix.
