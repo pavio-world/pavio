@@ -45,7 +45,7 @@ Hosted Supabase project `pavio`. Never guess a column name: read the migration o
 
 ## Reserved handles
 
-`reserved_handles` holds 34 words. Spec 02 added `connections` and `business` (migration `reserve_connections_and_business_handles`).
+`reserved_handles` holds 36 words. Spec 02 added `connections` and `business` (migration `reserve_connections_and_business_handles`). Spec 06 added `write` and `gallery` (migration `reserve_write_gallery_handles`).
 
 Ten were added in spec 01 because they are top level routes or public file names: `onboarding`, `offline`, `home`, `manifest`, `robots`, `sitemap`, `icons`, `favicon`, `brand` and `serwist`. Every new top level route or public file needs a new migration that reserves its name. `src/lib/supabase/reserved-handles.test.ts` fails if one is missing.
 
@@ -55,6 +55,14 @@ Ten were added in spec 01 because they are top level routes or public file names
 - Migration `close_direct_business_insert` changes the policy `profiles_authenticated_insert` to `with check ((select auth.uid()) is not null and type = 'person')`. An insert policy cannot see the acting profile, so business rows can only come from `create_business`.
 - Tests: `18_create_business.test.sql` (46 checks), `19_profiles_insert_policy.test.sql` (9 checks), `20_circle_silence.test.sql` (8 checks).
 
+## Status (the Update), spec 06
+Migration `20261202222455_status_photo_place_expiry.sql` reverses Spec 00 requirement 11.14 for `status` only.
+- Constraint `content_items_expiry_by_type` replaces `content_items_story_expiry`: a story must have `expires_at`, a status may, every other type must not.
+- `private.status_expires_at(created_at, details)` maps `details.expires_in` (`24h`, `3d`, `1w`, `2w`) to an expiry. No `expires_in` means no expiry. Stories keep a fixed 24 hours.
+- `private.content_items_before_write` sets `expires_at` on insert. The API cannot write or extend it (no column grant, and an API update keeps the old value). Trusted callers (seed, tests) may back-date.
+- `private.content_details_valid` lets a status carry `image_path` (kind `status`, three part path), `place` (1 to 80 characters) and `expires_in`. `image_path` is still refused on `writing`.
+- `private.media_kind_allowed` allows kind `status` in `private-media`, not in `public-media`. Storage select policies are unchanged. They already follow `can_view`, so an expired status photo is readable only by its owner.
+- No cleanup job: an expired row stays, hidden by `can_view`. Test: `22_status_photo_place_expiry.test.sql` (43 checks).
 ## Functions the app calls
 
 Everything the app does with private data goes through these, not through ad hoc queries.
