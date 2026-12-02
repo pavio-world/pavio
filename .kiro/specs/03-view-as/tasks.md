@@ -220,7 +220,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 8.3, 14.2, 17.2, 17.5, 17.6, 20.6, 22.10_
 
-  - [~] 12.2 Add the Playwright smoke test
+  - [-] 12.2 Add the Playwright smoke test
     - Add `tests/e2e/view-as.spec.ts` (360 px and 1440 px projects): a signed out request for `/view-as`, `/view-as?viewer=<uuid>` and `/view-as/x` ends at `/sign-in` with `next` equal to the exact requested path and query
     - The `Cache-Control: private, no-store` header is **not** asserted here: a signed out redirect does not carry it. It is proven by the `isAppRoute` and `proxy` unit tests of task 7.1 (Req 23.2)
     - Run `npm run test:e2e` (set `E2E_PORT` if port 3000 is taken)
