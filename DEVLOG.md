@@ -992,3 +992,6 @@ Added the /gallery page, photo-list.tsx and photo-controls.tsx with seven galler
 
 ## 2026-12-03 02:26 | 06-writing-gallery-status | 13.1 Tab components and ProfileSections
 Added profile-tabs.tsx, about-panel.tsx and profile-sections.tsx, moved the bio and tags out of the profile header, and added nine profile.tab strings in en.ts and sw.ts. I added a pageType prop beyond the design so non-owners get the right Top 8 heading. The profile page does not render ProfileSections until 13.2, so bio and tags are missing from the live page until then. Typecheck and lint are clean, the full suite was not confirmed.
+
+## 2026-12-03 02:28 | 06-writing-gallery-status | 13.2 Wire the page and the View as preview
+Wired ProfileSections into the public [handle] page and the view-as preview, both reading rows once and signing media only for the rows returned. A test in section-list.shared.test.ts failed because it required both pages to import SectionList directly, so it now checks that both use ProfileSections, which imports the shared list. The full suite passes with 814 tests.
