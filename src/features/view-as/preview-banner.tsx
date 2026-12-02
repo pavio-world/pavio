@@ -24,7 +24,7 @@ export function PreviewBanner({ viewer, handle, lang }: Props) {
       <div className="flex flex-wrap gap-2">
         <a
           href="#viewer-picker"
-          className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-brand-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+          className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-brand-blue dark:text-link-on-dark underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
         >
           {t("viewAs.banner.change", lang)}
         </a>
