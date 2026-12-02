@@ -896,3 +896,6 @@ Wrote decisions 017 to 022 in docs/decisions and added one line to decision 013.
 
 ## 2026-12-02 21:16 | 05-vouches-top8 | 17.1 Run every check once
 Typecheck, lint, 804 unit tests, the build and 78 e2e tests all pass, as do pgTAP files 01, 03, 08, 09, 17, 20 and 21. The security advisor matches the baseline and only the two approved migrations were added. No property test file was added and the Property_Suite was not run.
+
+## 2026-12-02 21:19 | 05-vouches-top8 | 18.1 Run the privacy-reviewer
+The privacy-reviewer passed with no Critical or High findings. The report is appended to docs/reviews/05-privacy-review.md, and decision 017 now names the Medium finding: an author can infer a hide when their vouch disappears from the subject Endorsements. The product accepts this and no code changed.
