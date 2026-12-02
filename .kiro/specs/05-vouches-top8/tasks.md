@@ -14,7 +14,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
 
 ## Tasks
 
-- [ ] 1. Branch and commit state
+- [x] 1. Branch and commit state
   - [x] 1.1 Confirm the branch and the clean state
     - Run `git branch --show-current` and confirm `spec/05-vouches-top8` (the branch exists; do not create it)
     - Run `git status` and `git log --oneline -5`; confirm the only changes are the untracked `.kiro/specs/05-vouches-top8/` folder and the untracked `docs/kiro-prompts/05-vouches-top8.md`
@@ -22,19 +22,19 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - If anything else is modified or the branch differs, stop and show Dominic `git status`. Never stash, reset or discard
     - _Requirements: 34.1_
 
-  - [-] 1.2 Commit the brief and the spec files, then push
+  - [x] 1.2 Commit the brief and the spec files, then push
     - Stage `docs/kiro-prompts/05-vouches-top8.md` by path and commit it on its own: `docs(kiro): add spec 05 prompt`
     - Stage `.kiro/specs/05-vouches-top8/` files by path (`requirements.md`, `design.md`, `tasks.md`, `.config.kiro` and `tasks.meta.json` if present) and commit: `docs(kiro): add spec 05 requirements, design and tasks`
     - Run `git push -u origin spec/05-vouches-top8`
     - _Requirements: 34.1, 34.2, 34.7_
 
-  - [~] 1.3 Update PROGRESS.md for the start of the spec
+  - [x] 1.3 Update PROGRESS.md for the start of the spec
     - Add a "Spec 05, vouches and the Top 8" line to `PROGRESS.md`: branch, two migrations planned (reserved handle, `updated_at` revoke), no property tests, next step task 2
     - Commit: `docs(kiro): log spec 05 task 1`; run `git push`
     - _Requirements: 33.1_
 
-- [ ] 2. Reserved handle migration
-  - [~] 2.1 Write the migration and the pgTAP test edits
+- [x] 2. Reserved handle migration
+  - [x] 2.1 Write the migration and the pgTAP test edits
     - Check no profile already has the handle: run `select 1 from public.profiles where handle = 'vouches';` through the Supabase MCP `execute_sql` (read only); if a row comes back, stop and tell Dominic
     - Run `supabase migration new reserve_vouches_handle`; the file holds `insert into public.reserved_handles (word) values ('vouches');` and nothing else, in the form that `src/lib/supabase/reserved-handles.test.ts` parses
     - Edit `supabase/tests/01_schema.test.sql`: add `'vouches'` to the `set_eq` list (34 words) and update the description; the plan stays the same
@@ -43,7 +43,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Do not apply yet
     - _Requirements: 18.1, 18.7_
 
-  - [~] 2.2 Apply the migration and verify
+  - [x] 2.2 Apply the migration and verify
     - Follow the Migration_Workflow: apply to `pavio` only, then `supabase migration fetch --yes`
     - Run `supabase test db --linked supabase/tests/01_schema.test.sql supabase/tests/17_terms_acceptances.test.sql supabase/tests/03_handles_profiles.test.sql` (in groups if the pooler circuit breaker trips); run `npm test -- reserved-handles` and confirm it passes with no code change
     - Advisors: security shows exactly the Advisor_Baseline (6 `anon`, 28 `authenticated` function warnings, leaked password protection) and nothing new; performance shows nothing new
@@ -53,8 +53,8 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out, then `git push`
     - _Requirements: 18.6, 18.7, 18.10, 18.11, 18.12, 33.3_
 
-- [ ] 3. Updated_at migration
-  - [~] 3.1 Re-check usage and write the migration and its pgTAP test
+- [x] 3. Updated_at migration
+  - [x] 3.1 Re-check usage and write the migration and its pgTAP test
     - Search `src/`, `supabase/tests/`, `supabase/seed/` and `tests/` for any select of `vouches.updated_at` (for example `grep -rn "updated_at" src supabase/tests supabase/seed tests`, then read each hit that mentions vouches). If one is found, stop and tell Dominic (Req 18.4)
     - Confirm the form against migration `20261126002318`: the column list grant is at lines 518 and 519 and there is no table level select, so revoking the column leaves the six other columns granted
     - Run `supabase migration new revoke_vouches_updated_at_select`; the file holds `revoke select (updated_at) on table public.vouches from anon, authenticated;` and nothing else
@@ -63,12 +63,12 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Do not apply, and do not commit the migration or the test yet: a test that fails before the migration is applied would break a commit
     - _Requirements: 18.2, 18.3, 18.4, 18.8, 18.9_
 
-  - [~] 3.2 **NEEDS DOMINIC:** describe the migration and wait for his go-ahead
+  - [x] 3.2 **NEEDS DOMINIC:** describe the migration and wait for his go-ahead
     - Show Dominic in the chat: the file name and the exact statement; what it revokes (select on `vouches.updated_at` for `anon` and `authenticated`); what it keeps (every other column grant, the trigger `vouches_set_updated_at`, every policy, guard and function; no function is added); the evidence of Fact 9 (columns granted, unconditional trigger, rolled back probe where `updated_at` moved from 2026-12-02 08:00:10 to 09:57:55); how it is tested (`21_vouches_updated_at.test.sql`); the rollback by a new forward migration (`grant select (updated_at) on table public.vouches to anon, authenticated;`); and that the security advisor stays at the baseline because no function is added
     - **STOP** and wait for his go-ahead. His earlier approval does not replace this step
     - _Requirements: 18.5, 18.15, 25.2_
 
-  - [~] 3.3 Apply the migration and verify
+  - [x] 3.3 Apply the migration and verify
     - Follow the Migration_Workflow: apply to `pavio` only, then `supabase migration fetch --yes`
     - Run `supabase test db --linked supabase/tests/21_vouches_updated_at.test.sql`; also run `20_circle_silence.test.sql` and `01_schema.test.sql`; every file passes and leaves no data behind (confirm with a read only count on `vouches` against the seed total)
     - Advisors: security equals the Advisor_Baseline and nothing new; performance shows nothing new
@@ -79,8 +79,8 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out, then `git push`
     - _Requirements: 18.6, 18.8, 18.9, 18.10, 18.11, 18.12, 18.13, 25.2, 33.3_
 
-- [ ] 4. Notification and column exposure checks
-  - [~] 4.1 Check the vouch_received notification on real rows
+- [x] 4. Notification and column exposure checks
+  - [x] 4.1 Check the vouch_received notification on real rows
     - Write a one off script in a temporary file outside the repository, run with `psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1`, with `SUPABASE_DB_URL` loaded from `.env.local` into the shell without printing it. Do not commit the script
     - Entirely inside `begin; ... rollback;`: read `pg_get_functiondef` of `private.vouches_after_insert` and `private.notify`, and the `notifications` policies and column grants; insert fixtures with fixed uuids (three `auth.users`, three persons, accepted connections from the author to two subjects, one circle owned by the author with one member); as the author call `create_vouch` three times with audience `public`, `connections` and `circles`; as `postgres` read the `vouch_received` rows
     - Assert with visible boolean selects: exactly three rows; every `reference_id` is the vouch id; `data` has exactly the keys `actor_handle`, `actor_display_name`, `actor_type`; `data::text` holds no vouch text, no audience word as a value and no circle uuid; the `circles` vouch also created its notification and `can_view` is true for its subject (decision NQ-1)
@@ -88,47 +88,47 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Keep the output for task 4.3
     - _Requirements: 24.1, 24.2, 24.3, 24.5, 29.2_
 
-  - [~] 4.2 Check column exposure in a rolled back transaction
+  - [x] 4.2 Check column exposure in a rolled back transaction
     - Same method as task 4.1, with two fixture persons and one vouch: as the author, `select audience from public.vouches` and `select hidden_by_subject from public.vouches` each raise `42501`; as the subject, the same two raise `42501` and `select * from public.item_circles` returns zero rows; after the Updated_At_Migration both roles raise `42501` for `select updated_at`; the granted columns still read
     - Confirm nothing is left behind after the `rollback`
     - Keep the output for task 4.3
     - _Requirements: 25.4, 25.5_
 
-  - [~] 4.3 Draft the privacy review file
+  - [x] 4.3 Draft the privacy review file
     - Create `docs/reviews/05-privacy-review.md` with a "Pre implementation checks" section: the Fact 9 finding with its evidence and severity High for the silence promise, the fix (migration and `21_vouches_updated_at.test.sql`), the notification check result, the column exposure result, the note that `content_items.updated_at` is selectable but has no hidden flag (out of scope), and the known limit that a Hidden_Vouch is absent from the subject's Endorsements for every viewer (decision 017). The privacy-reviewer appends its report in task 18.1
     - Commit: `docs(kiro): draft spec 05 privacy review checks`
     - Close-out, then `git push`
     - _Requirements: 24.4, 25.1, 25.2, 25.5, 25.6_
 
-- [ ] 5. Pure logic and its unit tests
-  - [~] 5.1 Add the Vouch_Schema with tests
+- [x] 5. Pure logic and its unit tests
+  - [x] 5.1 Add the Vouch_Schema with tests
     - Add `src/features/vouches/schema.ts` as in design section 2: `BODY_MAX` (500), `countPoints`, `normaliseBody` (`\r\n` to `\n`, strip control characters except `\n`, trim), `bodySchema`, `audienceSchema`, `vouchInputSchema` (a discriminated union on `audience`, with `circleIds` required, at least one and no duplicates, only for `circles`), `createVouchSchema`, `updateVouchSchema`, `top8ListSchema` (at most 8 unique uuids), `top8OpSchema`, `hideSchema`, `deleteSchema` and `readVouchForm`; use `uuidSchema` from `src/lib/validation.ts`; no Supabase, Next.js or React import
     - Add `schema.test.ts`: body of 0, 1, 500 and 501 code points; an emoji counted as one; whitespace only; control characters stripped; `\r\n` to `\n` and newlines kept; each audience; `circles` with no circle id; `public` with circle ids ignored; a non uuid id; duplicate circle ids; `top8ListSchema` for 0, 8, 9 and a duplicate; `top8OpSchema` shapes; `readVouchForm` on a `FormData`
     - Run `npm test -- vouches/schema`, `npm run typecheck` and `npm run lint`
     - Commits: `feat(vouches): add vouch schema`; `test(vouches): unit test vouch schema`
     - _Requirements: 3.3, 6.9, 21.1, 21.2, 21.3, 21.6, 27.2, 27.9_
 
-  - [~] 5.2 Add the `fill` helper with tests
+  - [x] 5.2 Add the `fill` helper with tests
     - Add `src/lib/i18n/fill.ts` with `fill(text, n)` (`text.replace("{n}", String(n))`) and `src/lib/i18n/fill.test.ts` (one replacement, a text with no `{n}`, zero)
     - Run `npm test -- fill`, `npm run typecheck` and `npm run lint`
     - Commits: `feat(i18n): add fill helper for counts`; `test(i18n): unit test fill helper`
     - _Requirements: 7.1, 20.1_
 
-  - [~] 5.3 Add the Vouch_Button_Function with tests
+  - [x] 5.3 Add the Vouch_Button_Function with tests
     - Add `src/features/vouches/button-state.ts` with `VouchState` and `decideVouchButton(viewer, page, rel, existingVouchId)` exactly as the nine rows of design section 1, reusing the three types of `features/relationships/button-state.ts` as type only imports; no Supabase, Next.js or React import
     - Add `button-state.test.ts` with one example per row 1 to 9, plus: a managed page beats an existing vouch, an existing vouch beats eligibility, a pending connection gives `none`, a business to a person gives `none`, a person to a business with no follow gives `none`, an incoming follow gives `none`, signed in but not onboarded gives `none`
     - Run `npm test -- vouches/button-state`, `npm run typecheck` and `npm run lint`
     - Commits: `feat(vouches): add vouch button decision`; `test(vouches): unit test vouch button decision`
     - _Requirements: 1.1, 1.2, 27.1, 27.9_
 
-  - [~] 5.4 Add the Top8_Logic with tests
+  - [x] 5.4 Add the Top8_Logic with tests
     - Add `src/features/vouches/top8-logic.ts` as in design section 4: `TOP8_MAX`, `Top8Refusal`, `Top8Result`, `feature`, `unfeature`, `moveUp`, `moveDown`, `swap` and `validateList`; no function mutates its input; no Supabase, Next.js or React import
     - Add `top8-logic.test.ts`: **Property 4 (the App never sends a Top 8 list of more than eight ids or with a duplicate)**, logic half: tables over lists of length 0 to 8 for each operation; the first and last position; the ninth refused as `full`; a duplicate refused; an absent id; `swap` (incoming takes the outgoing index; refuses an absent outgoing id and an incoming id already present); `unfeature` of an absent id is a no op; the input compared with a frozen copy
     - Run `npm test -- top8-logic`, `npm run typecheck` and `npm run lint`
     - Commits: `feat(vouches): add top 8 logic`; `test(vouches): unit test top 8 logic`
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 27.3, 27.9_
 
-  - [~] 5.5 Add the vouch rows to the Error_Map with their strings
+  - [x] 5.5 Add the vouch rows to the Error_Map with their strings
     - Add the eight `vouch.error.*` keys of design section 12 (`load`, `notAllowed`, `exists`, `bodyLength`, `circlesRequired`, `gone`, `top8Full`, `top8Changed`; `error.generic` is reused) to `en.ts` and `sw.ts` together, as its own `feat(i18n)` commit before the code that uses them
     - Edit `src/lib/supabase/errors.ts`: `mapDbError(error, scope = "relationship")` with `ErrorScope`, a `VOUCH_OVERRIDES` table searched first for the `"vouch"` scope (`PT403 acting.not_allowed` to `vouch.error.notAllowed`), and the new rows of design section 5; the default scope keeps every existing call unchanged
     - Extend `src/lib/supabase/errors.test.ts`: every new row maps to a key present in both catalogues; an unknown code gives `error.generic`; `acting.not_allowed` gives `vouch.error.notAllowed` under `"vouch"` and the unchanged relationship message by default; the existing rows are unchanged
@@ -136,14 +136,14 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commits: `feat(i18n): add vouch error strings`; `feat(vouches): map vouch database errors by scope`; `test(vouches): unit test vouch error mapping`
     - _Requirements: 3.4, 3.5, 3.6, 20.1, 27.4_
 
-  - [~] 5.6 Add the Card_Profile_Helper with tests
+  - [x] 5.6 Add the Card_Profile_Helper with tests
     - Add `src/features/profiles/card-profiles.ts` (`import "server-only"`) with `CardProfile` (`id`, `handle`, `displayName`, `dotColour`, using the existing dot colour type) and `getCardProfiles(ids)`: one `from("profiles").select("id, handle, display_name, dot_colour").in("id", [...ids])` through the session client; a failed read logs scope and code through `logDbError` and returns an empty map; add the comment `shortcut: .in() puts the ids in the URL (about 150 uuids); chunk the ids if one page can pass that.`
     - Add `card-profiles.test.ts` with a mocked client (mock `server-only` as the existing query tests do): one `.in` call on exactly the four public columns; an empty id list; a Map keyed by id; an error returns an empty Map and logs only a scope and a code
     - Run `npm test -- card-profiles`, `npm run typecheck` and `npm run lint`
     - Commits: `feat(profiles): add card profile helper`; `test(profiles): unit test card profile helper`
     - _Requirements: 11.7, 12.8, 13.2, 22.2_
 
-  - [~] 5.7 Add the view models with tests
+  - [x] 5.7 Add the view models with tests
     - Add `src/features/vouches/view-models.ts` (pure) with `toTop8Card`, `toEndorsementCard`, `toWrittenRow` and `toReceivedRow` as in design sections 4 to 7: `href` as `/` plus `encodeURIComponent(handle)` or `null`, the excerpt from `excerptOf(row)` of `features/view-as/excerpt`, the full text for an endorsement, the `narrowed` boolean on a written row, and `hidden` only on a received row; no model has a key derived from `hidden_by_subject` (except the received row), an audience value or a circle field
     - Add `view-models.test.ts`: a full name; a missing name; a missing handle; a 600 code point body (excerpt cut, endorsement full); line breaks; a text that looks like a link or HTML; every dot colour; **Properties 2 and 3**: the key set of each model other than the received row has no `hidden*`, `audience*`, `circle*` or `updated*` key, and the received row has `hidden` and nothing else of that kind
     - Run `npm test -- vouches/view-models`, `npm run typecheck` and `npm run lint`
@@ -151,15 +151,15 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out, then `git push`
     - _Requirements: 8.3, 10.2, 12.2, 12.3, 12.6, 12.7, 12.8, 27.5, 27.9_
 
-- [ ] 6. Strings
-  - [~] 6.1 Add the remaining English and Swahili strings
+- [x] 6. Strings
+  - [x] 6.1 Add the remaining English and Swahili strings
     - Add to `src/config/strings/en.ts` and `sw.ts` together every key of the design section 12 table that is not yet present: `nav.vouches`, the `vouch.button.*`, `vouch.form.*`, `vouch.notice.*`, `vouch.tab.*`, `vouch.tabs.label`, `vouch.written.*`, `vouch.action.*`, `vouch.aria.*`, `vouch.received.*`, `vouch.section.*`, `vouch.showAll`, `vouch.prompt.*`, `vouch.loading` and `search.card.trust.one` and `search.card.trust.many`; the reused keys (`common.save`, `common.cancel`, `common.confirm`, `error.generic`, `error.retry`, `viewAs.card.unknownName`, `circles.allFollowers`) are not added again
     - Counts use `{n}` and `fill`; no key is used by code yet
     - Run `npm test -- i18n` and `npm run typecheck`
     - Commit: `feat(i18n): add vouch strings in english and swahili`
     - _Requirements: 20.1, 20.2_
 
-  - [~] 6.2 Check parity and list the new Swahili strings
+  - [x] 6.2 Check parity and list the new Swahili strings
     - Run the key parity test (`src/lib/i18n/index.test.ts`); confirm `en.ts` and `sw.ts` hold the same key set and every new key is non empty in both
     - Write every new Swahili string (key, English text, Swahili text, including the task 5.5 error keys) into a scratch section of `DEVLOG.md` for the pull request, and note that the second native speaker check in `docs/LEGAL.md` stays open (Dominic reviews the list in task 15)
     - Commit: `docs(kiro): list spec 05 swahili strings for review`
@@ -167,7 +167,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 20.1, 20.4, 20.5_
 
 - [ ] 7. Route gates, vouch queries, actions and form routes
-  - [~] 7.1 Gate the new routes before any exists
+  - [x] 7.1 Gate the new routes before any exists
     - Edit `src/proxy.ts`: add `"/vouches"` to `APP_ROUTES`
     - Edit `src/lib/pwa/network-only.ts`: add `"/vouches"` to `NETWORK_ONLY_PREFIXES`
     - Edit `src/app/robots.ts`: add `"/vouches$"`, `"/vouches?"` and `"/vouches/"` to `disallow`; never a bare `/vouches`; the sitemap stays unchanged
@@ -176,14 +176,14 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commits: `feat(vouches): gate vouches routes in the proxy`; `feat(pwa): bypass service worker cache for vouches`; `feat(vouches): disallow vouches in robots`; `test(vouches): unit test vouches route gates`
     - _Requirements: 15.2, 15.3, 19.1, 19.2, 19.3, 27.8_
 
-  - [~] 7.2 Add the Vouch_Queries with mocked client tests
+  - [x] 7.2 Add the Vouch_Queries with mocked client tests
     - Add `src/features/vouches/queries.ts` (`import "server-only"`) as in design section 6: `getWrittenVouches`, `getFeaturedIds`, `getVouchForEdit`, `findMyVouchAbout`, `getVouchAudience` (`rpc("item_audience")`), `getReceivedVouches` (`rpc("my_received_vouches")`) and `getVouchState` (runs `findMyVouchAbout` only for an onboarded viewer and a page that is not a managed page or a business to person pair, then calls `decideVouchButton`); granted columns only, filtered to the acting author; never `audience`, `hidden_by_subject` or `updated_at`; nothing from `features/circles`; reads throw on a database error and the route logs scope and code
     - Add `queries.test.ts` with a mocked client: the `select` argument of every `vouches` read (**Property 2**, select half), the author and subject filters, `getReceivedVouches` is the only source of `hidden`, `getVouchState` makes no read for a signed out or a managed page, and `console` output holds only a scope and a code
     - Run `npm test -- vouches/queries`, `npm run typecheck` and `npm run lint`
     - Commits: `feat(vouches): add vouch queries`; `test(vouches): unit test vouch queries with a mocked client`
     - _Requirements: 1.7, 1.9, 5.5, 5.6, 8.1, 10.1, 10.3, 22.2, 27.9_
 
-  - [~] 7.3 Add the create, update and delete actions with tests
+  - [-] 7.3 Add the create, update and delete actions with tests
     - Add `src/features/vouches/actions.ts` (`"use server"`) with `VouchActionResult`, `createVouch`, `updateVouch` and `deleteVouch` as in design section 3: parse with the Vouch_Schema, acting profile from `getActingContext()` only, session client, `mapDbError(error, "vouch")`, `logDbError(scope, error)`; `createVouch` calls `rpc("create_vouch", ...)` once (`p_circle_ids` only for `circles`), maps `vouches_author_subject_key` to `kind: "exists"`, and redirects to `/<handle>?vouch=sent`; `updateVouch` loads the vouch and its audience, sends the body update first, then `set_item_audience` with the full circle list (compared as sets), stops at the first failure, revalidates, and redirects to `/<handle>?vouch=saved`, with no call when nothing changed; `deleteVouch` deletes with the author filter and treats zero rows as `vouch.error.gone`; `revalidatePath("/vouches")` and `revalidatePath("/", "layout")` after each write
     - Add `actions.test.ts` with a mocked client: a parse failure and a signed out or not onboarded context make no database call; the author id is only the acting profile; create arguments; the `exists` kind; edit order, stop on first failure and no call when unchanged; delete and update with zero rows give `gone`; no message is sent to the subject; `console` output holds only a scope and a code
     - Run `npm test -- vouches/actions`, `npm run typecheck` and `npm run lint`
