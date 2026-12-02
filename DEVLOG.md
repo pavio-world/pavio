@@ -989,3 +989,6 @@ Added the public /p/[id] server page, which renders the post body as plain text 
 
 ## 2026-12-03 02:24 | 06-writing-gallery-status | 12.1 Gallery screen
 Added the /gallery page, photo-list.tsx and photo-controls.tsx with seven gallery strings in en.ts and sw.ts. Decision: private photos use plain lazy img tags with signed URLs, and the Next link shows whenever a page is full, with a shortcut comment. The /gallery route is added to proxy, network-only and robots in 13.3. Typecheck, eslint and 812 unit tests pass, not opened in a browser.
+
+## 2026-12-03 02:26 | 06-writing-gallery-status | 13.1 Tab components and ProfileSections
+Added profile-tabs.tsx, about-panel.tsx and profile-sections.tsx, moved the bio and tags out of the profile header, and added nine profile.tab strings in en.ts and sw.ts. I added a pageType prop beyond the design so non-owners get the right Top 8 heading. The profile page does not render ProfileSections until 13.2, so bio and tags are missing from the live page until then. Typecheck and lint are clean, the full suite was not confirmed.
