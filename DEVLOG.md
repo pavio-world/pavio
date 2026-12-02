@@ -684,3 +684,6 @@ Committed the completed task markers on their own and pushed `spec/04-search-dir
 
 ## 2026-12-02 16:43 | 05-vouches-top8 | 1.1 Confirm the branch and the clean state
 Confirmed the branch is spec/05-vouches-top8 and the tree holds only the untracked spec folder and brief. No files changed. product.md and LEGAL.md already carry the vouch default and the property run row.
+
+## 2026-12-02 16:43 | 05-vouches-top8 | 1.2 Commit the brief and the spec files, then push
+Committed the spec 05 prompt and the spec files as two commits and pushed the branch with upstream tracking. tasks.meta.json is gitignored so it was left out.
