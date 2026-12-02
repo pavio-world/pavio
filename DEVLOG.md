@@ -965,3 +965,6 @@ Added createPost, updatePost and deletePost in content/actions.ts. Each reads th
 
 ## 2026-12-03 02:08 | 06-writing-gallery-status | 7.3 Photo actions
 Added uploadPhoto, updatePhoto and deletePhoto to content/actions.ts and getMyPhotoForEdit to queries.ts. Each action is scoped to the acting profile and uploads clean up the new file if the row write fails. The upload form must use fileField photo. Typecheck and 810 unit tests pass, action tests come in 7.5.
+
+## 2026-12-03 02:10 | 06-writing-gallery-status | 7.4 Update actions
+Added saveUpdate and clearUpdate to content/actions.ts using the plan helpers from update-logic.ts. The old Update row is replaced by the database trigger and files are cleaned up on success or failure. Typecheck and 810 unit tests pass, the real status behaviour on the hosted database is not yet checked.
