@@ -830,3 +830,6 @@ Added the /vouches/[id]/edit route and a Delete control in the form behind the e
 
 ## 2026-12-02 19:24 | 05-vouches-top8 | 8.1 Build the screen shell and the read only Written_Tab
 Added the /vouches page with native link tabs, Suspense and a read only written list. Featured vouches come first, and item_audience runs only for featured vouches to set the narrowed note. The Received tab is empty until task 8.4.
+
+## 2026-12-02 19:26 | 05-vouches-top8 | 8.2 Add Feature, Unfeature, Move up and Move down
+Made written-list.tsx a client component with Feature, Remove, Move up and Move down buttons that call saveTop8. Boundary buttons are disabled and every label includes the subject name. Click behaviour is not covered by the three markup tests and is left to Playwright.
