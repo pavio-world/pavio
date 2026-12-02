@@ -16,6 +16,9 @@ describe("isNetworkOnly", () => {
     "/edit",
     "/view-as",
     "/view-as/x",
+    "/search",
+    "/search?q=a",
+    "/search/x",
     "/terms?token=abc",
     "/storage/v1/object/sign/bucket/file",
   ])("is network only for %s", (path) => expect(isNetworkOnly(u(path))).toBe(true));
@@ -23,7 +26,7 @@ describe("isNetworkOnly", () => {
   it("is network only for the Supabase host", () =>
     expect(isNetworkOnly(new URL("https://abc.supabase.co/rest/v1/x"), "abc.supabase.co")).toBe(true));
 
-  it.each(["/", "/terms", "/offline", "/homepage", "/_next/static/a.js"])(
+  it.each(["/", "/terms", "/offline", "/homepage", "/searcher", "/searchlight", "/_next/static/a.js"])(
     "is not network only for %s",
     (path) => expect(isNetworkOnly(u(path))).toBe(false),
   );
