@@ -917,3 +917,6 @@ Marked complete at Dominic request. Pull request 8 is open for his review and me
 
 ## 2026-12-03 01:16 | 06-writing-gallery-status | 1.1 Confirm Spec 05 is merged and record the baseline
 Confirmed Spec 05 is merged into main (PR #8) and the spec branch is checked out. Ran the build and saved the bundle baseline to a scratch note in /tmp. The /[handle] route is 181 kB gzipped and /vouches/new is 214 kB gzipped. No files in the repo changed.
+
+## 2026-12-03 01:24 | 06-writing-gallery-status | 2.1 Reserve write and gallery
+Added a migration that reserves the handles write and gallery, and extended the word lists in pgTAP files 01 and 17 to 36 words. Added a reserved-handles unit test for the two new route words. Docker was not running, so pgTAP files 01 and 17 were run directly with psql and passed. supabase migration fetch rewrote two older migrations, which were restored with git checkout.
