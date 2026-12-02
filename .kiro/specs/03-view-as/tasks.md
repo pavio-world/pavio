@@ -220,7 +220,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out
     - _Requirements: 8.3, 14.2, 17.2, 17.5, 17.6, 20.6, 22.10_
 
-  - [-] 12.2 Add the Playwright smoke test
+  - [x] 12.2 Add the Playwright smoke test
     - Add `tests/e2e/view-as.spec.ts` (360 px and 1440 px projects): a signed out request for `/view-as`, `/view-as?viewer=<uuid>` and `/view-as/x` ends at `/sign-in` with `next` equal to the exact requested path and query
     - The `Cache-Control: private, no-store` header is **not** asserted here: a signed out redirect does not carry it. It is proven by the `isAppRoute` and `proxy` unit tests of task 7.1 (Req 23.2)
     - Run `npm run test:e2e` (set `E2E_PORT` if port 3000 is taken)
@@ -228,7 +228,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out (include `npm run test:e2e`)
     - _Requirements: 23.1, 23.2, 23.5_
 
-  - [~] 12.3 **Needs Dominic:** signed in review and demo login choice
+  - [-] 12.3 **Needs Dominic:** signed in review and demo login choice
     - Do not seed, sign in, change any auth data or touch `supabase/seed/`. The cast in `supabase/seed/cast.ts` already holds the data the review needs (Req 26.2), so no seed change is expected
     - Show Dominic these numbered steps and wait for his choice: (1) Seeded emails such as `amina@demo.pavio.world` cannot receive a magic link, and no login can be made without the secret key outside `supabase/seed/`; (2) Option A: Dominic signs in as himself, creates a small test page with a connection and a circle, and the design review works from code and signed out screens, as in Spec 02; (3) Option B: Dominic temporarily changes Amina's auth email in the Supabase dashboard to an inbox he controls, signs in, reviews the preview and changes it back (this edits hosted auth data and needs his explicit yes); (4) Option C: skip the signed in review and the signed in e2e test
     - If he chooses B and a demo login is then usable without exposing a secret, add the optional signed in flow to `tests/e2e/view-as.spec.ts` (open `/amina`, press View as, choose a stranger then a connection, check the banner text and the `Cache-Control: private, no-store` header on the `/view-as` response). Otherwise skip it and record the reason in the DEVLOG entry and the pull request, as in Spec 02. Never invent, print or log a credential
