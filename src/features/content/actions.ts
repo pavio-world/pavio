@@ -10,9 +10,19 @@ import { createClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/types";
 import { LIMITS, newObjectName, sniffImage, targetEdge } from "./image";
 import { BadImageError, processImage } from "./image-pipeline";
-import { getMyPhotoForEdit, getMyPostForEdit } from "./queries";
-import { idSchema, photoSchema, postSchema, readPhotoForm, readPostForm } from "./schema";
+import { expiresInOf } from "./expiry";
+import { getMyPhotoForEdit, getMyPostForEdit, getMyStatus } from "./queries";
+import {
+  idSchema,
+  photoSchema,
+  postSchema,
+  readPhotoForm,
+  readPostForm,
+  readUpdateForm,
+  updateSchema,
+} from "./schema";
 import { removeFiles, removeUnreferenced, uploadImage } from "./storage";
+import { planUpdateClear, planUpdateSave } from "./update-logic";
 
 export type ContentActionResult = { ok: true } | { ok: false; message: string };
 
@@ -270,6 +280,97 @@ export async function deletePhoto(input: { id: string }): Promise<ContentActionR
   // Row is gone; a failed file removal is logged by name and left for removeUnreferenced.
   if (current.imagePath) await removeFiles(supabase, "private-media", [current.imagePath]);
   await removeUnreferenced(supabase, acting, "gallery");
+  refreshGallery();
+  return { ok: true };
+}
+
+export async function saveUpdate(fd: FormData): Promise<ContentActionResult> {
+  const parsed = updateSchema.safeParse(readUpdateForm(fd));
+  if (!parsed.success) return say("content.error.invalid");
+  const file = fd.get("photo");
+  const hasFile = file instanceof File && file.size > 0;
+  if (hasFile && file.size > LIMITS.uploadBytes) return say("content.error.tooLarge");
+  const ctx = await getActingContext();
+  if (!ctx) return generic();
+  const acting = ctx.acting.profileId;
+
+  let data: Buffer | null = null;
+  if (hasFile) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (!sniffImage(bytes)) return say("content.error.badImage");
+    try {
+      data = (await processImage(bytes, { maxEdge: targetEdge("status") })).data;
+    } catch (e) {
+      if (e instanceof BadImageError) return say("content.error.badImage");
+      throw e;
+    }
+  }
+
+  let previous;
+  try {
+    previous = await getMyStatus(acting);
+  } catch (e) {
+    logDbError("content.update.load", e as DbErr);
+    return generic();
+  }
+
+  const supabase = await createClient();
+  let path: string | null = null;
+  if (data) {
+    path = newObjectName(acting, "status");
+    if (!(await uploadImage(supabase, "private-media", path, data))) return generic();
+  }
+  const plan = planUpdateSave(previous?.imagePath ?? null, path);
+
+  const { text, emoji, place, expiresIn, audience } = parsed.data;
+  const expires = expiresInOf(expiresIn);
+  const { error } = await supabase.rpc("create_content_item", {
+    p_owner: acting,
+    p_type: "status",
+    p_details: {
+      text,
+      ...(emoji ? { emoji } : {}),
+      ...(place ? { place } : {}),
+      ...(path ? { image_path: path } : {}),
+      ...(expires ? { expires_in: expires } : {}),
+    },
+    p_audience: audience,
+    ...(parsed.data.audience === "circles" ? { p_circle_ids: parsed.data.circleIds } : {}),
+  });
+  if (error) {
+    await removeFiles(supabase, "private-media", plan.deleteOnFailure);
+    return fail("content.update.save", error);
+  }
+  await removeFiles(supabase, "private-media", plan.deleteAfterSuccess);
+  await removeUnreferenced(supabase, acting, "status");
+  refreshGallery();
+  return { ok: true };
+}
+
+export async function clearUpdate(): Promise<ContentActionResult> {
+  const ctx = await getActingContext();
+  if (!ctx) return generic();
+  const acting = ctx.acting.profileId;
+
+  let previous;
+  try {
+    previous = await getMyStatus(acting);
+  } catch (e) {
+    logDbError("content.update.load", e as DbErr);
+    return generic();
+  }
+  if (!previous) return { ok: true }; // nothing to clear
+
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("content_items")
+    .delete()
+    .eq("id", previous.id)
+    .eq("owner_profile_id", acting)
+    .eq("content_type", "status");
+  if (error) return fail("content.update.clear", error);
+  await removeFiles(supabase, "private-media", planUpdateClear(previous.imagePath).deleteAfterSuccess);
+  await removeUnreferenced(supabase, acting, "status");
   refreshGallery();
   return { ok: true };
 }
