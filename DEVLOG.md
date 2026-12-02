@@ -953,3 +953,6 @@ Added image-pipeline.ts, which fixes orientation, resizes, re-encodes to WebP an
 
 ## 2026-12-03 02:03 | 06-writing-gallery-status | 6.3 Storage helpers and signPageMedia
 Added content/storage.ts with upload, remove, public URL, signed URL and orphan cleanup helpers, and profiles/page-media.ts with signPageMedia. All helpers use the request client, never the admin key. Decision: removeUnreferenced reads referenced paths through the page_items RPC so only queries.ts and actions.ts name content_items. Typecheck and the 810 unit tests pass.
+
+## 2026-12-03 02:04 | 06-writing-gallery-status | 6.4 Client form pieces
+Added client-resize.ts, upload-form.tsx and audience-fields.tsx plus seven upload and audience strings in en.ts and sw.ts. The browser shrinks images before upload and the form blocks a second submit. Typecheck, eslint on the feature folder and the unit tests pass, the forms have not been opened in a browser yet. The Swahili strings need review in task 15.
