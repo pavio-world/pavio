@@ -27,3 +27,6 @@ Task 15.2. No `security-reviewer` agent exists, so the review was done directly 
 ## Not checked
 
 - No live run against the hosted app and no dynamic testing (header values were read from code, not from a response).
+
+## Re-run after fix (task 15.4)
+Scoped re-check. The diff from the previous report to HEAD under `src/` and `supabase/` is one Tailwind class (`dark:text-link-on-dark`) in `src/features/view-as/preview-banner.tsx` (commit 06542c1). It changes no query, route, header, input handling, policy, function or migration. Nothing new is introduced. No open Critical or High.

@@ -51,3 +51,6 @@ From code:
 
 ## Follow-up needed
 Once a demo sign in exists, capture the picker (with and without circles), each viewer kind, the error and not-eligible states and the loading state at 360 and 1440 in both modes, and measure the banner height (item 2) and the select overflow with a long option name. Retake the signed out set from `next start` for the PR to remove the dev indicator.
+
+## Re-run after fix (task 15.4)
+Scoped to commit 06542c1 (`dark:text-link-on-dark` on the banner "Change viewer" link). `--color-link-on-dark` is `#609AF8`; on the dark banner background (`surface-subtle` `#2A2724`, about 95% over `#151413`) the contrast is about 5.3 to 5.4:1, above 4.5:1 (it was about 2.5:1). Checked from code and calculation, not live (the banner needs a signed in session). High 1 is resolved. No open Critical or High. Medium and Low findings 2 to 16 are unchanged.

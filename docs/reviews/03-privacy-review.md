@@ -59,3 +59,6 @@ Spec requirements 2, 3, 4, 5, 6, 8, 10, 11, 17; code listed in the task; live fu
 - No pgTAP test asserts `provolatile = 's'` for the four functions above. Add one (a `select is(provolatile, 's', ...)` over `pg_proc`) so a later migration cannot make them volatile.
 - No test covers M1 (viewer dependent visibility of `received` vouches).
 - The Playwright suite was not run.
+
+## Re-run after fix (task 15.4)
+Scoped re-check. The diff from the previous report to HEAD under `src/` and `supabase/` is one Tailwind class (`dark:text-link-on-dark`) in `src/features/view-as/preview-banner.tsx` (commit 06542c1). It changes no query, route, header, input handling, policy, function or migration. Nothing new is introduced. No open Critical or High.
