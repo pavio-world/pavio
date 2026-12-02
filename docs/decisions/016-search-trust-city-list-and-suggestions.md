@@ -1,0 +1,16 @@
+# 016: Search trust, the city list and the suggestions
+Date: 2 December 2026
+Spec: 04-search-directory (Requirements 4, 6, 9, 11, 15, 20.5)
+## Context
+Four small choices in the search screen would otherwise be remade in later specs: whether to show the trust number, which cities can be filtered, how the suggestion links work in two languages, and when to show "Back to home".
+## Decision
+1. **Search_Trust is kept, not shown.** The function returns `search_trust`, the number of people who feature the profile in their Top 8. `toResultCard` copies it into the view model and no component renders it. Vouches do not exist yet, so every value is 0 and a "0 vouches" label would only look like a failure. When vouches exist, the card may show it, and only when it is above 0.
+2. **A fixed list of ten towns.** `src/config/cities.ts` holds Nairobi, Mombasa, Kisumu, Nakuru, Eldoret, Thika, Malindi, Kisii, Nyeri and Machakos. Names are proper nouns and are not translated. The parser accepts a city only on exact equality with one entry, so any other value becomes "any city". The database compares `lower(p.city) = lower(btrim(p_city))`, so the filter matches regardless of case. It does not match a stored value with a trailing space, because the column is not trimmed. That is a known limit, not a bug in the filter.
+3. **Suggestions are five English constants.** `SUGGESTION_WORDS` in `suggestions.ts` (nutritionist, plumber, investor, founder, cafe) is the link target in both languages: `/search?q=` plus the word. The catalogue holds labels only (`search.suggest.*`), so only the visible text is translated. A Swahili visitor who presses "mwekezaji" lands on a search for "investor". The demo profiles are tagged in English, so a Swahili target would find nothing. This stays until people tag themselves in Swahili. The English words are not catalogue keys and never pass through `t()`.
+4. **Back_Home_Link is decided from session claims.** `readSignedIn()` calls `auth.getClaims()` once and returns true when the claims hold a user id. It makes no table, function or rpc call. Two other signals were rejected. The acting context needs a `my_profiles` call, which would break the rule that the empty and hint screens call no database function. The onboarding state needs two reads and the page has no other use for it. A signed in visitor who has not finished onboarding also sees the link. It leads to `/home`, which sends them to `/onboarding`, and the two redirects never both apply, so there is no loop.
+## Consequences
+- Showing the trust number later is a change to one card component, not to the query or the view model.
+- Adding a town means editing `cities.ts` and nothing else. A city outside the list cannot be filtered, even though its profiles still match a text search.
+- A Swahili visitor sees English in the search box after pressing a suggestion. This is accepted and recorded as a known limit.
+- The link shows for every signed in session, including one whose profile is not ready, and it depends on the session, not on who is searching. The searcher id still comes from the acting context and is null for that visitor.
+- A failed claims read hides the link and changes nothing else.
