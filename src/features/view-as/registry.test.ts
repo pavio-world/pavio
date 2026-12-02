@@ -22,8 +22,14 @@ describe("lookupRenderer", () => {
     expect(lookupRenderer("mystery", "writing", registry)).toBe(GenericCard);
   });
 
-  it("registers nothing in this spec", () => {
-    expect(RENDERERS).toEqual({});
-    expect(lookupRenderer("content", "writing")).toBe(GenericCard);
+  it("registers exactly top8 and received", () => {
+    expect(Object.keys(RENDERERS).sort()).toEqual(["received", "top8"]);
+    expect(lookupRenderer("top8", null)).toBe(RENDERERS.top8);
+    expect(lookupRenderer("received", null)).toBe(RENDERERS.received);
+    expect(lookupRenderer("top8", null)).not.toBe(GenericCard);
+  });
+
+  it.each(["writing", "gallery", "status", "story"] as const)("falls back to the GenericCard for %s", (type) => {
+    expect(lookupRenderer("content", type)).toBe(GenericCard);
   });
 });
