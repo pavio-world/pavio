@@ -567,3 +567,5 @@ Updated `docs/ARCHITECTURE.md` (`/view-as` route, `features/view-as`, the Sectio
 Checked that git is on branch spec/04-search-directory and that the working tree holds no stray changes before spec 04 work starts. No files were changed and no decisions were needed. No bugs were found.
 ## 2 Dec 2026 08:33 | 04-search-directory | 1.2 Commit the tasks file and the brief, then push
 Committed the spec 04 tasks file as 539ddfd on the branch spec/04-search-directory and pushed the branch. The prompt brief was already tracked, so it needed no commit of its own. No decisions or problems came up.
+## 2 Dec 2026 08:35 | 04-search-directory | 2.1 Add the City_List and the row type
+Added `src/config/cities.ts` with the ten Kenyan towns for the city filter and `src/features/search/types.ts` with the `SearchRow` type, nullable fields spelled out. Both are plain data and types with no database call. Committed as a073f43. No decisions or problems came up.
