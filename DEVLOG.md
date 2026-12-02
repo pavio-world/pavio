@@ -956,3 +956,6 @@ Added content/storage.ts with upload, remove, public URL, signed URL and orphan 
 
 ## 2026-12-03 02:04 | 06-writing-gallery-status | 6.4 Client form pieces
 Added client-resize.ts, upload-form.tsx and audience-fields.tsx plus seven upload and audience strings in en.ts and sw.ts. The browser shrinks images before upload and the form blocks a second submit. Typecheck, eslint on the feature folder and the unit tests pass, the forms have not been opened in a browser yet. The Swahili strings need review in task 15.
+
+## 2026-12-03 02:05 | 06-writing-gallery-status | 7.1 Queries
+Added content/queries.ts with getPostById, getMyPostForEdit, getMyPhotos, getMyStatus and getPhotoAudiences. It selects only granted columns and never reads circle names or labels. Decision: photo audiences use one item_audience call per photo, as the spec accepts. Typecheck and unit tests pass, the queries have no tests of their own yet.
