@@ -583,3 +583,5 @@ Added `src/features/search/search-args.ts` with `buildSearchArgs` and `src/featu
 Added `src/features/search/result-view-model.ts` and a unit test file next to it. The view model turns a search row into the fields a result card shows, with nullable fields handled and Search_Trust kept in the model without being rendered. Committed as fdf788d and d4cec6e. No decisions or problems came up.
 ## 2 Dec 2026 08:43 | 04-search-directory | 2.8 Add the suggestions constants with tests
 Added `src/features/search/suggestions.ts` with the five suggestion words and `suggestionHref`, and a unit test file next to it. The file has no imports, and the test checks that no English word is a key in either string catalogue. Committed as 9098970 and 293c4e4. No decisions or problems came up.
+## 2 Dec 2026 08:46 | 04-search-directory | 2.9 Add the signed in check with tests
+Added `src/features/search/signed-in.ts` with the pure `isSignedIn` and the server only `readSignedIn`, which makes one `getClaims()` call and no data access. The unit test mocks `server-only` so the one file loads in the unit project. No decisions or problems came up.
