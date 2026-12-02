@@ -26,4 +26,33 @@ Run before any app code, against the hosted `pavio` project, by the implementing
 `content_items.updated_at` is selectable, but `content_items` has no hidden flag, so nothing leaks through it. Not changed by this spec.
 
 ### 5. Known limit
-A Hidden_Vouch is absent from the subject's Endorsements for every viewer, including the subject. This follows from the privacy rule that the subject's own view has no marker for it (decision 017).
+A Hidden_Vouch is absent from the subject's Endorsements for every viewer, including the subject. An author who saw their vouch in the subject's Endorsements and later no longer sees it can infer that it was hidden or removed. The product accepts this. No code change (decision 017).
+
+## Privacy-reviewer report (task 18.1)
+
+Verdict: PASS. No Critical or High findings. Read only review: the reviewer ran no tests.
+
+### Confirmations
+
+1. **Author, subject, stranger reads.** The author reads only `WRITTEN_COLUMNS` (`queries.ts:11`). The audience comes only through `item_audience` (author only, circle ids never names), and the page keeps only the boolean `narrowed`. The subject sees body, author and date, with no audience or circles. Strangers see public vouches only, through `can_view`. `page_items` returns the audience only when the viewer is the owner, and the received branch returns a null audience. Search trust counts featured public vouches only; hidden ones still count.
+2. **Hidden flag.** `hidden_by_subject` reaches the app only through `my_received_vouches`, which requires `acts_as(p_subject)`. Column grants withhold `hidden_by_subject` and the audience. The hide update is filtered to the acting subject. Card models carry no hidden, audience or circle field.
+3. **Audience and circles.** They never reach a subject, a card or a stranger page. `silence.test.ts` guards against `features/circles` imports under vouches and `(public)`.
+4. **Notification.** `vouch_received` data holds only `actor_handle`, `actor_display_name`, `actor_type` and the reference id. A circles only vouch still notifies the subject (NQ-1).
+5. **`updated_at`.** The revoke is effective and no app code selects the column. The trigger still moves it. Test 21 shows hide, body edit, `set_item_audience` and `set_top8` still work. The edit to test 09 only drops `updated_at`.
+6. **Caching and viewer identity.** The proxy sends `private, no-store` on the sign in redirect and on every profile path. `/vouches` is in `APP_ROUTES` and `NETWORK_ONLY_PREFIXES`. The viewer id comes from the session only. A forged prefetch header can only reduce output.
+7. **Reserved handle.** The reserved handle migration is confirmed.
+8. **Secret key and imports.** The secret key appears only in `admin.ts` and `supabase/seed`. No `features/circles` import exists under `(public)`.
+
+### Medium: absence inference
+
+An author who saw their vouch in the subject's Endorsements and later no longer sees it can infer it was hidden or removed. Accepted. Section 5 and decision 017 now say so. No code change.
+
+### Low findings (accepted or optional)
+
+- Test 09 compares columns by hand. Optional follow up: compare `information_schema.column_privileges`.
+- Prefetch renders no sections. The guard is safe. Note for the router cache: a prefetched page shows no vouch rows.
+- The reserved handle `vouches` was checked against `profiles` in task 2.1, and no profile had it.
+
+### Not covered
+
+Tests were not run by the reviewer (they pass per task 17.1). Property tests were not run, since `can_view` and the policies did not change.
