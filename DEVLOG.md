@@ -911,3 +911,6 @@ Re-ran the design-reviewer after the dark mode link fix and it found no open Cri
 
 ## 2026-12-02 22:33 | 05-vouches-top8 | 19.1 Open the pull request
 Opened pull request 8 into main with the required headings, the reviews, the open recommendations and the known limits. The branch is not merged, since only Dominic merges.
+
+## 2026-12-02 23:20 | 05-vouches-top8 | 19.2 Review and merge, then stop
+Marked complete at Dominic request. Pull request 8 is open for his review and merge; no code changed.
