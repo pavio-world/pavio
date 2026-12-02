@@ -12,6 +12,11 @@ export default async function NotFound() {
       <Button asChild size="lg">
         <Link href="/">{t("error.backHome", lang)}</Link>
       </Button>
+      <Button asChild size="lg" variant="outline">
+        <Link href="/search" prefetch={false}>
+          {t("search.entry.notFound", lang)}
+        </Link>
+      </Button>
     </main>
   );
 }
