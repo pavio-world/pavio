@@ -57,8 +57,15 @@ describe("robots and sitemap for /vouches", () => {
 describe("robots for /write and /gallery", () => {
   const rules = robots().rules;
   const disallow = ([] as string[]).concat((Array.isArray(rules) ? rules[0] : rules).disallow ?? []);
-  it.each(["/write", "/gallery"])("disallows %s and keeps it out of the sitemap", (p) => {
-    expect(disallow).toContain(p);
+  const blocked = (path: string) =>
+    disallow.some((r) => (r.endsWith("$") ? path === r.slice(0, -1) : path.startsWith(r)));
+  it.each(["/write", "/gallery"])("blocks %s, its query form and subpaths, never a bare prefix", (p) => {
+    for (const r of [`${p}$`, `${p}?`, `${p}/`]) expect(disallow).toContain(r);
+    expect(disallow).not.toContain(p);
+    for (const q of [p, `${p}?x=1`, `${p}/new`]) expect(blocked(q)).toBe(true);
     expect(sitemap().some((e) => e.url.includes(p))).toBe(false);
+  });
+  it("leaves handles like /writer and /gallerynews open", () => {
+    for (const p of ["/writer", "/gallerynews"]) expect(blocked(p)).toBe(false);
   });
 });
