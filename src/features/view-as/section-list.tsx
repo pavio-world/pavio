@@ -4,7 +4,7 @@ import { t, type Lang, type StringKey } from "@/lib/i18n";
 import { lookupRenderer } from "./registry";
 import type { SectionGroups, ViewAsRow } from "./types";
 
-type SectionKey = "content" | "top8" | "received" | "other";
+type SectionKey = "writing" | "gallery" | "status" | "content" | "top8" | "received" | "other";
 
 type Props = {
   groups: SectionGroups;
@@ -14,11 +14,16 @@ type Props = {
   showEmpty: boolean;
   headings?: Partial<Record<"top8" | "received", StringKey>>;
   top8Prompt?: ReactNode;
+  media?: ReadonlyMap<string, string | null>; // signed urls by item id
+  now?: string;
 };
 
 export const ENDORSEMENTS_VISIBLE = 6;
 
 const TITLES: Record<SectionKey, StringKey> = {
+  writing: "viewAs.type.writing",
+  gallery: "viewAs.type.gallery",
+  status: "viewAs.type.status",
   content: "viewAs.section.content",
   top8: "viewAs.section.top8",
   received: "viewAs.section.received",
@@ -26,7 +31,7 @@ const TITLES: Record<SectionKey, StringKey> = {
 };
 
 // Renders exactly the rows given: no count, hint or placeholder for rows the database did not return.
-export function SectionList({ groups, profiles, lang, sections, showEmpty, headings, top8Prompt }: Props) {
+export function SectionList({ groups, profiles, lang, sections, showEmpty, headings, top8Prompt, media, now }: Props) {
   const item = (key: SectionKey, row: ViewAsRow) => {
     const render = lookupRenderer(key === "other" ? "other" : row.section, row.content_type);
     const author = row.author_profile_id ? (profiles.get(row.author_profile_id) ?? null) : null;
@@ -40,6 +45,8 @@ export function SectionList({ groups, profiles, lang, sections, showEmpty, headi
           subjectName: subject?.displayName ?? null,
           author,
           subject,
+          imageUrl: media?.get(row.item_id) ?? null,
+          now,
         })}
       </li>
     );
@@ -56,6 +63,13 @@ export function SectionList({ groups, profiles, lang, sections, showEmpty, headi
         const capped = key === "received" && rows.length > ENDORSEMENTS_VISIBLE;
         const shown = capped ? rows.slice(0, ENDORSEMENTS_VISIBLE) : rows;
         const rest = capped ? rows.slice(ENDORSEMENTS_VISIBLE) : [];
+        if (key === "status" && rows.length > 0) {
+          return (
+            <section key={key} className="mt-6">
+              <ul className="space-y-3">{rows.map((row) => item(key, row))}</ul>
+            </section>
+          );
+        }
         return (
           <section key={key} aria-labelledby={id} className="mt-6">
             <h2 id={id} className="font-heading text-xl">{t(title, lang)}</h2>
@@ -63,7 +77,7 @@ export function SectionList({ groups, profiles, lang, sections, showEmpty, headi
               prompt ?? <p className="mt-2 text-sm text-muted-foreground">{t("viewAs.empty", lang)}</p>
             ) : (
               <>
-                <ul className="mt-2 space-y-3">{shown.map((row) => item(key, row))}</ul>
+                <ul className={key === "gallery" ? "mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3" : "mt-2 space-y-3"}>{shown.map((row) => item(key, row))}</ul>
                 {rest.length > 0 && (
                   <details className="mt-3">
                     <summary className="inline-flex min-h-11 cursor-pointer items-center text-brand-blue underline underline-offset-4 dark:text-link-on-dark">

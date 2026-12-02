@@ -107,7 +107,7 @@ export default async function ViewAsPage({
             groups={state.groups}
             profiles={profiles}
             lang={lang}
-            sections={["content", "top8", "received", "other"]}
+            sections={["status", "writing", "gallery", "content", "top8", "received", "other"]}
             showEmpty
           />
         </>

@@ -33,7 +33,10 @@ export type ViewerOption = {
 export type SimulatedViewer = { kind: "stranger" } | ViewerOption;
 
 export type SectionGroups = {
-  content: ViewAsRow[];
+  writing: ViewAsRow[];
+  gallery: ViewAsRow[];
+  status: ViewAsRow[];
+  content: ViewAsRow[]; // stories and any other content type
   top8: ViewAsRow[];
   received: ViewAsRow[];
   other: ViewAsRow[];
