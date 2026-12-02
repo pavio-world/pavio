@@ -47,6 +47,7 @@ const ROWS: [code: string, text: string, result: DbErrorResult][] = [
   ["23514", "profiles_bio_length", { kind: "field", field: "bio", key: "profile.error.bioLength" }],
   ["23514", "profiles_city_length", { kind: "field", field: "city", key: "business.error.cityLength" }],
   ["23514", "business_details_category_length", { kind: "field", field: "category", key: "business.error.categoryLength" }],
+  ["PT422", "search.bad_page", { kind: "message", key: "search.error.badPage" }],
   ["PT403", "view_as.not_owner", { kind: "message", key: "viewAs.error.notOwner" }],
   ["23514", "profiles_what_i_do_valid", { kind: "field", field: "tags", key: "edit.error.tags" }],
 ];
