@@ -908,3 +908,6 @@ The design-reviewer found one High issue: small blue links failed contrast in da
 
 ## 2026-12-02 22:31 | 05-vouches-top8 | 18.4 Re-run the reviewers after any fix until clean
 Re-ran the design-reviewer after the dark mode link fix and it found no open Critical or High issues. Only the design review had a High finding, so the privacy and security reviews were not repeated. Typecheck, 804 tests, lint and build pass, and the security advisor still matches the baseline.
+
+## 2026-12-02 22:33 | 05-vouches-top8 | 19.1 Open the pull request
+Opened pull request 8 into main with the required headings, the reviews, the open recommendations and the known limits. The branch is not merged, since only Dominic merges.
