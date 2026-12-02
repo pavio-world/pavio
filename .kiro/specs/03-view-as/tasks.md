@@ -208,7 +208,7 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Commit: `fix(i18n): apply reviewed swahili strings for view as` (scope `i18n`; only if he changed any)
     - _Requirements: 19.3, 19.4, 19.5_
 
-- [ ] 12. Silence scan and Playwright tests
+- [x] 12. Silence scan and Playwright tests
   - [x] 12.1 Add the source scan test
     - Add `src/features/view-as/silence.test.ts`, in the style of `src/features/circles/silence.test.ts`: read every non test source file under `src/features/view-as/` and `src/app/(app)/view-as/` and **fail on any match; there is no warn only mode**
     - Forbidden names by word boundary: `can_view`, `page_items`, `story_label`, `record_profile_view`, `content_items`, `item_circles`, `story_views`, `profile_views`, `search_appearances`, `notifications`, `admin`, and `from("vouches"` (`story_label_kind` and `story_label_text` must not match; comments in the scanned files avoid the forbidden names because the scan reads comments)
@@ -228,19 +228,19 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Close-out (include `npm run test:e2e`)
     - _Requirements: 23.1, 23.2, 23.5_
 
-  - [-] 12.3 **Needs Dominic:** signed in review and demo login choice
+  - [x] 12.3 **Needs Dominic:** signed in review and demo login choice
     - Do not seed, sign in, change any auth data or touch `supabase/seed/`. The cast in `supabase/seed/cast.ts` already holds the data the review needs (Req 26.2), so no seed change is expected
     - Show Dominic these numbered steps and wait for his choice: (1) Seeded emails such as `amina@demo.pavio.world` cannot receive a magic link, and no login can be made without the secret key outside `supabase/seed/`; (2) Option A: Dominic signs in as himself, creates a small test page with a connection and a circle, and the design review works from code and signed out screens, as in Spec 02; (3) Option B: Dominic temporarily changes Amina's auth email in the Supabase dashboard to an inbox he controls, signs in, reviews the preview and changes it back (this edits hosted auth data and needs his explicit yes); (4) Option C: skip the signed in review and the signed in e2e test
     - If he chooses B and a demo login is then usable without exposing a secret, add the optional signed in flow to `tests/e2e/view-as.spec.ts` (open `/amina`, press View as, choose a stranger then a connection, check the banner text and the `Cache-Control: private, no-store` header on the `/view-as` response). Otherwise skip it and record the reason in the DEVLOG entry and the pull request, as in Spec 02. Never invent, print or log a credential
     - **STOP** at this step and wait for his answer before task 13
     - _Requirements: 23.3, 23.4, 26.1, 26.2, 26.3, 26.4, 26.5, 26.6, 26.7_
 
-  - [~] 12.4 Checkpoint: all checks pass
+  - [x] 12.4 Checkpoint: all checks pass
     - Ensure all tests pass, ask the user if questions arise. Run `npm run typecheck`, `npm test`, `npm run lint` and `npm run build`; fix any failure at its cause and never weaken or delete a test
     - _Requirements: 25.4_
 
-- [ ] 13. Final checks
-  - [~] 13.1 Run every check and the existing property file once
+- [x] 13. Final checks
+  - [x] 13.1 Run every check and the existing property file once
     - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e`; all must pass
     - Check the security advisor (MCP `get_advisors` or `supabase db advisors --linked`): exactly the Advisor_Baseline of 6 `anon` function warnings, 28 `authenticated` function warnings and the leaked password protection warning; anything new is a finding to fix. Check the performance advisor shows nothing new
     - Run only `npx vitest run tests/property/view-as.property.test.ts`, once, as a long command with a long timeout (or as a background process and read its output). Never run `npm run test:property`; run no other property file and no pgTAP file, because no policy or function changed. If the file times out, run it alone again and record the clean result; if it fails, fix the cause and run it again, never weaken the test
@@ -248,8 +248,8 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - No commit unless a fix was needed
     - _Requirements: 21.5, 24.1, 24.2, 24.3, 24.4, 24.5, 24.6, 25.1, 25.2, 25.3_
 
-- [ ] 14. Documents
-  - [~] 14.1 Update the project documents
+- [x] 14. Documents
+  - [x] 14.1 Update the project documents
     - `docs/ARCHITECTURE.md`: add `/view-as` to the route list, add `features/view-as` with the Section_Registry as the place later specs plug into, and correct the sentence that says every top level route needs a reserved word: it is true only for names that match the handle format `^[a-z][a-z0-9_]{2,29}$`
     - `docs/SECURITY.md`: the route, its caching (`private, no-store`, network only, robots disallow, no sitemap), the server side viewer validation, the no trace rule, and the note that a new preview style route needs an entry in the App_Route_List, the Network_Only_List and the `robots.ts` disallow list
     - `PROGRESS.md` and `DEVLOG.md`: final entry for the spec, including the skipped or run signed in e2e test with its reason and the result of `view-as.property.test.ts`
@@ -257,35 +257,35 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Commit: `docs(kiro): update architecture, security and progress for spec 03` (scope `kiro`, or `docs`)
     - _Requirements: 27.1, 27.2, 27.3, 27.5_
 
-  - [~] 14.2 Write the decision records
+  - [x] 14.2 Write the decision records
     - Write `docs/decisions/011-view-as-route-and-section-registry.md` (context, decision, consequences): route shape and why `view-as` needs no reserved handle; the one call to `view_as`; the `RENDERERS` map, `RendererProps`, `lookupRenderer` and the Generic_Card; the three steps a later spec follows to add a renderer; the `ProfileHeader` extraction; the known limit for image renderers
     - Write `docs/decisions/012-view-as-viewer-validation-and-circle-filter.md`: why the app validates the stand in viewer (the database accepts any uuid); `resolveViewer` and passing the option's id, not the raw string; the stranger fallback with one notice; why the Circle_Filter is client only with opaque keys and no circle id in any URL or request; the GET form
     - Write `docs/decisions/013-preview-is-read-only-by-construction.md`: no write imports, a disabled relationship button, `stable` functions, no remembered viewer, and the source scan that enforces it
     - Commit: `docs(kiro): record view as route, viewer validation and read only decisions` (scope `kiro`, or `docs`)
     - _Requirements: 27.4_
 
-- [ ] 15. Reviews
-  - [~] 15.1 Run the privacy-reviewer
+- [x] 15. Reviews
+  - [x] 15.1 Run the privacy-reviewer
     - Invoke `privacy-reviewer`. Ask it to verify explicitly: what the preview can reveal; that the owner comes from the Acting_As_Helper and `acts_as` is checked by the database; that the simulated viewer id is validated before the call; that previewing creates no record, by reading the live definitions of `view_as`, `private.page_items`, `private.can_view` and `private.story_label` and confirming each is `stable`; that no Private_Name or circle id reaches anything but the picker; that the registry and Generic_Card render no storage path; that the picker is only built for the owner
     - Fix every Critical and High finding in new atomic Conventional commits; save the report under `docs/reviews/03-privacy-review.md`
     - _Requirements: 17.3, 28.2, 28.3_
 
-  - [~] 15.2 Run the security-reviewer
+  - [x] 15.2 Run the security-reviewer
     - Invoke `security-reviewer` on the new route, the `viewer` query parameter, the server code, the caching headers and the Error_Map row. Fix every Critical and High finding in new commits; save the report under `docs/reviews/`
     - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 28.2, 28.4_
 
-  - [~] 15.3 Run the design-reviewer with screenshots
+  - [x] 15.3 Run the design-reviewer with screenshots
     - Depends on the choice made in task 12.3. Start the app (ask Dominic to run `npm run dev` himself if it is not running) and invoke `design-reviewer` on the picker, the banner, the preview for each viewer state (stranger, connection, circle member, follower), an empty preview, the loading state and the error state, in light and dark mode, at 360 px and 1440 px. If task 12.3 ended with no usable signed in login, state which screens could not be reviewed live and why, and review those from code and markup tests
     - Fix every Critical and High finding in new commits; save the report and screenshots under `docs/reviews/03-design/`
     - _Requirements: 28.2, 28.5_
 
-  - [~] 15.4 Re-run all three reviewers after any fix until clean
+  - [x] 15.4 Re-run all three reviewers after any fix until clean
     - If any fix was made for a Critical or High finding in tasks 15.1 to 15.3, re-run the privacy-reviewer, the security-reviewer and the design-reviewer, fix again and repeat until all three return a clean pass with no open Critical or High finding. Run no reviewer after any other task
     - Then run `npm run typecheck`, `npm test`, `npm run lint` and `npm run build`; the advisors still show the Advisor_Baseline
     - _Requirements: 25.1, 28.7, 28.8_
 
 - [ ] 16. Pull request
-  - [~] 16.1 Open the pull request
+  - [-] 16.1 Open the pull request
     - Push `spec/03-view-as` with every commit staged by path as in `git.md`; open a pull request into `main` titled `Spec 03: View as` with the headings: **Summary**, **Spec** (link to `.kiro/specs/03-view-as/`), **Tasks completed** (the checklist), **Database changes** (none: no migration, no policy or function change; advisor result at 6 `anon` and 28 `authenticated` plus leaked password protection), **Tests** (every suite and its result, including the single run of `view-as.property.test.ts` and the signed in e2e test run or skipped with its reason), **Reviews** (privacy, security and design reports with screenshots), **Notes** (decisions 011, 012 and 013, the GET form with a native select, the client only circle filter, the disabled relationship button label, the shortcut comments, every new Swahili string with key and English text for Dominic's review, and the open second native speaker check)
     - Use the `gh` CLI or the GitHub MCP tools; never push to `main`
     - _Requirements: 19.4, 28.6_
