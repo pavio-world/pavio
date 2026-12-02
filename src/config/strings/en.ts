@@ -177,6 +177,8 @@ export const en = {
   "search.type.all": "People and businesses",
   "search.type.person": "People",
   "search.type.business": "Businesses",
+  "search.card.person": "Person",
+  "search.card.business": "Business",
   "search.city.label": "City",
   "search.city.any": "Any city",
   "search.error.badPage": "That page of results is not available. Go back to the first page.",

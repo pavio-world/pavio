@@ -179,6 +179,8 @@ export const sw: Record<keyof typeof en, string> = {
   "search.type.all": "Watu na biashara",
   "search.type.person": "Watu",
   "search.type.business": "Biashara",
+  "search.card.person": "Mtu",
+  "search.card.business": "Biashara",
   "search.city.label": "Jiji",
   "search.city.any": "Jiji lolote",
   "search.error.badPage": "Ukurasa huo wa matokeo haupatikani. Rudi kwenye ukurasa wa kwanza.",
