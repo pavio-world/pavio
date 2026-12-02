@@ -947,3 +947,6 @@ Added view-models.ts, profiles/tabs.ts, media-paths.ts and a small unit test fil
 
 ## 2026-12-03 02:00 | 06-writing-gallery-status | 5.13 Error_Map content scope
 Added a content scope to mapDbError in errors.ts, with six content.error keys in en.ts and sw.ts and a test covering every row. The Swahili wording is mine and needs a native speaker check. tooLarge and badImage come from the upload pipeline, not from the error map.
+
+## 2026-12-03 02:01 | 06-writing-gallery-status | 6.1 Upload pipeline with sharp
+Added image-pipeline.ts, which fixes orientation, resizes, re-encodes to WebP and strips metadata, plus sharp as a direct dependency and a 4 MB server action body limit in next.config.ts. A smoke test confirmed EXIF is removed. The Vercel body limit and the linux sharp install size are still unchecked for decision 023.
