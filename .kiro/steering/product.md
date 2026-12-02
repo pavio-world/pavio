@@ -45,7 +45,7 @@ A business can **never** start a relationship with a person. All relationships l
 
 ## Audiences
 
-Every content item has an audience: `public`, `connections`, `circles` (one or more chosen circles) or `group`. **New items default to connections.**
+Every content item has an audience: `public`, `connections`, `circles` (one or more chosen circles) or `group`. **New items default to connections, except a vouch, which defaults to public (decision NQ-2).**
 
 | Item | Audience | Label shown to viewers |
 |---|---|---|
@@ -62,7 +62,7 @@ Header (photo, name, personal dot colour, status, connect or follow button), "wh
 - **Vouches (Top 8):** a vouch is written by an **author** about a **subject**. Every vouch is kept.
   - The **author** features up to 8 of the vouches they have written: that is the author's **Top 8**, shown on the author's own page (MySpace style "my 8 people"). The author can swap featured vouches at any time.
   - The **subject's** page shows the vouches they have received as endorsements. The subject can hide a received vouch from their own page but cannot edit or delete it.
-  - The **author sets the audience** of a vouch (default connections); the author may edit or delete it.
+  - The **author sets the audience** of a vouch (default public); the author may edit or delete it.
   - **Search trust** counts how many people feature the subject in their Top 8. Unfeatured vouches do not count.
   - Who may vouch: accepted connections only (person for person, business for business), and a person for a business they follow. A business never vouches for a person.
 - **View as:** the owner can preview their page as any connection, circle member, follower or stranger.
