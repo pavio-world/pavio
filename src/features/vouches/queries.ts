@@ -100,10 +100,13 @@ export async function getVouchState(
   viewer: ButtonViewer,
   page: ButtonPage,
   rel: ButtonRelationship,
+  options?: { prefetch?: boolean },
 ): Promise<{ state: VouchState; vouchId: string | null }> {
   // shortcut: decide once without a read; only look up the vouch when the answer could be "edit".
+  // A prefetch makes no lookup, so it can never show "edit".
   let vouchId: string | null = null;
   if (
+    !options?.prefetch &&
     viewer.kind === "onboarded" &&
     !viewer.managedIds.includes(page.id) &&
     !(viewer.actingType === "business" && page.type === "person")

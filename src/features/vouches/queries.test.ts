@@ -116,6 +116,11 @@ describe("getVouchState", () => {
     expect(from).not.toHaveBeenCalled();
   });
 
+  it("makes no read on a prefetch", async () => {
+    await q.getVouchState(onboarded([AUTHOR]), page, null, { prefetch: true });
+    expect(from).not.toHaveBeenCalled();
+  });
+
   it("returns edit with the id when the author already vouched", async () => {
     result = { data: { id: VOUCH }, error: null };
     expect(await q.getVouchState(onboarded([AUTHOR]), page, null)).toEqual({ state: "edit", vouchId: VOUCH });
