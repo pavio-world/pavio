@@ -875,3 +875,6 @@ Added vouches/silence.test.ts, a source scan with a fires and an allows fixture 
 
 ## 2026-12-02 20:17 | 05-vouches-top8 | 12.2 Add the same SectionList test and the route coverage assertion
 Added section-list.shared.test.ts checking the profile page and the preview import one SectionList file, and extended reserved-handles.test.ts to assert the vouches route folder and word. The full unit suite passes with 802 tests.
+
+## 2026-12-02 20:26 | 05-vouches-top8 | 13.1 Demo data and the demo login
+Dominic approved two seed entries and demo login option A, meaning two real logins and no signed in Playwright test. Added f8 (Otieno about Brian, hidden) and f9 (Kahawa Corner about Shamba Fresh, Top 8 position 1) to the cast, and the approved seed run on pavio gave nine vouches.
