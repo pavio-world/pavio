@@ -812,3 +812,6 @@ Confirmed en.ts and sw.ts both hold 304 keys with all 64 new keys non empty. Lis
 
 ## 2026-12-02 19:12 | 05-vouches-top8 | 7.1 Gate the new routes before any exists
 Added /vouches to the proxy app routes, the service worker network only list and the robots disallow list, with tests in the three matching test files. Robots uses /vouches$, /vouches? and /vouches/ so handles that start with vouches stay open.
+
+## 2026-12-02 19:14 | 05-vouches-top8 | 7.2 Add the Vouch_Queries with mocked client tests
+Added queries.ts with seven reads and a mocked client test file with 10 cases. Reads select granted columns only, and hidden comes only from the my_received_vouches function. getVouchState skips the read for viewers who can never vouch.
