@@ -63,6 +63,7 @@ Everything the app does with private data goes through these, not through ad hoc
 - **Acting as:** `acts_as`, `my_profile_ids`, `my_profiles`, `add_profile_manager`, `remove_profile_manager`, `create_business` (the only way to create a business page: checks `acts_as`, person only, at most 10 businesses per login).
 - **Relationships:** `request_relationship`, `respond_to_connection`, `remove_relationship`, `my_relationships`, `relationship_counts`.
 - **Content and vouches:** `create_content_item`, `set_item_audience`, `create_vouch`, `set_top8`, `my_received_vouches`.
+- **Vouches column grant:** `anon` and `authenticated` may select only `id, author_profile_id, subject_profile_id, body, top8_position, created_at` on `vouches`. `audience`, `hidden_by_subject` and `updated_at` are not granted (`updated_at` was revoked by `20261202152255`, so an author cannot detect a hide by the subject). The `vouches_set_updated_at` trigger still maintains the column. That migration changes a column privilege, not a policy, guard or function, so no property test is required.
 - **Signals and search:** `record_profile_view`, `search_directory`.
 - **AI:** `ai_can_call`, `ai_record_call` (the second is service role only).
 
