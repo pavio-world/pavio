@@ -212,7 +212,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out, then `git push`
     - _Requirements: 2.1, 2.6, 2.9, 4.1, 4.2, 4.5, 4.6, 4.7, 10.3, 19.4_
 
-- [ ] 8. The Vouches_Screen
+- [x] 8. The Vouches_Screen
   - [x] 8.1 Build the screen shell and the read only Written_Tab
     - Add `src/app/(app)/vouches/page.tsx`: parse `tab` with `z.enum(["written", "received"]).catch("written")`; tabs as native links (`aria-current`), the list wrapped in `<Suspense>` with the `vouch.loading` fallback inside the page (no `loading.tsx`), `noindex` and title `Pavio`; a failed read shows `vouch.error.load` with a retry link and logs scope and code only
     - Written_Tab: `getWrittenVouches`, subject names and handles through `getCardProfiles`, featured vouches first in position order then the rest newest first, "N of 8 featured" with `fill`, an empty state with a link to `/connections`, and for each featured vouch the audience from `getVouchAudience` (at most 8 calls with `Promise.all`) kept only as the boolean `narrowed`; show the narrow note on a featured vouch whose audience is not public, and only to the author
@@ -235,14 +235,14 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `feat(vouches): add replace in top 8 control`
     - _Requirements: 6.2, 6.8, 6.11_
 
-  - [-] 8.4 Add the read only Received_Tab
+  - [x] 8.4 Add the read only Received_Tab
     - Received_Tab in `page.tsx`: `getReceivedVouches` for the acting profile, author names and handles through `getCardProfiles`, newest first, including hidden vouches, text and date, a "Hidden from your page" state, a translated empty state, the line that hiding removes the vouch from the person's own page and the author is not told, and no edit, delete or feature control; never an audience or a circle; for a business only the vouches about the business itself
     - Add `src/features/vouches/received-list.tsx` (display only for now) and `received-list.test.ts` (markup of rows with every audience contains no audience word as a value and no uuid other than the vouch id: **Property 3**)
     - Run `npm test -- received-list`, `npm run typecheck`, `npm run lint` and `npm run build`
     - Commit: `feat(vouches): add received tab`
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 9.6, 10.2_
 
-  - [~] 8.5 Add Hide from my page and Show again
+  - [x] 8.5 Add Hide from my page and Show again
     - Make `received-list.tsx` a client component with native buttons "Hide from my page" and "Show again" calling `setVouchHidden`, shown only here and only to the subject; a `gone` result shows the translated message; the list reloads after each call; the accessible name includes the author's name
     - Extend `received-list.test.ts`: the right control per state, no other control, accessible names
     - Run `npm test -- received-list`, `npm run typecheck`, `npm run lint` and `npm run build`
@@ -251,21 +251,21 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 9.1, 9.2, 9.4, 9.7_
 
 - [ ] 9. Section renderers, shared SectionList and page rows
-  - [~] 9.1 Add the Top8_Card and the Endorsement_Card with tests
+  - [x] 9.1 Add the Top8_Card and the Endorsement_Card with tests
     - Add `src/features/vouches/top8-card.tsx` and `endorsement-card.tsx` as pure display components over the view models: `InitialsAvatar` on the dot colour, one stretched link to `/<handle>` with `prefetch={false}` and a 44 px target, `whitespace-pre-line break-words` text, `viewAs.card.unknownName` when the name is missing, a link only when a handle is known; no Server_Action, `supabase`, `admin`, `relationship-button` or `features/circles` import; no audience, hidden or circle prop
     - Add `vouch-cards.test.ts` (markup): a full card, a missing name and handle, a long word, text that looks like a link or HTML is escaped, exactly one `<a` per card, every dot colour
     - Run `npm test -- vouch-cards`, `npm run typecheck` and `npm run lint`
     - Commits: `feat(vouches): add top 8 and endorsement cards`; `test(vouches): unit test vouch card markup`
     - _Requirements: 12.2, 12.3, 12.4, 12.7, 12.8, 12.9_
 
-  - [~] 9.2 Extend RendererProps and register the two renderers
+  - [x] 9.2 Extend RendererProps and register the two renderers
     - Edit `src/features/view-as/registry.ts`: `RendererProps` gets optional `author` and `subject` (`CardProfile | null`) additively; `RENDERERS = { top8: Top8Card, received: EndorsementCard }`; nothing registered for `writing`, `gallery`, `status` or `story`; `GenericCard` and `lookupRenderer` unchanged
     - Edit `src/features/view-as/registry.test.ts`: replace the assertion `expect(RENDERERS).toEqual({})` with one that checks exactly the keys `top8` and `received`, the lookup for those keys, and the Generic_Card fallback for `writing`, `gallery`, `status` and `story`
     - Run `npm test -- view-as/registry`, `npm run typecheck` and `npm run lint`
     - Commits: `feat(view-as): register top 8 and endorsement renderers`; `test(view-as): unit test renderer registry entries`
     - _Requirements: 12.1, 12.5, 27.6_
 
-  - [~] 9.3 Extend the SectionList and move the preview to the Card_Profile_Helper
+  - [-] 9.3 Extend the SectionList and move the preview to the Card_Profile_Helper
     - Edit `src/features/view-as/section-list.tsx` as in design section 7: props `groups`, `profiles` (replaces `names`, filling `authorName`, `subjectName`, `author` and `subject`), `lang`, `sections`, `showEmpty`, optional `headings` and `top8Prompt`; export `ENDORSEMENTS_VISIBLE = 6` and put `received` rows beyond the sixth inside one native `<details>` with `vouch.showAll`; a section with no rows renders nothing when `showEmpty` is false, except the Top 8 with a `top8Prompt`; the Top 8 is a plain `<ul>` of the returned rows with no empty slot and no count
     - Add `src/features/vouches/owner-prompt.tsx`: the Owner_Prompt line (`vouch.prompt.person` or `vouch.prompt.business`) with a link to `/vouches`, `prefetch={false}`, 44 px target
     - Edit `src/app/(app)/view-as/page.tsx`: use `getCardProfiles` instead of `getDisplayNames`, pass `profiles`, `sections={["content","top8","received","other"]}` and `showEmpty`; remove `getDisplayNames` from `src/features/view-as/queries.ts`; the route, the `view_as` call and the silence rules are unchanged. This changes one Spec 03 behaviour: the preview now caps endorsements at 6 (noted in decision 019)
