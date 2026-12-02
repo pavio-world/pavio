@@ -845,3 +845,6 @@ Made received-list.tsx a client component with Hide from my page and Show again 
 
 ## 2026-12-02 19:33 | 05-vouches-top8 | 9.1 Add the Top8_Card and the Endorsement_Card with tests
 Added top8-card.tsx and endorsement-card.tsx with 20 markup tests in vouch-cards.test.ts. The name is a single link to the profile and vouch text renders as plain text, so link or HTML lookalikes stay inert.
+
+## 2026-12-02 19:34 | 05-vouches-top8 | 9.2 Extend RendererProps and register the two renderers
+Added optional author and subject fields to RendererProps and registered the top8 and received renderers in registry.ts. The registry uses createElement because it has no JSX. Tests check the two entries and that the other content types still fall back to GenericCard.
