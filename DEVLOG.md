@@ -941,3 +941,6 @@ Added expiry.ts with the preset list and timeLeft, and update-logic.ts with the 
 
 ## 2026-12-03 01:56 | 06-writing-gallery-status | 5.7 Image helpers
 Added image.ts with the upload limits, target edge per kind, signature sniffing for JPEG, PNG and WebP, and object name generation. I also exported an ImageKind type. Typecheck is clean, the sniffing test is optional task 5.8.
+
+## 2026-12-03 01:58 | 06-writing-gallery-status | 5.9 View models, tabs and media paths
+Added view-models.ts, profiles/tabs.ts, media-paths.ts and a small unit test file. Only the owner gets time left on an Update card, and only three part paths are signed. Typecheck is clean and the four new tests pass. Cover URLs need NEXT_PUBLIC_SUPABASE_URL to be set.
