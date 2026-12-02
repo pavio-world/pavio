@@ -890,3 +890,6 @@ Dominic approved all spec 05 Swahili strings as written, including the two aria 
 
 ## 2026-12-02 21:03 | 05-vouches-top8 | 16.1 Update the project documents
 Updated ARCHITECTURE, SECURITY, LEGAL, future-features, AGENTS and PROGRESS for spec 05. Skipped on purpose: the property tests (Req 29, no fast-check file added and no Property_Suite run, to be rerun before launch per LEGAL.md) and a signed in Playwright test (demo login option A, because seeded emails cannot receive a magic link). Demo data was not skipped: both seed entries were added.
+
+## 2026-12-02 21:05 | 05-vouches-top8 | 16.2 Write the decision records
+Wrote decisions 017 to 022 in docs/decisions and added one line to decision 013. They cover the hidden vouch limit and profile caching, the button and form routes, the shared SectionList, the Top 8 save, the search trust line and the updated_at revoke. They went in one commit because the task names a single message.
