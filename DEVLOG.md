@@ -708,3 +708,6 @@ Ran a rolled back script on pavio that created public, connections and circles v
 
 ## 2026-12-02 18:58 | 05-vouches-top8 | 4.2 Check column exposure in a rolled back transaction
 Probed vouches column access as author and subject in a rolled back transaction. audience, hidden_by_subject and updated_at all raise 42501 and item_circles returns no rows to the subject. No files changed and nothing was left behind.
+
+## 2026-12-02 18:59 | 05-vouches-top8 | 4.3 Draft the privacy review file
+Added docs/reviews/05-privacy-review.md with the pre implementation checks: the updated_at leak and its fix, the notification check and the column exposure check. PROGRESS.md was updated. The file cites decision 017, which a later task creates.
