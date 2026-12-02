@@ -726,3 +726,6 @@ Added top8-logic.ts with feature, unfeature, moveUp, moveDown, swap and validate
 
 ## 2026-12-02 19:06 | 05-vouches-top8 | 5.5 Add the vouch rows to the Error_Map with their strings
 Added eight vouch.error keys in English and Swahili and a scope argument to mapDbError. Under the vouch scope acting.not_allowed gives a vouch message, and relationship callers are unchanged. errors.ts, errors.test.ts and both string files changed.
+
+## 2026-12-02 19:07 | 05-vouches-top8 | 5.6 Add the Card_Profile_Helper with tests
+Added getCardProfiles in features/profiles/card-profiles.ts with four mocked client tests. It makes one query on four public columns and logs only a scope and code on failure. getDisplayNames stays until task 9.3.
