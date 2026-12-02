@@ -143,6 +143,8 @@ export const sw: Record<keyof typeof en, string> = {
   "vouch.aria.replace": "Badilisha uthibitisho ulioweka na ule wa",
   "vouch.received.empty": "Bado hakuna aliyekuthibitishia.",
   "vouch.received.note": "Kuficha uthibitisho huuondoa kwenye ukurasa wako tu. Aliyeuandika hajulishwi.",
+  "vouch.aria.hide": "Ficha kwenye ukurasa wangu uthibitisho kutoka kwa",
+  "vouch.aria.show": "Onyesha tena kwenye ukurasa wangu uthibitisho kutoka kwa",
   "vouch.received.hide": "Ficha kwenye ukurasa wangu",
   "vouch.received.show": "Onyesha tena",
   "vouch.received.hiddenState": "Umefichwa kwenye ukurasa wako",

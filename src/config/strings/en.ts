@@ -141,6 +141,8 @@ export const en = {
   "vouch.aria.replace": "Replace a featured vouch with the one for",
   "vouch.received.empty": "Nobody has vouched for you yet.",
   "vouch.received.note": "Hiding a vouch removes it from your own page only. The person who wrote it is not told.",
+  "vouch.aria.hide": "Hide from my page the vouch from",
+  "vouch.aria.show": "Show again on my page the vouch from",
   "vouch.received.hide": "Hide from my page",
   "vouch.received.show": "Show again",
   "vouch.received.hiddenState": "Hidden from your page",

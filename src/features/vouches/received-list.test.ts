@@ -1,8 +1,10 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ReceivedList } from "./received-list";
 import type { ReceivedRowModel } from "./view-models";
+
+vi.mock("./actions", () => ({ setVouchHidden: vi.fn() }));
 
 const row = (id: string, name: string | null, hidden: boolean): ReceivedRowModel => ({
   id,
@@ -29,8 +31,18 @@ describe("ReceivedList", () => {
     expect(html.match(/Hidden from your page/g)).toHaveLength(1);
   });
 
-  it("has no control, audience word or uuid other than ids", () => {
-    expect(html).not.toMatch(/<button|<form|<input|<select|audience|circle|\/edit/i);
+  it("has one control per row: hide when shown, show again when hidden, named for the author", () => {
+    expect(html.match(/<button/g)).toHaveLength(2);
+    expect(html).toContain('aria-label="Hide from my page the vouch from Amina"');
+    expect(html).toContain('aria-label="Show again on my page the vouch from Brian"');
+    expect(html.match(/>Hide from my page</g)).toHaveLength(1);
+    expect(html.match(/>Show again</g)).toHaveLength(1);
+    expect(html).toContain('role="status"');
+    expect(html).not.toContain('role="alert"');
+  });
+
+  it("has no other control, audience word or uuid other than ids", () => {
+    expect(html).not.toMatch(/<form|<input|<select|audience|circle|\/edit/i);
     const uuids = html.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g) ?? [];
     expect(uuids.every((u) => [ida, idb].includes(u))).toBe(true);
   });
