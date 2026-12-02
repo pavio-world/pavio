@@ -827,3 +827,6 @@ Added vouch-form.tsx and the /vouches/new route. The form takes an extra subject
 
 ## 2026-12-02 19:22 | 05-vouches-top8 | 7.6 Add the edit route and the delete control
 Added the /vouches/[id]/edit route and a Delete control in the form behind the existing ConfirmDialog. Another author vouch gives not found because the read filters to the author. After a delete the user lands on the subject profile, since the vouches screen arrives in task 8.1.
+
+## 2026-12-02 19:24 | 05-vouches-top8 | 8.1 Build the screen shell and the read only Written_Tab
+Added the /vouches page with native link tabs, Suspense and a read only written list. Featured vouches come first, and item_audience runs only for featured vouches to set the narrowed note. The Received tab is empty until task 8.4.
