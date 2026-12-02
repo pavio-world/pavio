@@ -610,3 +610,5 @@ The Search item in the app nav now links to `/search`, and the not found page ha
 The Proxy now sends `Cache-Control: private, no-store` for `/search` and anything under it, signed in or not, through a new `isSearchPath` check. The matcher is unchanged, so prefetch requests still skip the Proxy. New tests cover the path check, both header cases, and that no response header holds the query text or city.
 ## 2 Dec 2026 10:03 | 04-search-directory | 7.2 Bypass the service worker for /search
 Added /search to the network only prefixes, so the service worker never answers it from a cache. The unit test checks /search, /search?q=a and /search/x are network only, and /searcher and /searchlight are not. Typecheck and lint are clean.
+## 2 Dec 2026 10:10 | 04-search-directory | 7.3 Disallow /search in robots
+Robots now disallows `/search$`, `/search?` and `/search/`, and the sitemap is unchanged and has no search URL. A test matcher shows `/search`, `/search?q=a` and `/search/x` are blocked while `/searchlight` and `/searcher` stay open. A source test confirms the search page metadata has `index: false` and the title "Pavio". Tests, typecheck, lint and build pass.
