@@ -842,3 +842,6 @@ Added received-list.tsx and the received tab on /vouches, listing every received
 
 ## 2026-12-02 19:31 | 05-vouches-top8 | 8.5 Add Hide from my page and Show again
 Made received-list.tsx a client component with Hide from my page and Show again buttons that call setVouchHidden. Added vouch.aria.hide and vouch.aria.show in both languages; the Swahili wording needs Dominic review in task 15.
+
+## 2026-12-02 19:33 | 05-vouches-top8 | 9.1 Add the Top8_Card and the Endorsement_Card with tests
+Added top8-card.tsx and endorsement-card.tsx with 20 markup tests in vouch-cards.test.ts. The name is a single link to the profile and vouch text renders as plain text, so link or HTML lookalikes stay inert.
