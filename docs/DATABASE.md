@@ -45,7 +45,7 @@ Hosted Supabase project `pavio`. Never guess a column name: read the migration o
 
 ## Reserved handles
 
-`reserved_handles` holds 33 words. Spec 02 added `connections` and `business` (migration `reserve_connections_and_business_handles`).
+`reserved_handles` holds 34 words. Spec 02 added `connections` and `business` (migration `reserve_connections_and_business_handles`).
 
 Ten were added in spec 01 because they are top level routes or public file names: `onboarding`, `offline`, `home`, `manifest`, `robots`, `sitemap`, `icons`, `favicon`, `brand` and `serwist`. Every new top level route or public file needs a new migration that reserves its name. `src/lib/supabase/reserved-handles.test.ts` fails if one is missing.
 
