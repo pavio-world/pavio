@@ -821,3 +821,6 @@ Added createVouch, updateVouch and deleteVouch in actions.ts with 14 mocked clie
 
 ## 2026-12-02 19:17 | 05-vouches-top8 | 7.4 Add the Top 8 and hide actions with tests
 Added saveTop8 and setVouchHidden to actions.ts and extended the action tests to 21 cases. saveTop8 rebuilds the list from the database and makes one set_top8 call, or none after a refusal. setVouchHidden updates only hidden_by_subject for the acting subject.
+
+## 2026-12-02 19:20 | 05-vouches-top8 | 7.5 Build the VouchForm and the create route
+Added vouch-form.tsx and the /vouches/new route. The form takes an extra subjectId prop and an optional vouchId prop so task 7.6 can reuse it for edit. Typecheck, lint, 680 unit tests and the build pass; the 360 px layout is not yet checked in a browser.
