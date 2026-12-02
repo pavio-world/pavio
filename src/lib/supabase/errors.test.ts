@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { en } from "@/config/strings/en";
+import { sw } from "@/config/strings/sw";
 import { logDbError, mapDbError, type DbErrorResult } from "./errors";
 
 const SECRET = "SECRET-DB-TEXT";
@@ -9,6 +10,9 @@ const lbl = { kind: "field", field: "memberLabel", key: "circles.error.labelInva
 const nc = { kind: "message", key: "circles.error.notConnected" };
 const ht = { kind: "field", field: "handle", key: "onboarding.handleTaken" };
 const f = (field: string, key: string) => ({ kind: "field", field, key });
+
+const vm = (k: string) => ({ kind: "message", key: `vouch.error.${k}` });
+const vn = vm("notAllowed");
 
 const rows: [string, string, unknown][] = [
   ["PT403", "acting.not_allowed", na],
@@ -41,6 +45,18 @@ const rows: [string, string, unknown][] = [
   ["23514", "profiles_city_length", f("city", "business.error.cityLength")],
   ["23514", "business_details_category_length", f("category", "business.error.categoryLength")],
   ["23514", "profiles_what_i_do_valid", f("tags", "edit.error.tags")],
+  ...(["vouch.self", "vouch.managed_page", "vouch.business_to_person", "vouch.not_eligible"].map((t) => ["PT422", t, vn]) as [string, string, unknown][]),
+  ["PT403", "vouch.author_only", vn],
+  ["PT403", "vouch.subject_only", vn],
+  ["23505", "vouches_author_subject_key", vm("exists")],
+  ["23514", "vouches_body_length", vm("bodyLength")],
+  ["PT422", "content.circles_required", vm("circlesRequired")],
+  ["PT422", "audience.circle_not_owned", vm("gone")],
+  ["PT404", "content.not_found", vm("gone")],
+  ["PT422", "vouch.top8_full", vm("top8Full")],
+  ["PT422", "vouch.top8_duplicate", vm("top8Changed")],
+  ["PT422", "vouch.top8_not_author", vm("top8Changed")],
+  ["23505", "vouches_top8_uq", vm("top8Changed")],
   ["PT403", "view_as.not_owner", { kind: "message", key: "viewAs.error.notOwner" }],
 ];
 
@@ -50,7 +66,28 @@ describe("mapDbError", () => {
     expect(got).toEqual(expected);
     expect(JSON.stringify(got)).not.toContain(SECRET);
     const key = (got as { key?: string }).key;
-    if (key) expect(key in en).toBe(true);
+    if (key) {
+      expect(key in en).toBe(true);
+      expect(key in sw).toBe(true);
+    }
+  });
+
+  it("maps acting.not_allowed by scope", () => {
+    const e = { code: "PT403", message: "acting.not_allowed" };
+    expect(mapDbError(e, "vouch")).toEqual(vn);
+    expect(mapDbError(e)).toEqual(na);
+  });
+
+  it("has all eight vouch.error keys in both catalogues, non empty", () => {
+    for (const k of ["load", "notAllowed", "exists", "bodyLength", "circlesRequired", "gone", "top8Full", "top8Changed"]) {
+      const key = `vouch.error.${k}` as keyof typeof en;
+      expect(en[key]).toBeTruthy();
+      expect(sw[key]).toBeTruthy();
+    }
+  });
+
+  it("leaves vouch.immutable and unknown vouch codes generic", () => {
+    expect(mapDbError({ code: "PT422", message: "vouch.immutable" }, "vouch")).toEqual({ kind: "generic", key: "error.generic" });
   });
 
   it("maps the limit error to the English sentence", () => {
