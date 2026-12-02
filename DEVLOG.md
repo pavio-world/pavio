@@ -815,3 +815,6 @@ Added /vouches to the proxy app routes, the service worker network only list and
 
 ## 2026-12-02 19:14 | 05-vouches-top8 | 7.2 Add the Vouch_Queries with mocked client tests
 Added queries.ts with seven reads and a mocked client test file with 10 cases. Reads select granted columns only, and hidden comes only from the my_received_vouches function. getVouchState skips the read for viewers who can never vouch.
+
+## 2026-12-02 19:16 | 05-vouches-top8 | 7.3 Add the create, update and delete actions with tests
+Added createVouch, updateVouch and deleteVouch in actions.ts with 14 mocked client tests. Edit sends the body first, then the audience, and stops at the first failure. If the subject handle cannot be read, the redirect falls back to /vouches.
