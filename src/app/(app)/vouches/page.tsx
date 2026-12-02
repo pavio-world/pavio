@@ -5,8 +5,9 @@ import { Suspense } from "react";
 import { z } from "zod";
 import { getActingContext } from "@/features/acting-as/helper";
 import { getCardProfiles } from "@/features/profiles/card-profiles";
-import { getVouchAudience, getWrittenVouches } from "@/features/vouches/queries";
-import { toWrittenRow } from "@/features/vouches/view-models";
+import { getReceivedVouches, getVouchAudience, getWrittenVouches } from "@/features/vouches/queries";
+import { ReceivedList } from "@/features/vouches/received-list";
+import { toReceivedRow, toWrittenRow } from "@/features/vouches/view-models";
 import { WrittenList } from "@/features/vouches/written-list";
 import { t, type Lang } from "@/lib/i18n";
 import { fill } from "@/lib/i18n/fill";
@@ -47,7 +48,41 @@ export default async function VouchesPage({ searchParams }: { searchParams: Prom
           <WrittenTab authorId={ctx.acting.profileId} lang={lang} />
         </Suspense>
       )}
+      {tab === "received" && (
+        <Suspense fallback={<p role="status">{t("vouch.loading", lang)}</p>}>
+          <ReceivedTab subjectId={ctx.acting.profileId} lang={lang} />
+        </Suspense>
+      )}
     </main>
+  );
+}
+
+async function ReceivedTab({ subjectId, lang }: { subjectId: string; lang: Lang }) {
+  let rows;
+  try {
+    const vouches = await getReceivedVouches(subjectId);
+    const profiles = await getCardProfiles([...new Set(vouches.map((v) => v.authorId))]);
+    rows = vouches
+      .map((v) => toReceivedRow(v, profiles.get(v.authorId) ?? null))
+      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0));
+  } catch (e) {
+    logDbError("vouches.received", e as { code?: string });
+    return (
+      <p role="alert" className="rounded-xl bg-[#FBE8E8] p-4 text-[#9E2626]">
+        {t("vouch.error.load", lang)}{" "}
+        <Link href="/vouches?tab=received" className="underline">
+          {t("error.retry", lang)}
+        </Link>
+      </p>
+    );
+  }
+
+  if (rows.length === 0) return <p>{t("vouch.received.empty", lang)}</p>;
+  return (
+    <>
+      <p className="text-text-secondary">{t("vouch.received.note", lang)}</p>
+      <ReceivedList rows={rows} lang={lang} />
+    </>
   );
 }
 
