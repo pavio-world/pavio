@@ -833,3 +833,6 @@ Added the /vouches page with native link tabs, Suspense and a read only written 
 
 ## 2026-12-02 19:26 | 05-vouches-top8 | 8.2 Add Feature, Unfeature, Move up and Move down
 Made written-list.tsx a client component with Feature, Remove, Move up and Move down buttons that call saveTop8. Boundary buttons are disabled and every label includes the subject name. Click behaviour is not covered by the three markup tests and is left to Playwright.
+
+## 2026-12-02 19:28 | 05-vouches-top8 | 8.3 Add the swap and the full message
+Added a Replace in my Top 8 control to non featured rows when eight are featured, using a native details, select and confirm button that posts a swap. The full and changed messages reuse the existing alert line. One test was added to written-list.test.ts.
