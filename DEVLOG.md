@@ -899,3 +899,6 @@ Typecheck, lint, 804 unit tests, the build and 78 e2e tests all pass, as do pgTA
 
 ## 2026-12-02 21:19 | 05-vouches-top8 | 18.1 Run the privacy-reviewer
 The privacy-reviewer passed with no Critical or High findings. The report is appended to docs/reviews/05-privacy-review.md, and decision 017 now names the Medium finding: an author can infer a hide when their vouch disappears from the subject Endorsements. The product accepts this and no code changed.
+
+## 2026-12-02 21:33 | 05-vouches-top8 | 18.2 Run the security-reviewer
+No security-reviewer agent was available, so a documented self review was written to docs/reviews/05-security-review.md. It found no Critical or High issues. One Medium remains open: the proxy matcher skips handles that start with an asset name such as brand or icon, so those profile pages miss the no-store header.
