@@ -33,6 +33,9 @@ Hosting is Vercel at `pavio.world`, with Supabase for the database, auth and sto
 - The repository history reads clearly, since judges read it. No secrets or `.env` files are committed.
 - The submission is in before 4 December 2026, 2:00 pm Pacific (1:00 am 5 December, Nairobi).
 
+## Optional: rate limit on search
+Anonymous searches have no rate limit in code (spec 04 decision g). A later option is a Vercel firewall rate limit rule on `/search`, set in the Vercel dashboard with no code change. It is not applied today. Consider it before public launch.
+
 ## Rollback
 
 - **App:** in Vercel, promote the previous good deployment. This is instant and does not touch git.

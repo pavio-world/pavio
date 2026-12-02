@@ -1,0 +1,73 @@
+import Link from "next/link";
+import { headers } from "next/headers";
+import { getActingContext } from "@/features/acting-as/helper";
+import { BackHomeLink } from "@/features/search/back-home-link";
+import { isPrefetchRequest, searchMode } from "@/features/search/decision";
+import { Pager } from "@/features/search/pager";
+import { paginate, searchHref } from "@/features/search/pagination";
+import { parseSearchParams } from "@/features/search/params";
+import { runSearch } from "@/features/search/query";
+import { ResultList } from "@/features/search/result-list";
+import { SearchForm } from "@/features/search/search-form";
+import { searcherIdOf } from "@/features/search/searcher";
+import { readSignedIn } from "@/features/search/signed-in";
+import { SuggestionsRow } from "@/features/search/suggestions-row";
+import { t } from "@/lib/i18n";
+import { getInterfaceLanguage } from "@/lib/i18n/server";
+
+export const metadata = { title: "Pavio", robots: { index: false, follow: false } };
+
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+export default async function SearchPage({ searchParams }: Props) {
+  const [raw, h, lang, signedIn] = await Promise.all([searchParams, headers(), getInterfaceLanguage(), readSignedIn()]);
+  const request = parseSearchParams(raw);
+  const mode = searchMode(request, isPrefetchRequest(h));
+  const result = mode === "run" ? await runSearch(request, searcherIdOf(await getActingContext())) : null;
+
+  const cls = "inline-flex min-h-11 items-center rounded-pill border border-border px-4 text-sm";
+  let body = null;
+  if (mode === "empty") body = <SuggestionsRow lang={lang} />;
+  else if (mode === "hint") body = <p className="text-muted-foreground">{t("search.hint.short", lang)}</p>;
+  else if (result && !result.ok) {
+    body = (
+      <div className="flex flex-col items-start gap-3">
+        <p role="alert">{t(result.kind === "badPage" ? "search.error.badPage" : "error.generic", lang)}</p>
+        <Link href={searchHref(request, request.page)} prefetch={false} className={cls}>{t("error.retry", lang)}</Link>
+      </div>
+    );
+  } else if (result?.ok && result.rows.length === 0) {
+    const { prevHref } = paginate(request, 0);
+    body = request.page === 1 ? (
+      <div className="flex flex-col gap-1">
+        <p className="font-medium">{t("search.none.title", lang)}</p>
+        <p className="text-muted-foreground">{t("search.none.body", lang)}</p>
+      </div>
+    ) : (
+      <div className="flex flex-col items-start gap-3">
+        <p>{t("search.noMore", lang)}</p>
+        {prevHref && <Link href={prevHref} prefetch={false} className={cls}>{t("search.prev", lang)}</Link>}
+      </div>
+    );
+  } else if (result?.ok) {
+    body = (
+      <div className="flex flex-col gap-4">
+        <h2 className="font-heading text-xl break-words">{t("search.results.for", lang)} “{request.query}”</h2>
+        <p className="text-sm text-muted-foreground">
+          {t("search.results.onPage", lang)}: {result.rows.length}. {t("search.page", lang)} {request.page}
+        </p>
+        <ResultList rows={result.rows} lang={lang} />
+        <Pager request={request} rowCount={result.rows.length} lang={lang} />
+      </div>
+    );
+  }
+
+  return (
+    <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4">
+      <BackHomeLink signedIn={signedIn} lang={lang} />
+      <h1 className="font-heading text-2xl">{t("search.title", lang)}</h1>
+      <SearchForm lang={lang} query={request.query} type={request.type} city={request.city} />
+      {body}
+    </main>
+  );
+}

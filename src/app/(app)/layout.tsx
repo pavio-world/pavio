@@ -18,7 +18,7 @@ const NAV: { key: StringKey; href?: string; also?: string[] }[] = [
   { key: "nav.circles", href: "/circles" },
   { key: "nav.edit", href: "/edit", also: ["/business/edit"] },
   { key: "nav.notifications" },
-  { key: "nav.search" },
+  { key: "nav.search", href: "/search" },
 ];
 const isCurrent = (path: string, ...prefixes: string[]) =>
   prefixes.some((p) => path === p || path.startsWith(`${p}/`));
@@ -52,6 +52,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
                 <li key={key}>
                   <Link
                     href={href}
+                    prefetch={false}
                     aria-current={isCurrent(pathname, href, ...also) ? "page" : undefined}
                     className="inline-flex min-h-11 items-center rounded-pill border px-3 text-brand-blue aria-[current=page]:bg-surface-subtle aria-[current=page]:font-medium"
                   >

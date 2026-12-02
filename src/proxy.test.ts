@@ -1,6 +1,12 @@
 import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { isAppRoute, isAssetPath, isProfilePath, proxy } from "./proxy";
+import { isAppRoute, isAssetPath, isProfilePath, isSearchPath, proxy } from "./proxy";
+
+// Lets a test choose between a signed out and a signed in request without a network call.
+const session = vi.hoisted(() => ({ claims: null as { sub: string } | null }));
+vi.mock("@supabase/ssr", () => ({
+  createServerClient: () => ({ auth: { getClaims: async () => ({ data: { claims: session.claims } }) } }),
+}));
 
 describe("isAssetPath", () => {
   it.each([
@@ -125,5 +131,31 @@ describe("spec 03 view-as route", () => {
     const location = new URL(res.headers.get("location")!);
     expect(location.pathname).toBe("/sign-in");
     expect(location.search).toBe(`?next=${encodeURIComponent(target)}`);
+  });
+});
+
+describe("spec 04 search route", () => {
+  beforeAll(() => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "test-key");
+  });
+  it.each(["/search", "/search/x"])("treats %s as a search path", (p) => expect(isSearchPath(p)).toBe(true));
+  it.each(["/searcher", "/searchlight"])("does not treat %s as a search path", (p) =>
+    expect(isSearchPath(p)).toBe(false),
+  );
+  it.each([null, { sub: "u1" }])("sends private, no-store for /search with session %j", async (claims) => {
+    session.claims = claims;
+    const res = await proxy(new NextRequest("http://localhost:3000/search"));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    session.claims = null;
+  });
+  // Property 3, header half: the query text and city never reach a response header.
+  it("puts no query text or city in any response header", async () => {
+    const res = await proxy(new NextRequest("http://localhost:3000/search?q=SECRETWORD&city=Nairobi"));
+    res.headers.forEach((value) => {
+      expect(value).not.toContain("SECRETWORD");
+      expect(value).not.toContain("Nairobi");
+    });
   });
 });

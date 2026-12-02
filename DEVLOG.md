@@ -563,3 +563,121 @@ Ran `npm run typecheck` (clean), `npm test` (43 files, 344 tests passed), `npm r
 `npm run typecheck`, `npm test` (43 files, 344 tests), `npm run lint` and `npm run build` pass. `test:e2e` passed 42 tests on `E2E_PORT=3100` (port 3000 had a dev server running). Security advisor shows exactly the baseline: 6 `anon` and 28 `authenticated` function warnings, the leaked password protection warning, and the same 4 INFO "RLS enabled, no policy" notes. Performance advisor shows only 11 INFO unused index notes, nothing new. `npx vitest run tests/property/view-as.property.test.ts` ran once: 1 file, 1 test passed in 459 s. After the run the hosted database holds only the 5 demo accounts and Dominic's own (6 users, 8 profiles), so no test data was left. No code changes, no tests touched.
 ## 2 Dec 2026 | 03-view-as | 14.1 Update the project documents
 Updated `docs/ARCHITECTURE.md` (`/view-as` route, `features/view-as`, the Section_Registry as the place later specs plug into, and the reserved word sentence now limited to names matching `^[a-z][a-z0-9_]{2,29}$`) and `docs/SECURITY.md` (new `/view-as` section: `private, no-store`, network only, robots disallow, no sitemap, server side viewer validation, the no trace rule, and the three lists a new preview style route must join). `AGENTS.md` and `docs/DATABASE.md` are unchanged: no command or advisor baseline changed and there is no migration. Spec 03 results for the record: the signed in e2e test was skipped on Dominic's Option A, because the seeded demo emails cannot receive a magic link and a usable demo login would need the secret key outside `supabase/seed/`; the signed out e2e tests pass (42). `tests/property/view-as.property.test.ts` passed (1 test, 459 s, run once).
+## 2 Dec 2026 | 04-search-directory | 1.1 Confirm the branch and the clean state
+Checked that git is on branch spec/04-search-directory and that the working tree holds no stray changes before spec 04 work starts. No files were changed and no decisions were needed. No bugs were found.
+## 2 Dec 2026 08:33 | 04-search-directory | 1.2 Commit the tasks file and the brief, then push
+Committed the spec 04 tasks file as 539ddfd on the branch spec/04-search-directory and pushed the branch. The prompt brief was already tracked, so it needed no commit of its own. No decisions or problems came up.
+## 2 Dec 2026 08:35 | 04-search-directory | 2.1 Add the City_List and the row type
+Added `src/config/cities.ts` with the ten Kenyan towns for the city filter and `src/features/search/types.ts` with the `SearchRow` type, nullable fields spelled out. Both are plain data and types with no database call. Committed as a073f43. No decisions or problems came up.
+## 2 Dec 2026 08:36 | 04-search-directory | 2.2 Add the Query_Normaliser with tests
+Added `src/features/search/normalise-query.ts` with `normaliseQuery`, `hasMinLength` and `MIN_LENGTH`, and a unit test file next to it. The normaliser collapses whitespace, removes control characters and cuts to 100 code points without lowercasing, because the database function does that. Committed as 56c686b and a702b38. No decisions or problems came up.
+## 2 Dec 2026 08:37 | 04-search-directory | 2.3 Add the Search_Params_Parser with tests
+Added `src/features/search/params.ts` with `parseSearchParams`, `SearchRequest`, `PAGE_SIZE` and `PAGE_CAP`, and a unit test file next to it. The parser never throws: a bad type, city or page falls back to its default, and a repeated parameter uses its first value. Committed as ccebcb5 and caf183b. No decisions or problems came up.
+## 2 Dec 2026 08:38 | 04-search-directory | 2.4 Add the Search_Decision with tests
+Added `src/features/search/decision.ts` with `shouldRunSearch`, `searchMode` and `isPrefetchRequest`, and a unit test file next to it. A search runs only for a query of at least 2 code points and never on a prefetch. A bare `/search` is the empty mode, and a touched URL with a short query is the hint mode. Committed as 4aeebec and 8b4f6e6. No decisions or problems came up.
+## 2 Dec 2026 08:39 | 04-search-directory | 2.5 Add the Pagination_Model with tests
+Added `src/features/search/pagination.ts` with `paginate` and `searchHref`, and a unit test file next to it. Next shows only on a full page of 20 below page 50, and the links keep the query, type and city. Committed as 659be8b and a7e16b2. No decisions or problems came up.
+## 2 Dec 2026 08:41 | 04-search-directory | 2.6 Add the argument builder and the searcher id with tests
+Added `src/features/search/search-args.ts` with `buildSearchArgs` and `src/features/search/searcher.ts` with `searcherIdOf`, plus a unit test file for each. The argument builder leaves out the type, city and searcher keys when they are unset, and the searcher id comes only from the server side acting context. Committed as ed9547b and d8c8198. No decisions or problems came up.
+## 2 Dec 2026 08:42 | 04-search-directory | 2.7 Add the Result_View_Model with tests
+Added `src/features/search/result-view-model.ts` and a unit test file next to it. The view model turns a search row into the fields a result card shows, with nullable fields handled and Search_Trust kept in the model without being rendered. Committed as fdf788d and d4cec6e. No decisions or problems came up.
+## 2 Dec 2026 08:43 | 04-search-directory | 2.8 Add the suggestions constants with tests
+Added `src/features/search/suggestions.ts` with the five suggestion words and `suggestionHref`, and a unit test file next to it. The file has no imports, and the test checks that no English word is a key in either string catalogue. Committed as 9098970 and 293c4e4. No decisions or problems came up.
+## 2 Dec 2026 08:46 | 04-search-directory | 2.9 Add the signed in check with tests
+Added `src/features/search/signed-in.ts` with the pure `isSignedIn` and the server only `readSignedIn`, which makes one `getClaims()` call and no data access. The unit test mocks `server-only` so the one file loads in the unit project. No decisions or problems came up.
+## 2 Dec 2026 08:50 | 04-search-directory | 3.1 Map search.bad_page
+Added the `search.error.badPage` string in English and Swahili and one Error_Map row that maps `PT422 search.bad_page` to it. A unit test covers the new row and that other errors still give the generic result. Committed as d378f66, 1db8b20 and f8b2ef3. No decisions or problems came up.
+## 2 Dec 2026 08:55 | 04-search-directory | 4.1 Add runSearch with mocked client tests
+Added `src/features/search/query.ts`, the one server only module that calls `search_directory` through the session client. It skips the database for a query under two characters and maps a bad page error to its own result, with no query text, city or searcher id logged. The unit test mocks the client and checks the arguments, both error paths and that nothing sensitive is logged. Committed as 0ee25b5 and f866139.
+## 2 Dec 2026 08:58 | 04-search-directory | 4.2 Checkpoint: all checks pass
+Ran typecheck, the unit tests and lint. All three passed with no changes needed: 53 unit test files and 423 tests. The property suite was not run, as instructed.
+
+## 2 Dec 2026 09:05 | 04-search-directory | 5.1 Build the SearchBox and the SearchForm with tests
+Added `SearchBox`, a plain GET form to `/search` with a labelled search input and a 44 px submit button, and `SearchForm`, which adds native type and city selects filled from `CITIES`. Neither has a handler, state or `"use client"`, so nothing is sent until the visitor submits. Added the eight form strings in English and Swahili and a markup test covering the attributes, city options and the selected values.
+## 2 Dec 2026 09:15 | 04-search-directory | 5.2 Build the ResultCard and the ResultList with tests
+Added `ResultCard` and `ResultList`. Each card has one link on the display name, stretched over the whole card, and shows the handle, type label, tags with a count of the rest, the meta line and the bio as escaped text. The list keeps the returned order and keeps repeated handles. A markup test covers order, empty and null rows, escaping, and that avatar path, country, rank and trust never appear. The two commits that add the strings were ordered first so each commit typechecks.
+
+## 2 Dec 2026 08:53 | 04-search-directory | 5.3 Build the SuggestionsRow, the BackHomeLink and the Pager with tests
+Added `SuggestionsRow`, `BackHomeLink` and `Pager` as server components whose links all have `prefetch={false}`. The suggestion text is translated and the href always carries the English word. The back link renders nothing when signed out, and the pager renders nothing when there is no Previous or Next link. Added the ten navigation strings in English and Swahili, and tests for both languages.
+## 2 Dec 2026 09:00 | 04-search-directory | 5.4 Build the Search_Page at /search
+Added the server rendered `/search` page. It reads the params, headers, language and session claims together, and calls `runSearch` in one place, only when the mode is run. It shows the suggestions, the hint, the error with a retry link, the no results and no more results states, or the result list with its heading, count line and pager. Added eight page strings in English and Swahili, with no loading file, reserved handle or migration. The reserved handles test passes unchanged.
+## 2 Dec 2026 09:10 | 04-search-directory | 6.1 Add the search box to the landing page and /home
+Added the compact search box to the landing page between the tagline and the Sign in button, and to /home under the heading. Sign in is still the only blue action, since the compact submit button is an outline. Typecheck, lint, build and all 42 end to end tests passed.
+## 2 Dec 2026 09:20 | 04-search-directory | 6.2 Link the nav item and the 404 page, with source tests
+The Search item in the app nav now links to `/search`, and the not found page has a second outline button, "Search for someone" or "Tafuta mtu". Both links have `prefetch={false}`. A new source test checks the two links, the search box on the landing and home pages, and that the search box file has no handler. Typecheck, lint, build and all 42 end to end tests passed.
+
+## 2 Dec 2026 10:02 | 04-search-directory | 7.1 Send private, no-store for /search
+The Proxy now sends `Cache-Control: private, no-store` for `/search` and anything under it, signed in or not, through a new `isSearchPath` check. The matcher is unchanged, so prefetch requests still skip the Proxy. New tests cover the path check, both header cases, and that no response header holds the query text or city.
+## 2 Dec 2026 10:03 | 04-search-directory | 7.2 Bypass the service worker for /search
+Added /search to the network only prefixes, so the service worker never answers it from a cache. The unit test checks /search, /search?q=a and /search/x are network only, and /searcher and /searchlight are not. Typecheck and lint are clean.
+## 2 Dec 2026 10:10 | 04-search-directory | 7.3 Disallow /search in robots
+Robots now disallows `/search$`, `/search?` and `/search/`, and the sitemap is unchanged and has no search URL. A test matcher shows `/search`, `/search?q=a` and `/search/x` are blocked while `/searchlight` and `/searcher` stay open. A source test confirms the search page metadata has `index: false` and the title "Pavio". Tests, typecheck, lint and build pass.
+
+## Scratch: spec 04 Swahili strings for the pull request (task 8.1)
+
+Draft Swahili, not yet reviewed by a native speaker. Dominic's review is task 12.1. The second native speaker check in `docs/LEGAL.md` stays open.
+
+| Key | English | Swahili |
+|---|---|---|
+| `search.title` | Search | Tafuta |
+| `search.hint.short` | Type at least 2 characters to search. | Andika angalau herufi 2 ili kutafuta. |
+| `search.results.for` | Results for | Matokeo ya |
+| `search.results.onPage` | Results on this page | Matokeo kwenye ukurasa huu |
+| `search.page` | Page | Ukurasa |
+| `search.none.title` | No one found | Hakuna aliyepatikana |
+| `search.none.body` | Check the spelling or try a broader word. | Angalia tahajia au jaribu neno pana zaidi. |
+| `search.noMore` | No more results. | Hakuna matokeo zaidi. |
+| `search.q.label` | Search people and businesses | Tafuta watu na biashara |
+| `search.submit` | Search | Tafuta |
+| `search.type.label` | Show | Onyesha |
+| `search.type.all` | People and businesses | Watu na biashara |
+| `search.type.person` | People | Watu |
+| `search.type.business` | Businesses | Biashara |
+| `search.card.person` | Person | Mtu |
+| `search.card.business` | Business | Biashara |
+| `search.city.label` | City | Jiji |
+| `search.city.any` | Any city | Jiji lolote |
+| `search.suggestions.title` | Try searching for | Jaribu kutafuta |
+| `search.suggest.nutritionist` | nutritionist | mtaalamu wa lishe |
+| `search.suggest.plumber` | plumber | fundi bomba |
+| `search.suggest.investor` | investor | mwekezaji |
+| `search.suggest.founder` | founder | mwanzilishi |
+| `search.suggest.cafe` | cafe | mkahawa |
+| `search.backHome` | Back to home | Rudi nyumbani |
+| `search.pager` | Pages of results | Kurasa za matokeo |
+| `search.entry.notFound` | Search for someone | Tafuta mtu |
+| `search.prev` | Previous | Iliyotangulia |
+| `search.next` | Next | Inayofuata |
+| `search.error.badPage` | That page of results is not available. Go back to the first page. | Ukurasa huo wa matokeo haupatikani. Rudi kwenye ukurasa wa kwanza. |
+
+## 2 Dec 2026 10:20 | 04-search-directory | 8.1 Check parity and list the new Swahili strings
+Checked that `en.ts` and `sw.ts` hold the same keys and that all 30 `search.*` keys are present and non empty in both. Searched the search feature, the page, the entry points, the nav and the 404 page and found no visible text outside `t()`, so no string changed. The Swahili reads naturally, and the full list is in a scratch section of this file for the pull request. The second native speaker check in `docs/LEGAL.md` stays open.
+## 2 Dec 2026 10:30 | 04-search-directory | 9.1 Add the source scan
+Added `src/features/search/silence.test.ts`, which scans the non test files under `src/features/search/` and `src/app/(public)/search/` and fails on any match. Each rule has a bad fixture and an allowed fixture, then the scan runs on the real files. Two precision fixes came from the real files: `Array.from(` is no longer read as a table read, and a `<Link` tag that holds `=>` is read to its true end. No real violation was found.
+## 2 Dec 2026 10:45 | 04-search-directory | 10.1 Add the route, header and no search without submit tests
+Added `tests/e2e/search.spec.ts`, which runs in the 360 px and 1440 px projects and passes with the rest of the suite (58 tests). It checks that `/search` renders in English and Swahili, that typing sends no request with `q=` while Enter does, and that `q=a` shows the hint and no list. It also checks the `private, no-store` and `noindex` rules, `robots.txt`, the sitemap, the Cache Storage and the missing Back to home link for a signed out visitor. Only one test presses Enter, so the hosted database sees one anonymous search per project.
+## 2 Dec 2026 11:05 | 04-search-directory | 10.2 Add the tests that need demo data
+Added three tests to `tests/e2e/search.spec.ts`. A misspelt query (`nutritonist`) returns cards whose links are profile handles, the five Swahili suggestion links show their Swahili labels with English words in the `href`, and pressing "mwekezaji" opens `/search?q=investor` with "investor" in the box. The two tests that press Search skip with a recorded reason when the demo cast is absent, and here the demo cast was present so all 64 tests ran and passed. No signed in test was added, because seeded demo emails cannot receive a magic link and the secret key stays inside `supabase/seed/`; that skip is for the pull request. An early failure of the 10.1 header test came from a stale server on port 3000, so the run used `E2E_PORT=3100`.
+## 2 Dec 2026 11:10 | 04-search-directory | 11.1 Seed the search demo profiles
+Ran `npm run seed` against the hosted `pavio` project with Dominic's explicit yes, and `npm run seed:verify` produced the same fingerprint on both runs (29 profiles). The query "coffee" now matches 22 profiles, so page 2 exists (20 on page 1, 2 on page 2), and no verifier or test count needed changing. `npm run test:e2e` ran 64 tests and all passed, with the two demo data tests of task 10.2 running instead of skipping. The signed in test stays skipped because seeded emails cannot receive magic links, so Dominic signs in as himself for the Back to home review (option A); this skip is for the pull request.
+## 2 Dec 2026 11:30 | 04-search-directory | 12.1 Review the Swahili strings
+Dominic reviewed the 30 new Swahili strings for search and approved all of them as written. No string changed, so `sw.ts` was not edited and no `fix(i18n)` commit was made. The open check by a second native speaker stays on the list for the pull request.
+## 2 Dec 2026 11:50 | 04-search-directory | 13.1 Run every check once
+Typecheck, lint and build are clean, `npm test` passed 519 tests in 58 files, and `npm run test:e2e` passed 64 tests on port 3100. The security advisor shows exactly the baseline of 6 `anon` and 28 `authenticated` function warnings plus the leaked password warning, and the performance advisor reports no issues. `git diff main --stat -- supabase/migrations` is empty, and no property test or pgTAP file was run. The only data left by tests is the anonymous appearance counts from the e2e search presses, which is accepted for this spec.
+
+## 2 Dec 2026 12:20 | 04-search-directory | 14.1 Update the project documents
+Updated the architecture, security, launch, deployment and future feature documents for the `/search` route, its caching and the rule that queries are never logged. The privacy policy and a "show me in search" switch are now launch checklist items. The signed in e2e test stays skipped because seeded emails cannot receive a magic link, and Dominic chose login option A and signs in himself for the review. The demo data tests ran, and the seed added 22 coffee matches.
+## 2 Dec 2026 12:40 | 04-search-directory | 14.2 Write the decision records
+Added decision records 014 to 016. They cover why a search runs only on a submitted GET, why Next shows on a full page without a total, and why search trust, the ten town list and the English suggestion words are kept as they are. The Back to home link is decided from session claims so the empty screen calls no database function. No code changed.
+## 2 Dec 2026 13:10 | 04-search-directory | 15.1 Run the privacy-reviewer
+The privacy-reviewer checked the search code, the route, the proxy change, the network only rule and the seed diff. It found no Critical, no High and no Medium findings, and three Low notes that are accepted or informational. No migration was added and no fix was needed. The report is in `docs/reviews/04-privacy-review.md`.
+## 2 Dec 2026 13:30 | 04-search-directory | 15.2 Run the security-reviewer
+No security-reviewer agent exists, so the review was done by reading the search route, parameter validation, proxy headers, robots rules and secret use against `docs/SECURITY.md`. It found no Critical and no High findings, so no fix was made. One Medium note is recorded: the proxy matcher skips handles that start with `brand` or `icons`, which is older than this spec and does not touch `/search`. The report is in `docs/reviews/04-security-review.md`.
+## 2 Dec 2026 14:00 | 04-search-directory | 15.3 Run the design-reviewer with screenshots
+The design-reviewer checked the empty screen, results, page 2, no results, the too short hint and business results at 360 and 1440 px in light and dark, in English and Swahili, on a fresh production build on port 3200. It found no Critical and no High findings, so no fix was made, plus six Medium and seven Low notes. The signed in Back to home link was reviewed from code and its markup test only. The report and 48 screenshots are in `docs/reviews/04-design-review.md` and `docs/reviews/04-design/`.
+
+## 2 Dec 2026 14:30 | 04-search-directory | 15.4 Re-run all three reviewers after any fix until clean
+Tasks 15.1 to 15.3 found no Critical or High findings, so no fix was made and no reviewer was run again. Typecheck, lint and the build are clean, and the 519 unit tests pass. The security advisor still shows only the baseline of 6 anon and 28 authenticated function warnings plus leaked password protection, and the performance advisor reports no issues.
+
+## 2 Dec 2026 15:00 | 04-search-directory | 16.1 Open the pull request
+Committed the completed task markers on their own and pushed `spec/04-search-directory`. Opened pull request 7 into `main` titled "Spec 04: Search and the directory", with the summary, spec link, task checklist, database changes, test results, review reports and notes. The notes list the 30 new Swahili strings and the known limits. Dominic reviews and merges.

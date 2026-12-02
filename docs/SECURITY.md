@@ -61,6 +61,13 @@ The `(app)` routes are sent with `Cache-Control: private, no-store`.
 - The circle filter is client only. Circle ids and private names reach only the picker, are never in a URL or request, and the picker is built only for the owner.
 - A new preview style route needs an entry in the App_Route_List (`proxy.ts`), the Network_Only_List (`src/lib/pwa/network-only.ts`) and the `robots.ts` disallow list.
 
+## Spec 04 route: `/search`
+- `/search` is a `(public)` route. It works signed out and signed in, and it is noindex.
+- **Caching:** `proxy.ts` sends `Cache-Control: private, no-store` for `/search` and anything under it (`isSearchPath`), signed in or not, because results depend on the searcher. The service worker treats it as network only (`network-only.ts`), so no result is stored on the device. `robots.ts` disallows `/search`, `/search?` and `/search/`. There is no sitemap entry for it.
+- **No logging of queries:** the query text, city, page and searcher id never reach a log, an error message, a header or a page title. Errors go through the Error_Map with fixed messages. `src/features/search/silence.test.ts` scans the route and feature code for this.
+- **Proxy rule:** a new route whose response depends on the viewer needs an entry in `proxy.ts` for `Cache-Control`, the Network_Only_List and the `robots.ts` disallow list. Prefetch requests are skipped by the proxy matcher and the page uses `prefetch={false}` on its links, so a prefetch never runs a search or records an appearance.
+- **Hosting logs:** a search is a `GET` with the text in the URL (`/search?q=...`), so the hosting platform's request logs (Vercel) may hold search terms. Pavio does not control that. Keep log retention short and say so in the privacy policy before real users arrive.
+- The searcher id comes from the server session, never from a parameter. The rate limit decision is in `docs/DEPLOYMENT.md`.
 ## Content Security Policy and headers
 
 `src/proxy.ts` makes a fresh nonce for every request and sends `Content-Security-Policy` built by `buildCsp` in `src/lib/security/headers.ts`. Scripts allow `'self'`, the nonce and `'strict-dynamic'`, with no `'unsafe-inline'`. Styles allow `'self'` and the nonce. Images and connections allow the Supabase origin (`connect-src` also allows its `wss` host). `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` and `upgrade-insecure-requests` are set. Development adds `'unsafe-eval'` and `'unsafe-inline'` for styles.
