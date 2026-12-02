@@ -878,3 +878,6 @@ Added section-list.shared.test.ts checking the profile page and the preview impo
 
 ## 2026-12-02 20:26 | 05-vouches-top8 | 13.1 Demo data and the demo login
 Dominic approved two seed entries and demo login option A, meaning two real logins and no signed in Playwright test. Added f8 (Otieno about Brian, hidden) and f9 (Kahawa Corner about Shamba Fresh, Top 8 position 1) to the cast, and the approved seed run on pavio gave nine vouches.
+
+## 2026-12-02 20:30 | 05-vouches-top8 | 14.1 Add the gate, header and cache tests
+Added tests/e2e/vouches.spec.ts, and all 10 runs pass at 360 px and 1440 px. The test caught a real bug: signed out redirects from app routes carried no Cache-Control, so proxy.ts now sets private, no-store on them. A stale server on port 3000 predates the profile header, so the e2e run used port 3100.
