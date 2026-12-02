@@ -818,3 +818,6 @@ Added queries.ts with seven reads and a mocked client test file with 10 cases. R
 
 ## 2026-12-02 19:16 | 05-vouches-top8 | 7.3 Add the create, update and delete actions with tests
 Added createVouch, updateVouch and deleteVouch in actions.ts with 14 mocked client tests. Edit sends the body first, then the audience, and stops at the first failure. If the subject handle cannot be read, the redirect falls back to /vouches.
+
+## 2026-12-02 19:17 | 05-vouches-top8 | 7.4 Add the Top 8 and hide actions with tests
+Added saveTop8 and setVouchHidden to actions.ts and extended the action tests to 21 cases. saveTop8 rebuilds the list from the database and makes one set_top8 call, or none after a refusal. setVouchHidden updates only hidden_by_subject for the acting subject.
