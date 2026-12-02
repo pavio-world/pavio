@@ -824,3 +824,6 @@ Added saveTop8 and setVouchHidden to actions.ts and extended the action tests to
 
 ## 2026-12-02 19:20 | 05-vouches-top8 | 7.5 Build the VouchForm and the create route
 Added vouch-form.tsx and the /vouches/new route. The form takes an extra subjectId prop and an optional vouchId prop so task 7.6 can reuse it for edit. Typecheck, lint, 680 unit tests and the build pass; the 360 px layout is not yet checked in a browser.
+
+## 2026-12-02 19:22 | 05-vouches-top8 | 7.6 Add the edit route and the delete control
+Added the /vouches/[id]/edit route and a Delete control in the form behind the existing ConfirmDialog. Another author vouch gives not found because the read filters to the author. After a delete the user lands on the subject profile, since the vouches screen arrives in task 8.1.
