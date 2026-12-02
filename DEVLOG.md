@@ -863,3 +863,6 @@ The profile page now reads page_items once per render, skips it on prefetch, and
 
 ## 2026-12-02 19:43 | 05-vouches-top8 | 10.3 Send private, no-store for every profile response
 The proxy now sends private, no-store for every non prefetch single segment profile path, signed in or not. Tests cover the header and the matcher skipping prefetch requests. proxy.ts and proxy.test.ts changed.
+
+## 2026-12-02 19:45 | 05-vouches-top8 | 11.1 Add the Vouches link to the app shell
+Added a Vouches link after Circles in the app layout nav. A new source scan test in vouches/nav.test.ts checks the entry and that the profile page holds no stray /vouches links. The e2e suite and the 360 px layout were not checked.
