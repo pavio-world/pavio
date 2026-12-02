@@ -854,3 +854,6 @@ Extended SectionList with sections, showEmpty, headings and top8Prompt props, ad
 
 ## 2026-12-02 19:38 | 05-vouches-top8 | 9.4 Add the page rows module with tests
 Added getPageRows in features/profiles/page-rows.ts as the only page_items caller, with four mocked client tests. It takes an optional prefetch flag that skips the read and returns no rows. A failed read logs only a scope and code.
+
+## 2026-12-02 19:39 | 05-vouches-top8 | 10.1 Add the VouchButton and the PublicProfile slots
+Added vouch-button.tsx and optional vouchState, vouchId and children props on PublicProfile. The profile page does not pass them yet, so nothing shows until task 10.2. PROGRESS.md quotes a test count of 740 that was not verified.
