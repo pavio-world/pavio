@@ -995,3 +995,6 @@ Added profile-tabs.tsx, about-panel.tsx and profile-sections.tsx, moved the bio 
 
 ## 2026-12-03 02:28 | 06-writing-gallery-status | 13.2 Wire the page and the View as preview
 Wired ProfileSections into the public [handle] page and the view-as preview, both reading rows once and signing media only for the rows returned. A test in section-list.shared.test.ts failed because it required both pages to import SectionList directly, so it now checks that both use ProfileSections, which imports the shared list. The full suite passes with 814 tests.
+
+## 2026-12-03 02:30 | 06-writing-gallery-status | 13.3 Proxy, network-only, robots and tests
+Made /write and /gallery signed in routes in proxy.ts, added a no-store rule for /p/[id], marked the three routes network-only and disallowed /write and /gallery in robots.ts, with tests for each. The robots entries are plain prefixes, so crawlers are also blocked from handles that start with write or gallery. That should be reviewed before launch. The three affected test files pass, the full suite was not run.
