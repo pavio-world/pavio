@@ -866,3 +866,6 @@ The proxy now sends private, no-store for every non prefetch single segment prof
 
 ## 2026-12-02 19:45 | 05-vouches-top8 | 11.1 Add the Vouches link to the app shell
 Added a Vouches link after Circles in the app layout nav. A new source scan test in vouches/nav.test.ts checks the entry and that the profile page holds no stray /vouches links. The e2e suite and the 360 px layout were not checked.
+
+## 2026-12-02 19:46 | 05-vouches-top8 | 11.2 Show Search_Trust on the search result card
+The search result card now shows a trust line when searchTrust is at least 1, using the one and many strings with fill. Tests cover 0, 1 and 3 in both languages. Ranking and the search function are untouched.
