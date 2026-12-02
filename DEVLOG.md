@@ -649,3 +649,6 @@ Draft Swahili, not yet reviewed by a native speaker. Dominic's review is task 12
 | `search.prev` | Previous | Iliyotangulia |
 | `search.next` | Next | Inayofuata |
 | `search.error.badPage` | That page of results is not available. Go back to the first page. | Ukurasa huo wa matokeo haupatikani. Rudi kwenye ukurasa wa kwanza. |
+
+## 2 Dec 2026 10:20 | 04-search-directory | 8.1 Check parity and list the new Swahili strings
+Checked that `en.ts` and `sw.ts` hold the same keys and that all 30 `search.*` keys are present and non empty in both. Searched the search feature, the page, the entry points, the nav and the 404 page and found no visible text outside `t()`, so no string changed. The Swahili reads naturally, and the full list is in a scratch section of this file for the pull request. The second native speaker check in `docs/LEGAL.md` stays open.
