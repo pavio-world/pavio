@@ -971,3 +971,6 @@ Added saveUpdate and clearUpdate to content/actions.ts using the plan helpers fr
 
 ## 2026-12-03 02:11 | 06-writing-gallery-status | 8. Checkpoint - logic and actions
 Ran lint, typecheck and the unit tests (75 files, 810 tests) and all passed. No files changed. The database, e2e and property suites were not run at this checkpoint.
+
+## 2026-12-03 02:12 | 06-writing-gallery-status | 9.1 Display components
+Added post-card, photo-tile, photo-tile-dialog and update-card components plus six photo and update strings in en.ts and sw.ts. Only the photo dialog is a client component and all images are plain lazy img tags. Typecheck and 810 unit tests pass, nothing was checked in a browser yet. The Swahili wording needs review in 15.1.
