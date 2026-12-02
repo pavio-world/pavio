@@ -848,3 +848,6 @@ Added top8-card.tsx and endorsement-card.tsx with 20 markup tests in vouch-cards
 
 ## 2026-12-02 19:34 | 05-vouches-top8 | 9.2 Extend RendererProps and register the two renderers
 Added optional author and subject fields to RendererProps and registered the top8 and received renderers in registry.ts. The registry uses createElement because it has no JSX. Tests check the two entries and that the other content types still fall back to GenericCard.
+
+## 2026-12-02 19:36 | 05-vouches-top8 | 9.3 Extend the SectionList and move the preview to the Card_Profile_Helper
+Extended SectionList with sections, showEmpty, headings and top8Prompt props, added owner-prompt.tsx, removed getDisplayNames, and moved the preview to getCardProfiles. Endorsements beyond six now sit in a native details element, so the preview caps them too. Decision 019 for this is still to be written in task 16.2.
