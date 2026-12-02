@@ -585,3 +585,5 @@ Added `src/features/search/result-view-model.ts` and a unit test file next to it
 Added `src/features/search/suggestions.ts` with the five suggestion words and `suggestionHref`, and a unit test file next to it. The file has no imports, and the test checks that no English word is a key in either string catalogue. Committed as 9098970 and 293c4e4. No decisions or problems came up.
 ## 2 Dec 2026 08:46 | 04-search-directory | 2.9 Add the signed in check with tests
 Added `src/features/search/signed-in.ts` with the pure `isSignedIn` and the server only `readSignedIn`, which makes one `getClaims()` call and no data access. The unit test mocks `server-only` so the one file loads in the unit project. No decisions or problems came up.
+## 2 Dec 2026 08:50 | 04-search-directory | 3.1 Map search.bad_page
+Added the `search.error.badPage` string in English and Swahili and one Error_Map row that maps `PT422 search.bad_page` to it. A unit test covers the new row and that other errors still give the generic result. Committed as d378f66, 1db8b20 and f8b2ef3. No decisions or problems came up.
