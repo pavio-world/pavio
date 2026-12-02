@@ -569,3 +569,5 @@ Checked that git is on branch spec/04-search-directory and that the working tree
 Committed the spec 04 tasks file as 539ddfd on the branch spec/04-search-directory and pushed the branch. The prompt brief was already tracked, so it needed no commit of its own. No decisions or problems came up.
 ## 2 Dec 2026 08:35 | 04-search-directory | 2.1 Add the City_List and the row type
 Added `src/config/cities.ts` with the ten Kenyan towns for the city filter and `src/features/search/types.ts` with the `SearchRow` type, nullable fields spelled out. Both are plain data and types with no database call. Committed as a073f43. No decisions or problems came up.
+## 2 Dec 2026 08:36 | 04-search-directory | 2.2 Add the Query_Normaliser with tests
+Added `src/features/search/normalise-query.ts` with `normaliseQuery`, `hasMinLength` and `MIN_LENGTH`, and a unit test file next to it. The normaliser collapses whitespace, removes control characters and cuts to 100 code points without lowercasing, because the database function does that. Committed as 56c686b and a702b38. No decisions or problems came up.
