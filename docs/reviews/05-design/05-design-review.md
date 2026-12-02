@@ -107,3 +107,12 @@ The retry link in the error alerts and the "Connections" link in the written emp
 
 - **H1: fixed.** Small blue links now use `text-brand-blue dark:text-link-on-dark` in `written-list.tsx`, `received-list.tsx`, `(app)/vouches/page.tsx`, `vouch-form.tsx` and `owner-prompt.tsx`. The "Show all" summary in `section-list.tsx` also has an underline. Commit `fix(vouches): use link-on-dark for small links in dark mode`.
 - **M1 to M6 and L1 to L8: open recommendations.** Not fixed in this task. No Critical findings were reported.
+
+## Re-review (H1 fix, commit cb7f8ef)
+
+**Verdict: H1 is fixed. No new Critical or High findings.**
+
+- **Code:** all six files from the diff now use `text-brand-blue dark:text-link-on-dark` on small links, and `section-list.tsx` "Show all" is underlined. No `text-primary` link remains in `src/features/vouches`, `src/features/view-as` or `src/app/(app)/vouches`.
+- **Contrast (computed):** `link-on-dark` #609AF8 on dark surface #1F1D1B is 5.98:1, on canvas #151413 is 6.55:1, on surface-subtle #2A2724 is 5.29:1. All pass 4.5:1. Light mode is unchanged (`brand-blue`).
+- **Live (dark, 360 px and 1440 px):** `/amina`, `/zawadi` and `/kahawacorner` load and the `--color-link-on-dark` token (#609af8) is in the served CSS. The `dark:` utility itself was not found in the CSS loaded by these pages, because they do not use it. Signed out, these public pages render no endorsement author links or "Show all" summary (no profile exposes more than six endorsements to a stranger), so the changed links were not reachable live. They were verified from code and token values only.
+- **Not checked:** signed-in screens (`/vouches`, vouch form, owner prompt) in the browser, and Swahili overflow. These are low risk because the change only swaps colour classes.
