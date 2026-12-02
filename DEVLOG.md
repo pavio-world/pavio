@@ -983,3 +983,6 @@ Added update-control.tsx and wired it into /edit and /business/edit with 15 new 
 
 ## 2026-12-03 02:20 | 06-writing-gallery-status | 11.1 Editor routes write and write/[id]
 Added post-form.tsx and the /write and /write/[id] pages with ten post strings in en.ts and sw.ts. Posts show no audience control because writing is always public. Typecheck and 812 unit tests pass. Saving redirects to /p/[id], which is built in 11.2, so it 404s until then.
+
+## 2026-12-03 02:22 | 06-writing-gallery-status | 11.2 Post page p/[id]
+Added the public /p/[id] server page, which renders the post body as plain text and returns the same 404 for any bad or hidden id. I exported coverUrl from view-models.ts so the page and the card share it. Typecheck and eslint pass, there is no page test or e2e run yet.
