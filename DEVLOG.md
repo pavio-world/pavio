@@ -696,3 +696,6 @@ Wrote the reserve_vouches_handle migration and added the vouches word to the pgT
 
 ## 2026-12-02 17:03 | 05-vouches-top8 | 2.2 Apply the migration and verify
 Applied the reserved handle migration to pavio and committed it with the two pgTAP edits. Docker was not running, so the pgTAP files were run through psql and passed; the DATABASE.md count is now 34. migration fetch stripped blank lines from two old migrations, which were restored and not committed.
+
+## 2026-12-02 18:23 | 05-vouches-top8 | 3.1 Re-check usage and write the migration and its pgTAP test
+Wrote the revoke_vouches_updated_at_select migration and 21_vouches_updated_at.test.sql. The recheck found three selects of vouches.updated_at in 09_circle_privacy.test.sql, so Dominic approved dropping that column from those selects. All three files are committed in task 3.3 with the apply.
