@@ -667,3 +667,5 @@ Typecheck, lint and build are clean, `npm test` passed 519 tests in 58 files, an
 
 ## 2 Dec 2026 12:20 | 04-search-directory | 14.1 Update the project documents
 Updated the architecture, security, launch, deployment and future feature documents for the `/search` route, its caching and the rule that queries are never logged. The privacy policy and a "show me in search" switch are now launch checklist items. The signed in e2e test stays skipped because seeded emails cannot receive a magic link, and Dominic chose login option A and signs in himself for the review. The demo data tests ran, and the seed added 22 coffee matches.
+## 2 Dec 2026 12:40 | 04-search-directory | 14.2 Write the decision records
+Added decision records 014 to 016. They cover why a search runs only on a submitted GET, why Next shows on a full page without a total, and why search trust, the ten town list and the English suggestion words are kept as they are. The Back to home link is decided from session claims so the empty screen calls no database function. No code changed.
