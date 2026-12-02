@@ -612,3 +612,40 @@ The Proxy now sends `Cache-Control: private, no-store` for `/search` and anythin
 Added /search to the network only prefixes, so the service worker never answers it from a cache. The unit test checks /search, /search?q=a and /search/x are network only, and /searcher and /searchlight are not. Typecheck and lint are clean.
 ## 2 Dec 2026 10:10 | 04-search-directory | 7.3 Disallow /search in robots
 Robots now disallows `/search$`, `/search?` and `/search/`, and the sitemap is unchanged and has no search URL. A test matcher shows `/search`, `/search?q=a` and `/search/x` are blocked while `/searchlight` and `/searcher` stay open. A source test confirms the search page metadata has `index: false` and the title "Pavio". Tests, typecheck, lint and build pass.
+
+## Scratch: spec 04 Swahili strings for the pull request (task 8.1)
+
+Draft Swahili, not yet reviewed by a native speaker. Dominic's review is task 12.1. The second native speaker check in `docs/LEGAL.md` stays open.
+
+| Key | English | Swahili |
+|---|---|---|
+| `search.title` | Search | Tafuta |
+| `search.hint.short` | Type at least 2 characters to search. | Andika angalau herufi 2 ili kutafuta. |
+| `search.results.for` | Results for | Matokeo ya |
+| `search.results.onPage` | Results on this page | Matokeo kwenye ukurasa huu |
+| `search.page` | Page | Ukurasa |
+| `search.none.title` | No one found | Hakuna aliyepatikana |
+| `search.none.body` | Check the spelling or try a broader word. | Angalia tahajia au jaribu neno pana zaidi. |
+| `search.noMore` | No more results. | Hakuna matokeo zaidi. |
+| `search.q.label` | Search people and businesses | Tafuta watu na biashara |
+| `search.submit` | Search | Tafuta |
+| `search.type.label` | Show | Onyesha |
+| `search.type.all` | People and businesses | Watu na biashara |
+| `search.type.person` | People | Watu |
+| `search.type.business` | Businesses | Biashara |
+| `search.card.person` | Person | Mtu |
+| `search.card.business` | Business | Biashara |
+| `search.city.label` | City | Jiji |
+| `search.city.any` | Any city | Jiji lolote |
+| `search.suggestions.title` | Try searching for | Jaribu kutafuta |
+| `search.suggest.nutritionist` | nutritionist | mtaalamu wa lishe |
+| `search.suggest.plumber` | plumber | fundi bomba |
+| `search.suggest.investor` | investor | mwekezaji |
+| `search.suggest.founder` | founder | mwanzilishi |
+| `search.suggest.cafe` | cafe | mkahawa |
+| `search.backHome` | Back to home | Rudi nyumbani |
+| `search.pager` | Pages of results | Kurasa za matokeo |
+| `search.entry.notFound` | Search for someone | Tafuta mtu |
+| `search.prev` | Previous | Iliyotangulia |
+| `search.next` | Next | Inayofuata |
+| `search.error.badPage` | That page of results is not available. Go back to the first page. | Ukurasa huo wa matokeo haupatikani. Rudi kwenye ukurasa wa kwanza. |
