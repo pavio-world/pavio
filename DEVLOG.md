@@ -723,3 +723,6 @@ Added button-state.ts with decideVouchButton and a test file with 16 cases cover
 
 ## 2026-12-02 19:04 | 05-vouches-top8 | 5.4 Add the Top8_Logic with tests
 Added top8-logic.ts with feature, unfeature, moveUp, moveDown, swap and validateList, and a test file with 37 table based cases. validateList reports duplicate before full, a choice the design left open and the tests now pin.
+
+## 2026-12-02 19:06 | 05-vouches-top8 | 5.5 Add the vouch rows to the Error_Map with their strings
+Added eight vouch.error keys in English and Swahili and a scope argument to mapDbError. Under the vouch scope acting.not_allowed gives a vouch message, and relationship callers are unchanged. errors.ts, errors.test.ts and both string files changed.
