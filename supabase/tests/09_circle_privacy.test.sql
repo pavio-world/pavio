@@ -215,7 +215,7 @@ select lives_ok(
                       created_at, updated_at from public.content_items) x
      union all
      select me.caller, 'vouches', pg_catalog.row_to_json(x)::text
-     from me, (select id, author_profile_id, subject_profile_id, body, top8_position, created_at, updated_at
+     from me, (select id, author_profile_id, subject_profile_id, body, top8_position, created_at
                from public.vouches) x
      union all
      select me.caller, 'can_view',
@@ -318,7 +318,7 @@ select lives_ok(
                       created_at, updated_at from public.content_items) x
      union all
      select me.caller, 'vouches', pg_catalog.row_to_json(x)::text
-     from me, (select id, author_profile_id, subject_profile_id, body, top8_position, created_at, updated_at
+     from me, (select id, author_profile_id, subject_profile_id, body, top8_position, created_at
                from public.vouches) x
      union all
      select me.caller, 'can_view',
@@ -378,7 +378,7 @@ select lives_ok(
                   created_at, updated_at from public.content_items) x
      union all
      select 'anon', 'vouches', pg_catalog.row_to_json(x)::text
-     from (select id, author_profile_id, subject_profile_id, body, top8_position, created_at, updated_at
+     from (select id, author_profile_id, subject_profile_id, body, top8_position, created_at
            from public.vouches) x
      union all
      select 'anon', 'can_view',

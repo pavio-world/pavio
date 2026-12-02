@@ -16,6 +16,17 @@ const handleTaken: DbErrorResult = { kind: "field", field: "handle", key: "onboa
 const labelInvalid: DbErrorResult = { kind: "field", field: "memberLabel", key: "circles.error.labelInvalid" };
 const notConnected: DbErrorResult = { kind: "message", key: "circles.error.notConnected" };
 
+const vouchNotAllowed: DbErrorResult = { kind: "message", key: "vouch.error.notAllowed" };
+const vouchGone: DbErrorResult = { kind: "message", key: "vouch.error.gone" };
+const top8Changed: DbErrorResult = { kind: "message", key: "vouch.error.top8Changed" };
+
+export type ErrorScope = "relationship" | "vouch";
+
+// Searched first for the vouch scope: a vouch is not a relationship, so its wording differs.
+const VOUCH_OVERRIDES: [code: string, text: string, result: DbErrorResult][] = [
+  ["PT403", "acting.not_allowed", vouchNotAllowed],
+];
+
 // code, then a substring of the message or constraint name. First match wins.
 const ROWS: [code: string, text: string, result: DbErrorResult][] = [
   ["PT403", "acting.not_allowed", notAllowed],
@@ -48,15 +59,31 @@ const ROWS: [code: string, text: string, result: DbErrorResult][] = [
   ["23514", "profiles_city_length", { kind: "field", field: "city", key: "business.error.cityLength" }],
   ["23514", "business_details_category_length", { kind: "field", field: "category", key: "business.error.categoryLength" }],
   ["PT422", "search.bad_page", { kind: "message", key: "search.error.badPage" }],
+  ["PT422", "vouch.self", vouchNotAllowed],
+  ["PT422", "vouch.managed_page", vouchNotAllowed],
+  ["PT422", "vouch.business_to_person", vouchNotAllowed],
+  ["PT422", "vouch.not_eligible", vouchNotAllowed],
+  ["PT403", "vouch.author_only", vouchNotAllowed],
+  ["PT403", "vouch.subject_only", vouchNotAllowed],
+  ["23505", "vouches_author_subject_key", { kind: "message", key: "vouch.error.exists" }],
+  ["23514", "vouches_body_length", { kind: "message", key: "vouch.error.bodyLength" }],
+  ["PT422", "content.circles_required", { kind: "message", key: "vouch.error.circlesRequired" }],
+  ["PT422", "audience.circle_not_owned", vouchGone],
+  ["PT404", "content.not_found", vouchGone],
+  ["PT422", "vouch.top8_full", { kind: "message", key: "vouch.error.top8Full" }],
+  ["PT422", "vouch.top8_duplicate", top8Changed],
+  ["PT422", "vouch.top8_not_author", top8Changed],
+  ["23505", "vouches_top8_uq", top8Changed],
   ["PT403", "view_as.not_owner", { kind: "message", key: "viewAs.error.notOwner" }],
   ["23514", "profiles_what_i_do_valid", { kind: "field", field: "tags", key: "edit.error.tags" }],
 ];
 
 // Maps a Postgres or PostgREST error to a string key. Never returns database text.
-export function mapDbError(error: DbError): DbErrorResult {
+export function mapDbError(error: DbError, scope: ErrorScope = "relationship"): DbErrorResult {
   const code = error?.code;
   const message = error?.message ?? "";
-  const row = ROWS.find(([c, text]) => c === code && message.includes(text));
+  const table = scope === "vouch" ? [...VOUCH_OVERRIDES, ...ROWS] : ROWS;
+  const row = table.find(([c, text]) => c === code && message.includes(text));
   return row ? row[2] : generic;
 }
 

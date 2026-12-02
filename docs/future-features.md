@@ -70,3 +70,11 @@ If blogging grows further (comments, post search, series), consider moving writi
 **Indexable profile pages (decision c).** Profile pages stay `noindex` and out of the sitemap. A later opt in lets a person or business allow indexing and a sitemap entry. It needs a per profile setting and a migration.
 **A "show me in search" switch (decision d).** Not built in spec 04. People are findable by their public fields. A switch lets someone leave search. It needs a migration, a change to the search function and a re-run of the Property 9 test. Dominic confirmed it can wait until after the 4 December 2026 submission. See the launch checklist in `docs/LEGAL.md`.
 **A "Connected" badge on results (decision e).** Not built. It needs a separate read of the searcher's own relationships, which the search function does not expose.
+
+## Vouch follow ups (spec 05)
+
+**A subject declining a vouch (decision NQ-4).** Today the subject can only hide a received vouch from their own page, and the author is not told. A decline would let the subject refuse a vouch before it is shown. It needs a status on `vouches`, a change to the Vouch_Button and a decision on whether the author is told (silence says no).
+
+**A batch audience read.** The edit screen reads one vouch's audience at a time. A single read for many vouches would help if `/vouches` ever shows audiences in the list. It needs a function that returns audiences for a set of ids through the same `can_view` rules.
+
+**Chunking the card profile read.** `getCardProfiles` passes every id in the URL of one `.in()` call, which is fine for about 150 uuids (one page of cards). If a page can ever show more, split the ids into chunks of about 100.

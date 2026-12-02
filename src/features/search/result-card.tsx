@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { InitialsAvatar } from "@/components/initials-avatar";
 import { t, type Lang } from "@/lib/i18n";
+import { fill } from "@/lib/i18n/fill";
 import type { ResultCardModel } from "./result-view-model";
 
 // The name is the one link; its ::after layer stretches over the whole card.
@@ -24,6 +25,11 @@ export function ResultCard({ lang, ...c }: ResultCardModel & { lang: Lang }) {
               <span key={i} className="break-words rounded-pill bg-muted px-2 py-0.5">{tag}</span>
             ))}
             {c.moreTags > 0 && <span className="px-1 py-0.5">+{c.moreTags}</span>}
+          </p>
+        )}
+        {c.searchTrust > 0 && (
+          <p className="text-sm text-muted-foreground">
+            {c.searchTrust === 1 ? t("search.card.trust.one", lang) : fill(t("search.card.trust.many", lang), c.searchTrust)}
           </p>
         )}
         {c.bio && <p className="mt-2 break-words text-sm">{c.bio}</p>}

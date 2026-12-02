@@ -26,23 +26,3 @@ export async function getViewAsRows(
   }
   return { ok: true, rows: data ?? [] };
 }
-
-// Public columns only. A failure gives an empty map, so names fall back to a placeholder.
-export async function getDisplayNames(
-  ids: readonly string[],
-): Promise<Map<string, string>> {
-  const names = new Map<string, string>();
-  if (ids.length === 0) return names;
-  const supabase = await createClient();
-  // shortcut: .in() puts the ids in the URL, which holds about 150 uuids; chunk the ids or use a function if one page can pass that.
-  const { data, error } = await supabase
-    .from("profiles")
-    .select("id, display_name")
-    .in("id", [...ids]);
-  if (error) {
-    logDbError("view-as.names", error);
-    return names;
-  }
-  for (const p of data ?? []) names.set(p.id, p.display_name);
-  return names;
-}

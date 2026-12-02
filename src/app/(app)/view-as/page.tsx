@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { getActingContext } from "@/features/acting-as/helper";
+import { getCardProfiles } from "@/features/profiles/card-profiles";
 import { ProfileHeader } from "@/features/profiles/profile-header";
 import { getPublicProfile, getRelationshipCounts } from "@/features/profiles/queries";
 import { getMyRelationships } from "@/features/relationships/queries";
@@ -13,7 +14,7 @@ import { getPickerCircleData } from "@/features/view-as/picker/picker-data";
 import { ViewerPicker } from "@/features/view-as/picker/viewer-picker";
 import { previewState } from "@/features/view-as/preview-state";
 import { PreviewBanner } from "@/features/view-as/preview-banner";
-import { getDisplayNames, getViewAsRows } from "@/features/view-as/queries";
+import { getViewAsRows } from "@/features/view-as/queries";
 import { resolveViewer, simulatedViewerId } from "@/features/view-as/resolve-viewer";
 import { SectionList } from "@/features/view-as/section-list";
 import { t } from "@/lib/i18n";
@@ -75,7 +76,7 @@ export default async function ViewAsPage({
         .filter((id): id is string => !!id),
     ),
   ];
-  const names = await getDisplayNames(ids);
+  const profiles = await getCardProfiles(ids);
   const state = previewState(
     result.ok ? { viewer, rows } : { viewer, errorKey: result.messageKey },
   );
@@ -102,7 +103,13 @@ export default async function ViewAsPage({
         <>
           <ProfileHeader profile={profile} counts={counts} lang={lang} />
           <DisabledRelationshipButton pageType={profile.type} lang={lang} />
-          <SectionList groups={state.groups} names={names} lang={lang} />
+          <SectionList
+            groups={state.groups}
+            profiles={profiles}
+            lang={lang}
+            sections={["content", "top8", "received", "other"]}
+            showEmpty
+          />
         </>
       )}
     </>,

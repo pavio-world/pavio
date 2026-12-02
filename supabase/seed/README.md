@@ -15,7 +15,7 @@ npm run seed:verify   # run the seed twice and fail unless both fingerprints mat
 
 - Five demo logins (`<name>@demo.pavio.world`): Amina, Brian, Zawadi, Otieno, Wanjiru.
 - Seven profiles: those five people plus two businesses, Kahawa Corner and Shamba Fresh Supplies, with business details and managers.
-- Ten relationships (connections and follows), four circles, eleven content items (including one expired story) and seven vouches (including one hidden by its subject).
+- Ten relationships (connections and follows), four circles, eleven content items (including one expired story) and nine vouches (including two hidden by their subjects).
 
 All rows have fixed ids, so a second run changes nothing. Story times are refreshed on every run, so they are left out of the fingerprint.
 

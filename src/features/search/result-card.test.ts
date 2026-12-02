@@ -56,9 +56,19 @@ describe("ResultList markup (Property 2)", () => {
     expect(h).toContain("&lt;script&gt;");
   });
 
-  it("never renders avatar_path, country, rank or trust", () => {
+  it("never renders avatar_path, country or rank", () => {
     const h = html([row(1, { avatar_path: "secret/path.png", country: "Kenya", what_i_do: ["a"] })]);
-    for (const s of ["secret/path.png", "Kenya", "0.987654", "4242"]) expect(h).not.toContain(s);
+    for (const s of ["secret/path.png", "Kenya", "0.987654"]) expect(h).not.toContain(s);
+  });
+
+  it("shows the trust line only above 0, singular for 1, filled for more", () => {
+    expect(html([row(1, { search_trust: 0 })])).not.toMatch(/Vouched for/);
+    expect(html([row(1, { search_trust: 0 })], "sw")).not.toContain("Uthibitisho");
+    expect(html([row(1, { search_trust: 1 })])).toContain("Vouched for by 1 person");
+    expect(html([row(1, { search_trust: 1 })], "sw")).toContain("Uthibitisho kutoka kwa mtu 1");
+    expect(html([row(1, { search_trust: 3 })])).toContain("Vouched for by 3 people");
+    expect(html([row(1, { search_trust: 3 })], "sw")).toContain("Uthibitisho kutoka kwa watu 3");
+    expect(html([row(1, { search_trust: 3 })])).not.toContain("{n}");
   });
 
   it("has exactly one link per card, with +N for extra tags", () => {

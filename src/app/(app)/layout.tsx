@@ -16,6 +16,7 @@ import { getInterfaceLanguage } from "@/lib/i18n/server";
 const NAV: { key: StringKey; href?: string; also?: string[] }[] = [
   { key: "nav.connections", href: "/connections" },
   { key: "nav.circles", href: "/circles" },
+  { key: "nav.vouches", href: "/vouches" },
   { key: "nav.edit", href: "/edit", also: ["/business/edit"] },
   { key: "nav.notifications" },
   { key: "nav.search", href: "/search" },

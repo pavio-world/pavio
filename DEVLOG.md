@@ -681,3 +681,236 @@ Tasks 15.1 to 15.3 found no Critical or High findings, so no fix was made and no
 
 ## 2 Dec 2026 15:00 | 04-search-directory | 16.1 Open the pull request
 Committed the completed task markers on their own and pushed `spec/04-search-directory`. Opened pull request 7 into `main` titled "Spec 04: Search and the directory", with the summary, spec link, task checklist, database changes, test results, review reports and notes. The notes list the 30 new Swahili strings and the known limits. Dominic reviews and merges.
+
+## 2026-12-02 16:43 | 05-vouches-top8 | 1.1 Confirm the branch and the clean state
+Confirmed the branch is spec/05-vouches-top8 and the tree holds only the untracked spec folder and brief. No files changed. product.md and LEGAL.md already carry the vouch default and the property run row.
+
+## 2026-12-02 16:43 | 05-vouches-top8 | 1.2 Commit the brief and the spec files, then push
+Committed the spec 05 prompt and the spec files as two commits and pushed the branch with upstream tracking. tasks.meta.json is gitignored so it was left out.
+
+## 2026-12-02 16:44 | 05-vouches-top8 | 1.3 Update PROGRESS.md for the start of the spec
+Added a Spec 05 line to PROGRESS.md naming the branch, the two planned migrations and the absence of property tests. Next step is task 2.
+
+## 2026-12-02 16:49 | 05-vouches-top8 | 2.1 Write the migration and the pgTAP test edits
+Wrote the reserve_vouches_handle migration and added the vouches word to the pgTAP lists in 01_schema and 17_terms_acceptances. The files are committed in task 2.2 together with the apply, because the tests fail until the migration is live.
+
+## 2026-12-02 17:03 | 05-vouches-top8 | 2.2 Apply the migration and verify
+Applied the reserved handle migration to pavio and committed it with the two pgTAP edits. Docker was not running, so the pgTAP files were run through psql and passed; the DATABASE.md count is now 34. migration fetch stripped blank lines from two old migrations, which were restored and not committed.
+
+## 2026-12-02 18:23 | 05-vouches-top8 | 3.1 Re-check usage and write the migration and its pgTAP test
+Wrote the revoke_vouches_updated_at_select migration and 21_vouches_updated_at.test.sql. The recheck found three selects of vouches.updated_at in 09_circle_privacy.test.sql, so Dominic approved dropping that column from those selects. All three files are committed in task 3.3 with the apply.
+
+## 2026-12-02 18:40 | 05-vouches-top8 | 3.2 and 3.3 Updated_at migration applied
+Dominic approved the revoke in chat and it was applied to pavio. Test 21 needed set constraints all immediate before disabling the trigger. Tests 21, 09, 20 and 01 pass through psql; DATABASE.md no longer lists updated_at in the vouches grant.
+
+## 2026-12-02 18:43 | 05-vouches-top8 | 4.1 Check the vouch_received notification on real rows
+Ran a rolled back script on pavio that created public, connections and circles vouches. All 13 assertions held: the notification data holds only actor handle, name and type, and no vouch text, audience or circle. No files changed and no fixture rows remain.
+
+## 2026-12-02 18:58 | 05-vouches-top8 | 4.2 Check column exposure in a rolled back transaction
+Probed vouches column access as author and subject in a rolled back transaction. audience, hidden_by_subject and updated_at all raise 42501 and item_circles returns no rows to the subject. No files changed and nothing was left behind.
+
+## 2026-12-02 18:59 | 05-vouches-top8 | 4.3 Draft the privacy review file
+Added docs/reviews/05-privacy-review.md with the pre implementation checks: the updated_at leak and its fix, the notification check and the column exposure check. PROGRESS.md was updated. The file cites decision 017, which a later task creates.
+
+## 2026-12-02 19:01 | 05-vouches-top8 | 5.1 Add the Vouch_Schema with tests
+Added src/features/vouches/schema.ts and schema.test.ts with 24 example tests. The schema also exports a Top8Op type for the later actions. Typecheck and lint are clean.
+
+## 2026-12-02 19:02 | 05-vouches-top8 | 5.2 Add the fill helper with tests
+Added src/lib/i18n/fill.ts and fill.test.ts with three cases. Typecheck and lint are clean.
+
+## 2026-12-02 19:03 | 05-vouches-top8 | 5.3 Add the Vouch_Button_Function with tests
+Added button-state.ts with decideVouchButton and a test file with 16 cases covering the nine rows and the edge cases. Typecheck and lint are clean.
+
+## 2026-12-02 19:04 | 05-vouches-top8 | 5.4 Add the Top8_Logic with tests
+Added top8-logic.ts with feature, unfeature, moveUp, moveDown, swap and validateList, and a test file with 37 table based cases. validateList reports duplicate before full, a choice the design left open and the tests now pin.
+
+## 2026-12-02 19:06 | 05-vouches-top8 | 5.5 Add the vouch rows to the Error_Map with their strings
+Added eight vouch.error keys in English and Swahili and a scope argument to mapDbError. Under the vouch scope acting.not_allowed gives a vouch message, and relationship callers are unchanged. errors.ts, errors.test.ts and both string files changed.
+
+## 2026-12-02 19:07 | 05-vouches-top8 | 5.6 Add the Card_Profile_Helper with tests
+Added getCardProfiles in features/profiles/card-profiles.ts with four mocked client tests. It makes one query on four public columns and logs only a scope and code on failure. getDisplayNames stays until task 9.3.
+
+## 2026-12-02 19:09 | 05-vouches-top8 | 5.7 Add the view models with tests
+Added view-models.ts with the four card and row models and 16 example tests, including the key set checks that keep audience, circle and hidden fields out of the models. The design named no written or received row types, so structural ones were defined here. Typecheck caught a wrong dot colour name in the first test draft.
+
+## 2026-12-02 19:10 | 05-vouches-top8 | 6.1 Add the remaining English and Swahili strings
+Added 56 vouch and search trust keys to en.ts and sw.ts, taken from the design section 12 table. The Swahili is the draft wording and still needs Dominic review. The i18n tests and typecheck pass.
+
+## Spec 05 Swahili strings for review
+
+Scratch list for the pull request and task 15. Key parity test (`src/lib/i18n/index.test.ts`) passes: `en.ts` and `sw.ts` both hold 304 keys, and all 64 keys below (task 5.5 `vouch.error.*` and task 6.1 keys) are non empty in both. The second native speaker check in `docs/LEGAL.md` stays open; Dominic reviews this list in task 15.
+
+| Key | English | Swahili |
+|---|---|---|
+| `nav.vouches` | Vouches | Uthibitisho |
+| `vouch.error.load` | We could not load your vouches. | Hatukuweza kupakia uthibitisho wako. |
+| `vouch.error.notAllowed` | You can't vouch for this page. | Huwezi kuthibitisha ukurasa huu. |
+| `vouch.error.exists` | You already vouched for this page. | Tayari umeshathibitisha ukurasa huu. |
+| `vouch.error.bodyLength` | Write between 1 and 500 characters. | Andika herufi 1 hadi 500. |
+| `vouch.error.circlesRequired` | Choose at least one circle. | Chagua angalau mduara mmoja. |
+| `vouch.error.gone` | That vouch is no longer available. | Uthibitisho huo haupatikani tena. |
+| `vouch.error.top8Full` | Your Top 8 is full. Replace one to add another. | Top 8 yako imejaa. Badilisha mmoja ili kuongeza mwingine. |
+| `vouch.error.top8Changed` | Your Top 8 changed. Reload and try again. | Top 8 yako imebadilika. Pakia upya ujaribu tena. |
+| `vouch.button.signIn` | Sign in to vouch | Ingia ili kuthibitisha |
+| `vouch.button.vouch` | Vouch | Thibitisha |
+| `vouch.button.edit` | Edit your vouch | Hariri uthibitisho wako |
+| `vouch.form.titleNew` | Vouch for | Mthibitishie |
+| `vouch.form.titleEdit` | Edit your vouch for | Hariri uthibitisho wako kwa |
+| `vouch.form.bodyLabel` | What would you say about them? | Ungesema nini kuwahusu? |
+| `vouch.form.counter` | {n} of 500 | {n} kati ya 500 |
+| `vouch.form.audienceLegend` | Who can see this vouch | Nani anaweza kuona uthibitisho huu |
+| `vouch.form.public` | Everyone | Kila mtu |
+| `vouch.form.connections` | My connections | Miunganisho yangu |
+| `vouch.form.circles` | Chosen circles | Miduara niliyochagua |
+| `vouch.form.searchNote` | A public vouch that you feature in your Top 8 also helps this page in search. | Uthibitisho wa wazi unaouweka kwenye Top 8 yako pia husaidia ukurasa huu kutafutwa. |
+| `vouch.form.noCircles` | You have no circles yet. | Bado huna miduara. |
+| `vouch.form.createCircle` | Create a circle | Unda mduara |
+| `vouch.form.send` | Send | Tuma |
+| `vouch.form.save` | Save | Hifadhi |
+| `vouch.form.delete` | Delete this vouch | Futa uthibitisho huu |
+| `vouch.form.deleteConfirm` | Delete this vouch? This cannot be undone. | Kufuta uthibitisho huu? Hili haliwezi kutenduliwa. |
+| `vouch.notice.sent` | Your vouch was sent. | Uthibitisho wako umetumwa. |
+| `vouch.notice.saved` | Your vouch was saved. | Uthibitisho wako umehifadhiwa. |
+| `vouch.notice.deleted` | Your vouch was deleted. | Uthibitisho wako umefutwa. |
+| `vouch.tab.written` | Vouches I wrote | Nilizoandika |
+| `vouch.tab.received` | Vouches about me | Zinazonihusu |
+| `vouch.tabs.label` | Vouches | Uthibitisho |
+| `vouch.written.empty` | You have not vouched for anyone yet. Vouch for someone you are connected with. | Bado hujamthibitishia mtu yeyote. Mthibitishie mtu uliyeunganishwa naye. |
+| `vouch.written.count` | {n} of 8 featured | {n} kati ya 8 zimewekwa |
+| `vouch.written.featured` | In your Top 8 | Kwenye Top 8 yako |
+| `vouch.written.position` | Position | Nafasi |
+| `vouch.written.narrowNote` | Still shown to the people who can see it, but only public vouches count toward search ranking. | Bado huonekana kwa wanaoweza kuuona, lakini ni uthibitisho wa wazi tu unaohesabiwa kwenye cheo cha utafutaji. |
+| `vouch.action.feature` | Feature | Weka kwenye Top 8 |
+| `vouch.action.unfeature` | Remove from Top 8 | Ondoa kwenye Top 8 |
+| `vouch.action.up` | Move up | Pandisha |
+| `vouch.action.down` | Move down | Shusha |
+| `vouch.action.replace` | Replace in my Top 8 | Badilisha kwenye Top 8 yangu |
+| `vouch.action.replaceWhich` | Which one should it replace? | Ibadilishe ipi? |
+| `vouch.action.edit` | Edit | Hariri |
+| `vouch.aria.feature` | Feature vouch for | Weka kwenye Top 8 uthibitisho kwa |
+| `vouch.aria.unfeature` | Remove from Top 8 the vouch for | Ondoa kwenye Top 8 uthibitisho kwa |
+| `vouch.aria.up` | Move up the vouch for | Pandisha uthibitisho kwa |
+| `vouch.aria.down` | Move down the vouch for | Shusha uthibitisho kwa |
+| `vouch.aria.replace` | Replace a featured vouch with the one for | Badilisha uthibitisho ulioweka na ule wa |
+| `vouch.received.empty` | Nobody has vouched for you yet. | Bado hakuna aliyekuthibitishia. |
+| `vouch.received.note` | Hiding a vouch removes it from your own page only. The person who wrote it is not told. | Kuficha uthibitisho huuondoa kwenye ukurasa wako tu. Aliyeuandika hajulishwi. |
+| `vouch.received.hide` | Hide from my page | Ficha kwenye ukurasa wangu |
+| `vouch.received.show` | Show again | Onyesha tena |
+| `vouch.received.hiddenState` | Hidden from your page | Umefichwa kwenye ukurasa wako |
+| `vouch.section.top8` | Top 8 | Top 8 |
+| `vouch.section.top8Business` | Trusted partners | Washirika wanaoaminika |
+| `vouch.section.received` | Endorsements | Uthibitisho uliopokelewa |
+| `vouch.showAll` | Show all | Onyesha zote |
+| `vouch.prompt.person` | Vouch for people you trust to build your Top 8 | Wathibitishie watu unaowaamini ili ujenge Top 8 yako |
+| `vouch.prompt.business` | Vouch for partners you trust to build your trusted partners | Wathibitishie washirika unaowaamini ili ujenge washirika wako wanaoaminika |
+| `vouch.loading` | Loading your vouches | Inapakia uthibitisho wako |
+| `search.card.trust.one` | Vouched for by 1 person | Uthibitisho kutoka kwa mtu 1 |
+| `search.card.trust.many` | Vouched for by {n} people | Uthibitisho kutoka kwa watu {n} |
+
+## 2026-12-02 19:11 | 05-vouches-top8 | 6.2 Check parity and list the new Swahili strings
+Confirmed en.ts and sw.ts both hold 304 keys with all 64 new keys non empty. Listed the new Swahili strings in a section of this file for Dominic review in task 15. The second native speaker check in LEGAL.md stays open.
+
+## 2026-12-02 19:12 | 05-vouches-top8 | 7.1 Gate the new routes before any exists
+Added /vouches to the proxy app routes, the service worker network only list and the robots disallow list, with tests in the three matching test files. Robots uses /vouches$, /vouches? and /vouches/ so handles that start with vouches stay open.
+
+## 2026-12-02 19:14 | 05-vouches-top8 | 7.2 Add the Vouch_Queries with mocked client tests
+Added queries.ts with seven reads and a mocked client test file with 10 cases. Reads select granted columns only, and hidden comes only from the my_received_vouches function. getVouchState skips the read for viewers who can never vouch.
+
+## 2026-12-02 19:16 | 05-vouches-top8 | 7.3 Add the create, update and delete actions with tests
+Added createVouch, updateVouch and deleteVouch in actions.ts with 14 mocked client tests. Edit sends the body first, then the audience, and stops at the first failure. If the subject handle cannot be read, the redirect falls back to /vouches.
+
+## 2026-12-02 19:17 | 05-vouches-top8 | 7.4 Add the Top 8 and hide actions with tests
+Added saveTop8 and setVouchHidden to actions.ts and extended the action tests to 21 cases. saveTop8 rebuilds the list from the database and makes one set_top8 call, or none after a refusal. setVouchHidden updates only hidden_by_subject for the acting subject.
+
+## 2026-12-02 19:20 | 05-vouches-top8 | 7.5 Build the VouchForm and the create route
+Added vouch-form.tsx and the /vouches/new route. The form takes an extra subjectId prop and an optional vouchId prop so task 7.6 can reuse it for edit. Typecheck, lint, 680 unit tests and the build pass; the 360 px layout is not yet checked in a browser.
+
+## 2026-12-02 19:22 | 05-vouches-top8 | 7.6 Add the edit route and the delete control
+Added the /vouches/[id]/edit route and a Delete control in the form behind the existing ConfirmDialog. Another author vouch gives not found because the read filters to the author. After a delete the user lands on the subject profile, since the vouches screen arrives in task 8.1.
+
+## 2026-12-02 19:24 | 05-vouches-top8 | 8.1 Build the screen shell and the read only Written_Tab
+Added the /vouches page with native link tabs, Suspense and a read only written list. Featured vouches come first, and item_audience runs only for featured vouches to set the narrowed note. The Received tab is empty until task 8.4.
+
+## 2026-12-02 19:26 | 05-vouches-top8 | 8.2 Add Feature, Unfeature, Move up and Move down
+Made written-list.tsx a client component with Feature, Remove, Move up and Move down buttons that call saveTop8. Boundary buttons are disabled and every label includes the subject name. Click behaviour is not covered by the three markup tests and is left to Playwright.
+
+## 2026-12-02 19:28 | 05-vouches-top8 | 8.3 Add the swap and the full message
+Added a Replace in my Top 8 control to non featured rows when eight are featured, using a native details, select and confirm button that posts a swap. The full and changed messages reuse the existing alert line. One test was added to written-list.test.ts.
+
+## 2026-12-02 19:29 | 05-vouches-top8 | 8.4 Add the read only Received_Tab
+Added received-list.tsx and the received tab on /vouches, listing every received vouch newest first with a hidden badge and no audience or circle data. Three markup tests check there is no control or audience text.
+
+## 2026-12-02 19:31 | 05-vouches-top8 | 8.5 Add Hide from my page and Show again
+Made received-list.tsx a client component with Hide from my page and Show again buttons that call setVouchHidden. Added vouch.aria.hide and vouch.aria.show in both languages; the Swahili wording needs Dominic review in task 15.
+
+## 2026-12-02 19:33 | 05-vouches-top8 | 9.1 Add the Top8_Card and the Endorsement_Card with tests
+Added top8-card.tsx and endorsement-card.tsx with 20 markup tests in vouch-cards.test.ts. The name is a single link to the profile and vouch text renders as plain text, so link or HTML lookalikes stay inert.
+
+## 2026-12-02 19:34 | 05-vouches-top8 | 9.2 Extend RendererProps and register the two renderers
+Added optional author and subject fields to RendererProps and registered the top8 and received renderers in registry.ts. The registry uses createElement because it has no JSX. Tests check the two entries and that the other content types still fall back to GenericCard.
+
+## 2026-12-02 19:36 | 05-vouches-top8 | 9.3 Extend the SectionList and move the preview to the Card_Profile_Helper
+Extended SectionList with sections, showEmpty, headings and top8Prompt props, added owner-prompt.tsx, removed getDisplayNames, and moved the preview to getCardProfiles. Endorsements beyond six now sit in a native details element, so the preview caps them too. Decision 019 for this is still to be written in task 16.2.
+
+## 2026-12-02 19:38 | 05-vouches-top8 | 9.4 Add the page rows module with tests
+Added getPageRows in features/profiles/page-rows.ts as the only page_items caller, with four mocked client tests. It takes an optional prefetch flag that skips the read and returns no rows. A failed read logs only a scope and code.
+
+## 2026-12-02 19:39 | 05-vouches-top8 | 10.1 Add the VouchButton and the PublicProfile slots
+Added vouch-button.tsx and optional vouchState, vouchId and children props on PublicProfile. The profile page does not pass them yet, so nothing shows until task 10.2. PROGRESS.md quotes a test count of 740 that was not verified.
+
+## 2026-12-02 19:42 | 05-vouches-top8 | 10.2 Show Top 8 and Endorsements on the profile page
+The profile page now reads page_items once per render, skips it on prefetch, and shows the Top 8 and Endorsements through SectionList. It also shows the vouch button and a sent or saved notice. getVouchState gained a prefetch option so a prefetch never shows edit. The e2e tests were not run yet.
+
+## 2026-12-02 19:43 | 05-vouches-top8 | 10.3 Send private, no-store for every profile response
+The proxy now sends private, no-store for every non prefetch single segment profile path, signed in or not. Tests cover the header and the matcher skipping prefetch requests. proxy.ts and proxy.test.ts changed.
+
+## 2026-12-02 19:45 | 05-vouches-top8 | 11.1 Add the Vouches link to the app shell
+Added a Vouches link after Circles in the app layout nav. A new source scan test in vouches/nav.test.ts checks the entry and that the profile page holds no stray /vouches links. The e2e suite and the 360 px layout were not checked.
+
+## 2026-12-02 19:46 | 05-vouches-top8 | 11.2 Show Search_Trust on the search result card
+The search result card now shows a trust line when searchTrust is at least 1, using the one and many strings with fill. Tests cover 0, 1 and 3 in both languages. Ranking and the search function are untouched.
+
+## 2026-12-02 20:15 | 05-vouches-top8 | 12.1 Add the vouches silence test
+Added vouches/silence.test.ts, a source scan with a fires and an allows fixture for each rule. It caught five vouch links without prefetch false in written-list, received-list and vouch-form, which were fixed in a separate commit.
+
+## 2026-12-02 20:17 | 05-vouches-top8 | 12.2 Add the same SectionList test and the route coverage assertion
+Added section-list.shared.test.ts checking the profile page and the preview import one SectionList file, and extended reserved-handles.test.ts to assert the vouches route folder and word. The full unit suite passes with 802 tests.
+
+## 2026-12-02 20:26 | 05-vouches-top8 | 13.1 Demo data and the demo login
+Dominic approved two seed entries and demo login option A, meaning two real logins and no signed in Playwright test. Added f8 (Otieno about Brian, hidden) and f9 (Kahawa Corner about Shamba Fresh, Top 8 position 1) to the cast, and the approved seed run on pavio gave nine vouches.
+
+## 2026-12-02 20:30 | 05-vouches-top8 | 14.1 Add the gate, header and cache tests
+Added tests/e2e/vouches.spec.ts, and all 10 runs pass at 360 px and 1440 px. The test caught a real bug: signed out redirects from app routes carried no Cache-Control, so proxy.ts now sets private, no-store on them. A stale server on port 3000 predates the profile header, so the e2e run used port 3100.
+
+## 2026-12-02 20:35 | 05-vouches-top8 | 14.2 Add the demo data and prefetch tests
+Added two e2e tests: signed out /amina shows only public vouches, and prefetch requests render no vouch rows. The full e2e run passes with 78 tests on port 3100. A lone next-router-prefetch header without rsc is dropped by Next.js, so that variant checks only that private vouch texts are absent. No signed in test, per demo login option A.
+
+## 2026-12-02 21:01 | 05-vouches-top8 | 15.1 Review the Swahili strings
+Dominic approved all spec 05 Swahili strings as written, including the two aria keys added in task 8.5. No change was made to sw.ts. The second native speaker check in LEGAL.md is a separate item and stays open.
+
+## 2026-12-02 21:03 | 05-vouches-top8 | 16.1 Update the project documents
+Updated ARCHITECTURE, SECURITY, LEGAL, future-features, AGENTS and PROGRESS for spec 05. Skipped on purpose: the property tests (Req 29, no fast-check file added and no Property_Suite run, to be rerun before launch per LEGAL.md) and a signed in Playwright test (demo login option A, because seeded emails cannot receive a magic link). Demo data was not skipped: both seed entries were added.
+
+## 2026-12-02 21:05 | 05-vouches-top8 | 16.2 Write the decision records
+Wrote decisions 017 to 022 in docs/decisions and added one line to decision 013. They cover the hidden vouch limit and profile caching, the button and form routes, the shared SectionList, the Top 8 save, the search trust line and the updated_at revoke. They went in one commit because the task names a single message.
+
+## 2026-12-02 21:16 | 05-vouches-top8 | 17.1 Run every check once
+Typecheck, lint, 804 unit tests, the build and 78 e2e tests all pass, as do pgTAP files 01, 03, 08, 09, 17, 20 and 21. The security advisor matches the baseline and only the two approved migrations were added. No property test file was added and the Property_Suite was not run.
+
+## 2026-12-02 21:19 | 05-vouches-top8 | 18.1 Run the privacy-reviewer
+The privacy-reviewer passed with no Critical or High findings. The report is appended to docs/reviews/05-privacy-review.md, and decision 017 now names the Medium finding: an author can infer a hide when their vouch disappears from the subject Endorsements. The product accepts this and no code changed.
+
+## 2026-12-02 21:33 | 05-vouches-top8 | 18.2 Run the security-reviewer
+No security-reviewer agent was available, so a documented self review was written to docs/reviews/05-security-review.md. It found no Critical or High issues. One Medium remains open: the proxy matcher skips handles that start with an asset name such as brand or icon, so those profile pages miss the no-store header.
+
+## 2026-12-02 22:27 | 05-vouches-top8 | 18.3 Run the design-reviewer with screenshots
+The design-reviewer found one High issue: small blue links failed contrast in dark mode at 2.8 to 1. They now use the link-on-dark token, with an underline on Show all. Six Medium and eight Low findings are recorded as open recommendations in docs/reviews/05-design/.
+
+## 2026-12-02 22:31 | 05-vouches-top8 | 18.4 Re-run the reviewers after any fix until clean
+Re-ran the design-reviewer after the dark mode link fix and it found no open Critical or High issues. Only the design review had a High finding, so the privacy and security reviews were not repeated. Typecheck, 804 tests, lint and build pass, and the security advisor still matches the baseline.
+
+## 2026-12-02 22:33 | 05-vouches-top8 | 19.1 Open the pull request
+Opened pull request 8 into main with the required headings, the reviews, the open recommendations and the known limits. The branch is not merged, since only Dominic merges.
+
+## 2026-12-02 23:20 | 05-vouches-top8 | 19.2 Review and merge, then stop
+Marked complete at Dominic request. Pull request 8 is open for his review and merge; no code changed.

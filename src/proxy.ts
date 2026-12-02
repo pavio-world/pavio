@@ -14,7 +14,7 @@ export function isAssetPath(pathname: string): boolean {
   );
 }
 
-const APP_ROUTES = ["/home", "/onboarding", "/connections", "/circles", "/business", "/edit", "/view-as"];
+const APP_ROUTES = ["/home", "/onboarding", "/connections", "/circles", "/business", "/edit", "/view-as", "/vouches"];
 
 export function isAppRoute(pathname: string): boolean {
   return APP_ROUTES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
@@ -80,11 +80,12 @@ export async function proxy(request: NextRequest) {
     response.headers.forEach((value, key) => {
       if (["cache-control", "expires", "pragma"].includes(key)) redirect.headers.set(key, value);
     });
+    redirect.headers.set("Cache-Control", "private, no-store");
     return withSecurityHeaders(redirect, csp);
   }
   // Layouts cannot set response headers, so signed in pages are marked here.
-  // Profile pages show a button that depends on the session, so a signed in response is never shared.
-  if (isAppRoute(pathname) || isSearchPath(pathname) || (data?.claims && isProfilePath(pathname))) {
+  // Profile pages vary by viewer, and a signed out response must not be shared either.
+  if (isAppRoute(pathname) || isSearchPath(pathname) || isProfilePath(pathname)) {
     response.headers.set("Cache-Control", "private, no-store");
   }
   return withSecurityHeaders(response, csp);

@@ -15,3 +15,4 @@ Four layers, each checked by a test.
 - The scan is a text check. It does not prove a database function is `stable`; that stays the privacy reviewer's job and a future migration that changes one of those functions must keep the volatility.
 - A later renderer that needs a write (for example a like button) cannot live in the registry. It must be a separate component outside the preview, or the rule must be changed here first.
 - The preview shows the disabled button even when the real button would hide, for example for a viewer who is already connected. This is deliberate: one fixed state is easier to trust than a simulated one.
+- Cards in the preview link to `/<handle>` as navigation only (a `GET`, no write), so "read only by construction" still holds (decision 019).
