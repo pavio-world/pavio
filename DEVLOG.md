@@ -839,3 +839,6 @@ Added a Replace in my Top 8 control to non featured rows when eight are featured
 
 ## 2026-12-02 19:29 | 05-vouches-top8 | 8.4 Add the read only Received_Tab
 Added received-list.tsx and the received tab on /vouches, listing every received vouch newest first with a hidden badge and no audience or circle data. Three markup tests check there is no control or audience text.
+
+## 2026-12-02 19:31 | 05-vouches-top8 | 8.5 Add Hide from my page and Show again
+Made received-list.tsx a client component with Hide from my page and Show again buttons that call setVouchHidden. Added vouch.aria.hide and vouch.aria.show in both languages; the Swahili wording needs Dominic review in task 15.
