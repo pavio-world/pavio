@@ -717,3 +717,6 @@ Added src/features/vouches/schema.ts and schema.test.ts with 24 example tests. T
 
 ## 2026-12-02 19:02 | 05-vouches-top8 | 5.2 Add the fill helper with tests
 Added src/lib/i18n/fill.ts and fill.test.ts with three cases. Typecheck and lint are clean.
+
+## 2026-12-02 19:03 | 05-vouches-top8 | 5.3 Add the Vouch_Button_Function with tests
+Added button-state.ts with decideVouchButton and a test file with 16 cases covering the nine rows and the edge cases. Typecheck and lint are clean.
