@@ -806,3 +806,6 @@ Scratch list for the pull request and task 15. Key parity test (`src/lib/i18n/in
 | `vouch.loading` | Loading your vouches | Inapakia uthibitisho wako |
 | `search.card.trust.one` | Vouched for by 1 person | Uthibitisho kutoka kwa mtu 1 |
 | `search.card.trust.many` | Vouched for by {n} people | Uthibitisho kutoka kwa watu {n} |
+
+## 2026-12-02 19:11 | 05-vouches-top8 | 6.2 Check parity and list the new Swahili strings
+Confirmed en.ts and sw.ts both hold 304 keys with all 64 new keys non empty. Listed the new Swahili strings in a section of this file for Dominic review in task 15. The second native speaker check in LEGAL.md stays open.
