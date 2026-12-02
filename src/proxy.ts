@@ -20,6 +20,11 @@ export function isAppRoute(pathname: string): boolean {
   return APP_ROUTES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
+// Search results depend on the signed in viewer, so a shared cache must never hold them.
+export function isSearchPath(pathname: string): boolean {
+  return pathname === "/search" || pathname.startsWith("/search/");
+}
+
 // One path segment in the handle format (the page lowercases it, so any case matches).
 export function isProfilePath(pathname: string): boolean {
   return /^\/[a-z][a-z0-9_]{2,29}$/i.test(pathname);
@@ -79,7 +84,7 @@ export async function proxy(request: NextRequest) {
   }
   // Layouts cannot set response headers, so signed in pages are marked here.
   // Profile pages show a button that depends on the session, so a signed in response is never shared.
-  if (isAppRoute(pathname) || (data?.claims && isProfilePath(pathname))) {
+  if (isAppRoute(pathname) || isSearchPath(pathname) || (data?.claims && isProfilePath(pathname))) {
     response.headers.set("Cache-Control", "private, no-store");
   }
   return withSecurityHeaders(response, csp);
