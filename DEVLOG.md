@@ -935,3 +935,6 @@ Ran pgTAP files 01, 07, 11, 15, 17 and 22 one at a time through psql and all pas
 
 ## 2026-12-03 01:54 | 06-writing-gallery-status | 5.1 Content_Schema
 Added src/features/content/schema.ts with the post, photo and update schemas and the form readers. Text is cleaned by code point and the emoji field accepts a single grapheme. Typecheck is clean and a throwaway smoke test passed, tests come in 5.2, 5.3 and 5.14.
+
+## 2026-12-03 01:55 | 06-writing-gallery-status | 5.4 Expiry and Update logic
+Added expiry.ts with the preset list and timeLeft, and update-logic.ts with the save and clear plans for replaced files. Decision: time left rounds hours up below 48 hours and days down from 48 hours. Typecheck is clean, tests come in later tasks.
