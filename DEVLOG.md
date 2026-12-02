@@ -594,3 +594,5 @@ Ran typecheck, the unit tests and lint. All three passed with no changes needed:
 
 ## 2 Dec 2026 09:05 | 04-search-directory | 5.1 Build the SearchBox and the SearchForm with tests
 Added `SearchBox`, a plain GET form to `/search` with a labelled search input and a 44 px submit button, and `SearchForm`, which adds native type and city selects filled from `CITIES`. Neither has a handler, state or `"use client"`, so nothing is sent until the visitor submits. Added the eight form strings in English and Swahili and a markup test covering the attributes, city options and the selected values.
+## 2 Dec 2026 09:15 | 04-search-directory | 5.2 Build the ResultCard and the ResultList with tests
+Added `ResultCard` and `ResultList`. Each card has one link on the display name, stretched over the whole card, and shows the handle, type label, tags with a count of the rest, the meta line and the bio as escaped text. The list keeps the returned order and keeps repeated handles. A markup test covers order, empty and null rows, escaping, and that avatar path, country, rank and trust never appear. The two commits that add the strings were ordered first so each commit typechecks.
