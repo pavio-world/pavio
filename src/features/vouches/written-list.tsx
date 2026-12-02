@@ -99,7 +99,7 @@ export function WrittenList({ rows, lang }: { rows: WrittenRowModel[]; lang: Lan
             <li key={r.id} className="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4">
               <div className="flex flex-wrap items-center gap-2">
                 {r.href ? (
-                  <Link href={r.href} prefetch={false} className="font-medium text-brand-blue underline">
+                  <Link href={r.href} prefetch={false} className="font-medium text-brand-blue dark:text-link-on-dark underline">
                     {name}
                   </Link>
                 ) : (
@@ -148,7 +148,7 @@ export function WrittenList({ rows, lang }: { rows: WrittenRowModel[]; lang: Lan
               </div>
               <div className="flex items-center justify-between gap-2 text-sm text-text-secondary">
                 <time dateTime={r.createdAt}>{r.createdAt.slice(0, 10)}</time>
-                <Link href={`/vouches/${r.id}/edit`} prefetch={false} className="inline-flex min-h-11 items-center px-2 text-brand-blue underline">
+                <Link href={`/vouches/${r.id}/edit`} prefetch={false} className="inline-flex min-h-11 items-center px-2 text-brand-blue dark:text-link-on-dark underline">
                   {t("vouch.action.edit", lang)}
                 </Link>
               </div>

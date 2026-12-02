@@ -66,7 +66,7 @@ export function SectionList({ groups, profiles, lang, sections, showEmpty, headi
                 <ul className="mt-2 space-y-3">{shown.map((row) => item(key, row))}</ul>
                 {rest.length > 0 && (
                   <details className="mt-3">
-                    <summary className="inline-flex min-h-11 cursor-pointer items-center text-primary">
+                    <summary className="inline-flex min-h-11 cursor-pointer items-center text-brand-blue underline underline-offset-4 dark:text-link-on-dark">
                       {t("vouch.showAll", lang)}
                     </summary>
                     <ul className="mt-2 space-y-3">{rest.map((row) => item(key, row))}</ul>

@@ -121,7 +121,7 @@ async function WrittenTab({ authorId, lang }: { authorId: string; lang: Lang }) 
     return (
       <p>
         {t("vouch.written.empty", lang)}{" "}
-        <Link href="/connections" className="text-brand-blue underline">
+        <Link href="/connections" className="text-brand-blue dark:text-link-on-dark underline">
           {t("nav.connections", lang)}
         </Link>
       </p>

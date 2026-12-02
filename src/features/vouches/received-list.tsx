@@ -35,7 +35,7 @@ export function ReceivedList({ rows, lang }: { rows: ReceivedRowModel[]; lang: L
             <li key={r.id} className="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4">
               <div className="flex flex-wrap items-center gap-2">
                 {r.href ? (
-                  <Link href={r.href} prefetch={false} className="font-medium text-brand-blue underline">
+                  <Link href={r.href} prefetch={false} className="font-medium text-brand-blue dark:text-link-on-dark underline">
                     {name}
                   </Link>
                 ) : (
