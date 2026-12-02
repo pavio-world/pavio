@@ -37,3 +37,36 @@ describe("PublicProfile view as entry", () => {
     expect(render(null)).not.toContain("/view-as");
   });
 });
+
+describe("PublicProfile vouch slot and children", () => {
+  const renderWith = (vouchState: "none" | "sign_in" | "vouch" | "edit", children?: string) =>
+    renderToStaticMarkup(
+      createElement(
+        PublicProfile,
+        {
+          profile,
+          counts: { connections: 0, followers: 0 },
+          buttonState: "none",
+          editHref: null,
+          viewAsHref: null,
+          lang: "en",
+          relationshipId: null,
+          vouchState,
+          vouchId: "v1",
+        },
+        children ? createElement("section", null, children) : undefined,
+      ),
+    );
+  it("renders nothing for none", () => {
+    expect(renderWith("none")).not.toContain("vouch");
+  });
+  it("renders the three links", () => {
+    expect(renderWith("sign_in")).toContain('href="/sign-in?next=/amina"');
+    expect(renderWith("vouch")).toContain('href="/vouches/new?to=amina"');
+    expect(renderWith("edit")).toContain('href="/vouches/v1/edit"');
+  });
+  it("renders children after the links", () => {
+    const html = renderWith("vouch", "SECTIONS");
+    expect(html.indexOf("SECTIONS")).toBeGreaterThan(html.indexOf("/vouches/new"));
+  });
+});
