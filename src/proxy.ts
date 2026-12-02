@@ -80,6 +80,7 @@ export async function proxy(request: NextRequest) {
     response.headers.forEach((value, key) => {
       if (["cache-control", "expires", "pragma"].includes(key)) redirect.headers.set(key, value);
     });
+    redirect.headers.set("Cache-Control", "private, no-store");
     return withSecurityHeaders(redirect, csp);
   }
   // Layouts cannot set response headers, so signed in pages are marked here.

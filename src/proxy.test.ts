@@ -196,6 +196,11 @@ describe("spec 05 vouches route", () => {
     expect(location.pathname).toBe("/sign-in");
     expect(location.search).toBe(`?next=${encodeURIComponent(target)}`);
   });
+  it.each(["/vouches", "/home"])("sends private, no-store on the signed out redirect for %s", async (p) => {
+    const res = await proxy(new NextRequest(`http://localhost:3000${p}`));
+    expect(res.status).toBe(307);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+  });
   it("sends private, no-store for a signed in /vouches", async () => {
     session.claims = { sub: "u1" };
     const res = await proxy(new NextRequest("http://localhost:3000/vouches"));
