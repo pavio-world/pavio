@@ -872,3 +872,6 @@ The search result card now shows a trust line when searchTrust is at least 1, us
 
 ## 2026-12-02 20:15 | 05-vouches-top8 | 12.1 Add the vouches silence test
 Added vouches/silence.test.ts, a source scan with a fires and an allows fixture for each rule. It caught five vouch links without prefetch false in written-list, received-list and vouch-form, which were fixed in a separate commit.
+
+## 2026-12-02 20:17 | 05-vouches-top8 | 12.2 Add the same SectionList test and the route coverage assertion
+Added section-list.shared.test.ts checking the profile page and the preview import one SectionList file, and extended reserved-handles.test.ts to assert the vouches route folder and word. The full unit suite passes with 802 tests.
