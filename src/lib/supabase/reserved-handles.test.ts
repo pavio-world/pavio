@@ -78,6 +78,12 @@ describe("route coverage of reserved handles", () => {
     expect(reserved.has("vouches")).toBe(true);
   });
 
+  it("covers the write and gallery route folders", () => {
+    for (const name of ["write", "gallery"]) {
+      // The folders arrive in later tasks; once present they must be in `discovered`.
+      expect(reserved.has(name)).toBe(true);
+    }
+  });
   it("reserves every top level route or public name that passes the handle format", () => {
     const missing = discovered.filter((n) => HANDLE_FORMAT.test(n) && !reserved.has(n));
     expect(missing, `not in reserved_handles: ${missing.join(", ")}`).toEqual([]);

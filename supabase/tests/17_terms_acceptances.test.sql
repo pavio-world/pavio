@@ -3,7 +3,7 @@
 begin;
 set local role postgres;
 set local search_path = public, extensions;
-select plan(31);
+select plan(33);
 
 insert into auth.users (id, email) values
   ('00a00000-0000-4000-8000-0000000000a1', 'a.terms@example.invalid'),
@@ -25,7 +25,7 @@ select is((select column_default from information_schema.columns
 select throws_ok(
   format($$ insert into public.profiles (type, handle, display_name) values ('business', %L, 'T') $$, w),
   'PT422', 'profile.handle_reserved', 'reserved handle ' || w || ' is rejected')
-from unnest(array['onboarding', 'offline', 'home', 'manifest', 'robots', 'sitemap', 'icons', 'favicon', 'brand', 'serwist', 'connections', 'business', 'vouches']) as w;
+from unnest(array['onboarding', 'offline', 'home', 'manifest', 'robots', 'sitemap', 'icons', 'favicon', 'brand', 'serwist', 'connections', 'business', 'vouches', 'write', 'gallery']) as w;
 
 -- Signed in as A.
 select set_config('request.jwt.claims',
