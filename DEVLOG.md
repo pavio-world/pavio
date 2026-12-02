@@ -735,3 +735,74 @@ Added view-models.ts with the four card and row models and 16 example tests, inc
 
 ## 2026-12-02 19:10 | 05-vouches-top8 | 6.1 Add the remaining English and Swahili strings
 Added 56 vouch and search trust keys to en.ts and sw.ts, taken from the design section 12 table. The Swahili is the draft wording and still needs Dominic review. The i18n tests and typecheck pass.
+
+## Spec 05 Swahili strings for review
+
+Scratch list for the pull request and task 15. Key parity test (`src/lib/i18n/index.test.ts`) passes: `en.ts` and `sw.ts` both hold 304 keys, and all 64 keys below (task 5.5 `vouch.error.*` and task 6.1 keys) are non empty in both. The second native speaker check in `docs/LEGAL.md` stays open; Dominic reviews this list in task 15.
+
+| Key | English | Swahili |
+|---|---|---|
+| `nav.vouches` | Vouches | Uthibitisho |
+| `vouch.error.load` | We could not load your vouches. | Hatukuweza kupakia uthibitisho wako. |
+| `vouch.error.notAllowed` | You can't vouch for this page. | Huwezi kuthibitisha ukurasa huu. |
+| `vouch.error.exists` | You already vouched for this page. | Tayari umeshathibitisha ukurasa huu. |
+| `vouch.error.bodyLength` | Write between 1 and 500 characters. | Andika herufi 1 hadi 500. |
+| `vouch.error.circlesRequired` | Choose at least one circle. | Chagua angalau mduara mmoja. |
+| `vouch.error.gone` | That vouch is no longer available. | Uthibitisho huo haupatikani tena. |
+| `vouch.error.top8Full` | Your Top 8 is full. Replace one to add another. | Top 8 yako imejaa. Badilisha mmoja ili kuongeza mwingine. |
+| `vouch.error.top8Changed` | Your Top 8 changed. Reload and try again. | Top 8 yako imebadilika. Pakia upya ujaribu tena. |
+| `vouch.button.signIn` | Sign in to vouch | Ingia ili kuthibitisha |
+| `vouch.button.vouch` | Vouch | Thibitisha |
+| `vouch.button.edit` | Edit your vouch | Hariri uthibitisho wako |
+| `vouch.form.titleNew` | Vouch for | Mthibitishie |
+| `vouch.form.titleEdit` | Edit your vouch for | Hariri uthibitisho wako kwa |
+| `vouch.form.bodyLabel` | What would you say about them? | Ungesema nini kuwahusu? |
+| `vouch.form.counter` | {n} of 500 | {n} kati ya 500 |
+| `vouch.form.audienceLegend` | Who can see this vouch | Nani anaweza kuona uthibitisho huu |
+| `vouch.form.public` | Everyone | Kila mtu |
+| `vouch.form.connections` | My connections | Miunganisho yangu |
+| `vouch.form.circles` | Chosen circles | Miduara niliyochagua |
+| `vouch.form.searchNote` | A public vouch that you feature in your Top 8 also helps this page in search. | Uthibitisho wa wazi unaouweka kwenye Top 8 yako pia husaidia ukurasa huu kutafutwa. |
+| `vouch.form.noCircles` | You have no circles yet. | Bado huna miduara. |
+| `vouch.form.createCircle` | Create a circle | Unda mduara |
+| `vouch.form.send` | Send | Tuma |
+| `vouch.form.save` | Save | Hifadhi |
+| `vouch.form.delete` | Delete this vouch | Futa uthibitisho huu |
+| `vouch.form.deleteConfirm` | Delete this vouch? This cannot be undone. | Kufuta uthibitisho huu? Hili haliwezi kutenduliwa. |
+| `vouch.notice.sent` | Your vouch was sent. | Uthibitisho wako umetumwa. |
+| `vouch.notice.saved` | Your vouch was saved. | Uthibitisho wako umehifadhiwa. |
+| `vouch.notice.deleted` | Your vouch was deleted. | Uthibitisho wako umefutwa. |
+| `vouch.tab.written` | Vouches I wrote | Nilizoandika |
+| `vouch.tab.received` | Vouches about me | Zinazonihusu |
+| `vouch.tabs.label` | Vouches | Uthibitisho |
+| `vouch.written.empty` | You have not vouched for anyone yet. Vouch for someone you are connected with. | Bado hujamthibitishia mtu yeyote. Mthibitishie mtu uliyeunganishwa naye. |
+| `vouch.written.count` | {n} of 8 featured | {n} kati ya 8 zimewekwa |
+| `vouch.written.featured` | In your Top 8 | Kwenye Top 8 yako |
+| `vouch.written.position` | Position | Nafasi |
+| `vouch.written.narrowNote` | Still shown to the people who can see it, but only public vouches count toward search ranking. | Bado huonekana kwa wanaoweza kuuona, lakini ni uthibitisho wa wazi tu unaohesabiwa kwenye cheo cha utafutaji. |
+| `vouch.action.feature` | Feature | Weka kwenye Top 8 |
+| `vouch.action.unfeature` | Remove from Top 8 | Ondoa kwenye Top 8 |
+| `vouch.action.up` | Move up | Pandisha |
+| `vouch.action.down` | Move down | Shusha |
+| `vouch.action.replace` | Replace in my Top 8 | Badilisha kwenye Top 8 yangu |
+| `vouch.action.replaceWhich` | Which one should it replace? | Ibadilishe ipi? |
+| `vouch.action.edit` | Edit | Hariri |
+| `vouch.aria.feature` | Feature vouch for | Weka kwenye Top 8 uthibitisho kwa |
+| `vouch.aria.unfeature` | Remove from Top 8 the vouch for | Ondoa kwenye Top 8 uthibitisho kwa |
+| `vouch.aria.up` | Move up the vouch for | Pandisha uthibitisho kwa |
+| `vouch.aria.down` | Move down the vouch for | Shusha uthibitisho kwa |
+| `vouch.aria.replace` | Replace a featured vouch with the one for | Badilisha uthibitisho ulioweka na ule wa |
+| `vouch.received.empty` | Nobody has vouched for you yet. | Bado hakuna aliyekuthibitishia. |
+| `vouch.received.note` | Hiding a vouch removes it from your own page only. The person who wrote it is not told. | Kuficha uthibitisho huuondoa kwenye ukurasa wako tu. Aliyeuandika hajulishwi. |
+| `vouch.received.hide` | Hide from my page | Ficha kwenye ukurasa wangu |
+| `vouch.received.show` | Show again | Onyesha tena |
+| `vouch.received.hiddenState` | Hidden from your page | Umefichwa kwenye ukurasa wako |
+| `vouch.section.top8` | Top 8 | Top 8 |
+| `vouch.section.top8Business` | Trusted partners | Washirika wanaoaminika |
+| `vouch.section.received` | Endorsements | Uthibitisho uliopokelewa |
+| `vouch.showAll` | Show all | Onyesha zote |
+| `vouch.prompt.person` | Vouch for people you trust to build your Top 8 | Wathibitishie watu unaowaamini ili ujenge Top 8 yako |
+| `vouch.prompt.business` | Vouch for partners you trust to build your trusted partners | Wathibitishie washirika unaowaamini ili ujenge washirika wako wanaoaminika |
+| `vouch.loading` | Loading your vouches | Inapakia uthibitisho wako |
+| `search.card.trust.one` | Vouched for by 1 person | Uthibitisho kutoka kwa mtu 1 |
+| `search.card.trust.many` | Vouched for by {n} people | Uthibitisho kutoka kwa watu {n} |
