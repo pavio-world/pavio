@@ -732,3 +732,6 @@ Added getCardProfiles in features/profiles/card-profiles.ts with four mocked cli
 
 ## 2026-12-02 19:09 | 05-vouches-top8 | 5.7 Add the view models with tests
 Added view-models.ts with the four card and row models and 16 example tests, including the key set checks that keep audience, circle and hidden fields out of the models. The design named no written or received row types, so structural ones were defined here. Typecheck caught a wrong dot colour name in the first test draft.
+
+## 2026-12-02 19:10 | 05-vouches-top8 | 6.1 Add the remaining English and Swahili strings
+Added 56 vouch and search trust keys to en.ts and sw.ts, taken from the design section 12 table. The Swahili is the draft wording and still needs Dominic review. The i18n tests and typecheck pass.
