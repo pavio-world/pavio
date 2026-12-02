@@ -86,6 +86,29 @@ describe("mapDbError", () => {
     }
   });
 
+  it("maps the content scope rows", () => {
+    const m = (k: string) => ({ kind: "message", key: `content.error.${k}` });
+    const g = { kind: "generic", key: "error.generic" };
+    const rows: [string, string, unknown][] = [
+      ["PT403", "acting.not_allowed", m("notAllowed")],
+      ["PT404", "content.not_found", m("gone")],
+      ["PT422", "content.circles_required", m("circlesRequired")],
+      ["PT422", "audience.circle_not_owned", m("circlesRequired")],
+      ["PT422", "content.immutable", g],
+      ["23514", "content_items_details_valid", m("invalid")],
+      ["23514", "content_items_image_path_owner", m("invalid")],
+      ["23514", "content_items_cover_image_path_owner", m("invalid")],
+      ["23505", "content_items_one_status_uq", g],
+      ["XX000", "anything", g],
+    ];
+    for (const [code, message, want] of rows) expect(mapDbError({ code, message }, "content")).toEqual(want);
+    for (const k of ["gone", "invalid", "circlesRequired", "notAllowed", "tooLarge", "badImage"]) {
+      const key = `content.error.${k}` as keyof typeof en;
+      expect(en[key]).toBeTruthy();
+      expect(sw[key]).toBeTruthy();
+    }
+  });
+
   it("leaves vouch.immutable and unknown vouch codes generic", () => {
     expect(mapDbError({ code: "PT422", message: "vouch.immutable" }, "vouch")).toEqual({ kind: "generic", key: "error.generic" });
   });
