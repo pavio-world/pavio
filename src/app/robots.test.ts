@@ -12,3 +12,26 @@ describe("robots and sitemap for /view-as", () => {
     expect(sitemap().some((e) => e.url.includes("/view-as"))).toBe(false);
   });
 });
+
+describe("robots and sitemap for /search", () => {
+  const rules = robots().rules;
+  const disallow = ([] as string[]).concat((Array.isArray(rules) ? rules[0] : rules).disallow ?? []);
+  // Robots matching: a trailing `$` anchors the path end, anything else is a prefix.
+  const blocked = (path: string) =>
+    disallow.some((r) => (r.endsWith("$") ? path === r.slice(0, -1) : path.startsWith(r)));
+
+  it("lists the three search entries", () => {
+    for (const r of ["/search$", "/search?", "/search/"]) expect(disallow).toContain(r);
+  });
+  it("blocks /search, its query form and subpaths", () => {
+    for (const p of ["/search", "/search?q=a", "/search/x"]) expect(blocked(p)).toBe(true);
+  });
+  it("leaves lookalike paths open", () => {
+    for (const p of ["/searchlight", "/searcher"]) expect(blocked(p)).toBe(false);
+  });
+  it("keeps the existing entries and lists no /search in the sitemap", () => {
+    expect(disallow).toContain("/view-as");
+    expect(disallow).toContain("/api/");
+    expect(sitemap().some((e) => e.url.includes("/search"))).toBe(false);
+  });
+});

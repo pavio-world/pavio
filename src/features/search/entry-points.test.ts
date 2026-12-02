@@ -17,4 +17,9 @@ describe("search entry points", () => {
   it("keeps the search box free of handlers", () => {
     expect(read("src/features/search/search-box.tsx")).not.toMatch(/onChange|onInput|onKey|"use client"/);
   });
+  it("marks the search page noindex with the plain title", () => {
+    const src = read("src/app/(public)/search/page.tsx");
+    expect(src).toContain("index: false");
+    expect(src).toContain('title: "Pavio"');
+  });
 });
