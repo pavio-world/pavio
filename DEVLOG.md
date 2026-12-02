@@ -809,3 +809,6 @@ Scratch list for the pull request and task 15. Key parity test (`src/lib/i18n/in
 
 ## 2026-12-02 19:11 | 05-vouches-top8 | 6.2 Check parity and list the new Swahili strings
 Confirmed en.ts and sw.ts both hold 304 keys with all 64 new keys non empty. Listed the new Swahili strings in a section of this file for Dominic review in task 15. The second native speaker check in LEGAL.md stays open.
+
+## 2026-12-02 19:12 | 05-vouches-top8 | 7.1 Gate the new routes before any exists
+Added /vouches to the proxy app routes, the service worker network only list and the robots disallow list, with tests in the three matching test files. Robots uses /vouches$, /vouches? and /vouches/ so handles that start with vouches stay open.
