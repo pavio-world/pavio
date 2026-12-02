@@ -7,8 +7,17 @@ import { t } from "@/lib/i18n";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
 import { logDbError, mapDbError } from "@/lib/supabase/errors";
 import { createClient } from "@/lib/supabase/server";
-import { getVouchAudience, getVouchForEdit } from "./queries";
-import { createVouchSchema, deleteSchema, readVouchForm, updateVouchSchema } from "./schema";
+import { getFeaturedIds, getVouchAudience, getVouchForEdit } from "./queries";
+import {
+  createVouchSchema,
+  deleteSchema,
+  hideSchema,
+  readVouchForm,
+  top8ListSchema,
+  top8OpSchema,
+  updateVouchSchema,
+} from "./schema";
+import { feature, moveDown, moveUp, swap, unfeature } from "./top8-logic";
 
 export type VouchActionResult =
   | { ok: true }
@@ -132,6 +141,68 @@ export async function deleteVouch(input: { vouchId: string }): Promise<VouchActi
     .eq("author_profile_id", ctx.acting.profileId)
     .select("id");
   if (error) return fail("vouches.delete", error);
+  if ((data?.length ?? 0) === 0) return gone();
+  refresh();
+  return { ok: true };
+}
+
+export async function saveTop8(input: unknown): Promise<VouchActionResult> {
+  const parsed = top8OpSchema.safeParse(input);
+  if (!parsed.success) return generic();
+  const ctx = await getActingContext();
+  if (!ctx) return generic();
+  const acting = ctx.acting.profileId;
+  const op = parsed.data;
+
+  let current: string[];
+  try {
+    current = await getFeaturedIds(acting);
+  } catch (e) {
+    logDbError("vouches.top8.load", e as DbErr);
+    return generic();
+  }
+
+  const next =
+    op.op === "swap"
+      ? swap(current, op.outId, op.inId)
+      : op.op === "feature"
+        ? feature(current, op.vouchId)
+        : op.op === "unfeature"
+          ? unfeature(current, op.vouchId)
+          : op.op === "up"
+            ? moveUp(current, op.vouchId)
+            : moveDown(current, op.vouchId);
+
+  let result: VouchActionResult;
+  if (!next.ok) {
+    const full = next.refusal === "full";
+    result = {
+      ok: false,
+      message: t(full ? "vouch.error.top8Full" : "vouch.error.top8Changed", await getInterfaceLanguage()),
+      ...(full ? { kind: "top8_full" as const } : {}),
+    };
+  } else if (!top8ListSchema.safeParse(next.ids).success) {
+    result = await generic(); // a bug: the logic never builds such a list
+  } else {
+    const { error } = await (await createClient()).rpc("set_top8", { p_author: acting, p_vouch_ids: next.ids });
+    result = error ? await fail("vouches.top8.save", error) : { ok: true };
+  }
+  revalidatePath("/vouches"); // on failure too: the page must re-read the stored list
+  return result;
+}
+
+export async function setVouchHidden(input: { vouchId: string; hidden: boolean }): Promise<VouchActionResult> {
+  const parsed = hideSchema.safeParse(input);
+  if (!parsed.success) return generic();
+  const ctx = await getActingContext();
+  if (!ctx) return generic();
+  const { error, data } = await (await createClient())
+    .from("vouches")
+    .update({ hidden_by_subject: parsed.data.hidden })
+    .eq("id", parsed.data.vouchId)
+    .eq("subject_profile_id", ctx.acting.profileId)
+    .select("id");
+  if (error) return fail("vouches.hide", error);
   if ((data?.length ?? 0) === 0) return gone();
   refresh();
   return { ok: true };
