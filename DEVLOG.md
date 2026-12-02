@@ -887,3 +887,6 @@ Added two e2e tests: signed out /amina shows only public vouches, and prefetch r
 
 ## 2026-12-02 21:01 | 05-vouches-top8 | 15.1 Review the Swahili strings
 Dominic approved all spec 05 Swahili strings as written, including the two aria keys added in task 8.5. No change was made to sw.ts. The second native speaker check in LEGAL.md is a separate item and stays open.
+
+## 2026-12-02 21:03 | 05-vouches-top8 | 16.1 Update the project documents
+Updated ARCHITECTURE, SECURITY, LEGAL, future-features, AGENTS and PROGRESS for spec 05. Skipped on purpose: the property tests (Req 29, no fast-check file added and no Property_Suite run, to be rerun before launch per LEGAL.md) and a signed in Playwright test (demo login option A, because seeded emails cannot receive a magic link). Demo data was not skipped: both seed entries were added.
