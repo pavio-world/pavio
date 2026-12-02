@@ -250,7 +250,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out, then `git push`
     - _Requirements: 9.1, 9.2, 9.4, 9.7_
 
-- [ ] 9. Section renderers, shared SectionList and page rows
+- [x] 9. Section renderers, shared SectionList and page rows
   - [x] 9.1 Add the Top8_Card and the Endorsement_Card with tests
     - Add `src/features/vouches/top8-card.tsx` and `endorsement-card.tsx` as pure display components over the view models: `InitialsAvatar` on the dot colour, one stretched link to `/<handle>` with `prefetch={false}` and a 44 px target, `whitespace-pre-line break-words` text, `viewAs.card.unknownName` when the name is missing, a link only when a handle is known; no Server_Action, `supabase`, `admin`, `relationship-button` or `features/circles` import; no audience, hidden or circle prop
     - Add `vouch-cards.test.ts` (markup): a full card, a missing name and handle, a long word, text that looks like a link or HTML is escaped, exactly one `<a` per card, every dot colour
@@ -265,7 +265,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commits: `feat(view-as): register top 8 and endorsement renderers`; `test(view-as): unit test renderer registry entries`
     - _Requirements: 12.1, 12.5, 27.6_
 
-  - [-] 9.3 Extend the SectionList and move the preview to the Card_Profile_Helper
+  - [x] 9.3 Extend the SectionList and move the preview to the Card_Profile_Helper
     - Edit `src/features/view-as/section-list.tsx` as in design section 7: props `groups`, `profiles` (replaces `names`, filling `authorName`, `subjectName`, `author` and `subject`), `lang`, `sections`, `showEmpty`, optional `headings` and `top8Prompt`; export `ENDORSEMENTS_VISIBLE = 6` and put `received` rows beyond the sixth inside one native `<details>` with `vouch.showAll`; a section with no rows renders nothing when `showEmpty` is false, except the Top 8 with a `top8Prompt`; the Top 8 is a plain `<ul>` of the returned rows with no empty slot and no count
     - Add `src/features/vouches/owner-prompt.tsx`: the Owner_Prompt line (`vouch.prompt.person` or `vouch.prompt.business`) with a link to `/vouches`, `prefetch={false}`, 44 px target
     - Edit `src/app/(app)/view-as/page.tsx`: use `getCardProfiles` instead of `getDisplayNames`, pass `profiles`, `sections={["content","top8","received","other"]}` and `showEmpty`; remove `getDisplayNames` from `src/features/view-as/queries.ts`; the route, the `view_as` call and the silence rules are unchanged. This changes one Spec 03 behaviour: the preview now caps endorsements at 6 (noted in decision 019)
@@ -274,7 +274,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commits: `feat(view-as): add section list props, endorsement cap and owner prompt`; `refactor(view-as): load preview card profiles through the shared helper`; `test(view-as): unit test section list rules`
     - _Requirements: 11.4, 11.5, 12.8, 13.1, 13.2, 13.3, 13.5, 13.6, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 28.7_
 
-  - [~] 9.4 Add the page rows module with tests
+  - [x] 9.4 Add the page rows module with tests
     - Add `src/features/profiles/page-rows.ts` (`import "server-only"`) with `getPageRows(ownerId, viewerId, options?)`: the only caller of `page_items`; one `rpc("page_items", { p_owner, p_viewer })` through the session client with the one marked cast for the null viewer (comment `shortcut: generated Args types the viewer as string; the function accepts null for a signed out visitor.`); an optional `{ prefetch: true }` returns `{ ok: true, rows: [] }` without any read; an error logs `logDbError("profile.rows", error)` and returns `{ ok: false }`; `ViewAsRow` reused as a type
     - Add `page-rows.test.ts` with a mocked client: rows forwarded untouched and in order, `null` passed for a signed out viewer, an error returns `{ ok: false }` with nothing logged but scope and code, and **Property 5**, unit half: with `{ prefetch: true }` the `rpc` spy is never called
     - Run `npm test -- page-rows`, `npm run typecheck` and `npm run lint`
@@ -282,8 +282,8 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out, then `git push`
     - _Requirements: 11.1, 11.2, 11.8, 15.4, 27.9, 28.4_
 
-- [ ] 10. The profile page
-  - [~] 10.1 Add the VouchButton and the PublicProfile slots
+- [x] 10. The profile page
+  - [x] 10.1 Add the VouchButton and the PublicProfile slots
     - Add `src/features/vouches/vouch-button.tsx` (server component, props `state`, `handle`, `vouchId`, `lang`): `null` for `none`; a `Button asChild variant="outline"` link with `prefetch={false}` to `/sign-in?next=/<handle>`, `/vouches/new?to=<handle>` or `/vouches/<id>/edit`; 44 px and a visible focus ring; no `features/circles` import
     - Edit `src/features/profiles/public-profile.tsx`: render the Vouch_Button next to the `cta` in one flex row and render `children` (the sections) after the links; update `public-profile.test.ts` for the slot and for the `none` state rendering nothing
     - Add `vouch-button.test.ts` (markup): each state, the exact `href`, `none` renders an empty string
@@ -291,13 +291,13 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commits: `feat(vouches): add vouch button`; `feat(profiles): add vouch button and sections slots to public profile`; `test(vouches): unit test vouch button markup`
     - _Requirements: 1.3, 1.4, 1.5, 1.6, 1.8, 1.9_
 
-  - [~] 10.2 Show Top 8 and Endorsements on the profile page
+  - [x] 10.2 Show Top 8 and Endorsements on the profile page
     - Edit `src/app/(public)/[handle]/page.tsx` as in design section 7: `isPrefetchRequest(await headers())` from `features/search/decision`; viewer id from the same `getActingContext()` result (never a parameter, header or cookie value); in parallel `getPageRows(profile.id, viewerId, { prefetch })` and `getVouchState` (which takes the same optional prefetch flag and then makes no lookup); `groupRows`, `getCardProfiles` for the author and subject ids of the `top8` and `received` rows; render `PublicProfile` with the `vouch` state and a `SectionList` with `sections={["top8","received"]}`, `showEmpty={false}`, the person or business Top 8 `headings` and a `top8Prompt` (the `OwnerPrompt`) only when the viewer id equals the profile id; a `?vouch=sent|saved` query (`z.enum(...).catch(undefined)`) shows one `<p role="status">`; a failed `getPageRows` shows the header and one translated generic line in place of the sections; a prefetch renders the header and links and no vouch rows; the page never calls `can_view` or `story_label` and never reads `vouches` or `content_items`; the not found behaviour is unchanged
     - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (existing profile tests still pass)
     - Commit: `feat(profiles): show top 8 and endorsements on profile pages`
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 14.1, 14.2, 14.3, 14.4, 14.5, 14.8, 15.4, 22.1_
 
-  - [~] 10.3 Send `private, no-store` for every profile response
+  - [x] 10.3 Send `private, no-store` for every profile response
     - Edit `src/proxy.ts`: change the final condition to `isAppRoute(pathname) || isSearchPath(pathname) || isProfilePath(pathname)`; leave the matcher unchanged so prefetch requests still skip the Proxy
     - Edit `src/proxy.test.ts`: flip the existing test `adds no no-store header for a signed out profile request` so a signed out `/amina`, a missing handle and a reserved handle (`/admin`) all get `private, no-store`; add `unstable_doesMiddlewareMatch` cases from `next/experimental/testing/server` with the exported `config` (`/amina` matches with no headers; does not match with `next-router-prefetch: 1`; does not match with `purpose: prefetch`; does not match `/_next/static/x`); confirm the function exists in Next 16.4.6 and, if it does not, test the matcher regex directly and note it in `DEVLOG.md`
     - Run `npm test -- proxy`, `npm run typecheck`, `npm run lint` and `npm run test:e2e` (`sw-cache.spec.ts` must still show `/offline` precached)
@@ -305,15 +305,15 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out, then `git push`
     - _Requirements: 11.9, 15.1, 15.4, 27.8_
 
-- [ ] 11. Navigation link and Search_Trust line
-  - [~] 11.1 Add the Vouches link to the app shell
+- [x] 11. Navigation link and Search_Trust line
+  - [x] 11.1 Add the Vouches link to the app shell
     - Edit `src/app/(app)/layout.tsx`: add `{ key: "nav.vouches", href: "/vouches" }` after Circles with `prefetch={false}`, the existing `aria-current="page"` rule (`isCurrent` already covers `/vouches/new` and `/vouches/<id>/edit`) and a 44 px target; `/vouches` is already in `APP_ROUTES` (task 7.1)
     - Add a source test `src/features/vouches/nav.test.ts` that reads the layout: the Vouches item has `href: "/vouches"` and `prefetch={false}`, and the profile page has no other link to `/vouches` than the Vouch_Button and the Owner_Prompt
     - Run `npm test -- vouches/nav`, `npm run typecheck`, `npm run lint`, `npm run build` and `npm run test:e2e`
     - Commits: `feat(vouches): add vouches link to the app shell`; `test(vouches): unit test vouches nav link source`
     - _Requirements: 17.1, 17.2, 17.3_
 
-  - [~] 11.2 Show Search_Trust on the search result card
+  - [x] 11.2 Show Search_Trust on the search result card
     - Edit `src/features/search/result-card.tsx`: when the model's `searchTrust` is above 0, render one `<p className="text-sm text-muted-foreground">` with `t("search.card.trust.one")` for 1 and `fill(t("search.card.trust.many"), n)` otherwise; render nothing for 0; add no query, no ranking and no other change to the card (decision 016 is not edited)
     - Update `src/features/search/result-card.test.ts` (the Spec 04 test that asserted the trust value is absent from the markup now expects the line for a value above 0 and nothing for 0): absent for 0, "1 person" for 1, `{n}` filled for 3, in both languages; the other Spec 04 assertions still pass; update `src/features/search/silence.test.ts` only if a rule needs the new `fill` import allowed, without loosening any rule
     - Run `npm test -- search`, `npm run typecheck`, `npm run lint` and `npm run build`
@@ -321,8 +321,8 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out, then `git push`
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 27.9_
 
-- [ ] 12. Silence and structure tests
-  - [~] 12.1 Add the vouches silence test
+- [x] 12. Silence and structure tests
+  - [x] 12.1 Add the vouches silence test
     - Add `src/features/vouches/silence.test.ts` in the style of `src/features/view-as/silence.test.ts`, scanning the non test files of `src/features/vouches/`, `src/app/(app)/vouches/`, `src/app/(public)/[handle]/page.tsx`, `src/features/profiles/page-rows.ts` and `card-profiles.ts`; **fail on any match, no warn only mode**
     - Rules of design section 11, each with a bad fixture string (fires) and an allowed fixture: `from("vouches")` outside `queries.ts` and `actions.ts`, and any `from("vouches"` or `from("content_items"` in a page, component or `section-list.tsx`; a `.select("...")` containing `audience`, `hidden_by_subject` or `updated_at`; `hidden_by_subject` outside `queries.ts` and `actions.ts`, and the word `hidden` in a view model or component other than `received-list.tsx` and `ReceivedVouch`; `can_view` or `story_label`; `page_items` outside `src/features/profiles/page-rows.ts`; an import of `supabase/admin`; `NEXT_PUBLIC_`; `dangerouslySetInnerHTML`; a `console` call mentioning `body`, `audience`, `circle`, `text` or `.message`; any `features/circles` import under `src/features/vouches/`; `private_name` or `member_label` in a file the profile page imports; `top8-card.tsx`, `endorsement-card.tsx` and `section-list.tsx` importing a Server_Action, `supabase`, `relationship-button` or `admin`; a `<Link` with no `prefetch={false}` in the vouch components
     - Do not edit `src/features/view-as/silence.test.ts`; the new renderers pass its rules as they are
@@ -330,7 +330,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `test(vouches): add source scan for vouch silence rules`
     - _Requirements: 10.1, 10.2, 12.4, 13.6, 22.1, 22.2, 22.3, 22.4, 28.1, 28.2, 28.3, 28.4, 28.5, 28.6, 28.7_
 
-  - [~] 12.2 Add the same SectionList test and the route coverage assertion
+  - [x] 12.2 Add the same SectionList test and the route coverage assertion
     - Add `src/features/view-as/section-list.shared.test.ts`: reads `src/app/(public)/[handle]/page.tsx` and `src/app/(app)/view-as/page.tsx`, asserts both import from `@/features/view-as/section-list`, that no other file under `src/` exports a `SectionList`, and that `RENDERERS` has the keys `top8` and `received`
     - Edit `src/lib/supabase/reserved-handles.test.ts`: add one assertion that `vouches` is among the routes it found now that `src/app/(app)/vouches/` exists; run the whole file and confirm it passes
     - Run `npm test -- section-list.shared reserved-handles`, `npm run typecheck` and `npm run lint`
@@ -338,8 +338,8 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out, then `git push`
     - _Requirements: 13.4, 19.5, 27.7_
 
-- [ ] 13. **NEEDS DOMINIC:** demo data and the demo login
-  - [~] 13.1 **NEEDS DOMINIC:** list the missing demo data and ask
+- [x] 13. **NEEDS DOMINIC:** demo data and the demo login
+  - [x] 13.1 **NEEDS DOMINIC:** list the missing demo data and ask
     - Do not read credentials, edit `supabase/seed/`, run a seed or change hosted data. Show Dominic these numbered steps in this order (Req 32.4) and stop at the first one that needs him:
     - 1. The cast in `supabase/seed/cast.ts` already has Amina featuring two people (f3 to Brian, f6 to Kahawa Corner), a `connections` vouch (f3, f7), a `circles` vouch (f4 to Zawadi) and a vouch hidden by its subject (f7, on Amina). It lacks Brian hiding one received vouch. Add to `VOUCHES` the entry `{ id: "00000000-0000-4000-8000-0000000000f8", author: "otieno", subject: "brian", body: <invented sentence>, audience: "public", top8Position: null, hiddenBySubject: true, circles: [] }` (Otieno and Brian are an accepted connection and no Otieno to Brian vouch exists)
     - 2. Optional: add `{ id: "...f9", author: "kahawacorner", subject: "shambafresh", audience: "public", top8Position: 1, hiddenBySubject: false, circles: [] }` so `/kahawacorner` shows "Trusted partners" (the two businesses are an accepted connection)
@@ -348,14 +348,14 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - **STOP** and wait for his answers before task 14
     - _Requirements: 32.1, 32.2, 32.3, 32.4, 32.5_
 
-- [ ] 14. Playwright smoke tests
-  - [~] 14.1 Add the gate, header and cache tests
+- [x] 14. Playwright smoke tests
+  - [x] 14.1 Add the gate, header and cache tests
     - Add `tests/e2e/vouches.spec.ts` (360 px and 1440 px projects; set `E2E_PORT` if port 3000 is busy): a signed out `/vouches` redirects to `/sign-in?next=%2Fvouches` and the response `Cache-Control` holds `private` and `no-store`; a signed out `/amina` response carries `private` and `no-store`; after visiting `/vouches` and `/amina` no Cache Storage entry has either path; `/missinghandle` and `/admin` give the same status, headers and `main` text; `/otieno` signed out renders no vouch heading
     - Run `npm run test:e2e`
     - Commit: `test(vouches): add e2e tests for gates, headers and cache`
     - _Requirements: 30.1, 30.2, 30.4, 30.5, 30.7_
 
-  - [~] 14.2 Add the demo data and prefetch tests
+  - [x] 14.2 Add the demo data and prefetch tests
     - In `tests/e2e/vouches.spec.ts` add, skipping with a recorded reason when the demo cast is absent from the hosted database: signed out `/amina` shows the Endorsements section with Brian's public text `Amina rebuilt my eating habits` and Amina's Top 8 with the public Kahawa Corner entry, and shows neither `Brian explains money clearly` (connections) nor `Zawadi makes everyone look like themselves` (circles)
     - Prefetch control test (**Property 5**, Playwright half): `request.get("/amina")` with no extra headers returns a body holding the public control text; then the same URL with headers `{ "next-router-prefetch": "1" }`, `{ purpose: "prefetch" }` and `{ rsc: "1", "next-router-prefetch": "1" }` returns a body with none of the vouch texts; confirm the status of the prefetch responses on the first run and note it in `DEVLOG.md`
     - Do not add a signed in test unless Dominic chose option B in task 13; record the skip and its reason in `DEVLOG.md` and later in the pull request
@@ -364,16 +364,16 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out, then `git push`
     - _Requirements: 15.4, 30.3, 30.6, 30.7, 30.8_
 
-- [ ] 15. **NEEDS DOMINIC:** Swahili review
-  - [~] 15.1 **NEEDS DOMINIC:** review the Swahili strings
+- [x] 15. **NEEDS DOMINIC:** Swahili review
+  - [x] 15.1 **NEEDS DOMINIC:** review the Swahili strings
     - Show Dominic the list from task 6.2 and ask him to approve or correct each string. Do not change a string he has not corrected. Apply his corrections to `sw.ts` only, keeping the key set identical, and run `npm test -- i18n` and `npm run typecheck`
     - **STOP** and wait for his answer before task 16
     - Commit: `fix(i18n): apply reviewed swahili strings for vouches` (only if he changed any)
     - Close-out, then `git push`
     - _Requirements: 20.2, 20.4, 20.5_
 
-- [ ] 16. Documents
-  - [~] 16.1 Update the project documents
+- [x] 16. Documents
+  - [x] 16.1 Update the project documents
     - `docs/ARCHITECTURE.md`: the `/vouches` routes, the `features/vouches` folder, the profile page calling `page_items` once through `profiles/page-rows.ts`, the two registered renderers, the shared `SectionList`
     - `docs/SECURITY.md`: the new routes, what the profile page cached before (signed in only `no-store`) and now (every non prefetch response `private, no-store` plus the page level prefetch guard), the silence rules, the closed `vouches.updated_at` column, and the known limit that a Hidden_Vouch is absent from the subject's Endorsements for every viewer including the author
     - `docs/DATABASE.md`: check that the reserved word count (34) and the `vouches` grant (no `updated_at`) from tasks 2.2 and 3.3 are correct; change nothing else
@@ -384,7 +384,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commits: `docs(kiro): update architecture, security and database notes for spec 05`; `docs(kiro): note vouch text and future vouch ideas`; `docs(kiro): forbid db reset linked without exception`
     - _Requirements: 10.6, 15.5, 22.5, 26.4, 29.3, 29.4, 33.1, 33.2, 33.3, 33.4, 33.6, 33.7, 33.8_
 
-  - [~] 16.2 Write the decision records
+  - [x] 16.2 Write the decision records
     - Write `docs/decisions/017-hidden-vouch-absence-and-profile-caching.md` (what the Database does with a Hidden_Vouch, who can notice, why Dominic accepts it, what removing it would need; the before and after of profile caching)
     - Write `018-vouch-button-and-form-routes.md`, `019-profile-sections-and-shared-section-list.md` (also the cap of 6 in the preview as a Spec 03 change, and the note that preview card links are navigation only), `020-top8-as-one-set-top8-call.md`, `021-search-trust-line.md` and `022-close-vouches-updated-at.md`, each with context, decision and consequences as in design "Decisions to record"
     - Add one line to `docs/decisions/013-preview-is-read-only-by-construction.md` that the cards in the preview link to `/<handle>` as navigation only (a `GET`, no write)
@@ -392,8 +392,8 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out, then `git push`
     - _Requirements: 10.6, 33.5_
 
-- [ ] 17. Final checks
-  - [~] 17.1 Run every check once
+- [x] 17. Final checks
+  - [x] 17.1 Run every check once
     - Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run build` and `npm run test:e2e` (set `E2E_PORT` if port 3000 is busy); all must pass
     - Run the pgTAP files this spec touched or added: `01_schema`, `03_handles_profiles`, `17_terms_acceptances`, `21_vouches_updated_at` (in groups if the pooler circuit breaker trips); no test leaves data behind
     - Check the security advisor (MCP `get_advisors` or `supabase db advisors --linked`): exactly the Advisor_Baseline of 6 `anon` function warnings, 28 `authenticated` function warnings and the leaked password protection warning; the performance advisor shows nothing new
@@ -404,21 +404,21 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 29.1, 31.1, 31.2, 31.3, 31.4_
 
 - [ ] 18. Reviews
-  - [~] 18.1 Run the privacy-reviewer
+  - [x] 18.1 Run the privacy-reviewer
     - Invoke `privacy-reviewer`. Ask it to confirm: what a vouch can reveal to the author, the subject and strangers; the hidden flag only through `my_received_vouches`; the audience and circles never reaching a subject or a card; the notification content (task 4.1); the closed `updated_at` column; the page cache and the prefetch guard
     - Fix every Critical and High finding in new atomic commits; append the report to `docs/reviews/05-privacy-review.md`
     - _Requirements: 34.3, 34.5_
 
-  - [~] 18.2 Run the security-reviewer
+  - [x] 18.2 Run the security-reviewer
     - Invoke `security-reviewer` on the new routes, the Server_Actions and their Zod validation, the text rendering, the headers and caching change, the robots rules and the absence of any secret or `NEXT_PUBLIC_` value. If no security-reviewer agent is available, do a documented self review as in Spec 02. Fix every Critical and High finding in new commits; save the report as `docs/reviews/05-security-review.md`
     - _Requirements: 34.3, 34.5_
 
-  - [~] 18.3 **NEEDS DOMINIC:** run the design-reviewer with screenshots
+  - [x] 18.3 **NEEDS DOMINIC:** run the design-reviewer with screenshots
     - Ask Dominic to run `npm run dev` himself if the app is not running, to have the demo data from task 13 in place, and (login option A) to sign in with his two real logins connected to each other, because the design-reviewer cannot sign in to the seeded accounts. Invoke `design-reviewer` for screenshots of: the Vouch_Form, the Vouches_Screen with featured and not featured vouches, a Top_8 section and an Endorsements section on a profile page, the empty state for the owner and for a stranger, and the Preview_Screen of the same page, each in light and dark mode at 360 px and 1440 px. Anything that cannot be reviewed live is reviewed from code and markup tests and said so in the report
     - Fix every Critical and High finding in new commits; save the report and screenshots under `docs/reviews/05-design/`
     - _Requirements: 34.3, 34.4, 34.5_
 
-  - [~] 18.4 Re-run the reviewers after any fix until clean
+  - [x] 18.4 Re-run the reviewers after any fix until clean
     - If any fix was made for a Critical or High finding in tasks 18.1 to 18.3, re-run the reviewer concerned, fix again and repeat until none has an open Critical or High finding. Run no reviewer after any other task
     - Then run `npm run typecheck`, `npm test`, `npm run lint` and `npm run build`; the advisors still show the Advisor_Baseline
     - Close-out, then `git push`
