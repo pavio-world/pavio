@@ -589,3 +589,5 @@ Added `src/features/search/signed-in.ts` with the pure `isSignedIn` and the serv
 Added the `search.error.badPage` string in English and Swahili and one Error_Map row that maps `PT422 search.bad_page` to it. A unit test covers the new row and that other errors still give the generic result. Committed as d378f66, 1db8b20 and f8b2ef3. No decisions or problems came up.
 ## 2 Dec 2026 08:55 | 04-search-directory | 4.1 Add runSearch with mocked client tests
 Added `src/features/search/query.ts`, the one server only module that calls `search_directory` through the session client. It skips the database for a query under two characters and maps a bad page error to its own result, with no query text, city or searcher id logged. The unit test mocks the client and checks the arguments, both error paths and that nothing sensitive is logged. Committed as 0ee25b5 and f866139.
+## 2 Dec 2026 08:58 | 04-search-directory | 4.2 Checkpoint: all checks pass
+Ran typecheck, the unit tests and lint. All three passed with no changes needed: 53 unit test files and 423 tests. The property suite was not run, as instructed.
