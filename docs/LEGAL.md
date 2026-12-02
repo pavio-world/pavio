@@ -61,6 +61,7 @@ Numbers match the sheet's Legal checklist tab. "Agent" means the coding agent ca
 | New | Say that search terms are sent in the URL and the hosting platform's logs may hold them | You | To do |
 | 7 | Retention limits for expired stories, profile views, notifications and AI usage, with scheduled deletion | You decide, agent builds | Gap. Not decided |
 | 9 | Do not allow the AI provider to train on user data. Check its settings | You | Open until a provider is chosen |
+| New | One clean run of every property file in `tests/property/` (`*.property.test.ts`) before launch. Specs 02 to 05 skipped them to save time, so the privacy rules have only had their pgTAP and unit tests since spec 01. Run them one file at a time (the suite takes hours) and fix any failure before real users | You run, agent fixes | To do |
 | New | A second native Swahili speaker checks every Swahili string before real users (Req 3.19). Dominic's review in spec 01 is the first check | You | To do |
 | 14 | No dark patterns | Agent audits | To do |
 | 19 | List every SDK, script and third party service and what it collects | Agent | To do |
