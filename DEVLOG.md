@@ -687,3 +687,6 @@ Confirmed the branch is spec/05-vouches-top8 and the tree holds only the untrack
 
 ## 2026-12-02 16:43 | 05-vouches-top8 | 1.2 Commit the brief and the spec files, then push
 Committed the spec 05 prompt and the spec files as two commits and pushed the branch with upstream tracking. tasks.meta.json is gitignored so it was left out.
+
+## 2026-12-02 16:44 | 05-vouches-top8 | 1.3 Update PROGRESS.md for the start of the spec
+Added a Spec 05 line to PROGRESS.md naming the branch, the two planned migrations and the absence of property tests. Next step is task 2.
