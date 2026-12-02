@@ -678,3 +678,6 @@ The design-reviewer checked the empty screen, results, page 2, no results, the t
 
 ## 2 Dec 2026 14:30 | 04-search-directory | 15.4 Re-run all three reviewers after any fix until clean
 Tasks 15.1 to 15.3 found no Critical or High findings, so no fix was made and no reviewer was run again. Typecheck, lint and the build are clean, and the 519 unit tests pass. The security advisor still shows only the baseline of 6 anon and 28 authenticated function warnings plus leaked password protection, and the performance advisor reports no issues.
+
+## 2 Dec 2026 15:00 | 04-search-directory | 16.1 Open the pull request
+Committed the completed task markers on their own and pushed `spec/04-search-directory`. Opened pull request 7 into `main` titled "Spec 04: Search and the directory", with the summary, spec link, task checklist, database changes, test results, review reports and notes. The notes list the 30 new Swahili strings and the known limits. Dominic reviews and merges.
