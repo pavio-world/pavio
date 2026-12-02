@@ -851,3 +851,6 @@ Added optional author and subject fields to RendererProps and registered the top
 
 ## 2026-12-02 19:36 | 05-vouches-top8 | 9.3 Extend the SectionList and move the preview to the Card_Profile_Helper
 Extended SectionList with sections, showEmpty, headings and top8Prompt props, added owner-prompt.tsx, removed getDisplayNames, and moved the preview to getCardProfiles. Endorsements beyond six now sit in a native details element, so the preview caps them too. Decision 019 for this is still to be written in task 16.2.
+
+## 2026-12-02 19:38 | 05-vouches-top8 | 9.4 Add the page rows module with tests
+Added getPageRows in features/profiles/page-rows.ts as the only page_items caller, with four mocked client tests. It takes an optional prefetch flag that skips the read and returns no rows. A failed read logs only a scope and code.
