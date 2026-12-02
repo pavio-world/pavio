@@ -860,3 +860,6 @@ Added vouch-button.tsx and optional vouchState, vouchId and children props on Pu
 
 ## 2026-12-02 19:42 | 05-vouches-top8 | 10.2 Show Top 8 and Endorsements on the profile page
 The profile page now reads page_items once per render, skips it on prefetch, and shows the Top 8 and Endorsements through SectionList. It also shows the vouch button and a sent or saved notice. getVouchState gained a prefetch option so a prefetch never shows edit. The e2e tests were not run yet.
+
+## 2026-12-02 19:43 | 05-vouches-top8 | 10.3 Send private, no-store for every profile response
+The proxy now sends private, no-store for every non prefetch single segment profile path, signed in or not. Tests cover the header and the matcher skipping prefetch requests. proxy.ts and proxy.test.ts changed.
