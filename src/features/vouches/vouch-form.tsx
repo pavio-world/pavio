@@ -85,7 +85,7 @@ export function VouchForm({ circles, initial, subjectId, subjectName, subjectHan
         (circles.length === 0 ? (
           <p>
             {t("vouch.form.noCircles", lang)}{" "}
-            <Link href="/circles" className="text-primary underline">
+            <Link href="/circles" prefetch={false} className="text-primary underline">
               {t("vouch.form.createCircle", lang)}
             </Link>
           </p>
@@ -108,7 +108,7 @@ export function VouchForm({ circles, initial, subjectId, subjectName, subjectHan
           {error.kind === "exists" && (
             <>
               {" "}
-              <Link href={`/${subjectHandle}`} className="underline">
+              <Link href={`/${subjectHandle}`} prefetch={false} className="underline">
                 {subjectName}
               </Link>
             </>
