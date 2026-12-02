@@ -714,3 +714,6 @@ Added docs/reviews/05-privacy-review.md with the pre implementation checks: the 
 
 ## 2026-12-02 19:01 | 05-vouches-top8 | 5.1 Add the Vouch_Schema with tests
 Added src/features/vouches/schema.ts and schema.test.ts with 24 example tests. The schema also exports a Top8Op type for the later actions. Typecheck and lint are clean.
+
+## 2026-12-02 19:02 | 05-vouches-top8 | 5.2 Add the fill helper with tests
+Added src/lib/i18n/fill.ts and fill.test.ts with three cases. Typecheck and lint are clean.
