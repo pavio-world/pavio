@@ -1,0 +1,69 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { ResultList } from "./result-list";
+import type { SearchRow } from "./types";
+
+const row = (n: number, over: Partial<SearchRow> = {}): SearchRow => ({
+  profile_id: `00000000-0000-0000-0000-${String(n).padStart(12, "0")}`,
+  handle: `user${n}`,
+  display_name: `User ${n}`,
+  type: "person",
+  dot_colour: "terracotta",
+  bio: null,
+  avatar_path: null,
+  category: null,
+  city: null,
+  country: null,
+  what_i_do: null,
+  rank: 0.987654,
+  search_trust: 4242,
+  ...over,
+} as SearchRow);
+
+const html = (rows: SearchRow[], lang: "en" | "sw" = "en") =>
+  renderToStaticMarkup(createElement(ResultList, { rows, lang }));
+
+describe("ResultList markup (Property 2)", () => {
+  it("shows one li per row, hrefs in input order", () => {
+    const rows = Array.from({ length: 20 }, (_, i) => row(20 - i));
+    const h = html(rows);
+    expect(h.match(/<li /g)).toHaveLength(20);
+    expect([...h.matchAll(/href="([^"]+)"/g)].map((m) => m[1])).toEqual(rows.map((r) => `/${r.handle}`));
+  });
+
+  it("renders an empty list", () => {
+    expect(html([])).not.toContain("<li");
+  });
+
+  it("copes with null fields and keeps repeated handles", () => {
+    const h = html([row(1), row(1)]);
+    expect(h.match(/<li /g)).toHaveLength(2);
+    expect(h.match(/href="\/user1"/g)).toHaveLength(2);
+  });
+
+  it("shows different type labels as text, translated", () => {
+    const rows = [row(1), row(2, { type: "business" })];
+    const en = html(rows);
+    expect(en).toContain("Person");
+    expect(en).toContain("Business");
+    expect(html(rows, "sw")).toContain("Mtu");
+  });
+
+  it("escapes a bio with a script tag", () => {
+    const h = html([row(1, { bio: "<script>alert(1)</script>" })]);
+    expect(h).not.toContain("<script>");
+    expect(h).toContain("&lt;script&gt;");
+  });
+
+  it("never renders avatar_path, country, rank or trust", () => {
+    const h = html([row(1, { avatar_path: "secret/path.png", country: "Kenya", what_i_do: ["a"] })]);
+    for (const s of ["secret/path.png", "Kenya", "0.987654", "4242"]) expect(h).not.toContain(s);
+  });
+
+  it("has exactly one link per card, with +N for extra tags", () => {
+    const h = html([row(1, { what_i_do: ["a", "b", "c", "d", "e", "f", "g"] })]);
+    expect(h.match(/<a /g)).toHaveLength(1);
+    expect(h).toContain("+2");
+  });
+});
