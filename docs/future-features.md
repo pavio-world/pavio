@@ -65,3 +65,8 @@ If blogging grows further (comments, post search, series), consider moving writi
 * The follower is not told. This matches the silence rule in `privacy.md`.
 
 **Tests:** a business owner can remove a follower; a manager of another business cannot; the removed person cannot see anything that needed the follow; a blocked person cannot follow again; the follower receives no notification.
+
+## Search and directory follow ups (spec 04 decisions)
+**Indexable profile pages (decision c).** Profile pages stay `noindex` and out of the sitemap. A later opt in lets a person or business allow indexing and a sitemap entry. It needs a per profile setting and a migration.
+**A "show me in search" switch (decision d).** Not built in spec 04. People are findable by their public fields. A switch lets someone leave search. It needs a migration, a change to the search function and a re-run of the Property 9 test. Dominic confirmed it can wait until after the 4 December 2026 submission. See the launch checklist in `docs/LEGAL.md`.
+**A "Connected" badge on results (decision e).** Not built. It needs a separate read of the searcher's own relationships, which the search function does not expose.

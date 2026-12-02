@@ -56,6 +56,9 @@ Numbers match the sheet's Legal checklist tab. "Agent" means the coding agent ca
 | 4 | Record acceptance of the terms: user, document version, timestamp | Agent | Done in spec 01: the `terms_acceptances` table records the login, document name, version and time. Onboarding writes it |
 | 5 | Operator name, address and contact details | You | Done in spec 01: operator and contact shown on the terms and privacy pages (`legal.operatorValue`, `legal.contactValue`) |
 | 6 | Collect only what is needed | Agent audits, you decide | To do |
+| New | The privacy policy must say that people and businesses are findable in search by their name, what they do, public bio, category and city, before real users are admitted (spec 04 decision d). Pre-launch note, no code in spec 04 | You | To do |
+| New | Decide the "show me in search" switch (`docs/future-features.md`) so people can opt out of search. Needs a migration and a re-run of Property 9. Can wait until after the 4 December 2026 submission | You decide, agent builds | To do |
+| New | Say that search terms are sent in the URL and the hosting platform's logs may hold them | You | To do |
 | 7 | Retention limits for expired stories, profile views, notifications and AI usage, with scheduled deletion | You decide, agent builds | Gap. Not decided |
 | 9 | Do not allow the AI provider to train on user data. Check its settings | You | Open until a provider is chosen |
 | New | A second native Swahili speaker checks every Swahili string before real users (Req 3.19). Dominic's review in spec 01 is the first check | You | To do |
