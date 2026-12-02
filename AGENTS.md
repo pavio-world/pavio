@@ -60,7 +60,8 @@ Load a skill only when the task needs it, one at a time.
 - A migration that has already been applied. Write a new one.
 - The Supabase secret key outside `src/lib/supabase/admin.ts` and `supabase/seed/`.
 - `pavio-prod`, unless Dominic explicitly asks.
-- `supabase db reset --linked`, dropping tables, truncating or deleting data on a hosted project, unless Dominic explicitly asks.
+- `supabase db reset --linked`, with no exception.
+- Dropping tables, truncating or deleting data on a hosted project, unless Dominic explicitly asks.
 - The schema through the Supabase dashboard.
 - The `main` branch. Only Dominic merges.
 - Pushed git history: no force push, rebase or amend.
