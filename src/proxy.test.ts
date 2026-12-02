@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { isAppRoute, isAssetPath, isProfilePath, isSearchPath, proxy } from "./proxy";
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
+import { config, isAppRoute, isAssetPath, isProfilePath, isSearchPath, proxy } from "./proxy";
 
 // Lets a test choose between a signed out and a signed in request without a network call.
 const session = vi.hoisted(() => ({ claims: null as { sub: string } | null }));
@@ -88,12 +89,32 @@ describe("profile page caching", () => {
     "does not treat %s as a profile path",
     (p) => expect(isProfilePath(p)).toBe(false),
   );
-  it("adds no no-store header for a signed out profile request", async () => {
+  it.each(["/amina", "/nosuchhandle", "/admin"])("sends private, no-store for a signed out %s", async (p) => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "test-key");
+    const res = await proxy(new NextRequest(`http://localhost:3000${p}`));
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+  });
+  it("sends private, no-store for a signed in profile", async () => {
+    session.claims = { sub: "u1" };
     const res = await proxy(new NextRequest("http://localhost:3000/amina"));
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    session.claims = null;
+  });
+  it("leaves a non profile path such as /sign-in without the header", async () => {
+    const res = await proxy(new NextRequest("http://localhost:3000/sign-in"));
     expect(res.headers.get("cache-control")).toBeNull();
   });
+});
+
+describe("proxy matcher", () => {
+  const matches = (url: string, headers: Record<string, string> = {}) =>
+    unstable_doesMiddlewareMatch({ config, url, headers });
+  it("matches /amina with no headers", () => expect(matches("/amina")).toBe(true));
+  it("skips a next-router-prefetch request", () =>
+    expect(matches("/amina", { "next-router-prefetch": "1" })).toBe(false));
+  it("skips a purpose: prefetch request", () => expect(matches("/amina", { purpose: "prefetch" })).toBe(false));
+  it("skips /_next/static/x", () => expect(matches("/_next/static/x")).toBe(false));
 });
 describe("spec 02 app routes", () => {
   const prefixes = ["/connections", "/circles", "/business", "/edit"];
