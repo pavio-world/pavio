@@ -11,6 +11,7 @@ let res: Res = { error: null, data: [{ id: VOUCH }] };
 let rpcRes: Res = { error: null };
 let ctx: unknown = { managed: [], acting: { profileId: ACTING } };
 let current: unknown = { id: VOUCH, subjectId: SUBJECT, body: "old", position: null, createdAt: "" };
+let featured: string[] | Error = [];
 let audience: unknown = { audience: "public", circleIds: [] };
 const log: { op: string; payload?: unknown; eq?: [string, unknown][] }[] = [];
 const eqs: [string, unknown][] = [];
@@ -38,9 +39,14 @@ vi.mock("@/features/profiles/card-profiles", () => ({
 vi.mock("./queries", () => ({
   getVouchForEdit: async () => current,
   getVouchAudience: async () => audience,
+  getFeaturedIds: async () => {
+    if (featured instanceof Error) throw featured;
+    return featured;
+  },
 }));
 import { revalidatePath } from "next/cache";
-import { createVouch, deleteVouch, updateVouch } from "./actions";
+import { createVouch, deleteVouch, saveTop8, setVouchHidden, updateVouch } from "./actions";
+import { top8ListSchema } from "./schema";
 
 const form = (o: Record<string, string | string[]>) => {
   const fd = new FormData();
@@ -61,6 +67,7 @@ beforeEach(() => {
   ctx = { managed: [], acting: { profileId: ACTING } };
   current = { id: VOUCH, subjectId: SUBJECT, body: "old", position: null, createdAt: "" };
   audience = { audience: "public", circleIds: [] };
+  featured = [];
   vi.mocked(revalidatePath).mockClear();
   rpc.mockClear();
   vi.spyOn(console, "error").mockImplementation(() => {});
@@ -169,5 +176,86 @@ describe("silence", () => {
     await deleteVouch({ vouchId: VOUCH });
     expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain("secret");
     expect(log.every((l) => l.op === "delete")).toBe(true);
+  });
+});
+
+const ids = (n: number) => Array.from({ length: n }, (_, i) => `aaaaaaaa-aaaa-4aaa-8aaa-${String(i + 1).padStart(12, "0")}`);
+const NEW = "bbbbbbbb-bbbb-4bbb-8bbb-000000000001";
+
+describe("saveTop8", () => {
+  it("calls set_top8 once with the acting profile and the expected ordered list", async () => {
+    const f = ids(3);
+    featured = f;
+    expect(await saveTop8({ op: "feature", vouchId: NEW })).toEqual({ ok: true });
+    expect(await saveTop8({ op: "up", vouchId: f[2] })).toEqual({ ok: true });
+    expect(await saveTop8({ op: "down", vouchId: f[0] })).toEqual({ ok: true });
+    expect(await saveTop8({ op: "unfeature", vouchId: f[1] })).toEqual({ ok: true });
+    expect(await saveTop8({ op: "swap", outId: f[1], inId: NEW })).toEqual({ ok: true });
+    expect(log.map((l) => l.payload)).toEqual([
+      { p_author: ACTING, p_vouch_ids: [...f, NEW] },
+      { p_author: ACTING, p_vouch_ids: [f[0], f[2], f[1]] },
+      { p_author: ACTING, p_vouch_ids: [f[1], f[0], f[2]] },
+      { p_author: ACTING, p_vouch_ids: [f[0], f[2]] },
+      { p_author: ACTING, p_vouch_ids: [f[0], NEW, f[2]] },
+    ]);
+    for (const l of log) expect(top8ListSchema.safeParse((l.payload as { p_vouch_ids: string[] }).p_vouch_ids).success).toBe(true);
+    expect(revalidatePath).toHaveBeenCalledWith("/vouches");
+  });
+
+  it("refuses a ninth vouch with top8Full and no write", async () => {
+    featured = ids(8);
+    const r = await saveTop8({ op: "feature", vouchId: NEW });
+    expect(r).toMatchObject({ ok: false, kind: "top8_full", message: "Your Top 8 is full. Replace one to add another." });
+    expect(rpc).not.toHaveBeenCalled();
+    expect(revalidatePath).toHaveBeenCalledWith("/vouches");
+  });
+
+  it("refuses a stale operation with top8Changed and no write", async () => {
+    featured = ids(2);
+    for (const op of [
+      { op: "feature", vouchId: featured[0] },
+      { op: "up", vouchId: NEW },
+      { op: "swap", outId: NEW, inId: ids(3)[2] },
+      { op: "swap", outId: featured[0], inId: featured[1] },
+    ]) {
+      expect(await saveTop8(op)).toMatchObject({ ok: false, message: "Your Top 8 changed. Reload and try again." });
+    }
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it("makes no call for bad input, no acting profile or a failed read", async () => {
+    expect((await saveTop8({ op: "feature", vouchId: "x" })).ok).toBe(false);
+    ctx = null;
+    expect((await saveTop8({ op: "feature", vouchId: NEW })).ok).toBe(false);
+    ctx = { managed: [], acting: { profileId: ACTING } };
+    featured = Object.assign(new Error("x"), { code: "XX000" });
+    expect((await saveTop8({ op: "feature", vouchId: NEW })).ok).toBe(false);
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it("maps a database error and still revalidates", async () => {
+    rpcRes = { error: { code: "PT422", message: "vouch.top8_full" } };
+    expect((await saveTop8({ op: "feature", vouchId: NEW })).ok).toBe(false);
+    expect(rpc).toHaveBeenCalledTimes(1);
+    expect(revalidatePath).toHaveBeenCalledWith("/vouches");
+  });
+});
+
+describe("setVouchHidden", () => {
+  it("updates only hidden_by_subject, filtered to the acting subject", async () => {
+    expect(await setVouchHidden({ vouchId: VOUCH, hidden: true })).toEqual({ ok: true });
+    expect(log).toEqual([{ op: "update", payload: { hidden_by_subject: true }, eq: eqs }]);
+    expect(eqs).toEqual([["id", VOUCH], ["subject_profile_id", ACTING]]);
+    expect(revalidatePath).toHaveBeenCalledWith("/vouches");
+  });
+
+  it("gives gone for zero rows and makes no call for bad input", async () => {
+    res = { error: null, data: [] };
+    expect(await setVouchHidden({ vouchId: VOUCH, hidden: false })).toMatchObject({ ok: false, kind: "gone" });
+    log.length = 0;
+    expect((await setVouchHidden({ vouchId: "x", hidden: true })).ok).toBe(false);
+    ctx = null;
+    expect((await setVouchHidden({ vouchId: VOUCH, hidden: true })).ok).toBe(false);
+    expect(dbCalls()).toBe(0);
   });
 });
