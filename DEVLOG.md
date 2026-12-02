@@ -720,3 +720,6 @@ Added src/lib/i18n/fill.ts and fill.test.ts with three cases. Typecheck and lint
 
 ## 2026-12-02 19:03 | 05-vouches-top8 | 5.3 Add the Vouch_Button_Function with tests
 Added button-state.ts with decideVouchButton and a test file with 16 cases covering the nine rows and the edge cases. Typecheck and lint are clean.
+
+## 2026-12-02 19:04 | 05-vouches-top8 | 5.4 Add the Top8_Logic with tests
+Added top8-logic.ts with feature, unfeature, moveUp, moveDown, swap and validateList, and a test file with 37 table based cases. validateList reports duplicate before full, a choice the design left open and the tests now pin.
