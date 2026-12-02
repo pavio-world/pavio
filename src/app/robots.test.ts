@@ -54,3 +54,11 @@ describe("robots and sitemap for /vouches", () => {
     expect(sitemap().some((e) => e.url.includes("/vouches"))).toBe(false);
   });
 });
+describe("robots for /write and /gallery", () => {
+  const rules = robots().rules;
+  const disallow = ([] as string[]).concat((Array.isArray(rules) ? rules[0] : rules).disallow ?? []);
+  it.each(["/write", "/gallery"])("disallows %s and keeps it out of the sitemap", (p) => {
+    expect(disallow).toContain(p);
+    expect(sitemap().some((e) => e.url.includes(p))).toBe(false);
+  });
+});
