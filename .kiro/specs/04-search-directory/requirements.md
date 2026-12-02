@@ -12,7 +12,7 @@ Done means: signed out, I open `/search`, type "nutritonist", press Search and g
 
 Sources of truth, in order: `.kiro/steering/product.md` and `privacy.md`, the other steering files, `AGENTS.md`, `docs/`, the Spec 00 requirements 16 and 24 and the `search_directory` section of the Spec 00 design, and the Spec 01, 02 and 03 requirements. Application facts come from `main` after spec 03 (pull request #6, merged). The branch `spec/04-search-directory` exists, was created from `main` at ba8970b, and carries the untracked brief `docs/kiro-prompts/04-search-directory.md`.
 
-Dominic has settled decisions (a) to (k), listed in the Decisions section before the requirements. Every criterion that depends on one names its id in brackets, for example "(decision a)". The requirements below are 22, grouped in 8 areas.
+Dominic has settled decisions (a) to (m), listed in the Decisions section before the requirements. Every criterion that depends on one names its id in brackets, for example "(decision a)". The requirements below are 22, grouped in 8 areas.
 
 ## Glossary
 
@@ -38,7 +38,9 @@ Dominic has settled decisions (a) to (k), listed in the Decisions section before
 - **Pagination_Model**: the pure function that turns the Search_Request and the number of rows returned into the Previous and Next links and the paging state.
 - **Result_Row**: one row returned by the Search_Function.
 - **Result_Card**: the display component for one Result_Row. **Result_View_Model**: the pure function that turns a Result_Row into the plain props of a Result_Card.
-- **Suggestions_Row**: the row of fixed example searches on the empty Search_Page.
+- **Suggestions_Row**: the row of fixed example searches on the empty Search_Page. Each link has a label and a Suggestion_Query_Word. The label is the translated word from the String_Catalogue (for example "mwekezaji"). The Suggestion_Query_Word is the English word in the link target, in both Interface_Languages.
+- **Suggestion_Query_Word**: one of the fixed English constants `nutritionist`, `plumber`, `investor`, `founder` and `cafe`, defined in code. It is not translated and is not read from the String_Catalogue.
+- **Back_Home_Link**: the "Back to home" link on the Search_Page that leads to `/home`, shown to a Signed_In_User.
 - **Search_Error_State**: the in-page translated message with a retry link shown when the Search_Function fails.
 - **Server_Client**: `createClient()` in `src/lib/supabase/server.ts`, a session client (role `anon` when signed out).
 - **Error_Map**: `mapDbError` in `src/lib/supabase/errors.ts`. **logDbError**: the logger in the same file that records a scope and an error code only.
@@ -65,6 +67,8 @@ Dominic has settled every question below. The requirements follow these answers.
 - **(i) Next control without a total.** The App asks for exactly 20 rows and shows Next only when exactly 20 rows came back. Why: asking for 21 would record a Search_Appearance for a 21st profile the Visitor never sees.
 - **(j) The brief file.** `docs/kiro-prompts/04-search-directory.md` is committed on its own as `docs(kiro): add spec 04 prompt`. Why: steering and prompt files are kept apart from application code (`git.md`).
 - **(k) Filters without a query.** Filters or a page number without a query of the Minimum_Length show the too short hint. There is no browse mode. Why: the Search_Function returns nothing for a short query.
+- **(l) Suggestions in Swahili.** The Suggestions_Row link text is the translated word, and the link target always carries the English Suggestion_Query_Word. Why: the demo tags are in English, and a Swahili word would find nothing.
+- **(m) Signed in visitors on `/search`.** The route stays in `(public)`, so a Signed_In_User sees no app header there, as on `/[handle]` today. The Search_Page shows a Back_Home_Link to `/home` to a Signed_In_User only. Why: it gives a way back without moving the route.
 
 ## Requirements
 
@@ -150,12 +154,13 @@ Dominic has settled every question below. The requirements follow these answers.
 
 #### Acceptance Criteria
 
-1. WHEN the Search_Params hold no `q` value, THE Search_Page SHALL show the Suggestions_Row with the fixed translated example searches nutritionist, plumber, investor, founder and cafe.
-2. THE Suggestions_Row SHALL render each example as a link to `/search?q=<example>`, and pressing one SHALL run a normal search.
-3. THE App SHALL read the suggestion words from the String_Catalogue and SHALL add no database function for popular tags.
+1. WHEN the Search_Params hold no `q` value, THE Search_Page SHALL show the Suggestions_Row with the five example searches nutritionist, plumber, investor, founder and cafe, each labelled in the Interface_Language.
+2. THE Suggestions_Row SHALL render each example as a link whose text is the translated label and whose target is `/search?q=<Suggestion_Query_Word>`, with the English Suggestion_Query_Word in both Interface_Languages, and pressing one SHALL run a normal search (decision l).
+3. THE App SHALL read the five suggestion labels from the String_Catalogue, SHALL define the five Suggestion_Query_Words as fixed English constants in code that are neither translated nor read from the String_Catalogue, and SHALL add no database function for popular tags.
 4. WHEN a submitted search of the Minimum_Length returns no rows on page 1, THE Search_Page SHALL show a translated message that no one was found, a hint to check the spelling or try a broader word, and no blame.
 5. IF the Search_Function returns an error other than `search.bad_page`, THEN THE Search_Page SHALL show the Search_Error_State with the translated generic error from the Error_Map and a retry link, and SHALL show no results and no database text.
 6. THE Search_Page SHALL keep the Search_Form visible in every state, including the Search_Error_State.
+7. WHEN a Visitor presses a Suggestions_Row link while the Interface_Language is Swahili, THE Search_Form SHALL show the English Suggestion_Query_Word as the value of the text input.
 
 ### Area 2: Results
 
@@ -219,10 +224,13 @@ Dominic has settled every question below. The requirements follow these answers.
 
 #### Acceptance Criteria
 
-1. THE Search navigation item in `src/app/(app)/layout.tsx`, today a placeholder without an `href`, SHALL become a `Link` to `/search` with `prefetch={false}`, SHALL carry `aria-current="page"` while the current path is `/search`, and SHALL appear in the signed in navigation only; a bare `/search` runs no search.
+1. THE Search navigation item in `src/app/(app)/layout.tsx`, today a placeholder without an `href`, SHALL become a `Link` to `/search` with `prefetch={false}` and SHALL appear in the signed in navigation only; a bare `/search` runs no search. Because the Search_Page renders under the `(public)` layout and not under the `(app)` layout that holds the navigation, the Search navigation item never shows as current, and THE App SHALL not promise `aria-current` on `/search`.
 2. THE landing page `src/app/(public)/page.tsx` and `src/app/(app)/home/page.tsx` SHALL each show one input row with a Search button under the existing heading, submitted as a plain `GET` to `/search`, and the landing page SHALL stay calm (decision f).
 3. THE `src/app/not-found.tsx` page SHALL always show a link to `/search`, whether or not a profile not found event happened (context only, not a condition: a missing or private profile calls `notFound()` and so renders the same page).
 4. THE Entry_Point forms SHALL send no request until the Visitor submits.
+5. WHEN a Signed_In_User opens the Search_Page, THE Search_Page SHALL show the Back_Home_Link to `/home` with `prefetch={false}` and a touch target of at least 44 px (decision m).
+6. WHILE the Visitor is a Signed_Out_Visitor, THE Search_Page SHALL show no Back_Home_Link.
+7. THE Search_Page SHALL decide whether to show the Back_Home_Link from the session information already read on the server for the request, and SHALL make no additional call to the Database for it.
 
 ### Area 5: Caching, crawling and abuse
 
@@ -276,6 +284,7 @@ Dominic has settled every question below. The requirements follow these answers.
 4. THE pull request SHALL list every new Swahili string with its key and English text for Dominic's review, and the second native speaker check of `docs/LEGAL.md` SHALL stay open for them.
 5. THE Search_Page SHALL show text in the Interface_Language of the Visitor.
 6. THE String_Catalogue SHALL hold every key in both `en.ts` and `sw.ts` at all times, as a catalogue wide invariant that does not depend on whether a string is read through `t()`.
+7. THE String_Catalogue SHALL hold the key `search.backHome` in both `en.ts` (English "Back to home") and `sw.ts` (a natural Swahili text), and THE Back_Home_Link SHALL read its text through `t()` with that key.
 
 ### Area 7: Security and privacy baseline
 
@@ -311,6 +320,7 @@ Dominic has settled every question below. The requirements follow these answers.
 12. THE Silence_Test forbidden patterns SHALL not apply to the shared or helper modules those files import; those modules (for example `mapDbError`, `logDbError` and `getActingContext`) are covered by their own existing tests and reviews.
 9. THE Unit_Suite SHALL test that the page module reaches the Search_Query_Module only through the Search_Decision.
 10. THE Unit_Suite SHALL include tests that `isNetworkOnly` accepts `/search` and rejects `/searcher`, that the Proxy marks `/search` `private, no-store` for a signed out and a signed in request, that the String_Catalogue key sets are identical, and that the new keys exist in both files.
+13. THE Unit_Suite SHALL test that the Suggestions_Row has exactly the five Suggestion_Query_Words, that each link target is `/search?q=` plus that English word in both Interface_Languages, and that no Suggestion_Query_Word is read through `t()`.
 11. THE developer SHALL add no fast-check test, SHALL add no file to `tests/property/`, and SHALL not run the Property_Suite in this spec, at Dominic's instruction; if a migration ever becomes necessary, Dominic is asked first because it would change the Property 9 situation.
 
 ### Requirement 18: End to end tests
@@ -325,6 +335,7 @@ Dominic has settled every question below. The requirements follow these answers.
 4. WHERE the demo cast is present in the hosted Database, THE E2E_Suite SHALL check that a query with a typo such as "nutritonist" returns result cards that link to `/[handle]`; otherwise THE E2E_Suite SHALL skip that test and record the reason in `DEVLOG.md` and the pull request.
 5. WHERE a seeded demo login can be used without exposing a secret, THE E2E_Suite SHALL cover a signed in search; otherwise THE developer SHALL record the skip and its reason, as in Specs 02 and 03.
 6. THE E2E_Suite SHALL run at 360 px and 1440 px, and THE developer SHALL set `E2E_PORT` when port 3000 is busy.
+7. THE E2E_Suite SHALL check that, in Swahili, every Suggestions_Row link text is the Swahili label and every link target holds the English Suggestion_Query_Word, and that the Search_Page shows no Back_Home_Link to a Signed_Out_Visitor.
 
 ### Requirement 19: Checks before the pull request
 
@@ -381,6 +392,7 @@ Dominic has settled every question below. The requirements follow these answers.
 - The hosting platform's own request logs may record `/search?q=` URLs. The App writes none, but the privacy policy should not promise that hosting logs hold no queries.
 - Anyone can inflate an anonymous profile's appearance count by repeated searching until a rate limit exists (decision g).
 - A profile whose stored city is typed differently from the City_List is found by the text query but not by the city filter.
+- The Suggestions_Row searches English words in both Interface_Languages, so a Swahili Visitor who presses a suggestion sees an English word in the search box. This holds until people tag themselves in Swahili (decision l).
 
 ## Conflicts found between documents
 
