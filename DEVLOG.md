@@ -980,3 +980,6 @@ Extended groupRows with writing, gallery and status groups, and SectionList and 
 
 ## 2026-12-03 02:18 | 06-writing-gallery-status | 10.1 Update control on edit pages
 Added update-control.tsx and wired it into /edit and /business/edit with 15 new update strings in en.ts and sw.ts. I added an Until I change it expiry option as requirement 9.1 lists. The full unit suite passed (812 tests), so task 9.2 left nothing broken. No photo preview or clear confirmation yet, and the Swahili needs review in 15.2.
+
+## 2026-12-03 02:20 | 06-writing-gallery-status | 11.1 Editor routes write and write/[id]
+Added post-form.tsx and the /write and /write/[id] pages with ten post strings in en.ts and sw.ts. Posts show no audience control because writing is always public. Typecheck and 812 unit tests pass. Saving redirects to /p/[id], which is built in 11.2, so it 404s until then.
