@@ -926,3 +926,6 @@ Wrote the status photo, place and expiry migration and pgTAP file 22 (43 tests).
 
 ## 2026-12-03 01:40 | 06-writing-gallery-status | 3.2 Migration plan approval
 Dominic approved the expiry migration plan. No files changed. The approval also confirms the decision to reverse Spec 00 Requirement 11.14 for status items.
+
+## 2026-12-03 01:45 | 06-writing-gallery-status | 3.3 Apply, verify and commit
+Applied the status expiry migration to the linked project and committed it with pgTAP file 22 and a DATABASE.md update. The first run of file 22 failed 8 checks because leftover JWT claims made the postgres session look like an API caller, so the tests now clear request.jwt.claims after each role switch. Files 08, 11, 14, 19 and 21 pass and the security advisor shows only the baseline warnings. Types were left unchanged because no table shape changed.
