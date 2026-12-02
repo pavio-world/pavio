@@ -166,7 +166,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Close-out, then `git push`
     - _Requirements: 20.1, 20.4, 20.5_
 
-- [ ] 7. Route gates, vouch queries, actions and form routes
+- [x] 7. Route gates, vouch queries, actions and form routes
   - [x] 7.1 Gate the new routes before any exists
     - Edit `src/proxy.ts`: add `"/vouches"` to `APP_ROUTES`
     - Edit `src/lib/pwa/network-only.ts`: add `"/vouches"` to `NETWORK_ONLY_PREFIXES`
@@ -183,28 +183,28 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commits: `feat(vouches): add vouch queries`; `test(vouches): unit test vouch queries with a mocked client`
     - _Requirements: 1.7, 1.9, 5.5, 5.6, 8.1, 10.1, 10.3, 22.2, 27.9_
 
-  - [-] 7.3 Add the create, update and delete actions with tests
+  - [x] 7.3 Add the create, update and delete actions with tests
     - Add `src/features/vouches/actions.ts` (`"use server"`) with `VouchActionResult`, `createVouch`, `updateVouch` and `deleteVouch` as in design section 3: parse with the Vouch_Schema, acting profile from `getActingContext()` only, session client, `mapDbError(error, "vouch")`, `logDbError(scope, error)`; `createVouch` calls `rpc("create_vouch", ...)` once (`p_circle_ids` only for `circles`), maps `vouches_author_subject_key` to `kind: "exists"`, and redirects to `/<handle>?vouch=sent`; `updateVouch` loads the vouch and its audience, sends the body update first, then `set_item_audience` with the full circle list (compared as sets), stops at the first failure, revalidates, and redirects to `/<handle>?vouch=saved`, with no call when nothing changed; `deleteVouch` deletes with the author filter and treats zero rows as `vouch.error.gone`; `revalidatePath("/vouches")` and `revalidatePath("/", "layout")` after each write
     - Add `actions.test.ts` with a mocked client: a parse failure and a signed out or not onboarded context make no database call; the author id is only the acting profile; create arguments; the `exists` kind; edit order, stop on first failure and no call when unchanged; delete and update with zero rows give `gone`; no message is sent to the subject; `console` output holds only a scope and a code
     - Run `npm test -- vouches/actions`, `npm run typecheck` and `npm run lint`
     - Commits: `feat(vouches): add create, update and delete vouch actions`; `test(vouches): unit test vouch actions with a mocked client`
     - _Requirements: 3.1, 3.2, 3.4, 3.7, 3.8, 4.1, 4.2, 4.3, 4.4, 4.6, 4.8, 21.4, 21.5, 22.2, 23.1, 23.2, 23.3, 23.4_
 
-  - [~] 7.4 Add the Top 8 and hide actions with tests
+  - [x] 7.4 Add the Top 8 and hide actions with tests
     - In `src/features/vouches/actions.ts` add `saveTop8` (parse `top8OpSchema`, read `getFeaturedIds`, apply Top8_Logic, refuse with `vouch.error.top8Full` or `vouch.error.top8Changed` and no write, check `top8ListSchema`, one `rpc("set_top8", ...)`, `revalidatePath("/vouches")` on success and failure) and `setVouchHidden` (update only `hidden_by_subject`, filtered to the subject, zero rows gives `gone`, no notification)
     - Extend `actions.test.ts`: **Property 4**, action half: the `rpc` spy receives exactly one call with the expected ordered list, or none after a refusal, and the list always satisfies `top8ListSchema`; `setVouchHidden` updates nothing else and is filtered to the acting subject
     - Run `npm test -- vouches/actions`, `npm run typecheck` and `npm run lint`
     - Commits: `feat(vouches): add top 8 and hide vouch actions`; `test(vouches): unit test top 8 and hide actions`
     - _Requirements: 6.2, 6.3, 6.5, 6.9, 6.10, 6.11, 9.2, 9.3, 9.4, 9.5, 10.1, 23.1_
 
-  - [~] 7.5 Build the VouchForm and the create route
+  - [x] 7.5 Build the VouchForm and the create route
     - Add `src/features/vouches/vouch-form.tsx` (client): props are plain `{ id, label }` circles, `initial`, the subject name and handle, `lang`; a textarea with a counter from `countPoints(normaliseBody(value))` and the `vouch.form.counter` string, native radios for `public`, `connections` and `circles` (public default in create mode), native checkboxes for the author's circles only while `circles` is selected, the search note, the no circles line with a link to `/circles`, a 44 px Send or Save button, a shown "already vouched" link to `/<handle>` for `kind: "exists"`, and `role="alert"` messages; the form is keyed by a snapshot string so a reload remounts it; no horizontal scroll at 360 px
     - Add `src/app/(app)/vouches/new/page.tsx`: validate `to` with the handle rules, `notFound()` for a missing or unknown handle (no `loading.tsx` anywhere under `/vouches`), `getVouchState` and redirect to the profile when the state is not `vouch`, read circles with `listCircles` in the route file only, pass `{ id, label }` props (label is `private_name`, or `t("circles.allFollowers")`), `noindex`, title `Pavio`
     - Run `npm run typecheck`, `npm test`, `npm run lint` and `npm run build`
     - Commits: `feat(vouches): add vouch form`; `feat(vouches): add create vouch route`
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 19.4, 21.6, 22.1, 22.6, 28.6_
 
-  - [~] 7.6 Add the edit route and the delete control
+  - [x] 7.6 Add the edit route and the delete control
     - Add `src/app/(app)/vouches/[id]/edit/page.tsx`: a non uuid id, a missing vouch and another author's vouch all call `notFound()`; read `getVouchForEdit`, `getVouchAudience` and `listCircles` in parallel; redirect to the profile when the state is not `edit`; pass the initial body, audience and circle ids to `VouchForm`, which shows the Delete control behind the existing `ConfirmDialog` (`vouch.form.deleteConfirm`) and calls `deleteVouch`; no "edited" label and no `updated_at`
     - Add one unit test of the form props mapping if logic was added outside the form; otherwise rely on the actions test
     - Run `npm run typecheck`, `npm test`, `npm run lint` and `npm run build`
@@ -213,7 +213,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 2.1, 2.6, 2.9, 4.1, 4.2, 4.5, 4.6, 4.7, 10.3, 19.4_
 
 - [ ] 8. The Vouches_Screen
-  - [~] 8.1 Build the screen shell and the read only Written_Tab
+  - [x] 8.1 Build the screen shell and the read only Written_Tab
     - Add `src/app/(app)/vouches/page.tsx`: parse `tab` with `z.enum(["written", "received"]).catch("written")`; tabs as native links (`aria-current`), the list wrapped in `<Suspense>` with the `vouch.loading` fallback inside the page (no `loading.tsx`), `noindex` and title `Pavio`; a failed read shows `vouch.error.load` with a retry link and logs scope and code only
     - Written_Tab: `getWrittenVouches`, subject names and handles through `getCardProfiles`, featured vouches first in position order then the rest newest first, "N of 8 featured" with `fill`, an empty state with a link to `/connections`, and for each featured vouch the audience from `getVouchAudience` (at most 8 calls with `Promise.all`) kept only as the boolean `narrowed`; show the narrow note on a featured vouch whose audience is not public, and only to the author
     - Add `src/features/vouches/written-list.tsx` as a display list for now (Edit link per row, position, featured badge)
@@ -221,21 +221,21 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - Commit: `feat(vouches): add vouches screen with written tab`
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 7.1, 7.2, 7.3, 7.4, 19.4_
 
-  - [~] 8.2 Add Feature, Unfeature, Move up and Move down
+  - [x] 8.2 Add Feature, Unfeature, Move up and Move down
     - Make `written-list.tsx` a client component (props are serialisable `WrittenRowModel[]` and `lang`) with native `<button>` elements calling `saveTop8` for `feature`, `unfeature`, `up` and `down`; Move up is `disabled` on the first featured row and Move down on the last; every button has an `aria-label` made from the `vouch.aria.*` text and the subject's name; one `<p role="status">` or `<p role="alert">` above the list shows the result; the list reloads after every save, successful or not; 44 px targets; no drag and drop
     - Add `written-list.test.ts` (markup): disabled states, accessible names with the subject's name, no `hidden`, `audience` or circle text in the markup
     - Run `npm test -- written-list`, `npm run typecheck`, `npm run lint` and `npm run build`
     - Commit: `feat(vouches): add feature, unfeature and reorder controls`
     - _Requirements: 6.1, 6.4, 6.5, 6.6, 6.7, 6.10, 6.11, 5.8_
 
-  - [~] 8.3 Add the swap and the full message
+  - [x] 8.3 Add the swap and the full message
     - In `written-list.tsx`, when the Top 8 holds 8 featured vouches, a non featured row shows "Replace in my Top 8" as a native `<details>` holding a `<select>` of the featured vouches and a confirm button that posts `swap`; featuring a ninth vouch shows `vouch.error.top8Full` in the page and never an error page; a `top8Changed` result asks the author to reload
     - Extend `written-list.test.ts`: the replace control appears only on a non featured row of a full Top 8
     - Run `npm test -- written-list`, `npm run typecheck`, `npm run lint` and `npm run build`
     - Commit: `feat(vouches): add replace in top 8 control`
     - _Requirements: 6.2, 6.8, 6.11_
 
-  - [~] 8.4 Add the read only Received_Tab
+  - [-] 8.4 Add the read only Received_Tab
     - Received_Tab in `page.tsx`: `getReceivedVouches` for the acting profile, author names and handles through `getCardProfiles`, newest first, including hidden vouches, text and date, a "Hidden from your page" state, a translated empty state, the line that hiding removes the vouch from the person's own page and the author is not told, and no edit, delete or feature control; never an audience or a circle; for a business only the vouches about the business itself
     - Add `src/features/vouches/received-list.tsx` (display only for now) and `received-list.test.ts` (markup of rows with every audience contains no audience word as a value and no uuid other than the vouch id: **Property 3**)
     - Run `npm test -- received-list`, `npm run typecheck`, `npm run lint` and `npm run build`
