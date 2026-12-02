@@ -681,3 +681,6 @@ Tasks 15.1 to 15.3 found no Critical or High findings, so no fix was made and no
 
 ## 2 Dec 2026 15:00 | 04-search-directory | 16.1 Open the pull request
 Committed the completed task markers on their own and pushed `spec/04-search-directory`. Opened pull request 7 into `main` titled "Spec 04: Search and the directory", with the summary, spec link, task checklist, database changes, test results, review reports and notes. The notes list the 30 new Swahili strings and the known limits. Dominic reviews and merges.
+
+## 2026-12-02 16:43 | 05-vouches-top8 | 1.1 Confirm the branch and the clean state
+Confirmed the branch is spec/05-vouches-top8 and the tree holds only the untracked spec folder and brief. No files changed. product.md and LEGAL.md already carry the vouch default and the property run row.
