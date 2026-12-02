@@ -84,3 +84,42 @@ test("a signed out visitor sees no back to home link", async ({ page }) => {
   await expect(page.locator('a[href="/home"]')).toHaveCount(0);
   await expect(page.getByText("Rudi nyumbani")).toHaveCount(0);
 });
+
+const SUGGESTIONS = [
+  ["mtaalamu wa lishe", "nutritionist"],
+  ["fundi bomba", "plumber"],
+  ["mwekezaji", "investor"],
+  ["mwanzilishi", "founder"],
+  ["mkahawa", "cafe"],
+] as const;
+
+const NO_DEMO = "demo cast absent from the hosted database (run npm run seed to enable)";
+
+test("a misspelt query returns cards that link to a profile handle", async ({ page }) => {
+  await page.goto("/search?q=nutritonist");
+  const cards = page.getByRole("list").locator("li a");
+  test.skip((await cards.count()) === 0, NO_DEMO);
+  for (const href of await cards.evaluateAll((as) => as.map((a) => a.getAttribute("href")))) {
+    expect(href).toMatch(/^\/[^/?#]+$/);
+  }
+});
+
+test("Swahili suggestions show Swahili labels and English hrefs", async ({ page }) => {
+  await page.goto("/search");
+  await toSwahili(page);
+  for (const [label, word] of SUGGESTIONS) {
+    await expect(page.getByRole("link", { name: label, exact: true })).toHaveAttribute(
+      "href",
+      `/search?q=${encodeURIComponent(word)}`,
+    );
+  }
+});
+
+test("pressing the mwekezaji suggestion searches investor", async ({ page }) => {
+  await page.goto("/search");
+  await toSwahili(page);
+  await page.getByRole("link", { name: "mwekezaji", exact: true }).click();
+  await page.waitForURL(/\/search\?q=investor/);
+  await expect(page.getByRole("searchbox")).toHaveValue("investor");
+  test.skip((await page.getByRole("list").locator("li a").count()) === 0, NO_DEMO);
+});
