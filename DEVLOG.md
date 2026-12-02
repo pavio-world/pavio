@@ -884,3 +884,6 @@ Added tests/e2e/vouches.spec.ts, and all 10 runs pass at 360 px and 1440 px. The
 
 ## 2026-12-02 20:35 | 05-vouches-top8 | 14.2 Add the demo data and prefetch tests
 Added two e2e tests: signed out /amina shows only public vouches, and prefetch requests render no vouch rows. The full e2e run passes with 78 tests on port 3100. A lone next-router-prefetch header without rsc is dropped by Next.js, so that variant checks only that private vouch texts are absent. No signed in test, per demo login option A.
+
+## 2026-12-02 21:01 | 05-vouches-top8 | 15.1 Review the Swahili strings
+Dominic approved all spec 05 Swahili strings as written, including the two aria keys added in task 8.5. No change was made to sw.ts. The second native speaker check in LEGAL.md is a separate item and stays open.
