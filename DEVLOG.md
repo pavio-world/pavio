@@ -690,3 +690,6 @@ Committed the spec 05 prompt and the spec files as two commits and pushed the br
 
 ## 2026-12-02 16:44 | 05-vouches-top8 | 1.3 Update PROGRESS.md for the start of the spec
 Added a Spec 05 line to PROGRESS.md naming the branch, the two planned migrations and the absence of property tests. Next step is task 2.
+
+## 2026-12-02 16:49 | 05-vouches-top8 | 2.1 Write the migration and the pgTAP test edits
+Wrote the reserve_vouches_handle migration and added the vouches word to the pgTAP lists in 01_schema and 17_terms_acceptances. The files are committed in task 2.2 together with the apply, because the tests fail until the migration is live.
