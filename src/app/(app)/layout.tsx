@@ -9,20 +9,43 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { getActingContext } from "@/features/acting-as/helper";
 import { getOnboardingState } from "@/features/onboarding/queries";
-import { t, type StringKey } from "@/lib/i18n";
+import { t, type Lang, type StringKey } from "@/lib/i18n";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
-// Entries without href are placeholders: those routes do not exist yet.
 // `also` lists extra path prefixes that mark the entry as current.
-const NAV: { key: StringKey; href?: string; also?: string[] }[] = [
+type NavItem = { key: StringKey; href?: string; also?: string[] };
+const NAV: NavItem[] = [
   { key: "nav.connections", href: "/connections" },
   { key: "nav.circles", href: "/circles" },
   { key: "nav.vouches", href: "/vouches" },
+  { key: "nav.search", href: "/search" },
+];
+// Entries without href are placeholders: those routes do not exist yet.
+const MORE: NavItem[] = [
+  { key: "nav.gallery", href: "/gallery" },
+  { key: "nav.write", href: "/write" },
   { key: "nav.edit", href: "/edit", also: ["/business/edit"] },
   { key: "nav.notifications" },
-  { key: "nav.search", href: "/search" },
 ];
 const isCurrent = (path: string, ...prefixes: string[]) =>
   prefixes.some((p) => path === p || path.startsWith(`${p}/`));
+function navItem({ key, href, also = [] }: NavItem, pathname: string, lang: Lang) {
+  if (!href)
+    return (
+      <span className="inline-flex min-h-11 items-center px-3 text-muted-foreground">
+        {t(key, lang)} <span className="ms-1 text-sm">({t("shell.comingLater", lang)})</span>
+      </span>
+    );
+  return (
+    <Link
+      href={href}
+      prefetch={false}
+      aria-current={isCurrent(pathname, href, ...also) ? "page" : undefined}
+      className="inline-flex min-h-11 items-center rounded-pill border px-3 text-brand-blue aria-[current=page]:bg-surface-subtle aria-[current=page]:font-medium"
+    >
+      {t(key, lang)}
+    </Link>
+  );
+}
 // Gate only: users who are not onboarded can reach nothing in (app) but /onboarding.
 // Data stays protected by RLS; this is routing, not security.
 export default async function AppLayout({ children }: { children: ReactNode }) {
@@ -47,25 +70,23 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           </form>
         </div>
         <nav aria-label={t("shell.nav", lang)} className="basis-full">
-          <ul className="flex flex-wrap gap-2">
-            {NAV.map(({ key, href, also = [] }) =>
-              href ? (
-                <li key={key}>
-                  <Link
-                    href={href}
-                    prefetch={false}
-                    aria-current={isCurrent(pathname, href, ...also) ? "page" : undefined}
-                    className="inline-flex min-h-11 items-center rounded-pill border px-3 text-brand-blue aria-[current=page]:bg-surface-subtle aria-[current=page]:font-medium"
-                  >
-                    {t(key, lang)}
-                  </Link>
-                </li>
-              ) : (
-                <li key={key} className="min-h-11 content-center rounded-pill border px-3 text-muted-foreground">
-                  {t(key, lang)} <span className="text-sm">({t("shell.comingLater", lang)})</span>
-                </li>
-              ),
-            )}
+          <ul className="flex flex-wrap items-start gap-2">
+            {NAV.map((item) => (
+              <li key={item.key}>{navItem(item, pathname, lang)}</li>
+            ))}
+            <li>
+              {/* key resets the native <details> (closes it) on every navigation */}
+              <details key={pathname} className="relative">
+                <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-pill border px-3 text-brand-blue">
+                  {t("nav.more", lang)}
+                </summary>
+                <ul className="absolute start-0 z-10 mt-1 grid min-w-44 gap-1 rounded-xl border bg-surface p-2 shadow-md">
+                  {MORE.map((item) => (
+                    <li key={item.key}>{navItem(item, pathname, lang)}</li>
+                  ))}
+                </ul>
+              </details>
+            </li>
           </ul>
         </nav>
       </header>
