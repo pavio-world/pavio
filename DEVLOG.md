@@ -968,3 +968,6 @@ Added uploadPhoto, updatePhoto and deletePhoto to content/actions.ts and getMyPh
 
 ## 2026-12-03 02:10 | 06-writing-gallery-status | 7.4 Update actions
 Added saveUpdate and clearUpdate to content/actions.ts using the plan helpers from update-logic.ts. The old Update row is replaced by the database trigger and files are cleaned up on success or failure. Typecheck and 810 unit tests pass, the real status behaviour on the hosted database is not yet checked.
+
+## 2026-12-03 02:11 | 06-writing-gallery-status | 8. Checkpoint - logic and actions
+Ran lint, typecheck and the unit tests (75 files, 810 tests) and all passed. No files changed. The database, e2e and property suites were not run at this checkpoint.
