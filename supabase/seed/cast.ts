@@ -18,10 +18,20 @@ export type CastHandle =
   | "otieno"
   | "wanjiru"
   | "kahawacorner"
-  | "shambafresh";
+  | "shambafresh"
+  | "pwaniroasters"
+  | "njoki"
+  | CoffeeStallHandle;
+
+/** Handles may not hold hyphens (profiles_handle_format), so the filler stalls use underscores. */
+export type CoffeeStallHandle = `coffee_stall_${string}`;
 
 export type DotColour = "terracotta" | "cherry" | "mustard" | "jade" | "lagoon" | "violet";
 export type Audience = "public" | "connections" | "circles";
+
+/** Filler "Demo Coffee Stall" businesses 01 to 20, so one broad word ("coffee") fills a second results page. */
+const STALL_NUMBERS = Array.from({ length: 20 }, (_, i) => String(i + 1).padStart(2, "0"));
+const stallHandle = (nn: string): CoffeeStallHandle => `coffee_stall_${nn}`;
 
 /** Fixed profile ids. */
 export const PROFILE_IDS: Readonly<Record<CastHandle, string>> = {
@@ -32,13 +42,16 @@ export const PROFILE_IDS: Readonly<Record<CastHandle, string>> = {
   wanjiru: "00000000-0000-4000-8000-000000000005",
   kahawacorner: "00000000-0000-4000-8000-000000000006",
   shambafresh: "00000000-0000-4000-8000-000000000007",
-};
+  pwaniroasters: "00000000-0000-4000-8000-000000000008",
+  njoki: "00000000-0000-4000-8000-000000000009",
+  ...Object.fromEntries(STALL_NUMBERS.map((nn) => [stallHandle(nn), `00000000-0000-4000-8000-0000000001${nn}`])),
+} as Record<CastHandle, string>;
 
 // ---------------------------------------------------------------------------------------------
 // Auth users (Req 27.8). One per person; the seed looks them up by email.
 // ---------------------------------------------------------------------------------------------
 
-export type PersonHandle = "amina" | "brian" | "zawadi" | "otieno" | "wanjiru";
+export type PersonHandle = "amina" | "brian" | "zawadi" | "otieno" | "wanjiru" | "njoki";
 
 export const DEMO_EMAILS: Readonly<Record<PersonHandle, string>> = {
   amina: `amina@${DEMO_EMAIL_DOMAIN}`,
@@ -46,6 +59,7 @@ export const DEMO_EMAILS: Readonly<Record<PersonHandle, string>> = {
   zawadi: `zawadi@${DEMO_EMAIL_DOMAIN}`,
   otieno: `otieno@${DEMO_EMAIL_DOMAIN}`,
   wanjiru: `wanjiru@${DEMO_EMAIL_DOMAIN}`,
+  njoki: `njoki@${DEMO_EMAIL_DOMAIN}`,
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -68,6 +82,9 @@ export interface CastProfile {
   /** Email of the owning login for a person; null for a business. */
   readonly ownerEmail: string | null;
 }
+
+const STALL_CITIES = ["Nairobi", "Mombasa", "Kisumu", "Nakuru", "Eldoret", "Nyeri"] as const;
+const STALL_TAGS = ["espresso", "tea", "pastries", "roastery"] as const;
 
 export const PROFILES: readonly CastProfile[] = [
   {
@@ -161,6 +178,45 @@ export const PROFILES: readonly CastProfile[] = [
     whatIDo: ["fresh produce", "wholesale"],
     ownerEmail: null,
   },
+  {
+    id: PROFILE_IDS.pwaniroasters,
+    type: "business",
+    handle: "pwaniroasters",
+    displayName: "Pwani Roasters",
+    bio: "Seafront cafe and small batch roastery. Coffee roasted on site, breakfast until noon.",
+    city: "Mombasa",
+    country: "KE",
+    preferredLanguage: "en",
+    dotColour: "lagoon",
+    whatIDo: ["coffee", "breakfast", "seafront"],
+    ownerEmail: null,
+  },
+  {
+    id: PROFILE_IDS.njoki,
+    type: "person",
+    handle: "njoki",
+    displayName: "Njoki Mwangi",
+    bio: "Investor. I back early-stage African startups and do not build them.",
+    city: "Nairobi",
+    country: "KE",
+    preferredLanguage: "en",
+    dotColour: "cherry",
+    whatIDo: ["investor", "venture capital", "seed funding"],
+    ownerEmail: DEMO_EMAILS.njoki,
+  },
+  ...STALL_NUMBERS.map((nn, i): CastProfile => ({
+    id: PROFILE_IDS[stallHandle(nn)],
+    type: "business",
+    handle: stallHandle(nn),
+    displayName: `Demo Coffee Stall ${nn}`,
+    bio: "Demo listing used to test search pages. Invented business.",
+    city: STALL_CITIES[i % STALL_CITIES.length]!,
+    country: "KE",
+    preferredLanguage: "en",
+    dotColour: "terracotta",
+    whatIDo: ["coffee", STALL_TAGS[i % STALL_TAGS.length]!],
+    ownerEmail: null,
+  })),
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -213,6 +269,40 @@ export const BUSINESS_DETAILS: readonly CastBusinessDetails[] = [
     },
     address: "Kibuye Market Road, Kisumu",
   },
+  {
+    id: "00000000-0000-4000-8000-0000000000b3",
+    profile: "pwaniroasters",
+    category: "Cafe",
+    phone: "+254 700 000 103",
+    website: "https://pwaniroasters.example.com",
+    openingHours: {
+      mon: { open: "07:00", close: "18:00" },
+      tue: { open: "07:00", close: "18:00" },
+      wed: { open: "07:00", close: "18:00" },
+      thu: { open: "07:00", close: "18:00" },
+      fri: { open: "07:00", close: "20:00" },
+      sat: { open: "07:00", close: "20:00" },
+      sun: { open: "08:00", close: "16:00" },
+    },
+    address: "4 Nyali Beach Road, Mombasa",
+  },
+  ...STALL_NUMBERS.map((nn, i): CastBusinessDetails => ({
+    id: `00000000-0000-4000-8000-0000000002${nn}`,
+    profile: stallHandle(nn),
+    category: "Cafe",
+    phone: `+254 700 001 ${String(i + 1).padStart(3, "0")}`,
+    website: `https://coffee-stall-${nn}.example.com`,
+    openingHours: {
+      mon: { open: "08:00", close: "17:00" },
+      tue: { open: "08:00", close: "17:00" },
+      wed: { open: "08:00", close: "17:00" },
+      thu: { open: "08:00", close: "17:00" },
+      fri: { open: "08:00", close: "17:00" },
+      sat: null,
+      sun: null,
+    },
+    address: `${i + 1} Demo Street, ${STALL_CITIES[i % STALL_CITIES.length]!}`,
+  })),
 ];
 
 export interface CastProfileManager {
@@ -227,6 +317,15 @@ export const PROFILE_MANAGERS: readonly CastProfileManager[] = [
   { id: "00000000-0000-4000-8000-0000000000c1", profile: "kahawacorner", user: "brian", role: "owner" },
   { id: "00000000-0000-4000-8000-0000000000c2", profile: "kahawacorner", user: "wanjiru", role: "manager" },
   { id: "00000000-0000-4000-8000-0000000000c3", profile: "shambafresh", user: "otieno", role: "owner" },
+  // A business needs an owner row to exist (profile_business_needs_owner), so Zawadi owns Pwani Roasters
+  // and Wanjiru owns every filler stall. Neither connects to or follows what she manages.
+  { id: "00000000-0000-4000-8000-0000000000c4", profile: "pwaniroasters", user: "zawadi", role: "owner" },
+  ...STALL_NUMBERS.map((nn): CastProfileManager => ({
+    id: `00000000-0000-4000-8000-0000000003${nn}`,
+    profile: stallHandle(nn),
+    user: "wanjiru",
+    role: "owner",
+  })),
 ];
 
 // ---------------------------------------------------------------------------------------------
@@ -249,6 +348,8 @@ export const RELATIONSHIPS: readonly CastRelationship[] = [
   { requester: "amina", target: "wanjiru", type: "connection", finalStatus: "accepted" },
   { requester: "brian", target: "zawadi", type: "connection", finalStatus: "accepted" },
   { requester: "brian", target: "otieno", type: "connection", finalStatus: "accepted" },
+  // Njoki is an investor who is not a founder
+  { requester: "amina", target: "njoki", type: "connection", finalStatus: "accepted" },
   // Pending request
   { requester: "wanjiru", target: "otieno", type: "connection", finalStatus: "pending" },
   // Business to business connection
