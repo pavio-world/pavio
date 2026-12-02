@@ -67,6 +67,12 @@ describe("mapDbError", () => {
     expect(a).toEqual(b);
   });
 
+  it("maps PT422 search.bad_page to search.error.badPage", () => {
+    expect(mapDbError({ code: "PT422", message: "search.bad_page" })).toEqual({
+      kind: "message",
+      key: "search.error.badPage",
+    });
+  });
   it.each([null, undefined, {}, { code: "42501", message: SECRET }, { code: "PT422", message: SECRET }])(
     "maps unknown error %j to error.generic",
     (e) => {
