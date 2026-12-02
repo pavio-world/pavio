@@ -998,3 +998,6 @@ Wired ProfileSections into the public [handle] page and the view-as preview, bot
 
 ## 2026-12-03 02:30 | 06-writing-gallery-status | 13.3 Proxy, network-only, robots and tests
 Made /write and /gallery signed in routes in proxy.ts, added a no-store rule for /p/[id], marked the three routes network-only and disallowed /write and /gallery in robots.ts, with tests for each. The robots entries are plain prefixes, so crawlers are also blocked from handles that start with write or gallery. That should be reviewed before launch. The three affected test files pass, the full suite was not run.
+
+## 2026-12-03 02:32 | 06-writing-gallery-status | 14.1 More menu in the shell
+Added a native details based More menu to the app shell nav with Gallery, Write, Edit and Notifications, plus three nav strings in en.ts and sw.ts. Also fixed the robots entries from 13.3, which blocked crawling of handles like writer, by anchoring them like the search entries. Typecheck, lint and 840 unit tests pass, the menu was not checked at 360 px in a browser.
