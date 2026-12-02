@@ -977,3 +977,6 @@ Added post-card, photo-tile, photo-tile-dialog and update-card components plus s
 
 ## 2026-12-03 02:15 | 06-writing-gallery-status | 9.2 groupRows, SectionList and RENDERERS
 Extended groupRows with writing, gallery and status groups, and SectionList and RENDERERS with the new cards, and added the new sections to the view-as preview page. One assertion in section-list.test.ts broke on the new empty sections and was removed. The full unit suite was not re-run after that, so the next task must run it.
+
+## 2026-12-03 02:18 | 06-writing-gallery-status | 10.1 Update control on edit pages
+Added update-control.tsx and wired it into /edit and /business/edit with 15 new update strings in en.ts and sw.ts. I added an Until I change it expiry option as requirement 9.1 lists. The full unit suite passed (812 tests), so task 9.2 left nothing broken. No photo preview or clear confirmation yet, and the Swahili needs review in 15.2.
