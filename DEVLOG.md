@@ -605,3 +605,6 @@ Added the server rendered `/search` page. It reads the params, headers, language
 Added the compact search box to the landing page between the tagline and the Sign in button, and to /home under the heading. Sign in is still the only blue action, since the compact submit button is an outline. Typecheck, lint, build and all 42 end to end tests passed.
 ## 2 Dec 2026 09:20 | 04-search-directory | 6.2 Link the nav item and the 404 page, with source tests
 The Search item in the app nav now links to `/search`, and the not found page has a second outline button, "Search for someone" or "Tafuta mtu". Both links have `prefetch={false}`. A new source test checks the two links, the search box on the landing and home pages, and that the search box file has no handler. Typecheck, lint, build and all 42 end to end tests passed.
+
+## 2 Dec 2026 10:02 | 04-search-directory | 7.1 Send private, no-store for /search
+The Proxy now sends `Cache-Control: private, no-store` for `/search` and anything under it, signed in or not, through a new `isSearchPath` check. The matcher is unchanged, so prefetch requests still skip the Proxy. New tests cover the path check, both header cases, and that no response header holds the query text or city.
