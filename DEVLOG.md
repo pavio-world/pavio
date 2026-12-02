@@ -869,3 +869,6 @@ Added a Vouches link after Circles in the app layout nav. A new source scan test
 
 ## 2026-12-02 19:46 | 05-vouches-top8 | 11.2 Show Search_Trust on the search result card
 The search result card now shows a trust line when searchTrust is at least 1, using the one and many strings with fill. Tests cover 0, 1 and 3 in both languages. Ranking and the search function are untouched.
+
+## 2026-12-02 20:15 | 05-vouches-top8 | 12.1 Add the vouches silence test
+Added vouches/silence.test.ts, a source scan with a fires and an allows fixture for each rule. It caught five vouch links without prefetch false in written-list, received-list and vouch-form, which were fixed in a separate commit.
