@@ -938,3 +938,6 @@ Added src/features/content/schema.ts with the post, photo and update schemas and
 
 ## 2026-12-03 01:55 | 06-writing-gallery-status | 5.4 Expiry and Update logic
 Added expiry.ts with the preset list and timeLeft, and update-logic.ts with the save and clear plans for replaced files. Decision: time left rounds hours up below 48 hours and days down from 48 hours. Typecheck is clean, tests come in later tasks.
+
+## 2026-12-03 01:56 | 06-writing-gallery-status | 5.7 Image helpers
+Added image.ts with the upload limits, target edge per kind, signature sniffing for JPEG, PNG and WebP, and object name generation. I also exported an ImageKind type. Typecheck is clean, the sniffing test is optional task 5.8.
