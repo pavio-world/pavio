@@ -699,3 +699,6 @@ Applied the reserved handle migration to pavio and committed it with the two pgT
 
 ## 2026-12-02 18:23 | 05-vouches-top8 | 3.1 Re-check usage and write the migration and its pgTAP test
 Wrote the revoke_vouches_updated_at_select migration and 21_vouches_updated_at.test.sql. The recheck found three selects of vouches.updated_at in 09_circle_privacy.test.sql, so Dominic approved dropping that column from those selects. All three files are committed in task 3.3 with the apply.
+
+## 2026-12-02 18:40 | 05-vouches-top8 | 3.2 and 3.3 Updated_at migration applied
+Dominic approved the revoke in chat and it was applied to pavio. Test 21 needed set constraints all immediate before disabling the trigger. Tests 21, 09, 20 and 01 pass through psql; DATABASE.md no longer lists updated_at in the vouches grant.
