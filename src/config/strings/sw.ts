@@ -173,6 +173,7 @@ export const sw: Record<keyof typeof en, string> = {
   "connections.empty.followers": "Bado huna wafuasi. Shiriki kiungo cha ukurasa wako ili watu wakufuate.",
   "connections.empty.following": "Hufuati ukurasa wowote wa biashara. Fungua ukurasa wa biashara na ubonyeze Fuata.",
   "viewAs.error.notOwner": "Unaweza kuhakiki ukurasa wako mwenyewe tu.",
+  "search.error.badPage": "Ukurasa huo wa matokeo haupatikani. Rudi kwenye ukurasa wa kwanza.",
   "viewAs.story.onlyForYou": "Kwa ajili yako tu",
   "viewAs.story.sharedWithYou": "Imeshirikiwa nawe",
   "viewAs.banner.prefix": "Unahakiki kama",

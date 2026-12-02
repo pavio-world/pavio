@@ -171,6 +171,7 @@ export const en = {
   "connections.empty.followers": "No followers yet. Share your page link so people can follow it.",
   "connections.empty.following": "You follow no business pages yet. Open a business page and press Follow.",
   "viewAs.error.notOwner": "You can only preview your own page.",
+  "search.error.badPage": "That page of results is not available. Go back to the first page.",
   "viewAs.story.onlyForYou": "Only for you",
   "viewAs.story.sharedWithYou": "Shared with you",
   "viewAs.banner.prefix": "Previewing as",
