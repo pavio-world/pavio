@@ -1,11 +1,13 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { t, type Lang } from "@/lib/i18n";
 import { fill } from "@/lib/i18n/fill";
-import { createVouch, updateVouch, type VouchActionResult } from "./actions";
+import { createVouch, deleteVouch, updateVouch, type VouchActionResult } from "./actions";
 import { BODY_MAX, countPoints, normaliseBody } from "./schema";
 
 export type VouchFormCircle = { id: string; label: string };
@@ -33,8 +35,11 @@ export function VouchForm({ circles, initial, subjectId, subjectName, subjectHan
   const [pending, start] = useTransition();
   const count = countPoints(normaliseBody(body));
   const edit = !!vouchId;
+  const [confirming, setConfirming] = useState(false);
+  const router = useRouter();
 
   return (
+    <>
     <form
       className="flex min-w-0 flex-col gap-5"
       action={(fd) =>
@@ -115,5 +120,30 @@ export function VouchForm({ circles, initial, subjectId, subjectName, subjectHan
         {t(edit ? "vouch.form.save" : "vouch.form.send", lang)}
       </Button>
     </form>
+    {vouchId && (
+      <div className="mt-5">
+        <Button type="button" variant="outline" disabled={pending} onClick={() => setConfirming(true)}>
+          {t("vouch.form.delete", lang)}
+        </Button>
+        <ConfirmDialog
+          open={confirming}
+          title={t("vouch.form.delete", lang)}
+          body={t("vouch.form.deleteConfirm", lang)}
+          confirmText={t("vouch.form.delete", lang)}
+          cancelText={t("common.cancel", lang)}
+          onConfirm={() => {
+            setConfirming(false);
+            start(async () => {
+              setError(null);
+              const r = await deleteVouch({ vouchId });
+              if (r.ok) router.push(`/${subjectHandle}`);
+              else setError(r);
+            });
+          }}
+          onCancel={() => setConfirming(false)}
+        />
+      </div>
+    )}
+    </>
   );
 }
