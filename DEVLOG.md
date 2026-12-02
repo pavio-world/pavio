@@ -702,3 +702,6 @@ Wrote the revoke_vouches_updated_at_select migration and 21_vouches_updated_at.t
 
 ## 2026-12-02 18:40 | 05-vouches-top8 | 3.2 and 3.3 Updated_at migration applied
 Dominic approved the revoke in chat and it was applied to pavio. Test 21 needed set constraints all immediate before disabling the trigger. Tests 21, 09, 20 and 01 pass through psql; DATABASE.md no longer lists updated_at in the vouches grant.
+
+## 2026-12-02 18:43 | 05-vouches-top8 | 4.1 Check the vouch_received notification on real rows
+Ran a rolled back script on pavio that created public, connections and circles vouches. All 13 assertions held: the notification data holds only actor handle, name and type, and no vouch text, audience or circle. No files changed and no fixture rows remain.
