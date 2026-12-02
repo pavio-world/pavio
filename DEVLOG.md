@@ -591,3 +591,6 @@ Added the `search.error.badPage` string in English and Swahili and one Error_Map
 Added `src/features/search/query.ts`, the one server only module that calls `search_directory` through the session client. It skips the database for a query under two characters and maps a bad page error to its own result, with no query text, city or searcher id logged. The unit test mocks the client and checks the arguments, both error paths and that nothing sensitive is logged. Committed as 0ee25b5 and f866139.
 ## 2 Dec 2026 08:58 | 04-search-directory | 4.2 Checkpoint: all checks pass
 Ran typecheck, the unit tests and lint. All three passed with no changes needed: 53 unit test files and 423 tests. The property suite was not run, as instructed.
+
+## 2 Dec 2026 09:05 | 04-search-directory | 5.1 Build the SearchBox and the SearchForm with tests
+Added `SearchBox`, a plain GET form to `/search` with a labelled search input and a 44 px submit button, and `SearchForm`, which adds native type and city selects filled from `CITIES`. Neither has a handler, state or `"use client"`, so nothing is sent until the visitor submits. Added the eight form strings in English and Swahili and a markup test covering the attributes, city options and the selected values.
