@@ -2,7 +2,7 @@
 
 Short, current state for a fresh session. The full history is in `DEVLOG.md`. Update this file at the end of every task and keep it under one page.
 
-Last updated: 2 December 2026 (spec 03 task 12.4)
+Last updated: 2 December 2026 (spec 03 task 14.1)
 
 ## Where we are
 
@@ -37,3 +37,4 @@ Task 12.1 is done: `silence.test.ts` source scan added and passing (344 unit tes
 Task 12.2 is done: `tests/e2e/view-as.spec.ts` (signed out gate for `/view-as`, the viewer query and `/view-as/x`); e2e 42 passed on `E2E_PORT=3111` (port 3000 had a dev server that fails the CSP tests). Next: task 12.3 (Dominic chooses the signed in review option).
 Task 12.3 is done: Dominic chose Option A (he signs in as himself with a small test page, a connection and a circle). The design review works from code and signed out screens; no signed in e2e test is added because there is no usable demo login without exposing the secret key. Record this reason in the pull request. Next: task 12.4 (checkpoint).
 Task 13.1 is done: typecheck, 344 unit tests, lint, build and e2e (42 passed, `E2E_PORT=3100`) pass. Advisors match the baseline with nothing new. `view-as.property.test.ts` passed once (459 s). No test data left in the hosted database. Next: task 14.1 (documents).
+Task 14.1 is done: `docs/ARCHITECTURE.md` (route, `features/view-as`, Section_Registry, reserved word rule corrected) and `docs/SECURITY.md` (the `/view-as` section) updated; `AGENTS.md` and `docs/DATABASE.md` unchanged (no new command, advisor baseline unchanged, no migration). Spec 03 final state: the signed in e2e test was skipped on Dominic's Option A (the seeded demo emails cannot receive a magic link and a usable demo login would need the secret key outside `supabase/seed/`); signed out e2e passes (42). `tests/property/view-as.property.test.ts` passed once (1 test, 459 s). Next: task 14.2 (decision records 011 to 013).
