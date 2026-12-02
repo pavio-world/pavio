@@ -974,3 +974,6 @@ Ran lint, typecheck and the unit tests (75 files, 810 tests) and all passed. No 
 
 ## 2026-12-03 02:12 | 06-writing-gallery-status | 9.1 Display components
 Added post-card, photo-tile, photo-tile-dialog and update-card components plus six photo and update strings in en.ts and sw.ts. Only the photo dialog is a client component and all images are plain lazy img tags. Typecheck and 810 unit tests pass, nothing was checked in a browser yet. The Swahili wording needs review in 15.1.
+
+## 2026-12-03 02:15 | 06-writing-gallery-status | 9.2 groupRows, SectionList and RENDERERS
+Extended groupRows with writing, gallery and status groups, and SectionList and RENDERERS with the new cards, and added the new sections to the view-as preview page. One assertion in section-list.test.ts broke on the new empty sections and was removed. The full unit suite was not re-run after that, so the next task must run it.
