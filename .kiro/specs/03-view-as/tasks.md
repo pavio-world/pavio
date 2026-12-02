@@ -284,13 +284,13 @@ Every task ends with the **Close-out** in Notes. Every new interface string is a
     - Then run `npm run typecheck`, `npm test`, `npm run lint` and `npm run build`; the advisors still show the Advisor_Baseline
     - _Requirements: 25.1, 28.7, 28.8_
 
-- [ ] 16. Pull request
-  - [-] 16.1 Open the pull request
+- [x] 16. Pull request
+  - [x] 16.1 Open the pull request
     - Push `spec/03-view-as` with every commit staged by path as in `git.md`; open a pull request into `main` titled `Spec 03: View as` with the headings: **Summary**, **Spec** (link to `.kiro/specs/03-view-as/`), **Tasks completed** (the checklist), **Database changes** (none: no migration, no policy or function change; advisor result at 6 `anon` and 28 `authenticated` plus leaked password protection), **Tests** (every suite and its result, including the single run of `view-as.property.test.ts` and the signed in e2e test run or skipped with its reason), **Reviews** (privacy, security and design reports with screenshots), **Notes** (decisions 011, 012 and 013, the GET form with a native select, the client only circle filter, the disabled relationship button label, the shortcut comments, every new Swahili string with key and English text for Dominic's review, and the open second native speaker check)
     - Use the `gh` CLI or the GitHub MCP tools; never push to `main`
     - _Requirements: 19.4, 28.6_
 
-  - [~] 16.2 **Needs Dominic:** review and merge, then stop
+  - [x] 16.2 **Needs Dominic:** review and merge, then stop
     - Stop here. Tell Dominic the pull request is ready and ask him to review and merge it with a merge commit (not squash). Do not merge, do not start another spec, and do not touch `main`
     - After he merges: delete the branch and update local `main`
     - _Requirements: 28.6_
