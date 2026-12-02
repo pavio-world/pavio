@@ -39,7 +39,7 @@ test("a one character query shows the hint and no results", async ({ page }) => 
   await expect(page.getByRole("list")).toHaveCount(0);
 });
 
-test("suggestion links carry the English word in Swahili too", async ({ page }) => {
+test("an English suggestion link carries q= and the English word", async ({ page }) => {
   await page.goto("/search");
   const link = page.getByRole("link", { name: "nutritionist", exact: true });
   await expect(link).toHaveAttribute("href", "/search?q=nutritionist");
