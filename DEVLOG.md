@@ -959,3 +959,6 @@ Added client-resize.ts, upload-form.tsx and audience-fields.tsx plus seven uploa
 
 ## 2026-12-03 02:05 | 06-writing-gallery-status | 7.1 Queries
 Added content/queries.ts with getPostById, getMyPostForEdit, getMyPhotos, getMyStatus and getPhotoAudiences. It selects only granted columns and never reads circle names or labels. Decision: photo audiences use one item_audience call per photo, as the spec accepts. Typecheck and unit tests pass, the queries have no tests of their own yet.
+
+## 2026-12-03 02:07 | 06-writing-gallery-status | 7.2 Post actions
+Added createPost, updatePost and deletePost in content/actions.ts. Each reads the acting profile and filters on owner, and cover images are checked, processed and cleaned up if the row write fails. A post cover cannot be removed without replacing it, since the task did not ask for it. Typecheck is clean, tests come in 7.5.
