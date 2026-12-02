@@ -962,3 +962,6 @@ Added content/queries.ts with getPostById, getMyPostForEdit, getMyPhotos, getMyS
 
 ## 2026-12-03 02:07 | 06-writing-gallery-status | 7.2 Post actions
 Added createPost, updatePost and deletePost in content/actions.ts. Each reads the acting profile and filters on owner, and cover images are checked, processed and cleaned up if the row write fails. A post cover cannot be removed without replacing it, since the task did not ask for it. Typecheck is clean, tests come in 7.5.
+
+## 2026-12-03 02:08 | 06-writing-gallery-status | 7.3 Photo actions
+Added uploadPhoto, updatePhoto and deletePhoto to content/actions.ts and getMyPhotoForEdit to queries.ts. Each action is scoped to the acting profile and uploads clean up the new file if the row write fails. The upload form must use fileField photo. Typecheck and 810 unit tests pass, action tests come in 7.5.
