@@ -425,7 +425,7 @@ Every task ends with the **Close-out** in Notes. A task that touches the databas
     - _Requirements: 34.5, 34.6_
 
 - [ ] 19. Pull request
-  - [~] 19.1 Open the pull request
+  - [x] 19.1 Open the pull request
     - Push `spec/05-vouches-top8` with every commit staged by path as in `git.md`; open a pull request into `main` titled `Spec 05: Vouches and the Top 8` with the headings **Summary**, **Spec** (link to `.kiro/specs/05-vouches-top8/`), **Tasks completed** (the checklist), **Database changes** (the two migrations `reserve_vouches_handle` and `revoke_vouches_updated_at_select`, the pgTAP edits and `21_vouches_updated_at.test.sql`, advisors at 6 `anon` and 28 `authenticated` plus leaked password protection), **Tests** (every suite and its result; no property tests written or run, with the reason; the signed in e2e skipped with its reason; any demo data skip), **Reviews** (privacy, security and design reports with screenshots) and **Notes** (decisions 017 to 022, the list of every new Swahili string with key and English text for Dominic's review and the open second native speaker check, the Spec 03 preview cap change, and the known limits of the requirements)
     - Use the `gh` CLI or the GitHub MCP tools; never push to `main`
     - _Requirements: 20.4, 34.7_
