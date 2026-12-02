@@ -53,6 +53,14 @@ The `(app)` routes are sent with `Cache-Control: private, no-store`.
 - `create_business` is the only way to create a business page. It is a security definer function that checks `acts_as`, accepts only a person acting profile and allows at most 10 businesses per login. The `profiles_authenticated_insert` policy now allows only `type = 'person'`, so a direct business insert fails. Any future import or admin tool must call `create_business` or use the secret key in an allowed place.
 - Circle actions create no notification and log no database error message (checked by `20_circle_silence.test.sql` and `src/features/circles/silence.test.ts`).
 
+## Spec 03 route: `/view-as`
+
+- `/view-as` is an `(app)` route: `proxy.ts` sends `Cache-Control: private, no-store`, a signed out request is redirected to `/sign-in?next=<path and query>`, the service worker treats it as network only (`network-only.ts`), `robots.ts` disallows it and the sitemap does not list it. The page is noindex.
+- The owner comes from the Acting_As_Helper, and the database checks `acts_as` inside `view_as`. The `viewer` query parameter is never trusted: the database accepts any uuid, so the app validates it in `resolveViewer` against the owner's own connections and followers and passes the matching option's id, not the raw string. An unknown or ineligible viewer falls back to a stranger with one notice.
+- No trace rule: previewing writes nothing. There is no notification, view count, search mark, cookie or local storage entry, and the viewer is not remembered. `view_as`, `private.page_items`, `private.can_view` and `private.story_label` are `stable`. `src/features/view-as/silence.test.ts` scans the route and feature code for writes and logging.
+- The circle filter is client only. Circle ids and private names reach only the picker, are never in a URL or request, and the picker is built only for the owner.
+- A new preview style route needs an entry in the App_Route_List (`proxy.ts`), the Network_Only_List (`src/lib/pwa/network-only.ts`) and the `robots.ts` disallow list.
+
 ## Content Security Policy and headers
 
 `src/proxy.ts` makes a fresh nonce for every request and sends `Content-Security-Policy` built by `buildCsp` in `src/lib/security/headers.ts`. Scripts allow `'self'`, the nonce and `'strict-dynamic'`, with no `'unsafe-inline'`. Styles allow `'self'` and the nonce. Images and connections allow the Supabase origin (`connect-src` also allows its `wss` host). `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` and `upgrade-insecure-requests` are set. Development adds `'unsafe-eval'` and `'unsafe-inline'` for styles.

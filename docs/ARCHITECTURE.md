@@ -54,8 +54,15 @@ The database layer, seed and tests exist, and the Next.js app foundation (spec 0
 | `/business/edit` | app | Edit the business page being acted as |
 | `/edit` | app | Edit your person page (a business is redirected to `/business/edit`) |
 
-- **Feature folders** in `src/features/`: `relationships` (button state, queries, actions, request lists), `circles` (schemas, queries, actions, forms; never imported by public code), `business` (schema, actions, form) and `profiles` (public profile, queries, person edit, handle helpers).
-- **Top level routes** each need a word in `reserved_handles`. A unit test checks this.
+- **Route added by spec 03:**
+
+| Route | Group | What it is |
+|---|---|---|
+| `/view-as` | app | Owner only preview of the acting profile's own page as a stranger, connection, circle member or follower. One `view_as` call per render. Read only and silent. Noindex |
+
+- **Feature folders** in `src/features/`: `relationships` (button state, queries, actions, request lists), `circles` (schemas, queries, actions, forms; never imported by public code), `business` (schema, actions, form), `profiles` (public profile, `ProfileHeader`, queries, person edit, handle helpers) and `view-as` (viewer options and validation, row grouping, picker, banner, disabled relationship button, section list).
+- **Section_Registry** (`src/features/view-as/registry.ts`): the `RENDERERS` map from a section key to a renderer, and `lookupRenderer`, which returns the Generic_Card for any key without a renderer. `RENDERERS` is empty today. Later specs (writing, gallery, status, stories, vouches) plug in by adding a renderer here, so the preview and the real page show the same thing.
+- **Reserved words:** a top level route needs a word in `reserved_handles` only if its name matches the handle format `^[a-z][a-z0-9_]{2,29}$`. A name with a hyphen, such as `view-as`, can never be a handle, so it needs no reserved word. A unit test checks this.
 
 ## Decisions
 

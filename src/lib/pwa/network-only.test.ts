@@ -14,6 +14,8 @@ describe("isNetworkOnly", () => {
     "/circles/3f2c9a1e",
     "/business/new",
     "/edit",
+    "/view-as",
+    "/view-as/x",
     "/terms?token=abc",
     "/storage/v1/object/sign/bucket/file",
   ])("is network only for %s", (path) => expect(isNetworkOnly(u(path))).toBe(true));

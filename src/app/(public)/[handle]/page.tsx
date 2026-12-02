@@ -28,6 +28,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ handle
   let rel = null;
   let row: Awaited<ReturnType<typeof getMyRelationships>>[number] | undefined;
   let editHref: string | null = null;
+  let viewAsHref: string | null = null;
   if (info.userId) {
     viewer = { kind: "needs_setup" };
     const ctx = info.state === "onboarded" ? await getActingContext() : null;
@@ -44,7 +45,10 @@ export default async function ProfilePage({ params }: { params: Promise<{ handle
       rel = row
         ? { type: row.type, direction: row.direction as "outgoing" | "incoming", status: row.status }
         : null;
-      if (ctx.acting.profileId === profile.id) editHref = profile.type === "person" ? "/edit" : "/business/edit";
+      if (ctx.acting.profileId === profile.id) {
+        editHref = profile.type === "person" ? "/edit" : "/business/edit";
+        viewAsHref = "/view-as";
+      }
     }
   }
 
@@ -54,6 +58,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ handle
       counts={counts}
       buttonState={decideButton(viewer, { id: profile.id, type: profile.type }, rel)}
       editHref={editHref}
+      viewAsHref={viewAsHref}
       lang={lang}
       relationshipId={row?.relationship_id ?? null}
     />

@@ -41,6 +41,7 @@ const rows: [string, string, unknown][] = [
   ["23514", "profiles_city_length", f("city", "business.error.cityLength")],
   ["23514", "business_details_category_length", f("category", "business.error.categoryLength")],
   ["23514", "profiles_what_i_do_valid", f("tags", "edit.error.tags")],
+  ["PT403", "view_as.not_owner", { kind: "message", key: "viewAs.error.notOwner" }],
 ];
 
 describe("mapDbError", () => {
@@ -57,6 +58,9 @@ describe("mapDbError", () => {
     expect(en[got.key]).toBe("You can manage up to 10 business pages.");
   });
 
+  it("gives an unknown view_as error the generic key", () => {
+    expect(mapDbError({ code: "PT403", message: "view_as.other" })).toEqual({ kind: "generic", key: "error.generic" });
+  });
   it("gives not_found and profile_not_found the same key", () => {
     const a = mapDbError({ code: "PT404", message: "relationship.not_found" });
     const b = mapDbError({ code: "PT404", message: "relationship.profile_not_found" });

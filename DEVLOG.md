@@ -448,3 +448,118 @@ Typecheck clean, `npm test` 216 passed (25 files), lint clean, build passes, Pla
 ## 1 Dec 2026 19:08 | 02-connections-circles | 19.1 Open the pull request
 - Pull request #4 "Spec 02: Connections and circles" is open: https://github.com/pavio-world/pavio/pull/4. Not merged.
 - The description says plainly that property groups 2 and 3 were not run (Dominic's instruction) and need a clean run before merge, the security review was a self review, the design review covered signed out screens only, and the Swahili strings need native review.
+
+## 2 Dec 2026 | 03-view-as | 1.2 Commit the spec documents and push the branch
+- Committed requirements, design, tasks and .config.kiro as `docs(kiro): add spec 03 view as documents` and pushed `spec/03-view-as`. No code changes, so the checks were not re-run.
+- `docs/kiro-prompts/03-view-as.md` left uncommitted until Dominic says whether to commit it.
+## 2 Dec 2026 | 03-view-as | 2.1 Add the view-as types
+- Added `src/features/view-as/types.ts` (`ViewAsRow`, `ViewerKind`, `ViewerOption`, `SimulatedViewer`, `SectionGroups`, `PreviewState`), with `Enums` derived from the generated `Database` type and `StringKey` from `src/lib/i18n`.
+- Checked that the generated `view_as` `Returns` array assigns to `ViewAsRow[]` with no cast (temporary file, removed). typecheck, 25+ unit test files and lint pass.
+## 2 Dec 2026 | 03-view-as | 2.2 Map view_as.not_owner and add viewAsErrorKey
+- Added the Error_Map row `PT403 view_as.not_owner` to `src/lib/supabase/errors.ts` and `viewAsErrorKey` in `src/features/view-as/error-key.ts` (`alreadyDone` and `redirectHome` give `error.generic`). Added `viewAs.error.notOwner` to `en.ts` and `sw.ts`.
+- Extended `errors.test.ts` and added `error-key.test.ts`. typecheck, 222 unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 3.1 Add the Option_Builder
+- Added `src/features/view-as/options.ts` (`buildViewerOptions`: accepted connections, plus incoming followers for a business; one option per profile; sorted by name then id) and `options.test.ts` (6 cases). typecheck, 228 unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 3.2 Add the Viewer_Resolver
+- Added `src/features/view-as/resolve-viewer.ts` (`resolveViewer`, `simulatedViewerId`): absent or empty gives the stranger with no notice; non string, malformed or non eligible ids give the stranger with a notice; a match returns the option object, so the raw string never reaches the database. Added `resolve-viewer.test.ts` (Property 2 as example tests). typecheck, 241 unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 3.3 Add the Circle_Filter builder
+- Added `src/features/view-as/picker/circle-filter.ts` (`buildCircleFilter`: positional keys `c0`, `c1`, no circle uuid; private name or translated all followers label; ordinary members limited to Eligible_Viewers; follower ids for all followers; empty circles kept) and `circle-filter.test.ts` (6 cases). typecheck, 247 unit tests and lint pass.
+
+## 2 Dec 2026 | 03-view-as | 4.1 Add the Row_Grouper
+- Added `src/features/view-as/group-rows.ts` (`groupRows`: one pass into `content`, `top8`, `received` or `other`; no row dropped, changed or reordered) and `group-rows.test.ts` (5 cases; the grouping half of Property 1). typecheck, 252 unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 4.2 Add the story label, excerpt and date helpers
+- Added `story-label.ts` (`storyLabelText`), `excerpt.ts` (`excerptOf` with the allow list and 140 code point cut, `formatCardDate` in Africa/Nairobi) and their tests, plus `viewAs.story.onlyForYou` and `viewAs.story.sharedWithYou` in `en.ts` and `sw.ts`. typecheck, 262 unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 4.3 Add the banner text and Preview_State_Function
+- Added `banner.ts` (`bannerParts`, `bannerText`: prefix plus name or "a stranger", no circle data) and `preview-state.ts` (`previewState`: error, empty, or the viewer kind, with `groupRows`), their tests, and `viewAs.banner.prefix` and `viewAs.banner.stranger` in `en.ts` and `sw.ts`. typecheck, 268 unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 5.1 Build the Generic_Card
+- Added `generic-card.tsx` (`GenericCard`: type name, date, vouch name line, plain text excerpt, story label; no audience, media path or raw details) and `generic-card.test.ts` (4 cases) using `renderToStaticMarkup(createElement(...))`, plus `viewAs.type.*` and `viewAs.card.*` in `en.ts` and `sw.ts`. `.tsx` compiled in the unit project with no vitest config change. typecheck, 272 unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 5.2 Add the registry and lookup
+- Added `src/features/view-as/registry.ts` (`RendererProps`, `SectionRenderer`, `Registry`, empty `RENDERERS`, `lookupRenderer`: content type key for `content` rows, section name for `top8` and `received`, `GenericCard` for anything else) and `registry.test.ts` (4 cases: hit, missing entry, unknown type or section, empty `RENDERERS`). typecheck, unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 5.3 Build the SectionList
+- Added `section-list.tsx` (`SectionList`: `content`, `top8`, `received` always shown with an `<h2>`, an empty line when empty, one `<li>` per row through `lookupRenderer`; `other` only when it has rows; no count or hint) and `section-list.test.ts` (Properties 1 and 3, 6 cases), plus `viewAs.section.*` and `viewAs.empty` in `en.ts` and `sw.ts`. typecheck, 282 unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 6.1 Extract ProfileHeader
+- Moved the header block (avatar, name, handle, category and location, bio, tags, counts) from `public-profile.tsx` into `profile-header.tsx` as `ProfileHeader`, returned as a fragment so the parent's flex gaps are unchanged. `PublicProfile` now renders `ProfileHeader`, the button and the edit link. typecheck, 282 unit tests, lint, build and 36 e2e tests (including `/amina` and `/kahawacorner`, run with `E2E_PORT=3111` because 3000 was busy) pass.
+
+## 2 Dec 2026 | 03-view-as | 7.1 Gate, no-store and cache bypass for /view-as
+- Added `/view-as` to `APP_ROUTES` in `src/proxy.ts` (redirect keeps path and query in `next`; the same list drives `Cache-Control: private, no-store`), to `NETWORK_ONLY_PREFIXES` in `network-only.ts` and to `disallow` in `robots.ts`. Sitemap unchanged. No reserved handle: `view-as` has a hyphen.
+- Extended `proxy.test.ts` and `network-only.test.ts`, added `robots.test.ts`. The signed in no-store header is proven through the `isAppRoute` predicate (a signed in request needs a live session; no mocks). `reserved-handles.test.ts` passes unchanged. typecheck, 290 unit tests, lint and build pass.
+## 2 Dec 2026 | 03-view-as | 8.1 Add the view_as and display name queries
+- Added `src/features/view-as/queries.ts` (`import "server-only"`): `getViewAsRows` makes the single `view_as` rpc call as the signed in user and returns `{ ok, rows }` or `{ ok: false, messageKey }` through `viewAsErrorKey`; `getDisplayNames` reads `id, display_name` from `profiles` with one `.in()` and returns an empty map on error. Errors log scope and code only. Both shortcut comments are in place. typecheck, 290 unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 8.2 Add the picker data reads
+- Added `src/features/view-as/picker/picker-data.ts` (`import "server-only"`): `getPickerCircleData(actingId)` calls `listCircles` and then one `circle_members` select `.in("circle_id", ids)` for the ordinary circles (the all followers circle has no member rows). Any error logs through `logDbError("view-as.circles", ...)` and returns no circles, so the picker shows without the filter. It is the only module outside `features/circles` that imports `@/features/circles/queries`. typecheck, 290 unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 8.3 Build the ViewerPicker with tests
+- Added `src/features/view-as/picker/viewer-picker.tsx` (client component, state only for the circle filter): a GET form to `/view-as` with one named control (`viewer`); the circle select has no `name`, so no circle value is submitted; one flat list narrowed by the chosen circle's member ids, with "A stranger" first. Private names appear only as option text and no circle id is rendered (keys are `c0`, `c1`). Added the `viewAs.picker.*` and `viewAs.kind.*` strings in English and Swahili (Swahili from design section 14, still for Dominic's review in task 11). `viewer-picker.test.ts` covers Properties 3 and 4 by markup. typecheck, unit tests and lint pass.
+## 2 Dec 2026 | 03-view-as | 9.1 Build the PreviewBanner and the disabled relationship button
+- Added `preview-banner.tsx` (labelled sticky region, brand blue border, eye icon, prefix with the name in `<strong>`, note, "Change viewer" anchor to `#viewer-picker`, "Leave preview" `Button asChild` link, no dismiss control, no circle data) and `disabled-relationship-button.tsx` (disabled button, Connect on a person page and Follow on a business page, note linked by `aria-describedby`, no action import). Added `scroll-mt-24` to the picker form so the sticky banner does not cover it after the anchor jump. Added the `viewAs.banner.label/.note/.change/.leave` and `viewAs.button.note` strings in English and Swahili (design section 14, for Dominic's review in task 11). Two markup test files; the banner circle check strips the SVG first because the eye icon contains a `<circle>` element. typecheck, 303 unit tests and lint pass.
+
+## 2 Dec 2026 | 03-view-as | 9.2 Build the Preview_Screen at /view-as
+- Added `src/app/(app)/view-as/page.tsx`: the owner is always the Acting_Profile; relationships are read first (a failure shows only "Leave preview" and `error.generic`, with no `view_as` call); the raw `viewer` param goes through `resolveViewer`, so only an eligible option's id reaches `view_as`; `view_as`, header, counts and circle data load in parallel; the screen renders from `previewState` only. An invalid viewer shows `viewAs.notice.notEligible` above the picker. Added `loading.tsx` (async, translated); the async fallback compiled in the first build.
+- Added `viewAs.loading` and `viewAs.notice.notEligible` in English and Swahili. typecheck, 303 unit tests, lint and build pass. Not run: e2e (no route or proxy change in this task) and the signed in browser check (task 12.3).
+
+## 2 Dec 2026 | 03-view-as | 10.1 Show the View_As_Entry on your own page
+- `/[handle]` sets `viewAsHref = "/view-as"` in the same branch as `editHref` (the Acting_Profile's own page, from `getActingContext()`); signed out, not onboarded and other managed profiles get `null`. `PublicProfile` takes `viewAsHref` and renders a 44 px link variant button next to the edit link. Added `viewAs.entry` ("View as" / "Tazama kama").
+- `PublicProfile` renders under the unit project without mocks, so `public-profile.test.ts` checks the link with `href="/view-as"` when set and no `/view-as` when `null`. The page condition itself is not unit tested (it needs a session).
+- typecheck, 305 unit tests, lint, build and e2e (36, on `E2E_PORT=3100` because 3000 was busy) pass.
+
+## 2 Dec 2026 | 03-view-as | 11.1 Check parity and list the new Swahili strings
+- Parity test (`src/lib/i18n/index.test.ts`) passes; `en.ts` and `sw.ts` each hold 39 `viewAs.*` keys, identical sets, none empty. A scan of `src/features/view-as`, `src/app/(app)/view-as`, `profile-header.tsx` and `public-profile.tsx` found no user visible literal outside `t()`, so no string files changed.
+- Swahili matches the design section 14 draft except `viewAs.error.notOwner` (en and sw both say "your own page" instead of "a page you manage", set in task 2.2). "Top 8", "Uthibitisho", "Hadithi" and "Ukurasani" read naturally.
+- The second native speaker check in `docs/LEGAL.md` stays open.
+
+### Scratch: new Swahili strings for the pull request (Dominic to review)
+
+| Key | English | Swahili |
+|---|---|---|
+| `viewAs.error.notOwner` | You can only preview your own page. | Unaweza kuhakiki ukurasa wako mwenyewe tu. |
+| `viewAs.story.onlyForYou` | Only for you | Kwa ajili yako tu |
+| `viewAs.story.sharedWithYou` | Shared with you | Imeshirikiwa nawe |
+| `viewAs.banner.prefix` | Previewing as | Unahakiki kama |
+| `viewAs.banner.stranger` | a stranger | mgeni |
+| `viewAs.type.writing` | Writing | Maandishi |
+| `viewAs.type.gallery` | Gallery | Picha |
+| `viewAs.type.status` | Status | Hali |
+| `viewAs.type.story` | Story | Hadithi |
+| `viewAs.type.top8` | Top 8 vouch | Uthibitisho wa Top 8 |
+| `viewAs.type.received` | Vouch received | Uthibitisho uliopokelewa |
+| `viewAs.type.other` | Item | Kipengee |
+| `viewAs.card.about` | About | Kuhusu |
+| `viewAs.card.from` | From | Kutoka kwa |
+| `viewAs.card.unknownName` | Someone | Mtu |
+| `viewAs.section.content` | On the page | Ukurasani |
+| `viewAs.section.top8` | Top 8 | Top 8 |
+| `viewAs.section.received` | Vouches received | Uthibitisho uliopokelewa |
+| `viewAs.section.other` | More | Mengineyo |
+| `viewAs.picker.legend` | Preview your page as | Hakiki ukurasa wako kama |
+| `viewAs.picker.viewerLabel` | Viewer | Mtazamaji |
+| `viewAs.picker.stranger` | A stranger | Mgeni |
+| `viewAs.picker.strangerNote` | Anyone who is not connected to you sees what a signed out visitor sees. | Mtu yeyote ambaye hajaunganishwa nawe huona kile anachokiona mgeni ambaye hajaingia. |
+| `viewAs.picker.noViewers` | You have no one to preview as yet. Your connections and followers will appear here. | Bado huna mtu wa kuhakiki kama yeye. Miunganisho na wafuasi wako wataonekana hapa. |
+| `viewAs.picker.circleLabel` | Narrow the list to a circle | Punguza orodha kwa mduara |
+| `viewAs.picker.circleAll` | Everyone | Wote |
+| `viewAs.picker.circleEmpty` | No one here yet. | Hakuna mtu hapa bado. |
+| `viewAs.picker.submit` | Show preview | Onyesha uhakiki |
+| `viewAs.kind.connection` | Connection | Muunganisho |
+| `viewAs.kind.follower` | Follower | Mfuasi |
+| `viewAs.empty` | This viewer sees nothing here yet. | Mtazamaji huyu haoni chochote hapa bado. |
+| `viewAs.banner.label` | Preview | Uhakiki |
+| `viewAs.banner.note` | This is a preview. Its buttons are turned off. | Huu ni uhakiki tu. Vitufe vyake vimezimwa. |
+| `viewAs.banner.change` | Change viewer | Badilisha mtazamaji |
+| `viewAs.banner.leave` | Leave preview | Ondoka kwenye uhakiki |
+| `viewAs.button.note` | Turned off in a preview. | Imezimwa kwenye uhakiki. |
+| `viewAs.loading` | Loading preview… | Inapakia uhakiki… |
+| `viewAs.entry` | View as | Tazama kama |
+| `viewAs.notice.notEligible` | That person is not one of your connections or followers, so the preview shows a stranger. | Mtu huyo si mmoja wa miunganisho au wafuasi wako, kwa hiyo uhakiki unaonyesha mgeni. |
+
+## 2 Dec 2026 | 03-view-as | 12.1 Add the source scan test
+Added `src/features/view-as/silence.test.ts`: it scans every non test file under `src/features/view-as/` and `src/app/(app)/view-as/` for the forbidden names, imports, circle fields outside `picker/`, writes and memory (`cookies().set`, `localStorage`, `.insert(`), network calls, `console.*` printing `.message`, and checks the page contains `index: false`. A table of bad strings proves each rule fires before the real files are scanned. Two real matches were false positives and are handled in the rules, not by weakening them: `disabled-relationship-button` (the import rule uses a lookbehind so only `relationship-button` itself is banned) and the quoted `"member_label"` value of `story_label_kind` in `story-label.ts` (the circle field rule ignores that quoted literal; a `.member_label` field still fails). typecheck, lint and 344 unit tests pass.
+
+## 2 Dec 2026 | 03-view-as | 12.2 Add the Playwright smoke test
+Added `tests/e2e/view-as.spec.ts`: signed out requests for `/view-as`, `/view-as?viewer=<uuid>` and `/view-as/x` end at `/sign-in` with `next` equal to the exact path and query (360 px and 1440 px). The `Cache-Control: private, no-store` header is not asserted here; the proxy unit tests cover it. Port 3000 was taken by a dev server, whose inline styles break the existing CSP tests, so the run used `E2E_PORT=3111`: 42 passed. typecheck, lint and unit tests pass.
+## 2 Dec 2026 | 03-view-as | 12.3 Signed in review and demo login choice
+Dominic chose Option A: he signs in as himself and creates a small test page with a connection and a circle. The design review (task 13) works from code, markup tests and signed out screens, as in Spec 02. No signed in e2e test is added to `tests/e2e/view-as.spec.ts`. Reason: the seeded demo emails (such as `amina@demo.pavio.world`) cannot receive a magic link, and a usable demo login would need the Supabase secret key outside `supabase/seed/`, which the privacy rules forbid. Nothing was seeded, no auth data changed, and `supabase/seed/` was not touched. The preview states that cannot be seen live (connection, circle member, follower, empty, error) are covered by the unit and markup tests and the privacy review. No code changes.
+## 2 Dec 2026 | 03-view-as | 12.4 Checkpoint: all checks pass
+Ran `npm run typecheck` (clean), `npm test` (43 files, 344 tests passed), `npm run lint` (clean) and `npm run build` (passes; `/view-as` listed as a dynamic route). No failures, no code changes, no tests touched.
+## 2 Dec 2026 | 03-view-as | 13.1 Final checks and the one property file
+`npm run typecheck`, `npm test` (43 files, 344 tests), `npm run lint` and `npm run build` pass. `test:e2e` passed 42 tests on `E2E_PORT=3100` (port 3000 had a dev server running). Security advisor shows exactly the baseline: 6 `anon` and 28 `authenticated` function warnings, the leaked password protection warning, and the same 4 INFO "RLS enabled, no policy" notes. Performance advisor shows only 11 INFO unused index notes, nothing new. `npx vitest run tests/property/view-as.property.test.ts` ran once: 1 file, 1 test passed in 459 s. After the run the hosted database holds only the 5 demo accounts and Dominic's own (6 users, 8 profiles), so no test data was left. No code changes, no tests touched.
+## 2 Dec 2026 | 03-view-as | 14.1 Update the project documents
+Updated `docs/ARCHITECTURE.md` (`/view-as` route, `features/view-as`, the Section_Registry as the place later specs plug into, and the reserved word sentence now limited to names matching `^[a-z][a-z0-9_]{2,29}$`) and `docs/SECURITY.md` (new `/view-as` section: `private, no-store`, network only, robots disallow, no sitemap, server side viewer validation, the no trace rule, and the three lists a new preview style route must join). `AGENTS.md` and `docs/DATABASE.md` are unchanged: no command or advisor baseline changed and there is no migration. Spec 03 results for the record: the signed in e2e test was skipped on Dominic's Option A, because the seeded demo emails cannot receive a magic link and a usable demo login would need the secret key outside `supabase/seed/`; the signed out e2e tests pass (42). `tests/property/view-as.property.test.ts` passed (1 test, 459 s, run once).
