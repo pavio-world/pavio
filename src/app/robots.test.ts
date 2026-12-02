@@ -35,3 +35,22 @@ describe("robots and sitemap for /search", () => {
     expect(sitemap().some((e) => e.url.includes("/search"))).toBe(false);
   });
 });
+
+describe("robots and sitemap for /vouches", () => {
+  const rules = robots().rules;
+  const disallow = ([] as string[]).concat((Array.isArray(rules) ? rules[0] : rules).disallow ?? []);
+  const blocked = (path: string) =>
+    disallow.some((r) => (r.endsWith("$") ? path === r.slice(0, -1) : path.startsWith(r)));
+
+  it("lists the three vouches entries and never a bare /vouches", () => {
+    for (const r of ["/vouches$", "/vouches?", "/vouches/"]) expect(disallow).toContain(r);
+    expect(disallow).not.toContain("/vouches");
+  });
+  it("blocks /vouches, its query form and subpaths", () => {
+    for (const p of ["/vouches", "/vouches?tab=received", "/vouches/new"]) expect(blocked(p)).toBe(true);
+  });
+  it("leaves /vouchesx open and lists no /vouches in the sitemap", () => {
+    expect(blocked("/vouchesx")).toBe(false);
+    expect(sitemap().some((e) => e.url.includes("/vouches"))).toBe(false);
+  });
+});

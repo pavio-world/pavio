@@ -159,3 +159,26 @@ describe("spec 04 search route", () => {
     });
   });
 });
+
+describe("spec 05 vouches route", () => {
+  beforeAll(() => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "test-key");
+  });
+  it.each(["/vouches", "/vouches/x"])("treats %s as an app route", (p) => expect(isAppRoute(p)).toBe(true));
+  it("does not treat /vouchesx as an app route", () => expect(isAppRoute("/vouchesx")).toBe(false));
+  it("redirects a signed out request with the exact path and query in next", async () => {
+    const target = "/vouches?tab=received";
+    const res = await proxy(new NextRequest(`http://localhost:3000${target}`));
+    expect(res.status).toBe(307);
+    const location = new URL(res.headers.get("location")!);
+    expect(location.pathname).toBe("/sign-in");
+    expect(location.search).toBe(`?next=${encodeURIComponent(target)}`);
+  });
+  it("sends private, no-store for a signed in /vouches", async () => {
+    session.claims = { sub: "u1" };
+    const res = await proxy(new NextRequest("http://localhost:3000/vouches"));
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    session.claims = null;
+  });
+});
