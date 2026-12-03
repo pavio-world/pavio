@@ -1197,3 +1197,6 @@ Story viewer paths now redirect signed out visitors to sign in, send no-store an
 
 ## 2026-12-03 16:01 | Spec 08 stories | 14.1 Privacy version bump approval
 Dominic answered "bump", so site.legal.privacyVersion moves from 2026-12-03 to 2026-12-04 in task 14.2. Nothing was changed in code for this task.
+
+## 2026-12-03 16:02 | Spec 08 stories | 14.2 Privacy page line
+Added a story views section to the privacy page in en and sw and bumped privacyVersion to 2026-12-04. The acceptance flow is untouched. docs/LEGAL.md notes for requirement 22.3 are still open.
