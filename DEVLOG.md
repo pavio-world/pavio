@@ -1059,3 +1059,6 @@ Committed the spec documents and opened PR 9, Spec 06: Writing, gallery and stat
 
 ## 2026-12-03 10:01 | Spec 07 notifications | 1.1 Confirm Spec 06 is merged and create the branch
 Spec 06 is confirmed merged (PR #9, merge commit 888d99d) and the branch spec/07-notifications is created. The build baseline is saved to /tmp/spec07-build.txt. Notifications is already a reserved handle.
+
+## 2026-12-03 10:02 | Spec 07 notifications | 2.1 Constants and Cursor
+Added constants.ts with the six known types, PAGE_SIZE 20 and BADGE_CAP 9, and cursor.ts with parseCursor, cursorOf and cursorFilter. The cursor keeps the raw microsecond timestamp string and is matched strictly, so injection text and array values return null. cursor.test.ts has 14 passing tests.
