@@ -22,10 +22,12 @@ describe("StoryRing", () => {
     expect(RING_CLASSES.seen).toContain("ring-1");
     expect(ringLabel("unseen", "Amina", "en")).not.toBe(ringLabel("seen", "Amina", "en"));
     expect(ringLabel("unseen", "Amina", "sw")).toContain("Amina");
+    // eslint-disable-next-line react/no-children-prop
     const html = renderToStaticMarkup(createElement(StoryRing, { state: "unseen", name: "Amina", lang: "en", children: "x" }));
     expect(html).toContain('aria-label="New story from Amina"');
   });
   it("none adds no markup", () => {
+    // eslint-disable-next-line react/no-children-prop
     expect(renderToStaticMarkup(createElement(StoryRing, { state: "none", name: "A", lang: "en", children: "x" }))).toBe("x");
   });
 });

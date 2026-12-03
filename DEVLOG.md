@@ -1176,3 +1176,6 @@ Added getHomeStoryRowData with at most 20 candidate owners and one batched card 
 
 ## 2026-12-03 15:26 | Spec 08 stories | 7.1 StoryRing and StoryCard
 Added the ring, the story card and three story strings in en and sw, with 8 render tests. Unseen and seen rings differ by width as well as colour.
+
+## 2026-12-03 15:35 | Spec 08 stories | 7.2 Viewer route
+Added /[handle]/stories: every failure renders one NotAvailable markup (200, link to /home); a prefetch returns an empty shell with no read; only the shown story is signed (120 s). No view is recorded yet (10.1). Close is autoFocus; keys come in 7.3.
