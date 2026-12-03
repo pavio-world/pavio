@@ -99,6 +99,7 @@ export async function createPost(fd: FormData): Promise<ContentActionResult> {
     if (coverPath) await removeFiles(supabase, "public-media", [coverPath]);
     return error ? fail("content.post.create", error) : generic();
   }
+  await removeUnreferenced(supabase, acting, "writing");
   refresh(data);
   redirect(`/p/${data}`);
 }
@@ -138,6 +139,7 @@ export async function updatePost(fd: FormData): Promise<ContentActionResult> {
   }
   // Old cover goes only after the row points at the new one.
   if (newPath && current.coverImagePath) await removeFiles(supabase, "public-media", [current.coverImagePath]);
+  await removeUnreferenced(supabase, acting, "writing");
   refresh(id.data);
   redirect(`/p/${id.data}`);
 }
@@ -168,6 +170,7 @@ export async function deletePost(input: { id: string }): Promise<ContentActionRe
   if (error) return fail("content.post.delete", error);
   if ((data?.length ?? 0) === 0) return gone();
   if (current.coverImagePath) await removeFiles(supabase, "public-media", [current.coverImagePath]);
+  await removeUnreferenced(supabase, acting, "writing");
   refresh(id.data);
   return { ok: true };
 }

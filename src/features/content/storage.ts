@@ -22,7 +22,7 @@ export async function uploadImage(
   const { error } = await supabase.storage.from(bucket).upload(path, data, {
     upsert: false,
     contentType: "image/webp",
-    cacheControl: "300",
+    cacheControl: "60",
   });
   if (error) {
     console.error("storage upload failed:", error.name);
@@ -77,30 +77,54 @@ export async function signRowMedia(
   return byItem;
 }
 
+const PAGE = 100;
+const MAX_PAGES = 20; // shortcut: sweeps at most 2000 files per call, raise if one owner holds more
+
+async function listAll(supabase: Client, bucket: Bucket, folder: string) {
+  const all: { name: string; created_at?: string | null }[] = [];
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const { data, error } = await supabase.storage
+      .from(bucket)
+      .list(folder, { limit: PAGE, offset: page * PAGE, sortBy: { column: "name", order: "asc" } });
+    if (error) return null; // unknown listing: remove nothing
+    all.push(...(data ?? []));
+    if ((data?.length ?? 0) < PAGE) break;
+  }
+  return all;
+}
+
+const coverPathOf = (d: unknown): string | null => {
+  const p = typeof d === "object" && d !== null ? (d as Record<string, unknown>).cover_image_path : null;
+  return typeof p === "string" ? p : null;
+};
+
 /**
  * Removes the owner's files in `<profile>/<kind>/` that no row references and that are older than
- * one hour. Best effort; never throws. Rows are read through getPageRows as the owner, so no
- * table is named here.
+ * one hour. Gallery and status files are in private-media; writing covers are in public-media.
+ * Best effort; never throws. Rows are read through getPageRows as the owner, so no table is named here.
  */
 export async function removeUnreferenced(
   supabase: Client,
   profileId: string,
-  kind: "gallery" | "status",
+  kind: "gallery" | "status" | "writing",
 ): Promise<void> {
   try {
-    const { data: files, error } = await supabase.storage
-      .from("private-media")
-      .list(`${profileId}/${kind}`, { limit: 100 });
-    if (error || !files?.length) return;
+    const bucket: Bucket = kind === "writing" ? "public-media" : "private-media";
+    const files = await listAll(supabase, bucket, `${profileId}/${kind}`);
+    if (!files?.length) return;
     const result = await getPageRows(profileId, profileId);
     if (!result.ok) return; // unknown references: remove nothing
-    const referenced = new Set(pathsToSign(result.rows));
+    const referenced = new Set(
+      kind === "writing"
+        ? result.rows.flatMap((r) => (r.content_type === "writing" ? [coverPathOf(r.details)] : [])).filter(Boolean)
+        : pathsToSign(result.rows),
+    );
     const cutoff = Date.now() - ORPHAN_MIN_AGE_MS;
     const stale = files
       .filter((f) => f.name && f.created_at && Date.parse(f.created_at) < cutoff)
       .map((f) => `${profileId}/${kind}/${f.name}`)
       .filter((p) => !referenced.has(p));
-    await removeFiles(supabase, "private-media", stale);
+    await removeFiles(supabase, bucket, stale);
   } catch (e) {
     console.error("removeUnreferenced failed:", e instanceof Error ? e.name : "unknown");
   }
