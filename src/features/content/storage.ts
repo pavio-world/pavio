@@ -10,7 +10,8 @@ import type { ViewAsRow } from "@/features/view-as/types";
 type Client = SupabaseClient<Database>;
 type Bucket = "public-media" | "private-media";
 
-const SIGNED_URL_SECONDS = 300;
+// Stories are short lived, so their links are too.
+const SIGNED_URL_SECONDS = { default: 300, story: 120 };
 const ORPHAN_MIN_AGE_MS = 60 * 60 * 1000;
 
 export async function uploadImage(
@@ -44,13 +45,17 @@ export function publicUrl(supabase: Client, path: string): string {
 }
 
 /** One call, private-media. A path the viewer cannot read maps to null. */
-export async function signUrls(supabase: Client, paths: string[]): Promise<Map<string, string | null>> {
+export async function signUrls(
+  supabase: Client,
+  paths: string[],
+  seconds: number = SIGNED_URL_SECONDS.default,
+): Promise<Map<string, string | null>> {
   const out = new Map<string, string | null>();
   const unique = [...new Set(paths)];
   if (unique.length === 0) return out;
   const { data, error } = await supabase.storage
     .from("private-media")
-    .createSignedUrls(unique, SIGNED_URL_SECONDS);
+    .createSignedUrls(unique, seconds);
   if (error || !data) {
     if (error) console.error("storage sign failed:", error.name);
     for (const p of unique) out.set(p, null);
@@ -68,7 +73,11 @@ export async function signRowMedia(
   supabase: Client,
   rows: readonly ViewAsRow[],
 ): Promise<Map<string, string | null>> {
-  const urls = await signUrls(supabase, pathsToSign(rows));
+  const isStory = (r: ViewAsRow) => r.content_type === "story";
+  const urls = new Map([
+    ...(await signUrls(supabase, pathsToSign(rows.filter((r) => !isStory(r))))),
+    ...(await signUrls(supabase, pathsToSign(rows.filter(isStory)), SIGNED_URL_SECONDS.story)),
+  ]);
   const byItem = new Map<string, string | null>();
   for (const r of rows) {
     const [path] = pathsToSign([r]);
@@ -100,13 +109,13 @@ const coverPathOf = (d: unknown): string | null => {
 
 /**
  * Removes the owner's files in `<profile>/<kind>/` that no row references and that are older than
- * one hour. Gallery and status files are in private-media; writing covers are in public-media.
+ * one hour. Gallery, status and story files are in private-media; writing covers are in public-media.
  * Best effort; never throws. Rows are read through getPageRows as the owner, so no table is named here.
  */
 export async function removeUnreferenced(
   supabase: Client,
   profileId: string,
-  kind: "gallery" | "status" | "writing",
+  kind: "gallery" | "status" | "story" | "writing",
 ): Promise<void> {
   try {
     const bucket: Bucket = kind === "writing" ? "public-media" : "private-media";
