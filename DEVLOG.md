@@ -1110,3 +1110,6 @@ Added a silence test that scans the notifications feature and its app route. It 
 
 ## 2026-12-03 11:20 | Spec 07 notifications | 12.2 Playwright smoke tests
 Added tests/e2e/notifications.spec.ts. It checks that signed out /notifications redirects to sign in with next and answers with private, no-store, that the service worker never caches it, and that robots.txt lists the three entries. All 6 runs passed at 360 px and 1440 px. The signed in flow was skipped because no seeded demo login is available through environment variables.
+
+## 2026-12-03 11:04 | Spec 07 notifications | 12.3 Existing pgTAP files re-run
+Ran supabase test db --linked on 12_signals.test.sql and 20_circle_silence.test.sql, one file per run. 12_signals passed all 160 tests and 20_circle_silence passed all 8 tests. No new pgTAP file, migration, policy or function was added.
