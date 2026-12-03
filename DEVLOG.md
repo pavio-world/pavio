@@ -1123,3 +1123,5 @@ Job pavio-weekly-search-summary (jobid 1) is active on schedule 0 5 * * 1. One r
 Dominic approved the notification demo steps in docs/demo-notifications.md. Steps 2, 5 and 6 were adapted to the seed data.
 ## 2026-12-03 11:22 | Spec 07 notifications | 13.4 Privacy version bump
 Dominic chose to bump site.legal.privacyVersion because of the new Privacy visits line. It changed from 2026-12-01 to 2026-12-03 in src/config/site.ts. The app layout sends users without an acceptance row for the current version back to onboarding, so existing users accept the Privacy page again on their next visit. Tests read the version from config, so none needed changes.
+## 2026-12-03 12:00 | Spec 07 notifications | 14.1 Decision files 029 to 033
+Added decisions 029 read state, 030 view recording with after(), 031 rows and keyset paging, 032 unread count and refresh, and 033 repeat notifications (Dominic chose no change). Decision 029 notes the privacy version bump to 2026-12-03. The repeat notification idea was added to docs/future-features.md. The keyset filter text is recorded as verified only by unit tests.
