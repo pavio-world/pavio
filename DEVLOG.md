@@ -1202,3 +1202,6 @@ Dominic answered "bump", so site.legal.privacyVersion moves from 2026-12-03 to 2
 Added a story views section to the privacy page in en and sw and bumped privacyVersion to 2026-12-04. The acceptance flow is untouched. docs/LEGAL.md notes for requirement 22.3 are still open.
 ## 2026-12-03 17:05 | Spec 08 stories | 14.3 Audit parity and list the new Swahili strings
 All 27 new story, content.error and legal keys exist in en.ts and sw.ts and the parity test passes. The Swahili strings are in .kiro/specs/08-stories/swahili-strings.md for review. Two story page titles hard coded "Pavio"; they now use site.name. The 360 px check was not done (no dev server).
+
+## 2026-12-03 17:43 | Spec 08 stories | 14.4 Swahili review
+Dominic reviewed the Swahili strings in swahili-strings.md and marked them all ok. No corrections were needed.
