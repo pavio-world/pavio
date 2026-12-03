@@ -41,7 +41,7 @@ export function NotificationRow({ row, lang }: { row: Row; lang: Lang }) {
       )}
     </>
   );
-  const box = "flex min-h-11 w-full items-center gap-3 rounded-xl border border-border bg-surface p-3 text-left";
+  const box = `flex min-h-11 w-full items-center gap-3 rounded-xl border border-border p-3 text-left ${row.unread ? "bg-surface-subtle" : "bg-surface"}`;
   const focus = "focus-visible:outline-2 focus-visible:outline-brand-blue";
 
   return (
