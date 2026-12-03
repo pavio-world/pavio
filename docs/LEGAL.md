@@ -10,6 +10,8 @@ General information, not legal advice. A Kenyan lawyer should review the final d
 - AI sends no private content (see `privacy.md` section 8). Pavio uses one AI provider through `src/lib/ai/`.
 - Support contact: `support@pavio.world` (the mailbox still has to be created).
 
+- **Profile visits are visible to the page owner (spec 07).** A signed in visit to a page is recorded under the viewing profile and shown to the page owner as a "viewed your page" notification, once per viewer, page and Nairobi day. Signed out visits, your own pages and prefetch requests are not recorded. The Privacy page says so for a person and for a business acted as, and `site.legal.privacyVersion` was bumped to 2026-12-03 so existing users accept it again (decision 029).
+- **No "browse without being seen" switch in spec 07.** Dominic decided the first version has no way to visit pages without being recorded. Signed in visitors are always visible to the page owner, and the Privacy page is the only notice. Recorded in `docs/future-features.md`; revisit before scale.
 ## Open questions
 
 - **Abuse reporting and blocking.** Pavio has gallery uploads and public pages, so users can post abusive content, and there is no way to report it or block a user. Decide before public launch. Blocking touches the relationship rules in `privacy.md`, so it needs its own spec.
@@ -24,7 +26,7 @@ General information, not legal advice. A Kenyan lawyer should review the final d
 | What | Where | Notes |
 |---|---|---|
 | Account email, profile, handle, bio, photos, circles, relationships, content, vouches | Supabase `pavio` project, region eu-west-1 (Ireland) | Stored outside Kenya |
-| Profile views, search appearances, notifications | Supabase | Used for the "who viewed you" and "how often you appeared" notifications |
+| Profile views, search appearances, notifications | Supabase | Used for the "who viewed you" and "how often you appeared" notifications. A profile view stores the viewing profile, the viewed profile and the Nairobi day, and the page owner can see who viewed. A notification stores its type, actor, a small snapshot and read time. No retention limit yet (checklist item 7) |
 | AI usage counts and cost per login | Supabase `ai_usage` | |
 | Last.fm link | Supabase `lastfm_links`, Last.fm | Stretch, built last |
 | Files | Supabase Storage (`public-media`, `private-media`) | |
@@ -61,7 +63,7 @@ Numbers match the sheet's Legal checklist tab. "Agent" means the coding agent ca
 | New | The privacy policy must say that people and businesses are findable in search by their name, what they do, public bio, category and city, before real users are admitted (spec 04 decision d). Pre-launch note, no code in spec 04 | You | To do |
 | New | Decide the "show me in search" switch (`docs/future-features.md`) so people can opt out of search. Needs a migration and a re-run of Property 9. Can wait until after the 4 December 2026 submission | You decide, agent builds | To do |
 | New | Say that search terms are sent in the URL and the hosting platform's logs may hold them | You | To do |
-| 7 | Retention limits for expired stories, profile views, notifications and AI usage, with scheduled deletion | You decide, agent builds | Gap. Not decided |
+| 7 | Retention limits for expired stories, profile views, notifications and AI usage, with scheduled deletion. Spec 07 stores profile views and notifications with no deletion job, so both grow without limit | You decide, agent builds | Gap. Not decided |
 | 9 | Do not allow the AI provider to train on user data. Check its settings | You | Open until a provider is chosen |
 | New | One clean run of every property file in `tests/property/` (`*.property.test.ts`) before launch. Specs 02 to 05 skipped them to save time, so the privacy rules have only had their pgTAP and unit tests since spec 01. Run them one file at a time (the suite takes hours) and fix any failure before real users | You run, agent fixes | To do |
 | New | A second native Swahili speaker checks every Swahili string before real users (Req 3.19). Dominic's review in spec 01 is the first check | You | To do |
