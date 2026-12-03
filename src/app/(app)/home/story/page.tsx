@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { site } from "@/config/site";
 import { redirect } from "next/navigation";
 import { flags } from "@/config/flags";
 import { getActingContext } from "@/features/acting-as/helper";
@@ -7,7 +8,7 @@ import { StoryComposer } from "@/features/stories/composer";
 import { t } from "@/lib/i18n";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
 
-export const metadata: Metadata = { title: "Pavio", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: site.name, robots: { index: false, follow: false } };
 
 export default async function StoryComposerPage() {
   if (!flags.stories) redirect("/home");

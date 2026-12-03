@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { site } from "@/config/site";
 import { headers } from "next/headers";
 import { after } from "next/server";
 import { getActingContext } from "@/features/acting-as/helper";
@@ -15,7 +16,7 @@ import { NotAvailable, StoryViewer } from "@/features/stories/viewer";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Pavio", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: site.name, robots: { index: false, follow: false } };
 
 // Every failure returns <NotAvailable>: one markup, one status (200), so no case can be told apart.
 export default async function StoriesPage({
