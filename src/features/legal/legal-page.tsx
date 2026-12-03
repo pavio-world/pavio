@@ -4,7 +4,7 @@ import { getInterfaceLanguage } from "@/lib/i18n/server";
 
 const SECTIONS = {
   terms: ["age", "content", "takedown", "changes"],
-  privacy: ["data", "visibility", "partners", "location", "rights", "cookies"],
+  privacy: ["data", "visibility", "storyViews", "partners", "location", "rights", "cookies"],
 } as const;
 
 export async function LegalPage({ doc }: { doc: keyof typeof SECTIONS }) {

@@ -7,6 +7,6 @@ export const site = {
   },
   legal: {
     termsVersion: "2026-12-01",
-    privacyVersion: "2026-12-03",
+    privacyVersion: "2026-12-04",
   },
 } as const;
