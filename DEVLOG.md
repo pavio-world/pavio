@@ -1165,3 +1165,6 @@ Added createStory in features/stories/actions.ts with a mocked client test suite
 
 ## 2026-12-03 15:22 | Spec 08 stories | 4.2 Composer page
 Added the /home/story page and a client composer with background swatches and the audience fields, plus 12 strings in en and sw. The page redirects while the flag is off, so the 360 px check waits until the flag is on.
+
+## 2026-12-03 15:22 | Spec 08 stories | 5.1 deleteStory and getMyStoryForEdit
+Added deleteStory following deletePhoto, and the one direct content_items read in queries.ts. A bad id, a missing story and another profile's story all return the same gone message. getMyStoryForEdit has no direct test yet.
