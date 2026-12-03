@@ -79,6 +79,21 @@ The database layer, seed and tests exist, and the Next.js app foundation (spec 0
 - **Profile page rows:** `[handle]/page.tsx` calls `page_items` once per render through `getPageRows` in `src/features/profiles/page-rows.ts`, the only caller of that function. With `{ prefetch: true }` it reads nothing. `getCardProfiles` (`profiles/card-profiles.ts`) then reads the public columns (`id, handle, display_name, dot_colour`) of every author and subject on the page in one query, and a failed read gives placeholder names instead of an error.
 - **Shared `SectionList`** (`features/view-as/section-list.tsx`): both `/[handle]` and `/view-as` render their rows through it, so the preview and the real page cannot drift. The preview shows at most 6 cards per section (a Spec 03 change); its card links go to `/<handle>` as navigation only.
 - **Search:** result cards show a "Vouched for by N people" trust line from the `search_trust` value `search_profiles` already returns (no new query).
+- **Routes added by spec 06** (writing, gallery and the Update; no new table):
+
+| Route | Group | What it is |
+|---|---|---|
+| `/write`, `/write/[id]` | app | Write a post, or edit and delete one of yours. Title, body, optional cover. No audience control: writing is always public |
+| `/p/[id]` | public | One post. A missing id, a non writing id and a bad id give the same 404. Noindex |
+| `/gallery` | app | Your photos, newest first (24 per page): upload, caption, audience, delete |
+| `/edit` and `/business/edit` | app | Gain the Update control (`#update`): text, emoji, place, photo, audience, expiry preset |
+| `/[handle]?tab=` | public | Now four link tabs (About, Blog, Gallery, Stories) through `ProfileSections`. An unknown `tab` shows About. `all=1` lists up to 60 photos |
+
+- **`src/features/content/`:** `schema.ts` (Zod), `expiry.ts` and `update-logic.ts` (pure), `image.ts` (limits, byte sniffing), `image-pipeline.ts` (server only, `sharp`), `storage.ts` (upload, remove, sign), `queries.ts` (the only reader of `content_items`: the owner's own posts, photos and Update), `actions.ts` (Content_Actions), `view-models.ts`, and components (`post-form`, `photo-list`, `update-control`, `audience-fields`, `upload-form`, `client-resize`, `post-card`, `photo-tile`, `photo-tile-dialog`, `update-card`).
+- **Three renderers** registered in `RENDERERS`: `writing` (`PostCard`), `gallery` (`PhotoTile`) and `status` (`UpdateCard`). `groupRows` gained matching groups, and `SectionList` the three section keys. Stories stay on the Generic_Card. Both `/[handle]` and `/view-as` go through the same `ProfileSections`, so the preview cannot drift.
+- **Upload path:** the browser downscales (`client-resize.ts`, at most 3.5 MB), a server action receives the file (body limit 4 MB in `next.config.ts`), `sniffImage` checks the signature bytes, `processImage` re-encodes with `sharp` (auto rotate, resize inside the target edge, WebP quality 82, no metadata), and `uploadImage` stores it under `<profile id>/<kind>/<uuid>.webp` with the user's session client. The row is then written through `create_content_item`. If the row fails, the new file is removed. An old file is removed only after the new row is saved.
+- **Signed URL path:** public items (covers, public photos) use the public URL. Private photos and Update photos are signed once per page render: `getPageRows` returns the rows `can_view` allowed, `pathsToSign` picks only `gallery` and `status` rows with a three part path, and `signPageMedia` makes one `createSignedUrls(paths, 300)` call (300 seconds). A failure gives `null`, shown as a placeholder. Private images use plain `<img>` or `unoptimized`, never `/_next/image`.
+- **Reserved words:** `write` and `gallery` (migration `20261202221638`, 36 words in total).
 - **Reserved word:** `vouches` (migration `20261202134453`), so no handle can shadow the route.
 - **Reserved words:** a top level route needs a word in `reserved_handles` only if its name matches the handle format `^[a-z][a-z0-9_]{2,29}$`. A name with a hyphen, such as `view-as`, can never be a handle, so it needs no reserved word. A unit test checks this.
 
