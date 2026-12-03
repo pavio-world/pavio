@@ -109,6 +109,8 @@ export const en = {
   "content.error.notAllowed": "You cannot do that.",
   "content.error.tooLarge": "That image is too large. Choose one under 3.5 MB.",
   "content.error.badImage": "That file is not a usable image. Use a JPEG, PNG or WebP.",
+  "content.error.storyLimit": "You can have at most 10 active stories. Wait for one to expire or delete one.",
+  "content.error.storyEmpty": "Add a photo or a line of text.",
   "upload.choose": "Choose a photo",
   "upload.uploading": "Uploading…",
   "post.new.title": "Write a post",

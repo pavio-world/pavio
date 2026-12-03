@@ -111,6 +111,8 @@ export const sw: Record<keyof typeof en, string> = {
   "content.error.notAllowed": "Huwezi kufanya hivyo.",
   "content.error.tooLarge": "Picha hiyo ni kubwa mno. Chagua iliyo chini ya MB 3.5.",
   "content.error.badImage": "Faili hiyo si picha inayotumika. Tumia JPEG, PNG au WebP.",
+  "content.error.storyLimit": "Unaweza kuwa na hadithi 10 tu zinazoendelea. Subiri moja iishe muda au ifute.",
+  "content.error.storyEmpty": "Weka picha au mstari wa maandishi.",
   "upload.choose": "Chagua picha",
   "upload.uploading": "Inapakia…",
   "post.new.title": "Andika chapisho",
