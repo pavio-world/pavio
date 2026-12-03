@@ -1185,3 +1185,6 @@ Added arrow and Escape shortcuts and an owner only delete behind ConfirmDialog i
 
 ## 2026-12-03 15:53 | Spec 08 stories | 8.1 Ring on ProfileHeader
 Added resolveProfileRing and a ring prop on the profile header, reusing the page rows already fetched. With no visible story the header markup is unchanged. The hidden story tests feed an empty row list because page_items already filters those rows.
+
+## 2026-12-03 15:54 | Spec 08 stories | 10.1 and 10.2 record-view and recorder tests
+Added recordStoryView, called through after() from the viewer page only, with tests for duplicates, error logging by code and a source scan for importers. Silence tests for content and View as pass unchanged.
