@@ -1173,3 +1173,6 @@ Added getStoryViewerData and getMySeenStoryIds, plus queries.test.ts (also cover
 
 ## 2026-12-03 15:26 | Spec 08 stories | 6.2 Home row data
 Added getHomeStoryRowData with at most 20 candidate owners and one batched card lookup. It returns null while the flag is off. An owner with no profile card is dropped.
+
+## 2026-12-03 15:26 | Spec 08 stories | 7.1 StoryRing and StoryCard
+Added the ring, the story card and three story strings in en and sw, with 8 render tests. Unseen and seen rings differ by width as well as colour.
