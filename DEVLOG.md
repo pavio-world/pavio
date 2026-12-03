@@ -1092,3 +1092,7 @@ Added record-view.ts with shouldRecordView and recordView. shouldRecordView retu
 The profile page now calls shouldRecordView just before it returns, creates the user client during render, and records the view inside after(), so the callback never reads cookies or headers. The viewer is the acting profile from getActingContext. I checked the own page error against the create_profile_views migration (errcode PT422, message profile_view.own_page) and record-view.ts already matches it. Nothing was added under view-as, search or the p route, and typecheck, tests and lint are clean.
 ## 2026-12-03 10:50 | Spec 07 notifications | 7.3 Recorder tests
 Added record-view.test.ts. It checks shouldRecordView for signed out, not onboarded, own page, managed page, prefetch, another profile and a business acting profile. It also checks recordView with a fake client for success, a swallowed own page error, an error logged by code only, and a throw logged by error name only, with a console.error spy proving no message, handle or name is printed. The view as silence test passes with no edit, and typecheck and tests are clean.
+
+##  | Spec 07 notifications | 8.1 Privacy page line
+
+Added a visibility section to the privacy policy after the data section, in English and Swahili. It says that signed in visits are visible to the page owner, for a person page and for a business acted as. The privacy version is unchanged and is decided in task 13.4. Typecheck, unit tests and lint pass.
