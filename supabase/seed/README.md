@@ -15,9 +15,14 @@ npm run seed:verify   # run the seed twice and fail unless both fingerprints mat
 
 - Five demo logins (`<name>@demo.pavio.world`): Amina, Brian, Zawadi, Otieno, Wanjiru.
 - Seven profiles: those five people plus two businesses, Kahawa Corner and Shamba Fresh Supplies, with business details and managers.
-- Ten relationships (connections and follows), four circles, eleven content items (including one expired story) and nine vouches (including two hidden by their subjects).
+- Ten relationships (connections and follows), five circles (including Amina's private "the cabal" with Brian), thirteen content items (including one expired story) and nine vouches (including two hidden by their subjects).
+- Five demo images uploaded from `assets/`: a Post cover (`public-media`), Amina's Update photo and three gallery photos (`private-media`). `seed:verify` also checks that Amina's photos show as 1 to a stranger (Otieno), 2 to a connection (Zawadi) and 3 to Brian.
 
-All rows have fixed ids, so a second run changes nothing. Story times are refreshed on every run, so they are left out of the fingerprint.
+All rows have fixed ids, so a second run changes nothing. Story times and the time of Amina's 24 hour Update are refreshed on every run, so they are left out of the fingerprint. Image uploads use upsert.
+
+## Image sources
+
+The five `.webp` files in `assets/` are invented flat illustrations (gradients and simple shapes, no people, no real photos) drawn by `make-assets.ts` with `sharp`. They have no EXIF and are about 5 to 8 KB each. They are original to this project, so there is no third party licence. Regenerate with `npx tsx supabase/seed/make-assets.ts`.
 
 ## Rules
 

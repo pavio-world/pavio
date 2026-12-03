@@ -408,6 +408,15 @@ export const CIRCLES: readonly CastCircle[] = [
     memberLabel: null,
     members: ["shambafresh"],
   },
+  // Amina's own "the cabal" (Spec 06 demo): a private circle with Brian, no member label.
+  {
+    id: "00000000-0000-4000-8000-0000000000d5",
+    owner: "amina",
+    privateName: "the cabal",
+    showMemberLabel: false,
+    memberLabel: null,
+    members: ["brian"],
+  },
 ];
 
 /** Circle id by owner and private name, for the content and vouch tables below. */
@@ -416,7 +425,32 @@ export const CIRCLE_IDS = {
   aminaCloseFriends: CIRCLES[1]!.id,
   brianCabal: CIRCLES[2]!.id,
   kahawaSuppliers: CIRCLES[3]!.id,
+  aminaCabal: CIRCLES[4]!.id,
 } as const;
+
+// ---------------------------------------------------------------------------------------------
+// Demo images (Spec 06). Invented files in ./assets, uploaded by the seed to these buckets and paths.
+// ---------------------------------------------------------------------------------------------
+
+export interface CastAsset {
+  readonly file: string;
+  readonly bucket: "public-media" | "private-media";
+  readonly path: string;
+}
+
+const AMINA_COVER = `${PROFILE_IDS.amina}/writing/breakfast-cover.webp`;
+const AMINA_STATUS = `${PROFILE_IDS.amina}/status/coast-update.webp`;
+const AMINA_PUBLIC_PHOTO = `${PROFILE_IDS.amina}/gallery/market-public.webp`;
+const AMINA_CABAL_PHOTO = `${PROFILE_IDS.amina}/gallery/cabal-dinner.webp`;
+const AMINA_MARKET_PHOTO = `${PROFILE_IDS.amina}/gallery/market-breakfast.webp`;
+
+export const ASSETS: readonly CastAsset[] = [
+  { file: "breakfast-cover.webp", bucket: "public-media", path: AMINA_COVER },
+  { file: "coast-update.webp", bucket: "private-media", path: AMINA_STATUS },
+  { file: "market-public.webp", bucket: "private-media", path: AMINA_PUBLIC_PHOTO },
+  { file: "market-breakfast.webp", bucket: "private-media", path: AMINA_MARKET_PHOTO },
+  { file: "cabal-dinner.webp", bucket: "private-media", path: AMINA_CABAL_PHOTO },
+];
 
 // ---------------------------------------------------------------------------------------------
 // Content items (Req 27.6)
@@ -437,13 +471,12 @@ export interface CastContentItem {
   readonly details: Readonly<Record<string, string>>;
   readonly circles: readonly CastItemCircle[];
   /**
-   * Stories only. Hours before the seed run that the story was created: 0 for an active story
-   * (created_at = now(), so it always has about 24 hours left), 30 for an expired one.
+   * Stories, and statuses with details.expires_in. Hours before the seed run that the item was created:
+   * 0 for an active one (created_at = now(), so it always has its full time left), 30 for an expired story.
    */
   readonly createdHoursAgo?: number;
 }
 
-const GALLERY_PATH_AMINA = `${PROFILE_IDS.amina}/gallery/market-breakfast.jpg`;
 const GALLERY_PATH_BRIAN = `${PROFILE_IDS.brian}/gallery/team-offsite.jpg`;
 const STORY_PATH_AMINA = `${PROFILE_IDS.amina}/story/sunday-lunch.jpg`;
 const STORY_PATH_ZAWADI = `${PROFILE_IDS.zawadi}/story/old-town-sunrise.jpg`;
@@ -456,8 +489,14 @@ export const CONTENT_ITEMS: readonly CastContentItem[] = [
     owner: "amina",
     contentType: "status",
     audience: "connections",
-    details: { text: "Booking clients for December" },
+    details: {
+      text: "Booking clients for December",
+      place: "Mombasa",
+      image_path: AMINA_STATUS,
+      expires_in: "24h",
+    },
     circles: [],
+    createdHoursAgo: 0, // refreshed every run so the 24 hour Update stays live
   },
   {
     id: "00000000-0000-4000-8000-0000000000e2",
@@ -503,6 +542,7 @@ export const CONTENT_ITEMS: readonly CastContentItem[] = [
         "Breakfast does not need to be heavy to be satisfying. Here are five Kenyan breakfasts that stay under 300 calories: " +
         "uji with a spoon of peanut butter, boiled arrow roots with kachumbari, a small mandazi with plain yoghurt, " +
         "sweet potato with a boiled egg, and a mukimo patty with greens.",
+      cover_image_path: AMINA_COVER,
     },
     circles: [],
   },
@@ -512,8 +552,26 @@ export const CONTENT_ITEMS: readonly CastContentItem[] = [
     owner: "amina",
     contentType: "gallery",
     audience: "connections",
-    details: { image_path: GALLERY_PATH_AMINA, caption: "Saturday market haul" },
+    details: { image_path: AMINA_MARKET_PHOTO, caption: "Saturday market haul" },
     circles: [],
+  },
+  // Gallery: public (what a stranger sees)
+  {
+    id: "00000000-0000-4000-8000-0000000000ec",
+    owner: "amina",
+    contentType: "gallery",
+    audience: "public",
+    details: { image_path: AMINA_PUBLIC_PHOTO, caption: "Market stalls on a sunny morning" },
+    circles: [],
+  },
+  // Gallery: Amina's own "the cabal" (Brian is the only member)
+  {
+    id: "00000000-0000-4000-8000-0000000000ed",
+    owner: "amina",
+    contentType: "gallery",
+    audience: "circles",
+    details: { image_path: AMINA_CABAL_PHOTO, caption: "Dinner, you know who you are" },
+    circles: [{ circleId: CIRCLE_IDS.aminaCabal }],
   },
   // Gallery: circle audience (the cabal)
   {
