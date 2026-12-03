@@ -1188,3 +1188,6 @@ Added resolveProfileRing and a ring prop on the profile header, reusing the page
 
 ## 2026-12-03 15:54 | Spec 08 stories | 10.1 and 10.2 record-view and recorder tests
 Added recordStoryView, called through after() from the viewer page only, with tests for duplicates, error logging by code and a source scan for importers. Silence tests for content and View as pass unchanged.
+
+## 2026-12-03 15:57 | Spec 08 stories | 12.1 and 12.2 story renderer in the registry
+Registered a story renderer in the shared registry, so the profile page and View as use the same card. The flag off case still gives the generic card. registry.test.ts now expects six keys, an intended change.
