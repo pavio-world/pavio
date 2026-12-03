@@ -1147,3 +1147,6 @@ Added isStoryActive and its boundary tests in src/features/stories. Equal, null 
 
 ## 2026-12-03 15:13 | Spec 08 stories | 2.2 Story schema and backgrounds
 Added the story Zod schema and six background classes with a contrast test. The audience shape in content/schema.ts is now exported for reuse. The design system has no named background tokens, so pairs came from its hex values.
+
+## 2026-12-03 15:13 | Spec 08 stories | 2.4 View recording decision
+Added shouldRecordStoryView with six tests. A not onboarded viewer is treated as the signed out kind.
