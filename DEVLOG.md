@@ -1086,3 +1086,5 @@ The page logic moved into a small helper, load-page.ts, so Vitest can test it wi
 
 ## 2026-12-03 10:35 | Spec 07 notifications | 6.1 Count_Badge in the shell
 The Notifications link moved into the main nav row and now shows the unread count for the acting profile, capped at 9+, with a screen reader label in English or Swahili. A failed count renders the link without a badge and never fails the layout. The mark all, open and relationship actions already revalidate the layout, so the count refreshes after them and stays stale after client side navigation as designed. Typecheck, tests and lint are clean.
+## 2026-12-03 10:40 | Spec 07 notifications | 7.1 View recorder
+Added record-view.ts with shouldRecordView and recordView. shouldRecordView returns the acting profile id only for an onboarded viewer who is not prefetching and is not looking at a page they manage. recordView calls record_profile_view through the user's client, stays quiet on the own page error, logs any other error by code only, and never throws. The page is not wired yet, and tests come in task 7.3.
