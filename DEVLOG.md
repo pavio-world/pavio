@@ -1205,3 +1205,6 @@ All 27 new story, content.error and legal keys exist in en.ts and sw.ts and the 
 
 ## 2026-12-03 17:43 | Spec 08 stories | 14.4 Swahili review
 Dominic reviewed the Swahili strings in swahili-strings.md and marked them all ok. No corrections were needed.
+
+## 2026-12-03 17:45 | Spec 08 stories | 16 Checkpoint
+Typecheck, lint and all 1160 unit tests pass with the flag off. The viewer page test failed for missing server-only and next/navigation mocks, which were added without changing story code.
