@@ -1194,3 +1194,6 @@ Registered a story renderer in the shared registry, so the profile page and View
 
 ## 2026-12-03 15:58 | Spec 08 stories | 15.1 Proxy, network-only and robots
 Story viewer paths now redirect signed out visitors to sign in, send no-store and bypass the service worker cache. robots.txt disallows /*/stories. The /home/story composer needed no new entries because /home already covers it.
+
+## 2026-12-03 16:01 | Spec 08 stories | 14.1 Privacy version bump approval
+Dominic answered "bump", so site.legal.privacyVersion moves from 2026-12-03 to 2026-12-04 in task 14.2. Nothing was changed in code for this task.
