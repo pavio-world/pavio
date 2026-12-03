@@ -1150,3 +1150,6 @@ Added the story Zod schema and six background classes with a contrast test. The 
 
 ## 2026-12-03 15:13 | Spec 08 stories | 2.4 View recording decision
 Added shouldRecordStoryView with six tests. A not onboarded viewer is treated as the signed out kind.
+
+## 2026-12-03 15:13 | Spec 08 stories | 3.1 Add the story image kind
+Added story to ImageKind with a 2048 px edge and a new image.test.ts.
