@@ -1032,3 +1032,7 @@ Added supabase/seed/storage-checks.ts, which passed 25 of 25 checks on the hoste
 ## 2026-12-03 09:35 | 06-writing-gallery-status | 17.5 Playwright smoke tests
 
 Added tests/e2e/writing-gallery-status.spec.ts, with 16 tests passing and 2 skipped at 360 and 1440 px. It covers signed out redirects with no-store, identical 404s, the seeded public post, the four tabs with aria-current and tab fallback, and service worker caches. The signed in flow is skipped because no seeded login can be used without a credential.
+
+## 2026-12-03 10:30 | 06-writing-gallery-status | 17.6 Full verification run
+
+Typecheck, lint, 889 unit tests, build, pgTAP files 00 to 22 and the e2e suite pass, and the security advisor shows only the baseline. The run caught three vouches e2e tests still loading /amina instead of /amina?tab=vouches, fixed in tests/e2e/vouches.spec.ts. The /handle first load JS grew 3.25 kB gzipped, mostly shared code, and sharp is absent from client chunks.
