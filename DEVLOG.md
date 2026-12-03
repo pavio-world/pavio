@@ -1208,3 +1208,6 @@ Dominic reviewed the Swahili strings in swahili-strings.md and marked them all o
 
 ## 2026-12-03 17:45 | Spec 08 stories | 16 Checkpoint
 Typecheck, lint and all 1160 unit tests pass with the flag off. The viewer page test failed for missing server-only and next/navigation mocks, which were added without changing story code.
+
+## 2026-12-03 17:47 | Spec 08 stories | 17.1 Silence test and acting as test
+Added silence.test.ts with nine scan rules and a two managed profile test showing profile A never sees what only B may see. The real files were already clean. Notifications and circles rules match .from() calls, since the viewer legitimately imports a notifications format helper.
