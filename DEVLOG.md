@@ -1001,3 +1001,6 @@ Made /write and /gallery signed in routes in proxy.ts, added a no-store rule for
 
 ## 2026-12-03 02:32 | 06-writing-gallery-status | 14.1 More menu in the shell
 Added a native details based More menu to the app shell nav with Gallery, Write, Edit and Notifications, plus three nav strings in en.ts and sw.ts. Also fixed the robots entries from 13.3, which blocked crawling of handles like writer, by anchoring them like the search entries. Typecheck, lint and 840 unit tests pass, the menu was not checked at 360 px in a browser.
+
+## 2026-12-03 06:00 | 06-writing-gallery-status | 15.1 Audit parity and list the new Swahili strings
+Confirmed en.ts and sw.ts both hold 368 keys and that this branch added 62 to each. The table of key, English and Swahili for all 62 new strings is in .kiro/specs/06-writing-gallery-status/swahili-strings.md for Dominic to review in 15.2. A few design keys such as post.readMore and post.by were never added.
