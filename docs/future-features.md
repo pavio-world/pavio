@@ -99,3 +99,7 @@ If blogging grows further (comments, post search, series), consider moving writi
 * **Listen In card:** Last.fm activity (spec 13).
 * **Tab bar and gallery grid:** built in Spec 06; polish only.
 * **Bottom navigation, five items (home, search, messages, notifications, profile):** needs the notifications screen (spec 07) and messages (spec 12) to exist; replaces the shell links.
+
+## Notification follow ups (spec 07)
+
+* **Repeat notifications:** follow, unfollow, follow again (and request, cancel, request again) each create a new unread notification. Decision 033 keeps this for now. Options to revisit: one unread notification per actor, recipient and type; a time window; a rate limit on relationship changes.
