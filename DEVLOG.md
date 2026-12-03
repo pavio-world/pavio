@@ -1141,3 +1141,6 @@ The spec documents were committed and pushed, then pull request 10 (Spec 07: Not
 
 ## 2026-12-03 15:06 | Spec 08 stories | 1.1 Verify the branch and commit the prompt and spec files
 Confirmed branch spec/08-stories sits on the tip of main and that Spec 07 is merged. Committed the stories prompt and the spec files, and saved a build baseline outside the repo. Reserved handles test passes unchanged.
+
+## 2026-12-03 15:13 | Spec 08 stories | 2.1 isStoryActive
+Added isStoryActive and its boundary tests in src/features/stories. Equal, null and unparsable times count as expired.
