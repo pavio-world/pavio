@@ -1048,3 +1048,7 @@ Updated ARCHITECTURE, SECURITY, LEGAL, future-features and PROGRESS. DATABASE.md
 ## 2026-12-03 13:00 | 06-writing-gallery-status | 19.1 to 19.3 Reviews
 
 Ran the privacy, security and design reviews. Privacy and security found no Critical or High issues, with Medium notes on public cover orphans, no upload rate limit, an unverified bodySizeLimit key and a real revocation window near 10 minutes because of cacheControl 300. The design review found a High issue, the active tab looks like the others, and could not see signed in screens because the demo accounts have no terms acceptances.
+
+## 2026-12-03 14:00 | 06-writing-gallery-status | 19.4 Fix review findings
+
+Styled the active profile tab with a brand blue fill, matched /p/[id] spacing, cut private-media cacheControl to 60 seconds and extended removeUnreferenced to sweep public writing covers with paging. Confirmed experimental.serverActions.bodySizeLimit is a valid Next 16 key. The empty gallery and missing cover came from the seed not being run yet, not a rendering bug.
