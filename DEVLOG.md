@@ -1044,3 +1044,7 @@ Added docs/decisions 023 to 028 covering the upload pipeline, routes, Update exp
 ## 2026-12-03 11:35 | 06-writing-gallery-status | 18.2 Update project documents
 
 Updated ARCHITECTURE, SECURITY, LEGAL, future-features and PROGRESS. DATABASE.md already covered both migrations and AGENTS.md was unchanged. EXIF removal has no automated test because property test 6.2 was skipped, which SECURITY.md records.
+
+## 2026-12-03 13:00 | 06-writing-gallery-status | 19.1 to 19.3 Reviews
+
+Ran the privacy, security and design reviews. Privacy and security found no Critical or High issues, with Medium notes on public cover orphans, no upload rate limit, an unverified bodySizeLimit key and a real revocation window near 10 minutes because of cacheControl 300. The design review found a High issue, the active tab looks like the others, and could not see signed in screens because the demo accounts have no terms acceptances.
