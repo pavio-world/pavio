@@ -1020,3 +1020,7 @@ Added src/features/content/silence.test.ts, a source scan of the content, profil
 ## 2026-12-03 08:10 | 06-writing-gallery-status | 17.2 Demo content list
 
 Checked the seed read only. Amina lacks a post cover, an Update with place, photo and expiry, a public photo and her own cabal circle with Brian, and no seed images exist. Dominic approved option A: a new Amina circle called the cabal with Brian, and five invented images.
+
+## 2026-12-03 08:50 | 06-writing-gallery-status | 17.3 Extend the seed
+
+Extended supabase/seed with Amina post cover, an Update with place, photo and 24h expiry, three photos and a new cabal circle with Brian. Added five invented WebP assets, an upload step using the admin client, a created_at refresh for expiring items and new verify counts. The seed was not run against the hosted project, so Dominic runs npm run seed and npm run seed:verify.
