@@ -15,7 +15,7 @@ export function ProfileTabs({ tab, tabHref, lang }: Props) {
               href={tabHref(key)}
               prefetch={false}
               aria-current={key === tab ? "page" : undefined}
-              className="inline-flex min-h-11 items-center rounded-pill border px-4 aria-[current=page]:border-brand-blue aria-[current=page]:font-semibold aria-[current=page]:text-brand-blue dark:aria-[current=page]:text-link-on-dark"
+              className="inline-flex min-h-11 items-center rounded-pill border px-4 aria-[current=page]:border-brand-blue aria-[current=page]:bg-brand-blue aria-[current=page]:font-medium aria-[current=page]:text-primary-foreground"
             >
               {t(`profile.tab.${key}`, lang)}
             </Link>
