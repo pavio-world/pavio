@@ -22,7 +22,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
   const cover = coverUrl(post.coverImagePath);
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-16">
+    <main className="mx-auto w-full max-w-3xl p-4 pb-16">
       <article className="min-w-0">
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element -- plain lazy img keeps client JS and the optimiser out
