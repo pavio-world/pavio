@@ -1080,3 +1080,6 @@ Added notification-row.tsx and mark-all-button.tsx. The row is a server componen
 
 ## 2026-12-03 11:15 | Spec 07 notifications | 5.2 Page and loading state
 Added the notifications page and its loading state. The page reads the acting profile and language on every request, redirects to onboarding without a profile, lists the newest 20 rows from the cursor, loads the actor cards in one call and drops rows that buildRow rejects. It shows the title, the Mark all button, the ordered list, an empty state, a generic error with role alert and an Older link built from the last shown row when more rows exist. The page is not indexed, and its tests come in task 5.3.
+
+## 2026-12-03 10:16 | Spec 07 notifications | 5.3 Screen behaviour tests
+The page logic moved into a small helper, load-page.ts, so Vitest can test it without a browser. Six example tests check that an Unknown_Type row is left out, that a malformed before gives the first page, that Older carries the encoded Cursor of the last shown row, and that the query gets the Acting_Profile id of two example profiles. Typecheck, tests and lint are clean.
