@@ -1214,3 +1214,6 @@ Added silence.test.ts with nine scan rules and a two managed profile test showin
 
 ## 2026-12-03 17:48 | Spec 08 stories | 17.2 Turn flags.stories on
 Set stories to true in flags.ts after all story tests passed, and updated flags.test.ts. section-list.test.ts needed future expiry dates on its story rows, because an expired story is now correctly skipped. No privacy check was changed.
+
+## 2026-12-03 18:04 | Spec 08 stories | 17.3 Seed and eyeball with active stories
+Seed and seed verify passed on the pavio project, with Amina and Kahawa Corner stories active and Zawadi expired. Dominic ran the manual sign in checks and reported ok. The home row and viewer list were not part of the check because those optional tasks are not built.
