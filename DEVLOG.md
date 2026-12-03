@@ -1036,3 +1036,11 @@ Added tests/e2e/writing-gallery-status.spec.ts, with 16 tests passing and 2 skip
 ## 2026-12-03 10:30 | 06-writing-gallery-status | 17.6 Full verification run
 
 Typecheck, lint, 889 unit tests, build, pgTAP files 00 to 22 and the e2e suite pass, and the security advisor shows only the baseline. The run caught three vouches e2e tests still loading /amina instead of /amina?tab=vouches, fixed in tests/e2e/vouches.spec.ts. The /handle first load JS grew 3.25 kB gzipped, mostly shared code, and sharp is absent from client chunks.
+
+## 2026-12-03 11:30 | 06-writing-gallery-status | 18.1 Decision files 023 to 028
+
+Added docs/decisions 023 to 028 covering the upload pipeline, routes, Update expiry, signed URLs and caches, profile tabs and owner gallery reads. They carry the bundle and install size numbers from task 17.6. The Vercel body limit and the Linux sharp install size are still marked to confirm.
+
+## 2026-12-03 11:35 | 06-writing-gallery-status | 18.2 Update project documents
+
+Updated ARCHITECTURE, SECURITY, LEGAL, future-features and PROGRESS. DATABASE.md already covered both migrations and AGENTS.md was unchanged. EXIF removal has no automated test because property test 6.2 was skipped, which SECURITY.md records.
