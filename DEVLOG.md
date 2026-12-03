@@ -1012,3 +1012,7 @@ Dominic reviewed the 62 new Swahili strings in .kiro/specs/06-writing-gallery-st
 ## 2026-12-03 07:10 | 06-writing-gallery-status | 16. Checkpoint, features complete
 
 Ran typecheck, lint and the unit suite. All 75 test files and 840 tests pass and no code changed. The property suite in tests/property was not run, as instructed.
+
+## 2026-12-03 07:40 | 06-writing-gallery-status | 17.1 Silence_Test
+
+Added src/features/content/silence.test.ts, a source scan of the content, profile, write, gallery and post files for every forbidden pattern in the design. The first run caught four real violations, which were fixed in source: a direct page_items call in storage.ts, a NEXT_PUBLIC read in view-models.ts (moved to src/lib/supabase/public-media-url.ts), a private_name read in the gallery page (now listCircleChoices) and a Link without prefetch false. The /_next/image rule is only covered by a bad input case.
