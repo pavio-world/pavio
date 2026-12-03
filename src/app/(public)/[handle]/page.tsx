@@ -106,7 +106,7 @@ export default async function ProfilePage({
     }
     const groups = groupRows(pageRows.rows);
     const ids = new Set<string>();
-    for (const r of [...groups.top8, ...groups.received]) {
+    for (const r of [...groups.top8, ...groups.received, ...groups.content.filter((c) => c.content_type === "story")]) {
       if (r.author_profile_id) ids.add(r.author_profile_id);
       if (r.subject_profile_id) ids.add(r.subject_profile_id);
     }

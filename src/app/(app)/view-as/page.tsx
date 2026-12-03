@@ -73,7 +73,7 @@ export default async function ViewAsPage({
   const ids = [
     ...new Set(
       rows
-        .filter((r) => r.section === "top8" || r.section === "received")
+        .filter((r) => r.section === "top8" || r.section === "received" || r.content_type === "story")
         .flatMap((r) => [r.author_profile_id, r.subject_profile_id])
         .filter((id): id is string => !!id),
     ),
