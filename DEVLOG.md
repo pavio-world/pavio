@@ -1182,3 +1182,6 @@ Added /[handle]/stories: every failure renders one NotAvailable markup (200, lin
 
 ## 2026-12-03 15:53 | Spec 08 stories | 7.3 Keyboard shortcuts and the delete control
 Added arrow and Escape shortcuts and an owner only delete behind ConfirmDialog in the story viewer. Escape focus return is only checkable in Playwright. Two new Swahili strings need review.
+
+## 2026-12-03 15:53 | Spec 08 stories | 8.1 Ring on ProfileHeader
+Added resolveProfileRing and a ring prop on the profile header, reusing the page rows already fetched. With no visible story the header markup is unchanged. The hidden story tests feed an empty row list because page_items already filters those rows.
