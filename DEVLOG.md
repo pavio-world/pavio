@@ -1153,3 +1153,6 @@ Added shouldRecordStoryView with six tests. A not onboarded viewer is treated as
 
 ## 2026-12-03 15:13 | Spec 08 stories | 3.1 Add the story image kind
 Added story to ImageKind with a 2048 px edge and a new image.test.ts.
+
+## 2026-12-03 15:16 | Spec 08 stories | 2.3 View model and ordering
+Added view-model.ts with the active filter, ring state, home row ordering and viewer list, plus 12 tests. The viewer list shape was my choice since the design gave no signature.
