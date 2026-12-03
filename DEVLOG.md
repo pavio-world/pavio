@@ -1083,3 +1083,6 @@ Added the notifications page and its loading state. The page reads the acting pr
 
 ## 2026-12-03 10:16 | Spec 07 notifications | 5.3 Screen behaviour tests
 The page logic moved into a small helper, load-page.ts, so Vitest can test it without a browser. Six example tests check that an Unknown_Type row is left out, that a malformed before gives the first page, that Older carries the encoded Cursor of the last shown row, and that the query gets the Acting_Profile id of two example profiles. Typecheck, tests and lint are clean.
+
+## 2026-12-03 10:35 | Spec 07 notifications | 6.1 Count_Badge in the shell
+The Notifications link moved into the main nav row and now shows the unread count for the acting profile, capped at 9+, with a screen reader label in English or Swahili. A failed count renders the link without a badge and never fails the layout. The mark all, open and relationship actions already revalidate the layout, so the count refreshes after them and stays stale after client side navigation as designed. Typecheck, tests and lint are clean.
