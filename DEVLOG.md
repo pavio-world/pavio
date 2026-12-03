@@ -1096,3 +1096,6 @@ Added record-view.test.ts. It checks shouldRecordView for signed out, not onboar
 ##  | Spec 07 notifications | 8.1 Privacy page line
 
 Added a visibility section to the privacy policy after the data section, in English and Swahili. It says that signed in visits are visible to the page owner, for a person page and for a business acted as. The privacy version is unchanged and is decided in task 13.4. Typecheck, unit tests and lint pass.
+
+## 2026-12-03 10:40 | Spec 07 notifications | 9.1 Proxy, network-only and robots
+Added /notifications to the signed in app routes in proxy.ts, so a signed out visit redirects to sign in with private, no-store. Also added it to the network-only prefixes and to the robots disallow list in the three forms, with one case per file in the existing tests. The reserved handles test passes unchanged. Typecheck and unit tests are clean.
