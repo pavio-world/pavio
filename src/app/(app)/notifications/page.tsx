@@ -47,7 +47,7 @@ export default async function NotificationsPage({
           <Link
             href={olderHref}
             prefetch={false}
-            className="inline-flex min-h-11 items-center self-start text-brand-blue underline focus-visible:outline-2 focus-visible:outline-brand-blue"
+            className="inline-flex min-h-11 items-center self-start text-brand-blue underline dark:text-link-on-dark focus-visible:outline-2 focus-visible:outline-brand-blue"
           >
             {t("notifications.older", lang)}
           </Link>

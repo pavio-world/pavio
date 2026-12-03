@@ -36,7 +36,7 @@ function navItem({ key, href, also = [] }: NavItem, pathname: string, lang: Lang
       href={href}
       prefetch={false}
       aria-current={isCurrent(pathname, href, ...also) ? "page" : undefined}
-      className="inline-flex min-h-11 items-center rounded-pill border px-3 text-brand-blue aria-[current=page]:bg-surface-subtle aria-[current=page]:font-medium"
+      className="inline-flex min-h-11 items-center rounded-pill border px-3 text-brand-blue dark:text-link-on-dark aria-[current=page]:bg-surface-subtle aria-[current=page]:font-medium"
     >
       {t(key, lang)}
       {badge && unread !== null && (
@@ -87,7 +87,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
             <li>
               {/* key resets the native <details> (closes it) on every navigation */}
               <details key={pathname} className="relative">
-                <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-pill border px-3 text-brand-blue">
+                <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-pill border px-3 text-brand-blue dark:text-link-on-dark">
                   {t("nav.more", lang)}
                 </summary>
                 <ul className="absolute start-0 z-10 mt-1 grid min-w-44 gap-1 rounded-xl border bg-surface p-2 shadow-md">
