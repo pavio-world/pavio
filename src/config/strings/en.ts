@@ -81,6 +81,8 @@ export const en = {
   "legal.privacy.title": "Privacy policy",
   "legal.privacy.dataHeading": "What we collect",
   "legal.privacy.dataBody": "Your email, profile details, content, relationships and circles, and notices such as profile views and search appearances. Pavio is for people aged 18 and over, and we do not collect a date of birth.",
+  "legal.privacy.visibilityHeading": "Who sees your visits",
+  "legal.privacy.visibilityBody": "When you are signed in and open someone's page, the owner of that page can see that you visited. This applies to a person page and to a business page you are acting as.",
   "legal.privacy.partnersHeading": "Who handles your data",
   "legal.privacy.partnersBody": "Supabase stores the database and files. Vercel hosts the app. Resend sends sign in emails. Google handles Google sign in if you choose it. Last.fm is used only if you link it. An AI provider, not yet chosen, is used for AI themes and receives no private content.",
   "legal.privacy.locationHeading": "Where data is stored",

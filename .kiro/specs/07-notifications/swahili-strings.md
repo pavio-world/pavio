@@ -24,3 +24,5 @@ For Dominic's review. Not copied from the English pair: `mara` is invariable, an
 | notifications.unreadOne | 1 unread notification | Arifa moja haijasomwa |
 | notifications.unreadOther | {n} unread notifications | Arifa {n} hazijasomwa |
 | notifications.unreadMany | More than 9 unread notifications | Zaidi ya arifa 9 hazijasomwa |
+| legal.privacy.visibilityHeading | Who sees your visits | Nani anaona ziara zako |
+| legal.privacy.visibilityBody | When you are signed in and open someone's page, the owner of that page can see that you visited. This applies to a person page and to a business page you are acting as. | Ukiwa umeingia na kufungua ukurasa wa mtu, mmiliki wa ukurasa huo anaweza kuona kwamba umeutembelea. Hii inahusu ukurasa wa mtu na ukurasa wa biashara unaoutumia. |

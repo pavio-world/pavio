@@ -83,6 +83,8 @@ export const sw: Record<keyof typeof en, string> = {
   "legal.privacy.title": "Sera ya faragha",
   "legal.privacy.dataHeading": "Tunachokusanya",
   "legal.privacy.dataBody": "Barua pepe yako, maelezo ya wasifu, maudhui, miunganisho na miduara, na arifa kama vile mara ambazo wasifu wako umetazamwa na kuonekana kwenye utafutaji. Pavio ni ya watu wenye umri wa miaka 18 na zaidi, na hatukusanyi tarehe ya kuzaliwa.",
+  "legal.privacy.visibilityHeading": "Nani anaona ziara zako",
+  "legal.privacy.visibilityBody": "Ukiwa umeingia na kufungua ukurasa wa mtu, mmiliki wa ukurasa huo anaweza kuona kwamba umeutembelea. Hii inahusu ukurasa wa mtu na ukurasa wa biashara unaoutumia.",
   "legal.privacy.partnersHeading": "Wanaoshughulikia data yako",
   "legal.privacy.partnersBody": "Supabase huhifadhi hifadhidata na faili. Vercel huendesha programu. Resend hutuma barua pepe za kuingia. Google hushughulikia kuingia kupitia Google, ukichagua njia hiyo. Last.fm hutumika tu ukiunganisha akaunti yako. Mtoa huduma wa AI, ambaye bado hajachaguliwa, hutumiwa kwa mandhari za AI na hapokei maudhui ya faragha.",
   "legal.privacy.locationHeading": "Mahali data inapohifadhiwa",
