@@ -11,6 +11,8 @@ const m = vi.hoisted(() => ({
   signed: [] as unknown[][],
   reads: [] as string[],
 }));
+vi.mock("server-only", () => ({}));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push() {}, replace() {} }) }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("@/features/search/decision", () => ({ isPrefetchRequest: () => m.prefetch }));
 vi.mock("@/config/flags", () => ({ flags: { get stories() { return m.flag; } } }));
