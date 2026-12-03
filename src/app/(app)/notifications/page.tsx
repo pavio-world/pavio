@@ -4,10 +4,7 @@ import { redirect } from "next/navigation";
 import { getActingContext } from "@/features/acting-as/helper";
 import { MarkAllButton } from "@/features/notifications/mark-all-button";
 import { NotificationRow } from "@/features/notifications/notification-row";
-import { cursorOf, parseCursor } from "@/features/notifications/cursor";
-import { listNotifications } from "@/features/notifications/queries";
-import { buildRow } from "@/features/notifications/view-model";
-import { getCardProfiles } from "@/features/profiles/card-profiles";
+import { loadNotificationsPage } from "@/features/notifications/load-page";
 import { t } from "@/lib/i18n";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
 
@@ -22,23 +19,17 @@ export default async function NotificationsPage({
   if (!ctx) redirect("/onboarding");
   const { profileId, handle } = ctx.acting;
 
-  const result = await listNotifications(profileId, parseCursor(sp.before));
+  const data = await loadNotificationsPage(profileId, handle, sp.before);
 
   let body;
-  if (!result.ok) {
+  if (!data.ok) {
     body = (
       <p role="alert" className="text-destructive">
         {t("notifications.error", lang)}
       </p>
     );
   } else {
-    const actorIds = [...new Set(result.rows.flatMap((r) => (r.actor_profile_id ? [r.actor_profile_id] : [])))];
-    const cards = await getCardProfiles(actorIds);
-    const shown = result.rows.flatMap((raw) => {
-      const row = buildRow(raw, cards, handle);
-      return row ? [row] : [];
-    });
-    const last = result.rows[result.rows.length - 1];
+    const { shown, olderHref } = data;
     body = (
       <>
         <MarkAllButton hasUnread={shown.some((r) => r.unread)} lang={lang} />
@@ -51,9 +42,9 @@ export default async function NotificationsPage({
             ))}
           </ol>
         )}
-        {result.hasMore && last && (
+        {olderHref && (
           <Link
-            href={`/notifications?before=${encodeURIComponent(cursorOf(last))}`}
+            href={olderHref}
             prefetch={false}
             className="inline-flex min-h-11 items-center self-start text-brand-blue underline focus-visible:outline-2 focus-visible:outline-brand-blue"
           >
