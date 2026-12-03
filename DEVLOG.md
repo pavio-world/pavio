@@ -1067,3 +1067,5 @@ Added format.ts with formatWhen in Nairobi time, formatWeekDate in UTC so calend
 
 ## 2026-12-03 10:04 | Spec 07 notifications | 2.4 String keys
 Added the 19 notifications.* keys to en.ts and sw.ts with identical keys. Swahili uses "mara moja" and "mara {n}" for the weekly count, and "haijasomwa" or "hazijasomwa" for the unread label. The draft list for review is in swahili-strings.md. The format tests still use inline fixtures.
+## 2026-12-03 10:20 | Spec 07 notifications | 2.3 Notification view model
+Added view-model.ts with buildRow, which turns a notification, the current actor cards and the acting handle into a row with no database or clock access. It leaves out unknown types and weekly rows with a bad count, falls back from the current card to the snapshot, and gives a neutral row when no name exists. Handles are checked against the handle format before they become a link. view-model.test.ts covers the six types, neutral and partial data, the weekly count cases, bad dates and the exact output fields.
