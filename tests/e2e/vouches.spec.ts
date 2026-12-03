@@ -76,7 +76,7 @@ const PUBLIC_TEXT = "Amina rebuilt my eating habits";
 const PRIVATE_TEXTS = ["Brian explains money clearly", "Zawadi makes everyone look like themselves"];
 
 test("signed out /amina shows only public vouch data", async ({ page }) => {
-  const res = await page.goto("/amina");
+  const res = await page.goto("/amina?tab=vouches");
   test.skip(res?.status() === 404, "demo account amina is not seeded");
   await expect(page.getByRole("heading", { name: "Endorsements" })).toBeVisible();
   await expect(page.getByText(PUBLIC_TEXT)).toBeVisible();
@@ -86,7 +86,7 @@ test("signed out /amina shows only public vouch data", async ({ page }) => {
 });
 
 test("prefetch requests for a profile carry no vouch rows", async ({ request }) => {
-  const control = await request.get("/amina");
+  const control = await request.get("/amina?tab=vouches");
   test.skip(control.status() === 404, "demo account amina is not seeded");
   expect(await control.text()).toContain(PUBLIC_TEXT);
 
@@ -97,7 +97,7 @@ test("prefetch requests for a profile carry no vouch rows", async ({ request }) 
     { rsc: "1", "next-router-prefetch": "1" },
   ];
   for (const headers of variants) {
-    const res = await request.get("/amina", { headers });
+    const res = await request.get("/amina?tab=vouches", { headers });
     console.log("prefetch status", JSON.stringify(headers), res.status());
     const body = await res.text();
     // Next.js drops `next-router-prefetch` from a request that has no `rsc` header and serves a
