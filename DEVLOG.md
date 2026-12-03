@@ -1115,3 +1115,11 @@ Added tests/e2e/notifications.spec.ts. It checks that signed out /notifications 
 Ran supabase test db --linked on 12_signals.test.sql and 20_circle_silence.test.sql, one file per run. 12_signals passed all 160 tests and 20_circle_silence passed all 8 tests. No new pgTAP file, migration, policy or function was added.
 ## 2026-12-03 11:08 | Spec 07 notifications | 12.4 Full verification run
 Typecheck and lint were clean, Vitest passed 84 files with 1042 tests, and the build succeeded with only /notifications added to the baseline route list (.next/static is 1396 KB). Playwright on port 3100 passed 100 runs with 4 skipped signed in flows. The advisors show exactly the baseline of 6 anon and 28 authenticated function warnings plus the leaked password warning, and no performance findings.
+## 2026-12-03 11:20 | Spec 07 notifications | 13.1 Repeat notification decision
+Dominic chose Option 1, no change. Follow, unfollow, follow again and request, cancel, request again each create a new unread notification. This is noise only and leaks nothing. It will be recorded in decision 033 and docs/future-features.md.
+## 2026-12-03 11:20 | Spec 07 notifications | 13.2 Weekly search summary job report
+Job pavio-weekly-search-summary (jobid 1) is active on schedule 0 5 * * 1. One run on 2026-11-30 at 05:00 UTC succeeded and returned 1 row. No weekly_search_appearances notifications exist yet. The likely reason is that nobody appeared in search that week, which is unconfirmed.
+## 2026-12-03 11:21 | Spec 07 notifications | 13.3 Demo steps approved
+Dominic approved the notification demo steps in docs/demo-notifications.md. Steps 2, 5 and 6 were adapted to the seed data.
+## 2026-12-03 11:22 | Spec 07 notifications | 13.4 Privacy version bump
+Dominic chose to bump site.legal.privacyVersion because of the new Privacy visits line. It changed from 2026-12-01 to 2026-12-03 in src/config/site.ts. The app layout sends users without an acceptance row for the current version back to onboarding, so existing users accept the Privacy page again on their next visit. Tests read the version from config, so none needed changes.
