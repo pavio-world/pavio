@@ -9,9 +9,9 @@ Gallery photos and Update photos live in `private-media`. A viewer sees one only
 3. **Pages are `private, no-store`:** `/[handle]`, `/view-as`, `/gallery`, `/edit`, and `/p/<id>`.
 4. **No `/_next/image` for private files.** The optimiser caches by URL, which would outlive the signed URL. Private images use `unoptimized` or a plain `<img loading="lazy" decoding="async">`. The silence test fails a `<Image` without `unoptimized` in `features/content`.
 5. **Service worker.** `network-only.ts` already returns true for the Supabase host, any `/object/sign/` path and any `token` query. Every runtime rule in `sw.ts` is `NetworkOnly`.
-6. **Files upload with `cacheControl: "300"`**, so a browser or CDN keeps one for at most 5 minutes.
+6. **Files upload with `cacheControl: "60"`**, so a browser or CDN keeps one for at most 1 minute.
 7. **One file per photo.** No thumbnail file, because the storage read policy matches `image_path` only.
 ## Consequences
-- A viewer who loses access can still hold a URL for up to 300 seconds. This is the accepted window.
+- A viewer who loses access can still load a photo for up to the signed URL lifetime plus the cache time: 300 s + 60 s = about 6 minutes. This is the accepted window.
 - Galleries with many large photos load full size files. Upgrade to Supabase image transforms on signed URLs if galleries grow.
 - `createSignedUrl` may be called only in `storage.ts`; the silence test enforces it.

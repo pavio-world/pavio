@@ -24,8 +24,10 @@ Photos, Update photos and Post covers need one upload path that strips EXIF, bou
 
 - `/[handle]` grew by 3,248 B (the photo tile dialog and the tab bar). The new routes are all smaller than `/vouches/new`.
 - `sharp` is absent from every client chunk (a search of `.next/static` finds nothing).
+### Confirmed config key
+`experimental.serverActions.bodySizeLimit` is the Next 16 key: it is declared in `node_modules/next/dist/server/config-shared.d.ts` (`serverActions?: { bodySizeLimit?: SizeLimit }`) and `next.config.ts` type checks with it.
 ## Consequences
 - **Still to confirm:** the Vercel request body limit on the real deployment (about 4.5 MB is the documented figure). If it is lower than 4 MB, lower the upload limit and the action body limit together.
 - The Linux x64 `@img` install on Vercel is not measured here (27M is the macOS figure). It must be checked against the 250 MB function limit at the first deploy.
 - A file that is still over 3.5 MB after the browser downscale is refused with a translated message. A browser without canvas WebP export falls back to JPEG.
-- A crash between the file upload and the row insert leaves an unreferenced file. `removeUnreferenced` removes it on the owner's next content action.
+- A crash between the file upload and the row insert leaves an unreferenced file. `removeUnreferenced` removes it on the owner's next content action. It covers `private-media` gallery and status files and `public-media` writing covers (files older than one hour that no row references), and reads up to 2,000 files per folder in pages of 100.
