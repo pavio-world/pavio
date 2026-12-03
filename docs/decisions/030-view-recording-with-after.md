@@ -9,7 +9,7 @@ Opening a public page must record a profile view (`record_profile_view`) without
 3. **The Supabase client is created during render and handed to the callback.** `after()` in a Server Component cannot read `cookies()` or `headers()` inside its callback.
 4. **A business viewer is recorded under its own name** (the Acting_Profile), never under the person behind it.
 5. **One call per render.** A relationship action refreshes the page and renders it again, so a second call can happen. The Database keeps one row per viewer, page and Nairobi day and sends no second notification.
-6. **Exclusions** (own page, signed out viewers, prefetch requests) are decided by the pure `shouldRecordView`.
+6. **Exclusions** are decided by the pure `shouldRecordView`: a viewer who is not signed in and onboarded (signed out, or signed in without a profile yet), a prefetch request, and any page the viewer manages (their own page and every business page they manage, not only the Acting_Profile's own).
 ## Consequences
 - Only one source file calls `record_profile_view`, and the silence test checks that the page calls `recordView` once, inside `after(`.
 - A failed record is not shown to the viewer.
