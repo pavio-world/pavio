@@ -1156,3 +1156,6 @@ Added story to ImageKind with a 2048 px edge and a new image.test.ts.
 
 ## 2026-12-03 15:16 | Spec 08 stories | 2.3 View model and ordering
 Added view-model.ts with the active filter, ring state, home row ordering and viewer list, plus 12 tests. The viewer list shape was my choice since the design gave no signature.
+
+## 2026-12-03 15:16 | Spec 08 stories | 3.2 Sign and sweep story paths
+pathsToSign and removeUnreferenced now cover story files, and story URLs last 120 seconds. Gallery and status paths are now also checked for a matching middle part, which changed one old test in view-models.test.ts.
