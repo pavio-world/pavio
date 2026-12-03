@@ -1024,3 +1024,11 @@ Checked the seed read only. Amina lacks a post cover, an Update with place, phot
 ## 2026-12-03 08:50 | 06-writing-gallery-status | 17.3 Extend the seed
 
 Extended supabase/seed with Amina post cover, an Update with place, photo and 24h expiry, three photos and a new cabal circle with Brian. Added five invented WebP assets, an upload step using the admin client, a created_at refresh for expiring items and new verify counts. The seed was not run against the hosted project, so Dominic runs npm run seed and npm run seed:verify.
+
+## 2026-12-03 09:30 | 06-writing-gallery-status | 17.4 Hosted storage checks
+
+Added supabase/seed/storage-checks.ts, which passed 25 of 25 checks on the hosted project with temporary people and left no data behind. It confirmed status uploads, folder and kind refusals, signed URL access by audience, a 299 second token lifetime, expired Update refusal and file removal. Finding for decision 023: the bucket limit is 10 MiB but the 4mb server action body limit applies. The removeUnreferenced check mirrors its logic because the real function is server only.
+
+## 2026-12-03 09:35 | 06-writing-gallery-status | 17.5 Playwright smoke tests
+
+Added tests/e2e/writing-gallery-status.spec.ts, with 16 tests passing and 2 skipped at 360 and 1440 px. It covers signed out redirects with no-store, identical 404s, the seeded public post, the four tabs with aria-current and tab fallback, and service worker caches. The signed in flow is skipped because no seeded login can be used without a credential.
