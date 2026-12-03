@@ -1127,3 +1127,11 @@ Dominic chose to bump site.legal.privacyVersion because of the new Privacy visit
 Added decisions 029 read state, 030 view recording with after(), 031 rows and keyset paging, 032 unread count and refresh, and 033 repeat notifications (Dominic chose no change). Decision 029 notes the privacy version bump to 2026-12-03. The repeat notification idea was added to docs/future-features.md. The keyset filter text is recorded as verified only by unit tests.
 ## 2026-12-03 13:00 | Spec 07 notifications | 14.2 Project documents
 Updated ARCHITECTURE, SECURITY, LEGAL, future-features and PROGRESS for the notifications screen, view recording and the header count. LEGAL.md now holds all three items: signed in visits are visible to the page owner, profile views and notifications have no retention limit (item 7 stays a gap), and there is no browse without being seen switch in this spec. Decision 030 was corrected: shouldRecordView also skips viewers who are not onboarded and every page the viewer manages. Decision 029 matched the code.
+## 2026-12-03 13:10 | Spec 07 notifications | 15.1 Privacy review pass
+The privacy-reviewer agent passed the spec with no Critical, High or Medium findings. The Lows were that the TO_SHAPE check accepts any handle-shaped path, a stale snapshot name, the after() client choice, and no new pgTAP tests. None were changed.
+## 2026-12-03 13:15 | Spec 07 notifications | 15.2 Security review pass
+There is no security-reviewer agent in this environment, so the security review was done by hand. It found no Critical, High or Medium issues and raised the same Lows as the privacy review.
+## 2026-12-03 13:20 | Spec 07 notifications | 15.3 Design review
+The design-reviewer read the code only and took no screenshots, because there is no demo login. States not shown are the six notification types in read and unread form, the empty state and the header count. It found one High, blue link text that fails contrast in dark mode, and a Medium that unread rows looked the same as read rows.
+## 2026-12-03 13:25 | Spec 07 notifications | 15.4 Review fixes applied
+Blue links in the app nav pills, the More summary and the Older link now use dark:text-link-on-dark, as other files do. Unread rows now get a bg-surface-subtle tint. Typecheck, lint and all 1042 unit tests pass. The other Medium and Low findings were left for later.
