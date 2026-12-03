@@ -1135,3 +1135,6 @@ There is no security-reviewer agent in this environment, so the security review 
 The design-reviewer read the code only and took no screenshots, because there is no demo login. States not shown are the six notification types in read and unread form, the empty state and the header count. It found one High, blue link text that fails contrast in dark mode, and a Medium that unread rows looked the same as read rows.
 ## 2026-12-03 13:25 | Spec 07 notifications | 15.4 Review fixes applied
 Blue links in the app nav pills, the More summary and the Older link now use dark:text-link-on-dark, as other files do. Unread rows now get a bg-surface-subtle tint. Typecheck, lint and all 1042 unit tests pass. The other Medium and Low findings were left for later.
+
+## 2026-12-03 11:22 | Spec 07 notifications | 16.1 Pull request opened
+The spec documents were committed and pushed, then pull request 10 (Spec 07: Notifications) was opened into main. It lists the cut inline Accept and Decline task, no database changes, the test results and the review findings. It is not merged, and Dominic reviews and merges it.
