@@ -1159,3 +1159,6 @@ Added view-model.ts with the active filter, ring state, home row ordering and vi
 
 ## 2026-12-03 15:16 | Spec 08 stories | 3.2 Sign and sweep story paths
 pathsToSign and removeUnreferenced now cover story files, and story URLs last 120 seconds. Gallery and status paths are now also checked for a matching middle part, which changed one old test in view-models.test.ts.
+
+## 2026-12-03 15:19 | Spec 08 stories | 4.1 createStory
+Added createStory in features/stories/actions.ts with a mocked client test suite, and two new strings in en and sw. The 10 story cap is app side only, so two simultaneous posts can reach 11. The Swahili wording needs the task 14.4 review.
