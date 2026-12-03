@@ -47,6 +47,9 @@ Blog posts are `writing` items in `content_items`. Their title, body and optiona
 
 **Tests:** normalisation (case, spaces, duplicates); limits; a draft's tags are never visible to anyone but the owner.
 
+## Blogging after spec 06
+Spec 06 built posts without these three: a post is public the moment it is saved, its address is `/p/<id>`, and it has no tags. Drafts, slugs and tags stay as described above. The post page, editor and Blog tab now exist, so a later spec only adds the migration and the fields to the form. Slugs would keep `/p/<id>` working as a redirect.
+
 ## Where these fit
 
 All three are small, and they touch only writing items. They fit best in the spec that builds the blog screens (the post list on the profile page, the post page and the editor), done as one migration with its pgTAP tests.
@@ -78,3 +81,21 @@ If blogging grows further (comments, post search, series), consider moving writi
 **A batch audience read.** The edit screen reads one vouch's audience at a time. A single read for many vouches would help if `/vouches` ever shows audiences in the list. It needs a function that returns audiences for a set of ids through the same `can_view` rules.
 
 **Chunking the card profile read.** `getCardProfiles` passes every id in the URL of one `.in()` call, which is fine for about 150 uuids (one page of cards). If a page can ever show more, split the ids into chunks of about 100.
+
+## Profile page layout polish
+
+**What:** After the functional specs are done, match the profile page to the mockup `docs/kiro-prompts/assets/06-profile-tabs.png`. Spec 06 builds the structure (header, Update card, four tabs, sections) with plain screens. This pass changes only the look.
+
+**Parts and what each needs:**
+* **Cover banner and header card (glass effect):** a cover image already exists (`public-media`, kind `cover`); needs styling only.
+* **Verified tick:** nothing in the Database. Needs a verification model first.
+* **Online dot:** nothing in the Database. Needs presence tracking and a privacy decision (it would reveal activity).
+* **Contact button:** nothing in the Database. Needs contact details with an audience.
+* **Connections count:** `getRelationshipCounts` exists (Spec 02).
+* **Mutual connections avatars:** needs a function that returns mutuals without revealing circles or hidden relationships.
+* **"Vouched for by" avatars:** needs a public read of featured public vouches about the profile (Spec 05 has the data); decide on silence for hidden vouches.
+* **Message button:** chat (stretch, spec 12).
+* **Update card styling:** data exists after Spec 06 (photo, place, time left).
+* **Listen In card:** Last.fm activity (spec 13).
+* **Tab bar and gallery grid:** built in Spec 06; polish only.
+* **Bottom navigation, five items (home, search, messages, notifications, profile):** needs the notifications screen (spec 07) and messages (spec 12) to exist; replaces the shell links.

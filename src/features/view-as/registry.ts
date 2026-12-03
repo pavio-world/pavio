@@ -1,5 +1,9 @@
 import { createElement, type ReactNode } from "react";
 import type { CardProfile } from "@/features/profiles/card-profiles";
+import { PostCard } from "@/features/content/post-card";
+import { PhotoTile } from "@/features/content/photo-tile";
+import { UpdateCard } from "@/features/content/update-card";
+import { toPhotoTile, toPostCard, toUpdateCard } from "@/features/content/view-models";
 import { EndorsementCard } from "@/features/vouches/endorsement-card";
 import { Top8Card } from "@/features/vouches/top8-card";
 import { toEndorsementCard, toTop8Card } from "@/features/vouches/view-models";
@@ -15,14 +19,20 @@ export type RendererProps = {
   subjectName: string | null;
   author?: CardProfile | null;
   subject?: CardProfile | null;
+  imageUrl?: string | null; // signed url for a gallery or status row
+  now?: string; // ISO time for the Update's time left
 };
 export type SectionRenderer = (props: RendererProps) => ReactNode;
 
 export type RegistryKey = "writing" | "gallery" | "status" | "story" | "top8" | "received";
 export type Registry = Partial<Record<RegistryKey, SectionRenderer>>;
 
-// Only the two vouch sections have renderers; the Generic_Card covers every other key.
+// Stories stay on the Generic_Card.
 export const RENDERERS: Registry = {
+  writing: ({ row, lang }) => createElement(PostCard, { model: toPostCard(row), lang }),
+  gallery: ({ row, lang, imageUrl }) => createElement(PhotoTile, { model: toPhotoTile(row, imageUrl ?? null), lang }),
+  status: ({ row, lang, imageUrl, now }) =>
+    createElement(UpdateCard, { model: toUpdateCard(row, imageUrl ?? null, now ?? new Date().toISOString()), lang }),
   top8: ({ row, lang, subject }) => createElement(Top8Card, { model: toTop8Card(row, subject ?? null), lang }),
   received: ({ row, lang, author }) =>
     createElement(EndorsementCard, { model: toEndorsementCard(row, author ?? null), lang }),

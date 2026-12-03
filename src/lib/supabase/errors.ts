@@ -20,7 +20,23 @@ const vouchNotAllowed: DbErrorResult = { kind: "message", key: "vouch.error.notA
 const vouchGone: DbErrorResult = { kind: "message", key: "vouch.error.gone" };
 const top8Changed: DbErrorResult = { kind: "message", key: "vouch.error.top8Changed" };
 
-export type ErrorScope = "relationship" | "vouch";
+export type ErrorScope = "relationship" | "vouch" | "content";
+
+const contentInvalid: DbErrorResult = { kind: "message", key: "content.error.invalid" };
+const contentCircles: DbErrorResult = { kind: "message", key: "content.error.circlesRequired" };
+
+// Searched first for the content scope (posts, photos, updates).
+const CONTENT_OVERRIDES: [code: string, text: string, result: DbErrorResult][] = [
+  ["PT403", "acting.not_allowed", { kind: "message", key: "content.error.notAllowed" }],
+  ["PT404", "content.not_found", { kind: "message", key: "content.error.gone" }],
+  ["PT422", "content.circles_required", contentCircles],
+  ["PT422", "audience.circle_not_owned", contentCircles],
+  ["PT422", "content.immutable", generic],
+  ["23514", "content_items_details_valid", contentInvalid],
+  ["23514", "content_items_image_path_owner", contentInvalid],
+  ["23514", "content_items_cover_image_path_owner", contentInvalid],
+  ["23505", "content_items_one_status_uq", generic],
+];
 
 // Searched first for the vouch scope: a vouch is not a relationship, so its wording differs.
 const VOUCH_OVERRIDES: [code: string, text: string, result: DbErrorResult][] = [
@@ -82,7 +98,8 @@ const ROWS: [code: string, text: string, result: DbErrorResult][] = [
 export function mapDbError(error: DbError, scope: ErrorScope = "relationship"): DbErrorResult {
   const code = error?.code;
   const message = error?.message ?? "";
-  const table = scope === "vouch" ? [...VOUCH_OVERRIDES, ...ROWS] : ROWS;
+  const table =
+    scope === "vouch" ? [...VOUCH_OVERRIDES, ...ROWS] : scope === "content" ? [...CONTENT_OVERRIDES, ...ROWS] : ROWS;
   const row = table.find(([c, text]) => c === code && message.includes(text));
   return row ? row[2] : generic;
 }

@@ -28,7 +28,7 @@ describe("groupRows", () => {
   });
 
   it("returns empty groups for an empty list", () => {
-    expect(groupRows([])).toEqual({ content: [], top8: [], received: [], other: [] });
+    expect(groupRows([])).toEqual({ writing: [], gallery: [], status: [], content: [], top8: [], received: [], other: [] });
   });
 
   it("puts an unknown section into other", () => {
@@ -46,6 +46,15 @@ describe("groupRows", () => {
   it("loses no row", () => {
     const rows = [row("1", "content"), row("2", "x"), row("3", "received"), row("4", "top8")];
     const g = groupRows(rows);
-    expect(g.content.length + g.top8.length + g.received.length + g.other.length).toBe(rows.length);
+    expect(g.writing.length + g.gallery.length + g.status.length + g.content.length + g.top8.length + g.received.length + g.other.length).toBe(rows.length);
+  });
+
+  it("splits content rows by writing, gallery and status; stories stay in content", () => {
+    const typed = (id: string, content_type: ViewAsRow["content_type"]) => ({ ...row(id, "content"), content_type });
+    const g = groupRows([typed("1", "writing"), typed("2", "gallery"), typed("3", "status"), typed("4", "story"), typed("5", "writing")]);
+    expect(g.writing.map((r) => r.item_id)).toEqual(["1", "5"]);
+    expect(g.gallery.map((r) => r.item_id)).toEqual(["2"]);
+    expect(g.status.map((r) => r.item_id)).toEqual(["3"]);
+    expect(g.content.map((r) => r.item_id)).toEqual(["4"]);
   });
 });

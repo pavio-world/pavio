@@ -77,6 +77,16 @@ The `(app)` routes are sent with `Cache-Control: private, no-store`.
 - **Closed column.** `updated_at` on `vouches` is not granted for select (migration `20261202152255`). Otherwise an author could see the column change when the subject hides a vouch. The trigger still maintains it.
 - **Known limit (decided by Dominic).** A Hidden_Vouch is absent from the subject's Endorsements for every viewer, including its own author, because the database lists endorsements without hidden rows. The author still sees it in their own Top 8 and Written tab. The app adds no other signal of the hidden flag.
 
+## Spec 06 routes: writing, gallery and the Update
+- `/write`, `/write/[id]` and `/gallery` are `(app)` routes (`APP_ROUTES`): `private, no-store`, signed out requests redirect to `/sign-in?next=<path>`, network only in the service worker, disallowed in `robots.ts`. `/p/[id]` is public, noindex, and every non prefetch response is `private, no-store` (`isPostPath`) with no sign in redirect. `write` and `gallery` are reserved handles.
+- **Upload checks, in order:** Zod on the form; size cap (3.5 MB, 4 MB action body limit); file type decided from the signature bytes only (JPEG, PNG, WebP), never the filename or declared type; pixel cap of 40,000,000 (`limitInputPixels`); full decode and re-encode by `sharp`. A decode error returns one fixed message and logs only the error name. Storage policies check the owner folder, the kind and the bucket as a second layer.
+- **EXIF and location removed:** every upload is re-encoded to WebP without metadata, so camera data, GPS position and embedded thumbnails never reach storage. Auto rotate is applied first so the picture keeps its orientation. There is no automated test for metadata removal yet (the optional property test 6.2 was skipped); check one real phone photo by hand.
+- **Signed URLs:** minted on the server with the request's own client, never the secret key, only for rows `can_view` already returned, valid 300 seconds, and the files are uploaded with `cacheControl: "300"`. They are never put in a cookie, log, notification or the service worker (the `/object/sign/` path is network only). The expired Update photo fails to sign because the storage select policy follows `can_view`.
+- **Silence rules:** no write in this spec creates a notification. Photos, posts and Updates reveal nothing about circles: the owner's screens receive circle ids and labels only as `{ id, label }` props, and no viewer sees an audience. An Update's time left and "Expired" show to the owner only. A missing, hidden or not owned post gives the same 404. Replacing or clearing an Update leaves no trace for viewers. User text (posts, captions, place, Update) is rendered as text, never `dangerouslySetInnerHTML`, and never passed through `t()`.
+- **No secret key:** the content code uses the session client only. `src/features/content/silence.test.ts` scans the feature, the profile files and the new routes for forbidden patterns (admin client, `NEXT_PUBLIC_`, `item_circles`, `private_name`, notifications, `createSignedUrl` outside `storage.ts`, `<Link` without `prefetch={false}`).
+- **Hosted check:** `npx tsx supabase/seed/storage-checks.ts` runs the storage rules against the `pavio` project with three temporary people and deletes them afterwards.
+- **Closed gap:** Spec 00 requirement 11.14 (no expiry on a status) is reversed for `status` only. Expiry is set by a trigger from a fixed preset, never by the client.
+
 ## Content Security Policy and headers
 
 `src/proxy.ts` makes a fresh nonce for every request and sends `Content-Security-Policy` built by `buildCsp` in `src/lib/security/headers.ts`. Scripts allow `'self'`, the nonce and `'strict-dynamic'`, with no `'unsafe-inline'`. Styles allow `'self'` and the nonce. Images and connections allow the Supabase origin (`connect-src` also allows its `wss` host). `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` and `upgrade-insecure-requests` are set. Development adds `'unsafe-eval'` and `'unsafe-inline'` for styles.
@@ -97,8 +107,8 @@ Fonts (Inter and Bricolage Grotesque) load through `next/font/google`, which dow
 
 ## Storage
 
-- `public-media` is public, 5 MB limit, JPEG, PNG and WebP only. It holds avatars, covers and images inside writing.
-- `private-media` is private, 10 MB limit, same types. It holds gallery and story files and is read through signed URLs, and only when `can_view` allows the item that references the file.
+- `public-media` is public, 5 MB limit, JPEG, PNG and WebP only. It holds avatars, covers and images inside writing. The app uploads WebP only.
+- `private-media` is private, 10 MB limit, same types. It holds gallery, story and Update photo (`status`) files and is read through signed URLs, and only when `can_view` allows the item that references the file.
 - Files live under a folder named for the owning profile. Policies check that folder.
 
 ## AI and third parties

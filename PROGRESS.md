@@ -2,7 +2,7 @@
 
 Short, current state for a fresh session. The full history is in `DEVLOG.md`. Update this file at the end of every task and keep it under one page.
 
-Last updated: 2 December 2026 (spec 04 task 14.1)
+Last updated: 2 December 2026 (spec 06 task 18.2)
 
 ## Where we are
 
@@ -43,3 +43,4 @@ Task 14.1 is done: `docs/ARCHITECTURE.md` (route, `features/view-as`, Section_Re
 Task 16.1 (documents) is done: `docs/ARCHITECTURE.md` (routes, `features/vouches`, `getPageRows`, `getCardProfiles`, shared `SectionList`, two renderers), `docs/SECURITY.md` (routes, caching before and after, silence rules, closed `updated_at`, hidden vouch limit), `docs/LEGAL.md`, `docs/future-features.md` and `AGENTS.md` updated; `docs/DATABASE.md` checked (34 words, no `updated_at` in the grant) and unchanged. Next: task 16.2 (decision records 017 to 022).
 - **Spec 05, task 17.1 (every check once):** typecheck, lint, unit tests (74 files, 804 tests), build and e2e (78 tests, `E2E_PORT=3100`) all pass. pgTAP files 01, 03, 08, 09, 17, 20 and 21 pass through psql with no failures and roll back. Security advisor equals the baseline (6 `anon`, 28 `authenticated`, leaked password protection), performance advisor shows nothing. `git diff main --stat` shows only the two spec migrations and nothing in `tests/property`; no property test was run. No fixes were needed. Next: task 18.1 (privacy-reviewer).
 - **Spec 05, task 18.4 (reviews clean):** privacy and security reviews had no Critical or High findings; the design review's High (H1) was fixed in cb7f8ef and the re-review is clean. typecheck, lint, unit tests (74 files, 804 tests) and build pass. The security advisor equals the baseline (6 `anon`, 28 `authenticated`, leaked password protection, plus the 4 INFO no-policy tables). The fresh build's CSS contains `dark:text-link-on-dark`. Next: task 19.1 (open the pull request).
+- **Spec 06, task 18.2 (documents):** `docs/ARCHITECTURE.md` (routes, `features/content`, three renderers, upload and signed URL path), `docs/SECURITY.md`, `docs/LEGAL.md` (user content gap, recommended Terms line, Terms not edited) and `docs/future-features.md` (blogging after spec 06, layout polish) updated. `docs/DATABASE.md` already covered both migrations. `AGENTS.md` unchanged. Next: task 19 (reviews).

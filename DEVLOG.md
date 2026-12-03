@@ -914,3 +914,145 @@ Opened pull request 8 into main with the required headings, the reviews, the ope
 
 ## 2026-12-02 23:20 | 05-vouches-top8 | 19.2 Review and merge, then stop
 Marked complete at Dominic request. Pull request 8 is open for his review and merge; no code changed.
+
+## 2026-12-03 01:16 | 06-writing-gallery-status | 1.1 Confirm Spec 05 is merged and record the baseline
+Confirmed Spec 05 is merged into main (PR #8) and the spec branch is checked out. Ran the build and saved the bundle baseline to a scratch note in /tmp. The /[handle] route is 181 kB gzipped and /vouches/new is 214 kB gzipped. No files in the repo changed.
+
+## 2026-12-03 01:24 | 06-writing-gallery-status | 2.1 Reserve write and gallery
+Added a migration that reserves the handles write and gallery, and extended the word lists in pgTAP files 01 and 17 to 36 words. Added a reserved-handles unit test for the two new route words. Docker was not running, so pgTAP files 01 and 17 were run directly with psql and passed. supabase migration fetch rewrote two older migrations, which were restored with git checkout.
+
+## 2026-12-03 01:39 | 06-writing-gallery-status | 3.1 Write the expiry migration and pgTAP file 22
+Wrote the status photo, place and expiry migration and pgTAP file 22 (43 tests). Neither is applied or committed yet, by design, until Dominic approves the plan in task 3.2. The migration SQL was checked on a throwaway local Postgres; the pgTAP file has not run, so its plan count may need a fix.
+
+## 2026-12-03 01:40 | 06-writing-gallery-status | 3.2 Migration plan approval
+Dominic approved the expiry migration plan. No files changed. The approval also confirms the decision to reverse Spec 00 Requirement 11.14 for status items.
+
+## 2026-12-03 01:45 | 06-writing-gallery-status | 3.3 Apply, verify and commit
+Applied the status expiry migration to the linked project and committed it with pgTAP file 22 and a DATABASE.md update. The first run of file 22 failed 8 checks because leftover JWT claims made the postgres session look like an API caller, so the tests now clear request.jwt.claims after each role switch. Files 08, 11, 14, 19 and 21 pass and the security advisor shows only the baseline warnings. Types were left unchanged because no table shape changed.
+
+## 2026-12-03 01:53 | 06-writing-gallery-status | 4. Checkpoint - database
+Ran pgTAP files 01, 07, 11, 15, 17 and 22 one at a time through psql and all passed. The security advisor shows only the baseline warnings. No files changed.
+
+## 2026-12-03 01:54 | 06-writing-gallery-status | 5.1 Content_Schema
+Added src/features/content/schema.ts with the post, photo and update schemas and the form readers. Text is cleaned by code point and the emoji field accepts a single grapheme. Typecheck is clean and a throwaway smoke test passed, tests come in 5.2, 5.3 and 5.14.
+
+## 2026-12-03 01:55 | 06-writing-gallery-status | 5.4 Expiry and Update logic
+Added expiry.ts with the preset list and timeLeft, and update-logic.ts with the save and clear plans for replaced files. Decision: time left rounds hours up below 48 hours and days down from 48 hours. Typecheck is clean, tests come in later tasks.
+
+## 2026-12-03 01:56 | 06-writing-gallery-status | 5.7 Image helpers
+Added image.ts with the upload limits, target edge per kind, signature sniffing for JPEG, PNG and WebP, and object name generation. I also exported an ImageKind type. Typecheck is clean, the sniffing test is optional task 5.8.
+
+## 2026-12-03 01:58 | 06-writing-gallery-status | 5.9 View models, tabs and media paths
+Added view-models.ts, profiles/tabs.ts, media-paths.ts and a small unit test file. Only the owner gets time left on an Update card, and only three part paths are signed. Typecheck is clean and the four new tests pass. Cover URLs need NEXT_PUBLIC_SUPABASE_URL to be set.
+
+## 2026-12-03 02:00 | 06-writing-gallery-status | 5.13 Error_Map content scope
+Added a content scope to mapDbError in errors.ts, with six content.error keys in en.ts and sw.ts and a test covering every row. The Swahili wording is mine and needs a native speaker check. tooLarge and badImage come from the upload pipeline, not from the error map.
+
+## 2026-12-03 02:01 | 06-writing-gallery-status | 6.1 Upload pipeline with sharp
+Added image-pipeline.ts, which fixes orientation, resizes, re-encodes to WebP and strips metadata, plus sharp as a direct dependency and a 4 MB server action body limit in next.config.ts. A smoke test confirmed EXIF is removed. The Vercel body limit and the linux sharp install size are still unchecked for decision 023.
+
+## 2026-12-03 02:03 | 06-writing-gallery-status | 6.3 Storage helpers and signPageMedia
+Added content/storage.ts with upload, remove, public URL, signed URL and orphan cleanup helpers, and profiles/page-media.ts with signPageMedia. All helpers use the request client, never the admin key. Decision: removeUnreferenced reads referenced paths through the page_items RPC so only queries.ts and actions.ts name content_items. Typecheck and the 810 unit tests pass.
+
+## 2026-12-03 02:04 | 06-writing-gallery-status | 6.4 Client form pieces
+Added client-resize.ts, upload-form.tsx and audience-fields.tsx plus seven upload and audience strings in en.ts and sw.ts. The browser shrinks images before upload and the form blocks a second submit. Typecheck, eslint on the feature folder and the unit tests pass, the forms have not been opened in a browser yet. The Swahili strings need review in task 15.
+
+## 2026-12-03 02:05 | 06-writing-gallery-status | 7.1 Queries
+Added content/queries.ts with getPostById, getMyPostForEdit, getMyPhotos, getMyStatus and getPhotoAudiences. It selects only granted columns and never reads circle names or labels. Decision: photo audiences use one item_audience call per photo, as the spec accepts. Typecheck and unit tests pass, the queries have no tests of their own yet.
+
+## 2026-12-03 02:07 | 06-writing-gallery-status | 7.2 Post actions
+Added createPost, updatePost and deletePost in content/actions.ts. Each reads the acting profile and filters on owner, and cover images are checked, processed and cleaned up if the row write fails. A post cover cannot be removed without replacing it, since the task did not ask for it. Typecheck is clean, tests come in 7.5.
+
+## 2026-12-03 02:08 | 06-writing-gallery-status | 7.3 Photo actions
+Added uploadPhoto, updatePhoto and deletePhoto to content/actions.ts and getMyPhotoForEdit to queries.ts. Each action is scoped to the acting profile and uploads clean up the new file if the row write fails. The upload form must use fileField photo. Typecheck and 810 unit tests pass, action tests come in 7.5.
+
+## 2026-12-03 02:10 | 06-writing-gallery-status | 7.4 Update actions
+Added saveUpdate and clearUpdate to content/actions.ts using the plan helpers from update-logic.ts. The old Update row is replaced by the database trigger and files are cleaned up on success or failure. Typecheck and 810 unit tests pass, the real status behaviour on the hosted database is not yet checked.
+
+## 2026-12-03 02:11 | 06-writing-gallery-status | 8. Checkpoint - logic and actions
+Ran lint, typecheck and the unit tests (75 files, 810 tests) and all passed. No files changed. The database, e2e and property suites were not run at this checkpoint.
+
+## 2026-12-03 02:12 | 06-writing-gallery-status | 9.1 Display components
+Added post-card, photo-tile, photo-tile-dialog and update-card components plus six photo and update strings in en.ts and sw.ts. Only the photo dialog is a client component and all images are plain lazy img tags. Typecheck and 810 unit tests pass, nothing was checked in a browser yet. The Swahili wording needs review in 15.1.
+
+## 2026-12-03 02:15 | 06-writing-gallery-status | 9.2 groupRows, SectionList and RENDERERS
+Extended groupRows with writing, gallery and status groups, and SectionList and RENDERERS with the new cards, and added the new sections to the view-as preview page. One assertion in section-list.test.ts broke on the new empty sections and was removed. The full unit suite was not re-run after that, so the next task must run it.
+
+## 2026-12-03 02:18 | 06-writing-gallery-status | 10.1 Update control on edit pages
+Added update-control.tsx and wired it into /edit and /business/edit with 15 new update strings in en.ts and sw.ts. I added an Until I change it expiry option as requirement 9.1 lists. The full unit suite passed (812 tests), so task 9.2 left nothing broken. No photo preview or clear confirmation yet, and the Swahili needs review in 15.2.
+
+## 2026-12-03 02:20 | 06-writing-gallery-status | 11.1 Editor routes write and write/[id]
+Added post-form.tsx and the /write and /write/[id] pages with ten post strings in en.ts and sw.ts. Posts show no audience control because writing is always public. Typecheck and 812 unit tests pass. Saving redirects to /p/[id], which is built in 11.2, so it 404s until then.
+
+## 2026-12-03 02:22 | 06-writing-gallery-status | 11.2 Post page p/[id]
+Added the public /p/[id] server page, which renders the post body as plain text and returns the same 404 for any bad or hidden id. I exported coverUrl from view-models.ts so the page and the card share it. Typecheck and eslint pass, there is no page test or e2e run yet.
+
+## 2026-12-03 02:24 | 06-writing-gallery-status | 12.1 Gallery screen
+Added the /gallery page, photo-list.tsx and photo-controls.tsx with seven gallery strings in en.ts and sw.ts. Decision: private photos use plain lazy img tags with signed URLs, and the Next link shows whenever a page is full, with a shortcut comment. The /gallery route is added to proxy, network-only and robots in 13.3. Typecheck, eslint and 812 unit tests pass, not opened in a browser.
+
+## 2026-12-03 02:26 | 06-writing-gallery-status | 13.1 Tab components and ProfileSections
+Added profile-tabs.tsx, about-panel.tsx and profile-sections.tsx, moved the bio and tags out of the profile header, and added nine profile.tab strings in en.ts and sw.ts. I added a pageType prop beyond the design so non-owners get the right Top 8 heading. The profile page does not render ProfileSections until 13.2, so bio and tags are missing from the live page until then. Typecheck and lint are clean, the full suite was not confirmed.
+
+## 2026-12-03 02:28 | 06-writing-gallery-status | 13.2 Wire the page and the View as preview
+Wired ProfileSections into the public [handle] page and the view-as preview, both reading rows once and signing media only for the rows returned. A test in section-list.shared.test.ts failed because it required both pages to import SectionList directly, so it now checks that both use ProfileSections, which imports the shared list. The full suite passes with 814 tests.
+
+## 2026-12-03 02:30 | 06-writing-gallery-status | 13.3 Proxy, network-only, robots and tests
+Made /write and /gallery signed in routes in proxy.ts, added a no-store rule for /p/[id], marked the three routes network-only and disallowed /write and /gallery in robots.ts, with tests for each. The robots entries are plain prefixes, so crawlers are also blocked from handles that start with write or gallery. That should be reviewed before launch. The three affected test files pass, the full suite was not run.
+
+## 2026-12-03 02:32 | 06-writing-gallery-status | 14.1 More menu in the shell
+Added a native details based More menu to the app shell nav with Gallery, Write, Edit and Notifications, plus three nav strings in en.ts and sw.ts. Also fixed the robots entries from 13.3, which blocked crawling of handles like writer, by anchoring them like the search entries. Typecheck, lint and 840 unit tests pass, the menu was not checked at 360 px in a browser.
+
+## 2026-12-03 06:00 | 06-writing-gallery-status | 15.1 Audit parity and list the new Swahili strings
+Confirmed en.ts and sw.ts both hold 368 keys and that this branch added 62 to each. The table of key, English and Swahili for all 62 new strings is in .kiro/specs/06-writing-gallery-status/swahili-strings.md for Dominic to review in 15.2. A few design keys such as post.readMore and post.by were never added.
+
+## 2026-12-03 07:00 | 06-writing-gallery-status | 15.2 Swahili review
+
+Dominic reviewed the 62 new Swahili strings in .kiro/specs/06-writing-gallery-status/swahili-strings.md and approved them with no corrections. No files changed besides this entry. The second native speaker check in docs/LEGAL.md stays open for launch.
+
+## 2026-12-03 07:10 | 06-writing-gallery-status | 16. Checkpoint, features complete
+
+Ran typecheck, lint and the unit suite. All 75 test files and 840 tests pass and no code changed. The property suite in tests/property was not run, as instructed.
+
+## 2026-12-03 07:40 | 06-writing-gallery-status | 17.1 Silence_Test
+
+Added src/features/content/silence.test.ts, a source scan of the content, profile, write, gallery and post files for every forbidden pattern in the design. The first run caught four real violations, which were fixed in source: a direct page_items call in storage.ts, a NEXT_PUBLIC read in view-models.ts (moved to src/lib/supabase/public-media-url.ts), a private_name read in the gallery page (now listCircleChoices) and a Link without prefetch false. The /_next/image rule is only covered by a bad input case.
+
+## 2026-12-03 08:10 | 06-writing-gallery-status | 17.2 Demo content list
+
+Checked the seed read only. Amina lacks a post cover, an Update with place, photo and expiry, a public photo and her own cabal circle with Brian, and no seed images exist. Dominic approved option A: a new Amina circle called the cabal with Brian, and five invented images.
+
+## 2026-12-03 08:50 | 06-writing-gallery-status | 17.3 Extend the seed
+
+Extended supabase/seed with Amina post cover, an Update with place, photo and 24h expiry, three photos and a new cabal circle with Brian. Added five invented WebP assets, an upload step using the admin client, a created_at refresh for expiring items and new verify counts. The seed was not run against the hosted project, so Dominic runs npm run seed and npm run seed:verify.
+
+## 2026-12-03 09:30 | 06-writing-gallery-status | 17.4 Hosted storage checks
+
+Added supabase/seed/storage-checks.ts, which passed 25 of 25 checks on the hosted project with temporary people and left no data behind. It confirmed status uploads, folder and kind refusals, signed URL access by audience, a 299 second token lifetime, expired Update refusal and file removal. Finding for decision 023: the bucket limit is 10 MiB but the 4mb server action body limit applies. The removeUnreferenced check mirrors its logic because the real function is server only.
+
+## 2026-12-03 09:35 | 06-writing-gallery-status | 17.5 Playwright smoke tests
+
+Added tests/e2e/writing-gallery-status.spec.ts, with 16 tests passing and 2 skipped at 360 and 1440 px. It covers signed out redirects with no-store, identical 404s, the seeded public post, the four tabs with aria-current and tab fallback, and service worker caches. The signed in flow is skipped because no seeded login can be used without a credential.
+
+## 2026-12-03 10:30 | 06-writing-gallery-status | 17.6 Full verification run
+
+Typecheck, lint, 889 unit tests, build, pgTAP files 00 to 22 and the e2e suite pass, and the security advisor shows only the baseline. The run caught three vouches e2e tests still loading /amina instead of /amina?tab=vouches, fixed in tests/e2e/vouches.spec.ts. The /handle first load JS grew 3.25 kB gzipped, mostly shared code, and sharp is absent from client chunks.
+
+## 2026-12-03 11:30 | 06-writing-gallery-status | 18.1 Decision files 023 to 028
+
+Added docs/decisions 023 to 028 covering the upload pipeline, routes, Update expiry, signed URLs and caches, profile tabs and owner gallery reads. They carry the bundle and install size numbers from task 17.6. The Vercel body limit and the Linux sharp install size are still marked to confirm.
+
+## 2026-12-03 11:35 | 06-writing-gallery-status | 18.2 Update project documents
+
+Updated ARCHITECTURE, SECURITY, LEGAL, future-features and PROGRESS. DATABASE.md already covered both migrations and AGENTS.md was unchanged. EXIF removal has no automated test because property test 6.2 was skipped, which SECURITY.md records.
+
+## 2026-12-03 13:00 | 06-writing-gallery-status | 19.1 to 19.3 Reviews
+
+Ran the privacy, security and design reviews. Privacy and security found no Critical or High issues, with Medium notes on public cover orphans, no upload rate limit, an unverified bodySizeLimit key and a real revocation window near 10 minutes because of cacheControl 300. The design review found a High issue, the active tab looks like the others, and could not see signed in screens because the demo accounts have no terms acceptances.
+
+## 2026-12-03 14:00 | 06-writing-gallery-status | 19.4 Fix review findings
+
+Styled the active profile tab with a brand blue fill, matched /p/[id] spacing, cut private-media cacheControl to 60 seconds and extended removeUnreferenced to sweep public writing covers with paging. Confirmed experimental.serverActions.bodySizeLimit is a valid Next 16 key. The empty gallery and missing cover came from the seed not being run yet, not a rendering bug.
+
+## 2026-12-03 15:00 | 06-writing-gallery-status | 20.1 Open the pull request
+
+Committed the spec documents and opened PR 9, Spec 06: Writing, gallery and status, into main with the git.md headings. It states that the property suite was not run, lists the skipped optional tests and records the review findings. Dominic merges and runs npm run seed then npm run seed:verify.

@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
-import { config, isAppRoute, isAssetPath, isProfilePath, isSearchPath, proxy } from "./proxy";
+import { config, isAppRoute, isAssetPath, isPostPath, isProfilePath, isSearchPath, proxy } from "./proxy";
 
 // Lets a test choose between a signed out and a signed in request without a network call.
 const session = vi.hoisted(() => ({ claims: null as { sub: string } | null }));
@@ -206,5 +206,31 @@ describe("spec 05 vouches route", () => {
     const res = await proxy(new NextRequest("http://localhost:3000/vouches"));
     expect(res.headers.get("cache-control")).toBe("private, no-store");
     session.claims = null;
+  });
+});
+describe("spec 06 write, gallery and post routes", () => {
+  beforeAll(() => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "test-key");
+  });
+  it.each(["/write", "/write/x", "/gallery", "/gallery/x"])("treats %s as an app route", (p) =>
+    expect(isAppRoute(p)).toBe(true),
+  );
+  it.each(["/writer", "/galleryx"])("does not treat %s as an app route", (p) => expect(isAppRoute(p)).toBe(false));
+  it.each(["/write", "/gallery"])("redirects a signed out %s to sign in with no-store", async (p) => {
+    const res = await proxy(new NextRequest(`http://localhost:3000${p}`));
+    expect(res.status).toBe(307);
+    expect(new URL(res.headers.get("location")!).search).toBe(`?next=${encodeURIComponent(p)}`);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+  });
+  it.each(["/p/abc", "/p/3f2c9a1e"])("treats %s as a post path", (p) => expect(isPostPath(p)).toBe(true));
+  it.each(["/p", "/p/", "/p/a/b", "/pabc"])("does not treat %s as a post path", (p) =>
+    expect(isPostPath(p)).toBe(false),
+  );
+  it("sends private, no-store for a signed out /p/x without a redirect", async () => {
+    const res = await proxy(new NextRequest("http://localhost:3000/p/abc"));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("location")).toBeNull();
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
   });
 });

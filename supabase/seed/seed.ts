@@ -8,11 +8,13 @@
  * memberships and item circle links, accept only while `status = 'pending'`, a separate hide update,
  * and story times refreshed on every run. The fingerprint printed at the end ignores story times.
  */
+import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 import { config } from "dotenv";
 import pg from "pg";
 import {
+  ASSETS,
   BUSINESS_DETAILS,
   CIRCLES,
   CONTENT_ITEMS,
@@ -95,6 +97,22 @@ async function ensureAuthUsers(env: Env): Promise<Record<PersonHandle, string>> 
     ids[handle] = id;
   }
   return ids;
+}
+
+/** Uploads the invented demo images with the admin client. Upsert, so a second run changes nothing. */
+async function uploadAssets(env: Env): Promise<void> {
+  const admin = createClient(env.url, env.secretKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+  for (const asset of ASSETS) {
+    const bytes = await readFile(new URL(`./assets/${asset.file}`, import.meta.url));
+    const { error } = await admin.storage.from(asset.bucket).upload(asset.path, bytes, {
+      upsert: true,
+      contentType: "image/webp",
+      cacheControl: "300",
+    });
+    if (error) throw new Error(`upload of ${asset.file} to ${asset.bucket} failed: ${error.message}`);
+  }
 }
 
 const castIds = Object.values(PROFILE_IDS);
@@ -203,7 +221,8 @@ async function writeData(client: pg.Client, userIds: Record<PersonHandle, string
        on conflict (id) do update set
          owner_profile_id = excluded.owner_profile_id, content_type = excluded.content_type,
          audience = excluded.audience, details = excluded.details,
-         created_at = case when excluded.content_type = 'story' then excluded.created_at
+         created_at = case when excluded.content_type = 'story' or excluded.details ? 'expires_in'
+                           then excluded.created_at
                            else public.content_items.created_at end`,
       [item.id, pid(item.owner), item.contentType, item.audience, JSON.stringify(item.details), item.createdHoursAgo ?? 0],
     );
@@ -295,6 +314,7 @@ async function fingerprint(client: pg.Client): Promise<Fingerprint> {
 export async function runSeed(): Promise<Fingerprint> {
   const env = readEnv();
   const userIds = await ensureAuthUsers(env);
+  await uploadAssets(env);
   const client = new pg.Client({ connectionString: env.dbUrl });
   await client.connect();
   try {

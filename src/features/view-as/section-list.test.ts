@@ -12,7 +12,7 @@ const row = (o: Partial<ViewAsRow>): ViewAsRow => ({
   audience: "public", details: { title: "T" }, body: null, top8_position: null,
   created_at: "2026-12-01T10:00:00Z", expires_at: null, story_label_kind: null, story_label_text: null, ...o,
 });
-const ALL = ["content", "top8", "received", "other"] as const;
+const ALL = ["status", "writing", "gallery", "content", "top8", "received", "other"] as const;
 const render = (rows: ViewAsRow[], lang: "en" | "sw" = "en", extra: Partial<Props> = {}) =>
   renderToStaticMarkup(createElement(SectionList, { groups: groupRows(rows), profiles: new Map(), lang, sections: ALL, showEmpty: true, ...extra }));
 const count = (html: string, re: RegExp) => (html.match(re) ?? []).length;
@@ -26,26 +26,26 @@ describe("SectionList (Property 1: renders exactly the rows given)", () => {
       row({ section: "received", item_id: "d", content_type: null, body: "y" }),
     ]);
     expect(count(html, /<li/g)).toBe(4);
-    expect(count(html, /<h2/g)).toBe(3);
-    expect(html).not.toContain("This viewer sees nothing here yet.");
+    expect(count(html, /<h2/g)).toBe(5); // status is bare: no heading
   });
   it("shows three headings with empty lines for no rows", () => {
     const html = render([]);
-    expect(count(html, /<h2/g)).toBe(3);
-    expect(count(html, /This viewer sees nothing here yet\./g)).toBe(3);
+    expect(count(html, /<h2/g)).toBe(6);
+    expect(count(html, /This viewer sees nothing here yet\./g)).toBe(6);
     expect(html).not.toContain("<li");
     expect(html).not.toContain("More");
   });
   it("shows the other section only when it has rows", () => {
     const html = render([row({ section: "weird", content_type: null, body: "z" })]);
-    expect(count(html, /<h2/g)).toBe(4);
+    expect(count(html, /<h2/g)).toBe(7);
     expect(html).toContain("More");
     expect(count(html, /<li/g)).toBe(1);
   });
   it("shows no count or hint, so a hidden item and a missing item look the same", () => {
-    const a = render([row({ item_id: "a" })]);
+    const story = row({ item_id: "a", content_type: "story", details: { text: "hi" } });
+    const a = render([story]);
     expect(a).not.toMatch(/\b(hidden|private|more items|1 item|\(1\))/i);
-    expect(render([row({ item_id: "a" })])).toBe(a);
+    expect(render([story])).toBe(a);
   });
   it("renders in Swahili", () => {
     expect(render([], "sw")).toContain("Ukurasani");
@@ -104,5 +104,21 @@ describe("SectionList cap, showEmpty, prompt, headings", () => {
   it("fills author and subject from profiles and tolerates missing entries", () => {
     const html = render([row({ section: "top8", item_id: "x", content_type: null, body: "hi", subject_profile_id: "zz" })]);
     expect(html).toContain("hi");
+  });
+});
+
+describe("SectionList new sections", () => {
+  it("renders status bare, gallery in a grid, and passes media urls through", () => {
+    const html = render(
+      [
+        row({ item_id: "s", content_type: "status", details: { text: "on leave" } }),
+        row({ item_id: "g", content_type: "gallery", details: { caption: "cap" } }),
+      ],
+      "en",
+      { media: new Map([["g", "https://x.test/g.webp"]]), now: "2026-12-01T10:00:00Z" },
+    );
+    expect(html).toContain("on leave");
+    expect(html).not.toContain("view-as-section-status");
+    expect(html).toContain("grid-cols-2");
   });
 });

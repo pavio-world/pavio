@@ -14,7 +14,7 @@ export function isAssetPath(pathname: string): boolean {
   );
 }
 
-const APP_ROUTES = ["/home", "/onboarding", "/connections", "/circles", "/business", "/edit", "/view-as", "/vouches"];
+const APP_ROUTES = ["/home", "/onboarding", "/connections", "/circles", "/business", "/edit", "/view-as", "/vouches", "/write", "/gallery"];
 
 export function isAppRoute(pathname: string): boolean {
   return APP_ROUTES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
@@ -25,6 +25,10 @@ export function isSearchPath(pathname: string): boolean {
   return pathname === "/search" || pathname.startsWith("/search/");
 }
 
+// A writing post page (/p/<id>) is public but varies by viewer, so it is never shared-cached.
+export function isPostPath(pathname: string): boolean {
+  return /^\/p\/[^/]+$/.test(pathname);
+}
 // One path segment in the handle format (the page lowercases it, so any case matches).
 export function isProfilePath(pathname: string): boolean {
   return /^\/[a-z][a-z0-9_]{2,29}$/i.test(pathname);
@@ -85,7 +89,7 @@ export async function proxy(request: NextRequest) {
   }
   // Layouts cannot set response headers, so signed in pages are marked here.
   // Profile pages vary by viewer, and a signed out response must not be shared either.
-  if (isAppRoute(pathname) || isSearchPath(pathname) || isProfilePath(pathname)) {
+  if (isAppRoute(pathname) || isSearchPath(pathname) || isProfilePath(pathname) || isPostPath(pathname)) {
     response.headers.set("Cache-Control", "private, no-store");
   }
   return withSecurityHeaders(response, csp);

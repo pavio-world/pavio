@@ -70,3 +70,21 @@ describe("PublicProfile vouch slot and children", () => {
     expect(html.indexOf("SECTIONS")).toBeGreaterThan(html.indexOf("/vouches/new"));
   });
 });
+
+describe("ProfileHeader", () => {
+  it("leaves the bio and tags to the About tab", () => {
+    const html = renderToStaticMarkup(
+      createElement(PublicProfile, {
+        profile: { ...profile, bio: "My bio", what_i_do: ["baker"] } as typeof profile,
+        counts: { connections: 0, followers: 0 },
+        buttonState: "none",
+        editHref: null,
+        viewAsHref: null,
+        lang: "en",
+        relationshipId: null,
+      }),
+    );
+    expect(html).not.toContain("My bio");
+    expect(html).not.toContain("baker");
+  });
+});

@@ -17,13 +17,13 @@ describe("previewState", () => {
     for (const viewer of [stranger, connection, follower]) {
       const s = previewState({ viewer, rows });
       expect(s.kind).toBe(viewer.kind);
-      if (s.kind !== "error") expect(s.groups.content).toHaveLength(1);
+      if (s.kind !== "error") expect(s.groups.writing).toHaveLength(1);
     }
   });
   it("gives empty for no rows, with empty groups", () => {
     const s = previewState({ viewer: stranger, rows: [] });
     expect(s).toMatchObject({ kind: "empty", viewer: stranger });
-    if (s.kind === "empty") expect(s.groups).toEqual({ content: [], top8: [], received: [], other: [] });
+    if (s.kind === "empty") expect(s.groups).toEqual({ writing: [], gallery: [], status: [], content: [], top8: [], received: [], other: [] });
   });
   it("gives error for an error key", () => {
     expect(previewState({ viewer: connection, errorKey: "error.generic" })).toEqual({
