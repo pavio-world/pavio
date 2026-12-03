@@ -34,6 +34,11 @@ export function isProfilePath(pathname: string): boolean {
   return /^\/[a-z][a-z0-9_]{2,29}$/i.test(pathname);
 }
 
+// A story viewer (/<handle>/stories) needs a session and varies by viewer (case-insensitive like isProfilePath).
+export function isStoryViewerPath(pathname: string): boolean {
+  return /^\/[a-z][a-z0-9_]{2,29}\/stories(\/.*)?$/i.test(pathname);
+}
+
 // Next.js reads the nonce from the request's CSP header and stamps its own inline scripts.
 function withSecurityHeaders(res: NextResponse, csp: string): NextResponse {
   res.headers.set("Content-Security-Policy", csp);
@@ -74,7 +79,7 @@ export async function proxy(request: NextRequest) {
   // getClaims verifies the token; never use getSession() on the server.
   const { data } = await supabase.auth.getClaims();
   const { pathname, search } = request.nextUrl;
-  if (!data?.claims && isAppRoute(pathname)) {
+  if (!data?.claims && (isAppRoute(pathname) || isStoryViewerPath(pathname))) {
     const url = request.nextUrl.clone();
     url.pathname = "/sign-in";
     url.search = `?next=${encodeURIComponent(pathname + search)}`;
@@ -89,7 +94,7 @@ export async function proxy(request: NextRequest) {
   }
   // Layouts cannot set response headers, so signed in pages are marked here.
   // Profile pages vary by viewer, and a signed out response must not be shared either.
-  if (isAppRoute(pathname) || isSearchPath(pathname) || isProfilePath(pathname) || isPostPath(pathname)) {
+  if (isAppRoute(pathname) || isStoryViewerPath(pathname) || isSearchPath(pathname) || isProfilePath(pathname) || isPostPath(pathname)) {
     response.headers.set("Cache-Control", "private, no-store");
   }
   return withSecurityHeaders(response, csp);

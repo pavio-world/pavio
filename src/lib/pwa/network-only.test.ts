@@ -40,4 +40,8 @@ describe("isNetworkOnly", () => {
     "is not network only for %s",
     (path) => expect(isNetworkOnly(u(path))).toBe(false),
   );
+  it("is network only for story viewer paths and /home/story, not look-alikes", () => {
+    for (const p of ["/amina/stories", "/amina/stories/x", "/home/story"]) expect(isNetworkOnly(u(p))).toBe(true);
+    for (const p of ["/amina/storiesx", "/amina"]) expect(isNetworkOnly(u(p))).toBe(false);
+  });
 });

@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
-import { config, isAppRoute, isAssetPath, isPostPath, isProfilePath, isSearchPath, proxy } from "./proxy";
+import { config, isAppRoute, isAssetPath, isPostPath, isProfilePath, isSearchPath, isStoryViewerPath, proxy } from "./proxy";
 
 // Lets a test choose between a signed out and a signed in request without a network call.
 const session = vi.hoisted(() => ({ claims: null as { sub: string } | null }));
@@ -232,5 +232,16 @@ describe("spec 06 write, gallery and post routes", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("location")).toBeNull();
     expect(res.headers.get("cache-control")).toBe("private, no-store");
+  });
+  it("guards the story viewer and the composer: sign-in redirect and no-store", async () => {
+    expect(isStoryViewerPath("/amina/stories")).toBe(true);
+    expect(isStoryViewerPath("/amina/stories/x")).toBe(true);
+    for (const p of ["/amina/storiesx", "/am/stories", "/amina"]) expect(isStoryViewerPath(p)).toBe(false);
+    for (const p of ["/amina/stories", "/home/story"]) {
+      const res = await proxy(new NextRequest(`http://localhost:3000${p}?id=1`));
+      expect(res.status).toBe(307);
+      expect(new URL(res.headers.get("location")!).search).toBe(`?next=${encodeURIComponent(`${p}?id=1`)}`);
+      expect(res.headers.get("cache-control")).toBe("private, no-store");
+    }
   });
 });
