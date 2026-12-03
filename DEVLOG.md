@@ -1179,3 +1179,6 @@ Added the ring, the story card and three story strings in en and sw, with 8 rend
 
 ## 2026-12-03 15:35 | Spec 08 stories | 7.2 Viewer route
 Added /[handle]/stories: every failure renders one NotAvailable markup (200, link to /home); a prefetch returns an empty shell with no read; only the shown story is signed (120 s). No view is recorded yet (10.1). Close is autoFocus; keys come in 7.3.
+
+## 2026-12-03 15:53 | Spec 08 stories | 7.3 Keyboard shortcuts and the delete control
+Added arrow and Escape shortcuts and an owner only delete behind ConfirmDialog in the story viewer. Escape focus return is only checkable in Playwright. Two new Swahili strings need review.
