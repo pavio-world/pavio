@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { getActingContext } from "@/features/acting-as/helper";
 import { flags } from "@/config/flags";
 import { signRowMedia } from "@/features/content/storage";
@@ -8,6 +9,8 @@ import { normaliseHandle } from "@/features/profiles/handle";
 import { getPublicProfile } from "@/features/profiles/queries";
 import { isPrefetchRequest } from "@/features/search/decision";
 import { getStoryViewerData } from "@/features/stories/queries";
+import { shouldRecordStoryView } from "@/features/stories/record-decision";
+import { recordStoryView } from "@/features/stories/record-view";
 import { NotAvailable, StoryViewer } from "@/features/stories/viewer";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
 import { createClient } from "@/lib/supabase/server";
@@ -34,7 +37,18 @@ export default async function StoriesPage({
   const now = new Date().toISOString();
   const data = await getStoryViewerData(profile.id, ctx?.acting.profileId ?? null, id ?? null, now, false);
   if (!data.ok) return <NotAvailable lang={lang} />;
-  const media = await signRowMedia(await createClient(), [data.current.row]); // only the shown story
+  const supabase = await createClient();
+  const media = await signRowMedia(supabase, [data.current.row]); // only the shown story
+  // The client is created during render; the callback never touches cookies() or headers() (decision 030).
+  const rec = shouldRecordStoryView({
+    viewer: ctx
+      ? { kind: "onboarded", actingId: ctx.acting.profileId, managedIds: ctx.managed.map((m) => m.profileId) }
+      : { kind: "signed_out" },
+    ownerId: profile.id,
+    isPreview: false,
+    isPrefetch: false, // a prefetch returned the empty shell above
+  });
+  if (rec) after(() => recordStoryView(supabase, rec.viewerId, data.current.row.item_id));
   return (
     <StoryViewer
       owner={{ handle: profile.handle, displayName: profile.display_name, dotColour: profile.dot_colour }}
