@@ -99,3 +99,10 @@ If blogging grows further (comments, post search, series), consider moving writi
 * **Listen In card:** Last.fm activity (spec 13).
 * **Tab bar and gallery grid:** built in Spec 06; polish only.
 * **Bottom navigation, five items (home, search, messages, notifications, profile):** needs the notifications screen (spec 07) and messages (spec 12) to exist; replaces the shell links.
+
+## Notification follow ups (spec 07)
+
+* **Repeat notifications:** follow, unfollow, follow again (and request, cancel, request again) each create a new unread notification. Decision 033 keeps this for now. Options to revisit: one unread notification per actor, recipient and type; a time window; a rate limit on relationship changes.
+* **Email and push notifications:** spec 07 has the in app screen and the header count only. Email (Resend) and web push for the same six types are not built. Needs a consent and unsubscribe design first (`docs/LEGAL.md` items 15 and 16).
+* **Browse without being seen:** a switch so a signed in person can visit pages without being recorded as a viewer. Not in spec 07, so every signed in visit is visible to the page owner. Needs a migration and a change to the Privacy line.
+* **Retention for profile views and notifications:** no deletion job exists. Dominic decides the limits (`docs/LEGAL.md` item 7), then an agent builds a scheduled delete.

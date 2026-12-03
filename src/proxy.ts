@@ -14,7 +14,7 @@ export function isAssetPath(pathname: string): boolean {
   );
 }
 
-const APP_ROUTES = ["/home", "/onboarding", "/connections", "/circles", "/business", "/edit", "/view-as", "/vouches", "/write", "/gallery"];
+const APP_ROUTES = ["/home", "/onboarding", "/connections", "/circles", "/business", "/edit", "/view-as", "/vouches", "/write", "/gallery", "/notifications"];
 
 export function isAppRoute(pathname: string): boolean {
   return APP_ROUTES.some((p) => pathname === p || pathname.startsWith(`${p}/`));

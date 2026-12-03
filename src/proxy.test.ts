@@ -213,11 +213,11 @@ describe("spec 06 write, gallery and post routes", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "test-key");
   });
-  it.each(["/write", "/write/x", "/gallery", "/gallery/x"])("treats %s as an app route", (p) =>
+  it.each(["/write", "/write/x", "/gallery", "/gallery/x", "/notifications", "/notifications/x"])("treats %s as an app route", (p) =>
     expect(isAppRoute(p)).toBe(true),
   );
-  it.each(["/writer", "/galleryx"])("does not treat %s as an app route", (p) => expect(isAppRoute(p)).toBe(false));
-  it.each(["/write", "/gallery"])("redirects a signed out %s to sign in with no-store", async (p) => {
+  it.each(["/writer", "/galleryx", "/notificationsx"])("does not treat %s as an app route", (p) => expect(isAppRoute(p)).toBe(false));
+  it.each(["/write", "/gallery", "/notifications"])("redirects a signed out %s to sign in with no-store", async (p) => {
     const res = await proxy(new NextRequest(`http://localhost:3000${p}`));
     expect(res.status).toBe(307);
     expect(new URL(res.headers.get("location")!).search).toBe(`?next=${encodeURIComponent(p)}`);

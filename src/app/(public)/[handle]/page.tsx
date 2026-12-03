@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 import { getCardProfiles, type CardProfile } from "@/features/profiles/card-profiles";
 import { getPageRows } from "@/features/profiles/page-rows";
@@ -20,6 +21,8 @@ import { getPublicProfile, getRelationshipCounts } from "@/features/profiles/que
 import { decideButton, type ButtonViewer } from "@/features/relationships/button-state";
 import { getMyRelationships } from "@/features/relationships/queries";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
+import { recordView, shouldRecordView } from "@/features/notifications/record-view";
+import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Pavio", robots: { index: false, follow: false } };
 
@@ -112,6 +115,13 @@ export default async function ProfilePage({
         owner={viewerId === profile.id ? { pageType: profile.type } : null}
       />
     );
+  }
+
+  // The client is created during render; the callback never touches cookies() or headers().
+  const rec = shouldRecordView({ viewer, pageProfileId: profile.id, prefetch });
+  if (rec) {
+    const supabase = await createClient();
+    after(() => recordView(supabase, rec.viewerId, profile.id));
   }
 
   return (

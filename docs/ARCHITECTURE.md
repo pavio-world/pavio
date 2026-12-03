@@ -97,6 +97,14 @@ The database layer, seed and tests exist, and the Next.js app foundation (spec 0
 - **Reserved word:** `vouches` (migration `20261202134453`), so no handle can shadow the route.
 - **Reserved words:** a top level route needs a word in `reserved_handles` only if its name matches the handle format `^[a-z][a-z0-9_]{2,29}$`. A name with a hyphen, such as `view-as`, can never be a handle, so it needs no reserved word. A unit test checks this.
 
+- **Route added by spec 07** (notifications, no new table, no migration):
+| Route | Group | What it is |
+|---|---|---|
+| `/notifications` | app | The acting profile's notifications, newest first, 20 per page with an "Older" link (keyset Cursor from `created_at` and `id`). Opening an unread row or pressing Mark all as read sets `read_at`. Noindex, `private, no-store`, network only |
+- **`src/features/notifications/`:** pure logic (`constants.ts`, `cursor.ts`, `format.ts`, `view-model.ts`), `queries.ts` (the only reader of `notifications`: `listNotifications`, `getUnreadCount`, both filtered by the Acting_Profile and the six known types), `load-page.ts`, `actions.ts` (`markAllRead`, `openNotification`), `record-view.ts` (`shouldRecordView`, `recordView`) and components (`notification-row.tsx`, `mark-all-button.tsx`). Unknown types are left out. A row is built from the type and the actor's current public card, with the stored snapshot as fallback; no vouch text, circle word or other private field is ever shown.
+- **View recording:** `src/app/(public)/[handle]/page.tsx` calls `shouldRecordView` and, when it returns a viewer, creates the user's Supabase client during render and runs `after(() => recordView(...))`. The call goes to the database function `record_profile_view` after the response is sent, so the page is not slowed. `recordView` never throws and logs error codes only. Decision 030.
+- **Count in the shell:** `src/app/(app)/layout.tsx` calls `getUnreadCount` for the Acting_Profile and shows `badgeOf(n)` ("9+" above 9) next to Notifications in the main navigation, with a screen reader label. It reads at most 10 rows. A failed count shows no badge and never fails the layout. After a client side navigation the count can be stale until the next layout render; `markAllRead`, `openNotification` and the relationship actions revalidate the layout. Decision 032.
+- **Weekly summary:** the `weekly_search_appearances` notification is made by the existing job `private.send_weekly_search_summaries` (Mondays 05:00 UTC). The App only displays it.
 ## Decisions
 
 Architecture decision records live in `docs/decisions/`. Add a new `NNN-title.md` for every meaningful technical choice.
@@ -107,6 +115,7 @@ Architecture decision records live in `docs/decisions/`. Add a new `NNN-title.md
 - 004 Minimum age is 18
 - 007 TypeScript 5.9.3, because typescript-eslint does not support 7.0
 - 008 Serwist through `@serwist/turbopack`
+- 029 to 033 (notification read state, view recording with `after()`, rows and keyset paging, unread count, repeat notifications)
 - 009 and 010 (relationship button, `create_business`) are written in spec 02 task 17.2
 
 ## Kiro setup
