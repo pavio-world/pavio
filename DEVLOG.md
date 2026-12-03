@@ -1004,3 +1004,7 @@ Added a native details based More menu to the app shell nav with Gallery, Write,
 
 ## 2026-12-03 06:00 | 06-writing-gallery-status | 15.1 Audit parity and list the new Swahili strings
 Confirmed en.ts and sw.ts both hold 368 keys and that this branch added 62 to each. The table of key, English and Swahili for all 62 new strings is in .kiro/specs/06-writing-gallery-status/swahili-strings.md for Dominic to review in 15.2. A few design keys such as post.readMore and post.by were never added.
+
+## 2026-12-03 07:00 | 06-writing-gallery-status | 15.2 Swahili review
+
+Dominic reviewed the 62 new Swahili strings in .kiro/specs/06-writing-gallery-status/swahili-strings.md and approved them with no corrections. No files changed besides this entry. The second native speaker check in docs/LEGAL.md stays open for launch.
