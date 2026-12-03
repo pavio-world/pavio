@@ -1,4 +1,4 @@
-# Swahili strings for spec 07 (draft for task 8.2)
+# Swahili strings for spec 07
 
 For Dominic's review. Not copied from the English pair: `mara` is invariable, and `arifa` (class 9/10) changes the verb form between one and many.
 
@@ -26,3 +26,14 @@ For Dominic's review. Not copied from the English pair: `mara` is invariable, an
 | notifications.unreadMany | More than 9 unread notifications | Zaidi ya arifa 9 hazijasomwa |
 | legal.privacy.visibilityHeading | Who sees your visits | Nani anaona ziara zako |
 | legal.privacy.visibilityBody | When you are signed in and open someone's page, the owner of that page can see that you visited. This applies to a person page and to a business page you are acting as. | Ukiwa umeingia na kufungua ukurasa wa mtu, mmiliki wa ukurasa huo anaweza kuona kwamba umeutembelea. Hii inahusu ukurasa wa mtu na ukurasa wa biashara unaoutumia. |
+
+## Noun class agreement choices
+
+- `arifa` is class 9/10, so the verb agrees by number: singular `haijasomwa` (one), plural `hazijasomwa` (many). `moja` follows the noun: `Arifa moja`.
+- `mara` (times) does not change with the number: `mara moja`, `mara {n}`.
+- `Zaidi ya arifa 9` uses the plural agreement `hazijasomwa`.
+- Notification sentences use the class 1 subject `a-` (`ameomba`, `amekubali`, `ameanza`, `amekuthibitisha`, `ametazama`), because the actor is one person. The object `ku-` means "you".
+- `Mtu fulani` is class 1 and matches those verbs.
+- `markError` uses `-zi-` (class 10, `arifa`) for "them": `kuziweka`.
+- `Za zamani` (older) agrees with class 10 `arifa`; `zote` and `zimesomwa` in `markAll` agree the same way.
+
