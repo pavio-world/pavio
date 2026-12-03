@@ -1107,3 +1107,6 @@ Dominic reviewed the 21 new Swahili strings for notifications and the privacy vi
 The checkpoint passed: typecheck, lint and 1010 unit tests are clean. No fixes were needed.
 ## 2026-12-03 10:58 | Spec 07 notifications | 12.1 Silence test
 Added a silence test that scans the notifications feature and its app route. It fails on other tables or functions, circle and story words, the admin client, secrets, console output of messages, Links that prefetch, and unsafe browser APIs. It also checks that record_profile_view is called from one source file and that the public page calls recordView once, inside after(. The real files were clean, so no source changed. Typecheck, lint and 1042 tests pass.
+
+## 2026-12-03 11:20 | Spec 07 notifications | 12.2 Playwright smoke tests
+Added tests/e2e/notifications.spec.ts. It checks that signed out /notifications redirects to sign in with next and answers with private, no-store, that the service worker never caches it, and that robots.txt lists the three entries. All 6 runs passed at 360 px and 1440 px. The signed in flow was skipped because no seeded demo login is available through environment variables.
