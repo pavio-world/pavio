@@ -207,8 +207,8 @@ Conventions that apply to every task:
     - Re-run the affected checks, and a reviewer if a fix touches action, recorder or route code. Never cut view recording, the privacy checks or the reviews to save time.
     - _Requirements: 20.2, 22.2_
 
-- [ ] 16. Pull request
-  - [-] 16.1 Open the pull request and stop **(Dominic merges)**
+- [x] 16. Pull request
+  - [x] 16.1 Open the pull request and stop **(Dominic merges)**
     - Confirm `git status` is clean and the branch is pushed. Open the PR `Spec 07: Notifications` into `main` with the headings Summary, Spec, Tasks completed, Database changes (none, advisor results), Tests, Reviews, Notes.
     - Include the new Swahili strings, the weekly job report (13.2), the repeat notification report and decision (13.1), what was cut (inline answers, grouping, older pages, if any), and the property suite statement: no property tests were added or run for this spec.
     - Do not merge. Ask Dominic to review and merge, then stop.
