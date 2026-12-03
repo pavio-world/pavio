@@ -1008,3 +1008,7 @@ Confirmed en.ts and sw.ts both hold 368 keys and that this branch added 62 to ea
 ## 2026-12-03 07:00 | 06-writing-gallery-status | 15.2 Swahili review
 
 Dominic reviewed the 62 new Swahili strings in .kiro/specs/06-writing-gallery-status/swahili-strings.md and approved them with no corrections. No files changed besides this entry. The second native speaker check in docs/LEGAL.md stays open for launch.
+
+## 2026-12-03 07:10 | 06-writing-gallery-status | 16. Checkpoint, features complete
+
+Ran typecheck, lint and the unit suite. All 75 test files and 840 tests pass and no code changed. The property suite in tests/property was not run, as instructed.
