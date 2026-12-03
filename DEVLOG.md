@@ -1056,3 +1056,6 @@ Styled the active profile tab with a brand blue fill, matched /p/[id] spacing, c
 ## 2026-12-03 15:00 | 06-writing-gallery-status | 20.1 Open the pull request
 
 Committed the spec documents and opened PR 9, Spec 06: Writing, gallery and status, into main with the git.md headings. It states that the property suite was not run, lists the skipped optional tests and records the review findings. Dominic merges and runs npm run seed then npm run seed:verify.
+
+## 2026-12-03 10:01 | Spec 07 notifications | 1.1 Confirm Spec 06 is merged and create the branch
+Spec 06 is confirmed merged (PR #9, merge commit 888d99d) and the branch spec/07-notifications is created. The build baseline is saved to /tmp/spec07-build.txt. Notifications is already a reserved handle.
