@@ -13,7 +13,19 @@ let rpcRes: { error: unknown } = { error: null };
 const calls: { op: string; args?: unknown }[] = [];
 const rpc = vi.fn(async (name: string, args: unknown) => (calls.push({ op: `rpc:${name}`, args }), rpcRes));
 const upload = vi.fn(async (path: string) => (calls.push({ op: "upload", args: path }), { error: null }));
-const remove = vi.fn(async (paths: string[]) => (calls.push({ op: "remove", args: paths }), { error: null }));
+let removeRes: { error: unknown } = { error: null };
+const remove = vi.fn(async (paths: string[]) => (calls.push({ op: "remove", args: paths }), removeRes));
+let mine: { id: string; imagePath: string | null } | null = null;
+let deleted: { id: string }[] = [];
+const eqs: [string, unknown][] = [];
+const del = () => {
+  calls.push({ op: "delete" });
+  const q: Record<string, unknown> = {
+    eq: (k: string, v: unknown) => (eqs.push([k, v]), q),
+    select: async () => ({ data: deleted, error: null }),
+  };
+  return q;
+};
 
 vi.mock("@/config/flags", () => ({
   flags: {
@@ -35,7 +47,10 @@ vi.mock("@/features/profiles/page-rows", () => ({
   getPageRows: async () => (rowsOk ? { ok: true, rows } : { ok: false }),
 }));
 vi.mock("@/lib/supabase/server", () => ({
-  createClient: async () => ({ rpc, storage: { from: () => ({ upload, remove }) } }),
+  createClient: async () => ({ rpc, from: () => ({ delete: del }), storage: { from: () => ({ upload, remove }) } }),
+}));
+vi.mock("./queries", () => ({
+  getMyStoryForEdit: async (id: string, acting: string) => (calls.push({ op: "load", args: [id, acting] }), mine),
 }));
 vi.mock("@/features/content/storage", async (orig) => ({
   ...(await orig<typeof import("@/features/content/storage")>()),
@@ -43,7 +58,8 @@ vi.mock("@/features/content/storage", async (orig) => ({
 }));
 
 import { revalidatePath } from "next/cache";
-import { createStory } from "./actions";
+import { removeUnreferenced } from "@/features/content/storage";
+import { createStory, deleteStory } from "./actions";
 
 const future = new Date(Date.now() + 3_600_000).toISOString();
 const stories = (n: number) =>
@@ -85,6 +101,11 @@ beforeEach(() => {
   rows = [];
   rowsOk = true;
   rpcRes = { error: null };
+  removeRes = { error: null };
+  mine = null;
+  deleted = [];
+  eqs.length = 0;
+  vi.mocked(removeUnreferenced).mockClear();
   vi.mocked(revalidatePath).mockClear();
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
@@ -169,5 +190,51 @@ describe("createStory", () => {
     state.flag = false;
     expect(await run(form({ text: "x" }, img()))).toMatchObject({ ok: false });
     expect(calls).toHaveLength(0);
+  });
+});
+
+describe("deleteStory", () => {
+  const ID = "55555555-5555-4555-8555-555555555555";
+
+  it("gives one identical message for a bad id, a missing story and another profile's story", async () => {
+    const bad = await deleteStory({ id: "nope" });
+    mine = null; // missing and not owned both read as null
+    const missing = await deleteStory({ id: ID });
+    mine = { id: ID, imagePath: null };
+    deleted = []; // owned at read, gone at delete (race or not owned)
+    const raced = await deleteStory({ id: ID });
+    expect(bad).toEqual(missing);
+    expect(missing).toEqual(raced);
+    expect(bad).toEqual({ ok: false, message: "That item is no longer available." });
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("filters the delete by id, owner and story type", async () => {
+    mine = { id: ID, imagePath: null };
+    deleted = [{ id: ID }];
+    expect(await deleteStory({ id: ID })).toEqual({ ok: true });
+    expect(eqs).toEqual(
+      expect.arrayContaining([["id", ID], ["owner_profile_id", ACTING], ["content_type", "story"]]),
+    );
+    expect(removeUnreferenced).toHaveBeenCalledOnce();
+    expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
+  });
+
+  it("still reports deleted when the file removal fails, logging the name only", async () => {
+    mine = { id: ID, imagePath: `${ACTING}/story/a.webp` };
+    deleted = [{ id: ID }];
+    removeRes = { error: { name: "StorageError", message: "secret detail" } };
+    expect(await deleteStory({ id: ID })).toEqual({ ok: true });
+    expect(calls.find((c) => c.op === "remove")?.args).toEqual([`${ACTING}/story/a.webp`]);
+    expect(console.error).toHaveBeenCalledWith("storage remove failed:", "StorageError");
+  });
+
+  it("changes nothing when the flag is off", async () => {
+    state.flag = false;
+    mine = { id: ID, imagePath: null };
+    const r = await deleteStory({ id: ID });
+    expect(r).toMatchObject({ ok: false });
+    expect(calls).toHaveLength(0);
+    expect(revalidatePath).not.toHaveBeenCalled();
   });
 });

@@ -12,6 +12,8 @@ import type { StringKey as MessageKey } from "@/lib/i18n";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
 import { logDbError, mapDbError } from "@/lib/supabase/errors";
 import { createClient } from "@/lib/supabase/server";
+import { uuidSchema } from "@/lib/validation";
+import { getMyStoryForEdit } from "./queries";
 import { readStoryForm, storySchema } from "./schema";
 import { MAX_ACTIVE_STORIES, activeStoriesOf } from "./view-model";
 
@@ -86,4 +88,43 @@ export async function createStory(fd: FormData): Promise<StoryActionResult> {
   await removeUnreferenced(supabase, acting, "story");
   revalidatePath("/", "layout");
   redirect("/home");
+}
+
+export async function deleteStory(input: { id: string }): Promise<StoryActionResult> {
+  if (!flags.stories) return say("error.generic");
+  // One message for a bad id, a missing story and another profile's story.
+  const id = uuidSchema.safeParse(input?.id);
+  if (!id.success) return say("content.error.gone");
+  const ctx = await getActingContext();
+  if (!ctx) return say("error.generic");
+  const acting = ctx.acting.profileId;
+
+  let current;
+  try {
+    current = await getMyStoryForEdit(id.data, acting);
+  } catch (e) {
+    logDbError("stories.load", e as { code?: string; message?: string });
+    return say("error.generic");
+  }
+  if (!current) return say("content.error.gone");
+
+  const supabase = await createClient();
+  // story_views rows go through the existing cascade.
+  const { data, error } = await supabase
+    .from("content_items")
+    .delete()
+    .eq("id", id.data)
+    .eq("owner_profile_id", acting)
+    .eq("content_type", "story")
+    .select("id");
+  if (error) {
+    logDbError("stories.delete", error);
+    return say("error.generic");
+  }
+  if ((data?.length ?? 0) === 0) return say("content.error.gone");
+  // Row is gone; a failed file removal is logged by name and left for removeUnreferenced.
+  if (current.imagePath) await removeFiles(supabase, "private-media", [current.imagePath]);
+  await removeUnreferenced(supabase, acting, "story");
+  revalidatePath("/", "layout");
+  return { ok: true };
 }
