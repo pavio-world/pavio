@@ -1162,3 +1162,6 @@ pathsToSign and removeUnreferenced now cover story files, and story URLs last 12
 
 ## 2026-12-03 15:19 | Spec 08 stories | 4.1 createStory
 Added createStory in features/stories/actions.ts with a mocked client test suite, and two new strings in en and sw. The 10 story cap is app side only, so two simultaneous posts can reach 11. The Swahili wording needs the task 14.4 review.
+
+## 2026-12-03 15:22 | Spec 08 stories | 4.2 Composer page
+Added the /home/story page and a client composer with background swatches and the audience fields, plus 12 strings in en and sw. The page redirects while the flag is off, so the 360 px check waits until the flag is on.
