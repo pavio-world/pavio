@@ -24,10 +24,29 @@ let rowsOk: boolean;
 let seenData: { story_id: string }[];
 let seenError: { code: string } | null;
 let mine: { data: unknown; error: unknown };
+let pageFn: ((owner: string) => unknown) | null;
+let rels: unknown[] | Error;
+let cardIds: string[][];
+const flagsMock = vi.hoisted(() => ({ flags: { stories: true } }));
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/features/profiles/page-rows", () => ({
-  getPageRows: async (...args: unknown[]) => (calls.push({ op: "page", args }), rowsOk ? { ok: true, rows } : { ok: false }),
+  getPageRows: async (...args: unknown[]) => (calls.push({ op: "page", args }), pageFn ? pageFn(args[0] as string) : rowsOk ? { ok: true, rows } : { ok: false }),
+}));
+vi.mock("@/config/flags", () => flagsMock);
+vi.mock("@/features/relationships/queries", () => ({
+  getMyRelationships: async (...args: unknown[]) => {
+    calls.push({ op: "rels", args });
+    if (rels instanceof Error) throw rels;
+    return rels;
+  },
+}));
+vi.mock("@/features/profiles/card-profiles", () => ({
+  getCardProfiles: async (ids: string[]) => {
+    calls.push({ op: "cards", args: [ids] });
+    cardIds.push(ids);
+    return new Map(ids.map((id) => [id, { id, handle: `h-${id.slice(0, 4)}`, displayName: `N-${id.slice(0, 4)}`, dotColour: "blue" }]));
+  },
 }));
 vi.mock("@/lib/supabase/server", () => ({
   createClient: async () => ({
@@ -42,7 +61,7 @@ vi.mock("@/lib/supabase/server", () => ({
   }),
 }));
 
-import { getMyStoryForEdit, getMySeenStoryIds, getStoryViewerData } from "./queries";
+import { getHomeStoryRowData, getMyStoryForEdit, getMySeenStoryIds, getStoryViewerData } from "./queries";
 
 beforeEach(() => {
   calls = [];
@@ -51,6 +70,10 @@ beforeEach(() => {
   seenData = [];
   seenError = null;
   mine = { data: null, error: null };
+  pageFn = null;
+  rels = [];
+  cardIds = [];
+  flagsMock.flags.stories = true;
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
@@ -141,5 +164,77 @@ describe("getMyStoryForEdit", () => {
   it("throws on a database error", async () => {
     mine = { data: null, error: new Error("x") };
     await expect(getMyStoryForEdit(U1, OWNER)).rejects.toThrow();
+  });
+});
+
+describe("getHomeStoryRowData", () => {
+  const ACT = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+  const pid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+  const rel = (n: number, o: Record<string, unknown> = {}) => ({
+    other_profile_id: pid(n), type: "connection", direction: "outgoing", status: "accepted",
+    created_at: hours(-n), ...o,
+  });
+  const withStory = (n: number): ViewAsRow => ({ ...story(`s-${n}`, n), author_profile_id: pid(n) });
+  const pages = (owners: number[]) => (o: string) =>
+    ({ ok: true, rows: owners.map((n) => pid(n)).includes(o) ? [withStory(Number(o.slice(-12)))] : [] });
+
+  it("returns null and runs nothing while the flag is off", async () => {
+    flagsMock.flags.stories = false;
+    expect(await getHomeStoryRowData(ACT, NOW)).toBeNull();
+    expect(calls).toEqual([]);
+  });
+
+  it("uses exact query count, dedupes, filters and passes the Acting_Profile as viewer", async () => {
+    rels = [
+      rel(1), rel(1, { type: "follow" }), rel(2, { type: "follow" }),
+      rel(3, { type: "follow", direction: "incoming" }), rel(4, { status: "pending" }),
+    ];
+    pageFn = pages([1, 2, 3, 4]);
+    const r = await getHomeStoryRowData(ACT, NOW);
+    expect(calls.filter((c) => c.op === "rels")).toEqual([{ op: "rels", args: [ACT] }]);
+    expect(calls.filter((c) => c.op === "page").map((c) => c.args)).toEqual([[ACT, ACT], [pid(1), ACT], [pid(2), ACT]]);
+    expect(calls.filter((c) => c.op === "story_views.in")).toHaveLength(1);
+    expect(cardIds).toEqual([[pid(1), pid(2)]]);
+    expect(r && r.ok && r.candidates.map((c) => c.owner.ownerId)).toEqual([pid(1), pid(2)]);
+  });
+
+  it("caps candidates at 20, newest first", async () => {
+    rels = Array.from({ length: 30 }, (_, i) => rel(i + 1)); // 1 is newest
+    pageFn = pages([]);
+    await getHomeStoryRowData(ACT, NOW);
+    const owners = calls.filter((c) => c.op === "page").map((c) => c.args[0]);
+    expect(owners).toHaveLength(21);
+    expect(owners[1]).toBe(pid(1));
+    expect(owners[20]).toBe(pid(20));
+    expect(calls.every((c) => c.op !== "page" || c.args[1] === ACT)).toBe(true);
+  });
+
+  it("drops a failed owner and keeps the rest", async () => {
+    rels = [rel(1), rel(2)];
+    pageFn = (o) => (o === pid(1) ? { ok: false } : pages([2])(o));
+    const r = await getHomeStoryRowData(ACT, NOW);
+    expect(r && r.ok && r.candidates.map((c) => c.owner.ownerId)).toEqual([pid(2)]);
+  });
+
+  it("drops expired stories and reads no story_views when none are active", async () => {
+    rels = [rel(1)];
+    pageFn = () => ({ ok: true, rows: [story("old", 1, -1)] });
+    const r = await getHomeStoryRowData(ACT, NOW);
+    expect(r && r.ok && r.candidates).toEqual([]);
+    expect(calls.some((c) => c.op.startsWith("story_views"))).toBe(false);
+  });
+
+  it("returns { ok: false } when relationships fail", async () => {
+    rels = new Error("x");
+    expect(await getHomeStoryRowData(ACT, NOW)).toEqual({ ok: false });
+    expect(calls.some((c) => c.op === "page")).toBe(false);
+  });
+
+  it("returns { ok: false } when story_views fails, filtered by the Acting_Profile", async () => {
+    rels = [rel(1)];
+    pageFn = pages([1]);
+    seenError = { code: "XX000" };
+    expect(await getHomeStoryRowData(ACT, NOW)).toEqual({ ok: false });
+    expect(calls).toContainEqual({ op: "story_views.eq", args: ["viewer_profile_id", ACT] });
   });
 });

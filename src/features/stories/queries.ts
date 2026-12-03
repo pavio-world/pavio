@@ -1,9 +1,13 @@
 import "server-only";
+import { flags } from "@/config/flags";
+import { getCardProfiles } from "@/features/profiles/card-profiles";
 import { getPageRows } from "@/features/profiles/page-rows";
+import { getMyRelationships } from "@/features/relationships/queries";
+import type { ViewAsRow } from "@/features/view-as/types";
 import { logDbError } from "@/lib/supabase/errors";
 import { createClient } from "@/lib/supabase/server";
 import { uuidSchema } from "@/lib/validation";
-import { buildStoryViewerList, type StoryViewerItem } from "./view-model";
+import { activeStoriesOf, buildStoryViewerList, type HomeCandidate, type StoryViewerItem } from "./view-model";
 
 export type MyStory = { id: string; imagePath: string | null };
 
@@ -69,4 +73,69 @@ export async function getStoryViewerData(
   const id = wanted ?? list.startId;
   const current = list.items.find((i) => i.row.item_id === id);
   return current ? { ok: true, items: list.items, current } : { ok: false };
+}
+
+export const HOME_ROW_CANDIDATE_CAP = 20;
+
+export type HomeStoryRowData =
+  | { ok: true; own: ViewAsRow[]; candidates: Array<{ owner: HomeCandidate; rows: ViewAsRow[] }>; seenIds: Set<string> }
+  | { ok: false };
+
+// Null (and no query) while the flag is off. At most 1 + 21 + 1 round trips plus one batched card lookup.
+// A failed relationships or story_views read gives { ok: false }; a failed owner read drops that owner.
+export async function getHomeStoryRowData(
+  actingId: string,
+  now: string = new Date().toISOString(),
+): Promise<HomeStoryRowData | null> {
+  if (!flags.stories) return null;
+  let rels;
+  try {
+    rels = await getMyRelationships(actingId);
+  } catch (e) {
+    console.error("[db] stories.home.relationships", e instanceof Error ? e.name : "error");
+    return { ok: false };
+  }
+  const ids = [
+    ...new Set(
+      rels
+        .filter((r) => r.status === "accepted" && (r.type === "connection" || (r.type === "follow" && r.direction === "outgoing")))
+        .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
+        .map((r) => r.other_profile_id),
+    ),
+  ]
+    .filter((id) => id !== actingId)
+    .slice(0, HOME_ROW_CANDIDATE_CAP);
+
+  const [own, ...theirs] = await Promise.all([
+    getPageRows(actingId, actingId),
+    ...ids.map((id) => getPageRows(id, actingId)),
+  ]);
+  const withRows = ids
+    .map((id, i) => ({ id, page: theirs[i] }))
+    .flatMap(({ id, page }) => (page.ok ? [{ id, rows: activeStoriesOf(page.rows, now) }] : []))
+    .filter((c) => c.rows.length > 0);
+  const ownRows = own.ok ? activeStoriesOf(own.rows, now) : [];
+
+  const storyIds = [...ownRows, ...withRows.flatMap((c) => c.rows)].map((r) => r.item_id);
+  let seenIds = new Set<string>();
+  if (storyIds.length > 0) {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("story_views")
+      .select("story_id")
+      .eq("viewer_profile_id", actingId)
+      .in("story_id", storyIds);
+    if (error) {
+      logDbError("stories.home.seen", error);
+      return { ok: false };
+    }
+    seenIds = new Set((data ?? []).map((r) => r.story_id));
+  }
+
+  const cards = await getCardProfiles(withRows.map((c) => c.id));
+  const candidates = withRows.flatMap((c) => {
+    const card = cards.get(c.id);
+    return card ? [{ owner: { ownerId: c.id, displayName: card.displayName, handle: card.handle, dotColour: card.dotColour }, rows: c.rows }] : [];
+  });
+  return { ok: true, own: ownRows, candidates, seenIds };
 }
