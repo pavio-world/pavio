@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getActingContext } from "@/features/acting-as/helper";
-import { listCircles } from "@/features/circles/queries";
+import { listCircleChoices } from "@/features/circles/queries";
 import { AudienceFields } from "@/features/content/audience-fields";
 import { uploadPhoto } from "@/features/content/actions";
 import { PhotoList } from "@/features/content/photo-list";
@@ -22,8 +22,7 @@ export default async function GalleryPage({ searchParams }: { searchParams: Prom
   const n = Number(sp.page);
   const page = Number.isInteger(n) && n >= 1 && n <= 10000 ? n : 1;
 
-  const [photos, all] = await Promise.all([getMyPhotos(acting, page), listCircles(acting)]);
-  const circles = all.map((c) => ({ id: c.id, label: c.private_name }));
+  const [photos, circles] = await Promise.all([getMyPhotos(acting, page), listCircleChoices(acting)]);
   const paths = photos.flatMap((p) => (p.imagePath ? [p.imagePath] : []));
   const [audiences, urls] = await Promise.all([
     getPhotoAudiences(photos.map((p) => p.id)),

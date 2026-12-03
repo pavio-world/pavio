@@ -3,10 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { getPostById } from "@/features/content/queries";
-import { coverUrl } from "@/features/content/view-models";
 import { getCardProfiles } from "@/features/profiles/card-profiles";
 import { formatCardDate } from "@/features/view-as/excerpt";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
+import { coverUrl } from "@/lib/supabase/public-media-url";
 
 export const metadata: Metadata = { title: "Pavio", robots: { index: false, follow: false } };
 
@@ -32,6 +32,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
         <p className="mt-2 text-sm text-text-secondary">
           <Link
             href={`/${encodeURIComponent(author.handle)}`}
+            prefetch={false}
             className="inline-flex min-h-11 items-center text-brand-blue underline dark:text-link-on-dark"
           >
             {author.displayName}

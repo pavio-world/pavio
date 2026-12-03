@@ -3,6 +3,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/types";
 import { pathsToSign } from "@/features/profiles/media-paths";
+import { getPageRows } from "@/features/profiles/page-rows";
 import type { ViewAsRow } from "@/features/view-as/types";
 
 // Always the request's own client (RLS applies); there is no admin fallback.
@@ -78,7 +79,7 @@ export async function signRowMedia(
 
 /**
  * Removes the owner's files in `<profile>/<kind>/` that no row references and that are older than
- * one hour. Best effort; never throws. Rows are read through page_items as the owner, so no
+ * one hour. Best effort; never throws. Rows are read through getPageRows as the owner, so no
  * table is named here.
  */
 export async function removeUnreferenced(
@@ -91,12 +92,9 @@ export async function removeUnreferenced(
       .from("private-media")
       .list(`${profileId}/${kind}`, { limit: 100 });
     if (error || !files?.length) return;
-    const { data: rows, error: rowsError } = await supabase.rpc("page_items", {
-      p_owner: profileId,
-      p_viewer: profileId,
-    });
-    if (rowsError) return; // unknown references: remove nothing
-    const referenced = new Set(pathsToSign((rows ?? []) as ViewAsRow[]));
+    const result = await getPageRows(profileId, profileId);
+    if (!result.ok) return; // unknown references: remove nothing
+    const referenced = new Set(pathsToSign(result.rows));
     const cutoff = Date.now() - ORPHAN_MIN_AGE_MS;
     const stale = files
       .filter((f) => f.name && f.created_at && Date.parse(f.created_at) < cutoff)

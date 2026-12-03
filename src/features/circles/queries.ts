@@ -37,3 +37,8 @@ export async function getMembers(circleId: string) {
   if (error) throw error;
   return data ?? [];
 }
+
+// Owner only: the id and private name for an audience picker on the owner's own screens.
+export async function listCircleChoices(acting: string) {
+  return (await listCircles(acting)).map((c) => ({ id: c.id, label: c.private_name }));
+}

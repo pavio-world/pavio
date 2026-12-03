@@ -1,4 +1,5 @@
 import type { ViewAsRow } from "@/features/view-as/types";
+import { coverUrl } from "@/lib/supabase/public-media-url";
 import { timeLeft, type TimeLeft } from "./expiry";
 
 // Only these `details` keys are ever read.
@@ -15,13 +16,6 @@ export function excerptOf(body: string | null): string {
   const pts = Array.from(body ?? "");
   if (pts.length <= EXCERPT_POINTS) return pts.join("");
   return pts.slice(0, EXCERPT_POINTS).join("").trimEnd() + "…";
-}
-
-// Cover images live in the public bucket; only a three part path is turned into a URL.
-export function coverUrl(path: string | null): string | null {
-  const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (!path || !base || path.split("/").length !== 3) return null;
-  return `${base}/storage/v1/object/public/public-media/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 
 export type PostCardModel = {
