@@ -1191,3 +1191,6 @@ Added recordStoryView, called through after() from the viewer page only, with te
 
 ## 2026-12-03 15:57 | Spec 08 stories | 12.1 and 12.2 story renderer in the registry
 Registered a story renderer in the shared registry, so the profile page and View as use the same card. The flag off case still gives the generic card. registry.test.ts now expects six keys, an intended change.
+
+## 2026-12-03 15:58 | Spec 08 stories | 15.1 Proxy, network-only and robots
+Story viewer paths now redirect signed out visitors to sign in, send no-store and bypass the service worker cache. robots.txt disallows /*/stories. The /home/story composer needed no new entries because /home already covers it.
