@@ -273,8 +273,8 @@ Conventions that apply to every task:
     - Re-run the affected checks and a reviewer if a fix touches policies or upload code. Never cut the reviews or privacy checks to save time.
     - _Requirements: 20.4_
 
-- [ ] 20. Pull request
-  - [-] 20.1 Open the pull request and stop **(Dominic merges)**
+- [x] 20. Pull request
+  - [x] 20.1 Open the pull request and stop **(Dominic merges)**
     - Confirm `git status` clean, branch pushed. Open PR `Spec 06: Writing, gallery and status` into `main` with the git.md headings (Summary, Spec, Tasks completed, Database changes with advisor results, Tests, Reviews, Notes).
     - Tests section states: the property suite in `tests/property/` was **not run, on Dominic's instruction**, and the expiry guard change is covered by pgTAP only. Include the new Swahili strings, the `sharp` dependency and the browser downscale and 3.5 MB limit for his confirmation, the Terms line recommendation, and any advisor finding beyond the baseline.
     - Do not merge. Ask Dominic to review and merge, then stop.
