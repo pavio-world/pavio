@@ -5,10 +5,11 @@ import { getActingContext } from "@/features/acting-as/helper";
 import { MarkAllButton } from "@/features/notifications/mark-all-button";
 import { NotificationRow } from "@/features/notifications/notification-row";
 import { loadNotificationsPage } from "@/features/notifications/load-page";
+import { site } from "@/config/site";
 import { t } from "@/lib/i18n";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
 
-export const metadata: Metadata = { title: "Pavio", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: site.name, robots: { index: false, follow: false } };
 
 export default async function NotificationsPage({
   searchParams,
