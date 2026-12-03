@@ -1105,3 +1105,5 @@ The i18n check reports 390 keys in sync, and every notifications.* and legal.pri
 Dominic reviewed the 21 new Swahili strings for notifications and the privacy visibility section. He approved all of them as written, so no wording changed.
 ## 2026-12-03 10:58 | Spec 07 notifications | 10 Checkpoint
 The checkpoint passed: typecheck, lint and 1010 unit tests are clean. No fixes were needed.
+## 2026-12-03 10:58 | Spec 07 notifications | 12.1 Silence test
+Added a silence test that scans the notifications feature and its app route. It fails on other tables or functions, circle and story words, the admin client, secrets, console output of messages, Links that prefetch, and unsafe browser APIs. It also checks that record_profile_view is called from one source file and that the public page calls recordView once, inside after(. The real files were clean, so no source changed. Typecheck, lint and 1042 tests pass.
