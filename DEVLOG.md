@@ -1211,3 +1211,6 @@ Typecheck, lint and all 1160 unit tests pass with the flag off. The viewer page 
 
 ## 2026-12-03 17:47 | Spec 08 stories | 17.1 Silence test and acting as test
 Added silence.test.ts with nine scan rules and a two managed profile test showing profile A never sees what only B may see. The real files were already clean. Notifications and circles rules match .from() calls, since the viewer legitimately imports a notifications format helper.
+
+## 2026-12-03 17:48 | Spec 08 stories | 17.2 Turn flags.stories on
+Set stories to true in flags.ts after all story tests passed, and updated flags.test.ts. section-list.test.ts needed future expiry dates on its story rows, because an expired story is now correctly skipped. No privacy check was changed.
