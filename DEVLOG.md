@@ -1052,3 +1052,7 @@ Ran the privacy, security and design reviews. Privacy and security found no Crit
 ## 2026-12-03 14:00 | 06-writing-gallery-status | 19.4 Fix review findings
 
 Styled the active profile tab with a brand blue fill, matched /p/[id] spacing, cut private-media cacheControl to 60 seconds and extended removeUnreferenced to sweep public writing covers with paging. Confirmed experimental.serverActions.bodySizeLimit is a valid Next 16 key. The empty gallery and missing cover came from the seed not being run yet, not a rendering bug.
+
+## 2026-12-03 15:00 | 06-writing-gallery-status | 20.1 Open the pull request
+
+Committed the spec documents and opened PR 9, Spec 06: Writing, gallery and status, into main with the git.md headings. It states that the property suite was not run, lists the skipped optional tests and records the review findings. Dominic merges and runs npm run seed then npm run seed:verify.
