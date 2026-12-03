@@ -3,7 +3,7 @@ export const LIMITS = {
   maxPixels: 40_000_000,
 } as const;
 
-export type ImageKind = "gallery" | "status" | "writing";
+export type ImageKind = "gallery" | "status" | "writing" | "story";
 
 /** Longest edge in pixels after resizing. */
 export function targetEdge(kind: ImageKind): 2048 | 1600 {
