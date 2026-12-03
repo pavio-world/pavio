@@ -1168,3 +1168,5 @@ Added the /home/story page and a client composer with background swatches and th
 
 ## 2026-12-03 15:22 | Spec 08 stories | 5.1 deleteStory and getMyStoryForEdit
 Added deleteStory following deletePhoto, and the one direct content_items read in queries.ts. A bad id, a missing story and another profile's story all return the same gone message. getMyStoryForEdit has no direct test yet.
+## 2026-12-03 15:30 | Spec 08 stories | 6.1 Viewer data and seen set
+Added getStoryViewerData and getMySeenStoryIds, plus queries.test.ts (also covers getMyStoryForEdit). Every failure case returns the same { ok: false }; the seen set is read only when no id is given and the viewer is signed in and not the owner.
