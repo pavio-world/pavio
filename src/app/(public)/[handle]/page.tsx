@@ -20,6 +20,8 @@ import { PublicProfile } from "@/features/profiles/public-profile";
 import { getPublicProfile, getRelationshipCounts } from "@/features/profiles/queries";
 import { decideButton, type ButtonViewer } from "@/features/relationships/button-state";
 import { getMyRelationships } from "@/features/relationships/queries";
+import { resolveProfileRing } from "@/features/stories/profile-ring";
+import type { RingState } from "@/features/stories/view-model";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
 import { recordView, shouldRecordView } from "@/features/notifications/record-view";
 import { createClient } from "@/lib/supabase/server";
@@ -89,9 +91,19 @@ export default async function ProfilePage({
   ]);
 
   let sections: ReactNode;
+  let ring: RingState = "none";
   if (!pageRows.ok) {
     sections = <p role="alert">{t("error.generic", lang)}</p>;
   } else {
+    if (!prefetch) {
+      ring = await resolveProfileRing({
+        rows: pageRows.rows,
+        now: new Date().toISOString(),
+        pageId: profile.id,
+        viewerId,
+        managedIds: viewer.kind === "onboarded" ? viewer.managedIds : [],
+      });
+    }
     const groups = groupRows(pageRows.rows);
     const ids = new Set<string>();
     for (const r of [...groups.top8, ...groups.received]) {
@@ -135,6 +147,7 @@ export default async function ProfilePage({
       relationshipId={row?.relationship_id ?? null}
       vouchState={vouch.state}
       vouchId={vouch.vouchId}
+      ring={ring}
     >
       {notice && <p role="status">{t(`vouch.notice.${notice}`, lang)}</p>}
       {sections}
