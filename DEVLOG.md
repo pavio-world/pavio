@@ -1138,3 +1138,6 @@ Blue links in the app nav pills, the More summary and the Older link now use dar
 
 ## 2026-12-03 11:22 | Spec 07 notifications | 16.1 Pull request opened
 The spec documents were committed and pushed, then pull request 10 (Spec 07: Notifications) was opened into main. It lists the cut inline Accept and Decline task, no database changes, the test results and the review findings. It is not merged, and Dominic reviews and merges it.
+
+## 2026-12-03 15:06 | Spec 08 stories | 1.1 Verify the branch and commit the prompt and spec files
+Confirmed branch spec/08-stories sits on the tip of main and that Spec 07 is merged. Committed the stories prompt and the spec files, and saved a build baseline outside the repo. Reserved handles test passes unchanged.
