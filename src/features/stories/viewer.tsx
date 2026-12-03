@@ -5,6 +5,8 @@ import type { CardProfile } from "@/features/profiles/card-profiles";
 import { t, type Lang } from "@/lib/i18n";
 import { relativeStoryTime } from "./relative-time";
 import { StoryCard } from "./story-card";
+import { StoryDelete } from "./story-delete";
+import { StoryKeys } from "./story-keys";
 import type { StoryViewerItem } from "./view-model";
 
 const CONTROL = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white";
@@ -27,9 +29,10 @@ type Props = {
   imageUrl: string | null;
   now: string;
   lang: Lang;
+  isOwner?: boolean;
 };
 
-export function StoryViewer({ owner, item, imageUrl, now, lang }: Props) {
+export function StoryViewer({ owner, item, imageUrl, now, lang, isOwner = false }: Props) {
   const profileHref = `/${owner.handle}`;
   const hrefOf = (id: string | null) => (id ? `${profileHref}/stories?id=${id}` : profileHref);
   return (
@@ -50,6 +53,8 @@ export function StoryViewer({ owner, item, imageUrl, now, lang }: Props) {
       <div className="flex-1 text-foreground">
         <StoryCard row={item.row} lang={lang} ownerName={owner.displayName} imageUrl={imageUrl} />
       </div>
+      <StoryKeys prev={item.prevId ? hrefOf(item.prevId) : null} next={hrefOf(item.nextId)} close={profileHref} />
+      {isOwner && <StoryDelete id={item.row.item_id} returnHref={profileHref} lang={lang} />}
       <nav className="flex justify-between">
         {item.prevId ? (
           <Link prefetch={false} href={hrefOf(item.prevId)} className={CONTROL} aria-label={t("story.viewer.previous", lang)}>

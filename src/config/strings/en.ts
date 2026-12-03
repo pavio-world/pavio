@@ -132,6 +132,8 @@ export const en = {
   "story.viewer.justNow": "Just now",
   "story.viewer.unavailable": "This story is not available.",
   "story.viewer.home": "Back to home",
+  "story.delete": "Delete story",
+  "story.deleteConfirm": "Delete this story? This cannot be undone.",
   "upload.choose": "Choose a photo",
   "upload.uploading": "Uploading…",
   "post.new.title": "Write a post",

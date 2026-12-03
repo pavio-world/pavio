@@ -134,6 +134,8 @@ export const sw: Record<keyof typeof en, string> = {
   "story.viewer.justNow": "Sasa hivi",
   "story.viewer.unavailable": "Hadithi hii haipatikani.",
   "story.viewer.home": "Rudi mwanzo",
+  "story.delete": "Futa hadithi",
+  "story.deleteConfirm": "Futa hadithi hii? Huwezi kuirejesha.",
   "upload.choose": "Chagua picha",
   "upload.uploading": "Inapakia…",
   "post.new.title": "Andika chapisho",

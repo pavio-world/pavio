@@ -42,6 +42,7 @@ export default async function StoriesPage({
       imageUrl={media.get(data.current.row.item_id) ?? null}
       now={now}
       lang={lang}
+      isOwner={ctx?.acting.profileId === profile.id}
     />
   );
 }
