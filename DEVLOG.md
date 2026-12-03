@@ -1062,3 +1062,5 @@ Spec 06 is confirmed merged (PR #9, merge commit 888d99d) and the branch spec/07
 
 ## 2026-12-03 10:02 | Spec 07 notifications | 2.1 Constants and Cursor
 Added constants.ts with the six known types, PAGE_SIZE 20 and BADGE_CAP 9, and cursor.ts with parseCursor, cursorOf and cursorFilter. The cursor keeps the raw microsecond timestamp string and is matched strictly, so injection text and array values return null. cursor.test.ts has 14 passing tests.
+## 2026-12-03 10:02 | Spec 07 notifications | 2.2 Formatting helpers
+Added format.ts with formatWhen in Nairobi time, formatWeekDate in UTC so calendar dates never shift, badgeOf with the 9+ cap and a local fillVars. format.test.ts covers the Nairobi midnight boundary in both languages and the Swahili count and unread forms using inline fixtures until the string keys arrive in task 2.4.
