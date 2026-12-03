@@ -1113,3 +1113,5 @@ Added tests/e2e/notifications.spec.ts. It checks that signed out /notifications 
 
 ## 2026-12-03 11:04 | Spec 07 notifications | 12.3 Existing pgTAP files re-run
 Ran supabase test db --linked on 12_signals.test.sql and 20_circle_silence.test.sql, one file per run. 12_signals passed all 160 tests and 20_circle_silence passed all 8 tests. No new pgTAP file, migration, policy or function was added.
+## 2026-12-03 11:08 | Spec 07 notifications | 12.4 Full verification run
+Typecheck and lint were clean, Vitest passed 84 files with 1042 tests, and the build succeeded with only /notifications added to the baseline route list (.next/static is 1396 KB). Playwright on port 3100 passed 100 runs with 4 skipped signed in flows. The advisors show exactly the baseline of 6 anon and 28 authenticated function warnings plus the leaked password warning, and no performance findings.
