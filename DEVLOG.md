@@ -1232,3 +1232,6 @@ Added decisions 034 to 039 in docs/decisions. Decision 035 records the home row 
 
 ## 2026-12-04 04:44 | Spec 08 stories | 19.2 Project documents
 Updated PROGRESS, ARCHITECTURE, SECURITY, LEGAL and future-features. The docs say plainly that views are recorded but no viewer list UI exists, and that the home row helpers exist but are unused.
+
+## 2026-12-04 04:58 | Spec 08 stories | 20.1 to 20.4 Reviews
+Privacy review found no Critical, High or Medium issues and three Low. A security style review (semantic_reviewer, since no security-reviewer agent exists) found no Critical or High. The design review could only see signed out states because no demo login was available. No fixes were needed.
