@@ -3,6 +3,7 @@
 
 import type React from "react";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { fillCopy, type Copy } from "./landing-copy";
 import { SectionHead } from "./landing-head";
 import { IcStatus, IcMusic, IcStory, IcPen, IcShield, IcLock, IcSearch, IcPin } from "./landing-icons";
 
@@ -16,52 +17,34 @@ const usePrefersReducedMotion = () =>
   useSyncExternalStore(subscribe, () => window.matchMedia(REDUCED).matches, () => false);
 
 /* ---------- 1. One page, many faces ---------- */
-
-type Face = {
-  label: string;
-  status?: string;
-  playing?: string;
-  story?: { text: string; circle: string };
-};
-
+type FaceKey = "public" | "friends" | "family" | "cabal";
+type Face = { key: FaceKey; status: boolean; playing: boolean; story: boolean };
 const FACES: Face[] = [
-  { label: "Public" },
-  {
-    label: "Friends",
-    status: "Heads down, shipping something new",
-    playing: "Suzanna · Sauti Sol",
-    story: { text: "Demo night tonight, pull up", circle: "Friends" },
-  },
-  {
-    label: "Family",
-    status: "Home for the holidays",
-    story: { text: "Sunday lunch at shags", circle: "Family" },
-  },
-  {
-    label: "The cabal",
-    status: "Out of office until Monday",
-    playing: "Suzanna · Sauti Sol",
-    story: { text: "Who is in for Saturday?", circle: "the cabal" },
-  },
+  { key: "public", status: false, playing: false, story: false },
+  { key: "friends", status: true, playing: true, story: true },
+  { key: "family", status: true, playing: false, story: true },
+  { key: "cabal", status: true, playing: true, story: true },
 ];
-
-export const FacesSection: React.FC<{ person: { name: string; avatarUrl: string } }> = ({ person }) => {
+const NOW_PLAYING = "Suzanna · Sauti Sol";
+export const FacesSection: React.FC<{ person: { name: string; avatarUrl: string }; c: Copy }> = ({ person, c }) => {
   const [i, setI] = useState(0);
   const face = FACES[i];
+  const label = (k: FaceKey) => c[`faces.${k}`];
+  const hidden = fillCopy(c["faces.hidden"], { face: label(face.key).toLowerCase() });
   return (
     <section className="ps-section" aria-labelledby="ps-faces">
       <div className="ps-inner ps-split">
         <div>
           <SectionHead
             id="ps-faces"
-            eyebrow="One page, many faces"
-            title={<>Show each circle<br />the right you.</>}
-            lead="Your page is public, but not everything on it is for everyone. Put people into circles and decide what each circle sees. Your writing stays public; your status, stories and photos go to the circles you choose."
+            eyebrow={c["faces.eyebrow"]}
+            title={<>{c["faces.title1"]}<br />{c["faces.title2"]}</>}
+            lead={c["faces.lead"]}
           />
-          <div className="ps-tabs" role="tablist" aria-label="View the page as">
+          <div className="ps-tabs" role="tablist" aria-label={c["faces.viewAs"]}>
             {FACES.map((f, idx) => (
               <button
-                key={f.label}
+                key={f.key}
                 type="button"
                 role="tab"
                 className="ps-tab"
@@ -69,50 +52,49 @@ export const FacesSection: React.FC<{ person: { name: string; avatarUrl: string 
                 aria-controls="ps-face-panel"
                 onClick={() => setI(idx)}
               >
-                {f.label}
+                {label(f.key)}
               </button>
             ))}
           </div>
         </div>
-
         <div className="ps-glass ps-profile" id="ps-face-panel" role="tabpanel" aria-live="polite">
           <div className="ps-profile-top">
             <img loading="lazy" src={person.avatarUrl} alt="" />
             <div>
               <h3>{person.name}</h3>
-              <p>Founder, Software Engineer · Nairobi</p>
+              <p>{c["faces.role"]}</p>
             </div>
-            <span className="ps-viewing">Viewing as {face.label}</span>
+            <span className="ps-viewing">{fillCopy(c["faces.viewing"], { face: label(face.key) })}</span>
           </div>
-          <div className="ps-face" key={face.label}>
+          <div className="ps-face" key={face.key}>
             {face.status ? (
               <div className="ps-row">
                 <span className="ps-row-icon"><IcStatus /></span>
-                <div><small>Status</small>{face.status}</div>
+                <div><small>{c["faces.status"]}</small>{c[`faces.status.${face.key}` as "faces.status.friends"]}</div>
               </div>
             ) : (
-              <div className="ps-row ps-locked"><span className="ps-row-icon"><IcLock /></span><div><small>Status</small>Hidden from {face.label.toLowerCase()}</div></div>
+              <div className="ps-row ps-locked"><span className="ps-row-icon"><IcLock /></span><div><small>{c["faces.status"]}</small>{hidden}</div></div>
             )}
             {face.playing ? (
               <div className="ps-row">
                 <span className="ps-row-icon"><IcMusic /></span>
-                <div><small>Listening now</small>{face.playing}</div>
+                <div><small>{c["faces.listening"]}</small>{NOW_PLAYING}</div>
               </div>
             ) : (
-              <div className="ps-row ps-locked"><span className="ps-row-icon"><IcLock /></span><div><small>Listening now</small>Hidden from {face.label.toLowerCase()}</div></div>
+              <div className="ps-row ps-locked"><span className="ps-row-icon"><IcLock /></span><div><small>{c["faces.listening"]}</small>{hidden}</div></div>
             )}
             {face.story ? (
               <div className="ps-row">
                 <span className="ps-row-icon"><IcStory /></span>
-                <div><small>Story · 24h</small>{face.story.text}</div>
-                <span className="ps-tag">{face.story.circle}</span>
+                <div><small>{c["faces.story"]}</small>{c[`faces.story.${face.key}` as "faces.story.friends"]}</div>
+                <span className="ps-tag">{face.key === "cabal" ? c["faces.circle.cabal"] : label(face.key)}</span>
               </div>
             ) : (
-              <div className="ps-row ps-locked"><span className="ps-row-icon"><IcLock /></span><div><small>Stories</small>Hidden from {face.label.toLowerCase()}</div></div>
+              <div className="ps-row ps-locked"><span className="ps-row-icon"><IcLock /></span><div><small>{c["faces.stories"]}</small>{hidden}</div></div>
             )}
             <div className="ps-row">
               <span className="ps-row-icon"><IcPen /></span>
-              <div><small>Writing · always public</small>Why I stopped building for feeds</div>
+              <div><small>{c["faces.writing"]}</small>{c["faces.post"]}</div>
             </div>
           </div>
         </div>
@@ -120,46 +102,32 @@ export const FacesSection: React.FC<{ person: { name: string; avatarUrl: string 
     </section>
   );
 };
-
 /* ---------- 2. Search by what people do ---------- */
-
-type SearchResult = { name: string; role: string; place: string; vouches: number; tag: string };
-const SEARCHES: { q: string; results: SearchResult[] }[] = [
-  {
-    q: "founders in Nairobi",
-    results: [
-      { name: "Amani Wanjiru", role: "Founder, Shamba Pay", place: "Nairobi", vouches: 42, tag: "Fintech" },
-      { name: "Kofi Mensah", role: "Co-founder, Duka Labs", place: "Nairobi", vouches: 31, tag: "Retail" },
-      { name: "Zawadi Otieno", role: "Founder, Lakeside Health", place: "Nairobi", vouches: 27, tag: "Health" },
-    ],
-  },
-  {
-    q: "angel investors",
-    results: [
-      { name: "Leila Hassan", role: "Angel investor", place: "Mombasa", vouches: 58, tag: "Pre-seed" },
-      { name: "Tunde Bakare", role: "Partner, Ember Ventures", place: "Lagos", vouches: 64, tag: "Seed" },
-      { name: "Njeri Kamau", role: "Angel and operator", place: "Nairobi", vouches: 39, tag: "Climate" },
-    ],
-  },
-  {
-    q: "nutritionists",
-    results: [
-      { name: "Njeri Kamau", role: "Clinical nutritionist", place: "Nairobi", vouches: 23, tag: "Sports" },
-      { name: "Ama Owusu", role: "Nutrition coach", place: "Accra", vouches: 19, tag: "Plant based" },
-      { name: "Musa Abdi", role: "Dietitian", place: "Kisumu", vouches: 15, tag: "Family" },
-    ],
-  },
-  {
-    q: "photographers in Lagos",
-    results: [
-      { name: "Tunde Bakare", role: "Portrait photographer", place: "Lagos", vouches: 47, tag: "Portraits" },
-      { name: "Ama Owusu", role: "Event photographer", place: "Lagos", vouches: 33, tag: "Weddings" },
-      { name: "Kofi Mensah", role: "Street photographer", place: "Lagos", vouches: 21, tag: "Film" },
-    ],
-  },
+// Names and places stay as they are; roles and tags come from the translation files.
+type Person = { id: "r1a" | "r1b" | "r1c" | "r2a" | "r2b" | "r2c" | "r3a" | "r3b" | "r3c" | "r4a" | "r4b" | "r4c"; name: string; place: string; vouches: number };
+const SEARCHES: { q: "find.q1" | "find.q2" | "find.q3" | "find.q4"; results: Person[] }[] = [
+  { q: "find.q1", results: [
+    { id: "r1a", name: "Amani Wanjiru", place: "Nairobi", vouches: 42 },
+    { id: "r1b", name: "Kofi Mensah", place: "Nairobi", vouches: 31 },
+    { id: "r1c", name: "Zawadi Otieno", place: "Nairobi", vouches: 27 },
+  ] },
+  { q: "find.q2", results: [
+    { id: "r2a", name: "Leila Hassan", place: "Mombasa", vouches: 58 },
+    { id: "r2b", name: "Tunde Bakare", place: "Lagos", vouches: 64 },
+    { id: "r2c", name: "Njeri Kamau", place: "Nairobi", vouches: 39 },
+  ] },
+  { q: "find.q3", results: [
+    { id: "r3a", name: "Njeri Kamau", place: "Nairobi", vouches: 23 },
+    { id: "r3b", name: "Ama Owusu", place: "Accra", vouches: 19 },
+    { id: "r3c", name: "Musa Abdi", place: "Kisumu", vouches: 15 },
+  ] },
+  { q: "find.q4", results: [
+    { id: "r4a", name: "Tunde Bakare", place: "Lagos", vouches: 47 },
+    { id: "r4b", name: "Ama Owusu", place: "Lagos", vouches: 33 },
+    { id: "r4c", name: "Kofi Mensah", place: "Lagos", vouches: 21 },
+  ] },
 ];
-
-export const SearchSection: React.FC<{ faces: string[] }> = ({ faces }) => {
+export const SearchSection: React.FC<{ faces: string[]; c: Copy }> = ({ faces, c }) => {
   const reduced = usePrefersReducedMotion();
   const [qi, setQi] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -172,18 +140,12 @@ export const SearchSection: React.FC<{ faces: string[] }> = ({ faces }) => {
   return (
     <section className="ps-section" aria-labelledby="ps-search">
       <div className="ps-inner">
-        <SectionHead
-          center
-          id="ps-search"
-          eyebrow="Search that finds people"
-          title="Find people by what they do."
-          lead="Looking for a founder, an investor, a nutritionist or a photographer? Search by what people do and where they are, then connect straight from their page."
-        />
+        <SectionHead center id="ps-search" eyebrow={c["find.eyebrow"]} title={c["find.title"]} lead={c["find.lead"]} />
         <div className="ps-searchbox" aria-hidden="true">
           <IcSearch />
-          <span>{s.q}<span className="ps-caret" /></span>
+          <span>{c[s.q]}<span className="ps-caret" /></span>
         </div>
-        <div className="ps-chips" role="group" aria-label="Example searches">
+        <div className="ps-chips" role="group" aria-label={c["find.examples"]}>
           {SEARCHES.map((x, idx) => (
             <button
               key={x.q}
@@ -192,7 +154,7 @@ export const SearchSection: React.FC<{ faces: string[] }> = ({ faces }) => {
               aria-pressed={idx === qi}
               onClick={() => { setQi(idx); setPaused(true); }}
             >
-              {x.q}
+              {c[x.q]}
             </button>
           ))}
         </div>
@@ -203,20 +165,19 @@ export const SearchSection: React.FC<{ faces: string[] }> = ({ faces }) => {
                 <img loading="lazy" src={faces[(idx + qi) % faces.length]} alt="" />
                 <div>
                   <h3>{r.name}</h3>
-                  <p>{r.role}</p>
+                  <p>{c[`find.${r.id}.role`]}</p>
                 </div>
               </div>
               <div className="ps-result-meta">
                 <span className="ps-pill"><IcPin />{r.place}</span>
-                <span className="ps-pill"><IcShield />{r.vouches} vouches</span>
-                <span className="ps-pill">{r.tag}</span>
+                <span className="ps-pill"><IcShield />{fillCopy(c["find.vouches"], { n: r.vouches })}</span>
+                <span className="ps-pill">{c[`find.${r.id}.tag`]}</span>
               </div>
             </article>
           ))}
         </div>
-        <p className="ps-note">Example profiles</p>
+        <p className="ps-note">{c["find.note"]}</p>
       </div>
     </section>
   );
 };
-

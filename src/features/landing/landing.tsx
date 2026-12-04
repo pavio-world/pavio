@@ -7,6 +7,7 @@ import { t, type Lang, type StringKey } from "@/lib/i18n";
 import { ArchLines, ArrowIcon, MusicIcon, PenIcon, PeopleIcon, PhotoIcon, ShieldIcon } from "./landing-icons";
 import { FacesSection, SearchSection } from "./landing-interactive";
 import { BusinessSection, ClaimSection, EverythingSection, Footer, NoFeedSection, VouchSection } from "./landing-sections";
+import { getCopy } from "./landing-copy";
 import "./landing.css";
 
 const FEATURES = [
@@ -29,6 +30,7 @@ const FACES = [1, 2, 3, 4, 5].map((n) => `/brand/landing/face-${n}.jpg`);
 // `search` is the page's own search form, so the landing keeps no search logic.
 export function Landing({ lang, search }: { lang: Lang; search: ReactNode }) {
   const words = t("landing.tagline", lang).split(" ");
+  const copy = getCopy(lang);
   return (
     <main data-bare className="pl-root">
       <section className="pl-stage">
@@ -111,16 +113,15 @@ export function Landing({ lang, search }: { lang: Lang; search: ReactNode }) {
         </aside>
       </section>
 
-      {/* The sections below the hero are English only for now. */}
-      <div className="ps-wrap" lang="en">
-        <FacesSection person={{ name: "Dominic Mule", avatarUrl: FACES[0] }} />
-        <SearchSection faces={FACES.slice(1)} />
-        <EverythingSection faces={FACES} />
-        <VouchSection faces={FACES} />
-        <BusinessSection />
-        <NoFeedSection faces={FACES} />
-        <ClaimSection />
-        <Footer>
+      <div className="ps-wrap">
+        <FacesSection person={{ name: "Dominic Mule", avatarUrl: FACES[0] }} c={copy} />
+        <SearchSection faces={FACES.slice(1)} c={copy} />
+        <EverythingSection faces={FACES} c={copy} />
+        <VouchSection faces={FACES} c={copy} />
+        <BusinessSection c={copy} />
+        <NoFeedSection faces={FACES} c={copy} />
+        <ClaimSection c={copy} />
+        <Footer c={copy} lang={lang}>
           <span className="pvl-language" lang={lang}>
             <LanguageSwitcher lang={lang} />
           </span>
