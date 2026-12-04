@@ -1235,3 +1235,6 @@ Updated PROGRESS, ARCHITECTURE, SECURITY, LEGAL and future-features. The docs sa
 
 ## 2026-12-04 04:58 | Spec 08 stories | 20.1 to 20.4 Reviews
 Privacy review found no Critical, High or Medium issues and three Low. A security style review (semantic_reviewer, since no security-reviewer agent exists) found no Critical or High. The design review could only see signed out states because no demo login was available. No fixes were needed.
+
+## 2026-12-04 04:59 | Spec 08 stories | 21.1 Open the pull request
+Opened PR 11 Spec 08: Stories into main with all seven headings. It was not merged, since only Dominic merges. The Tasks completed section is a range summary, not a full checklist.
