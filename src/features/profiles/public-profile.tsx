@@ -31,7 +31,7 @@ export function PublicProfile({ profile, counts, buttonState, editHref, viewAsHr
     buttonState === "sign_in" ? (
       <Button asChild>
         <Link href={`/sign-in?next=/${profile.handle}`}>
-          {t("relationship.button.signIn", lang)}
+          {t(profile.type === "business" ? "relationship.button.signInFollow" : "relationship.button.signIn", lang)}
         </Link>
       </Button>
     ) : buttonState === "finish_setup" ? (

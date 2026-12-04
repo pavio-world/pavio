@@ -44,7 +44,7 @@ export function ProfileSections({ tab, all, tabHref, groups, profiles, media, no
     </p>
   );
 
-  const about_ = <AboutPanel bio={about.bio} whatIDo={about.whatIDo} lang={lang} />;
+  const about_ = <AboutPanel bio={about.bio} whatIDo={about.whatIDo} lang={lang} business={pageType === "business"} />;
 
   const rows = groups.gallery;
   const showAll = all && tab === "gallery";
