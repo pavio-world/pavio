@@ -100,3 +100,9 @@ See `docs/decisions/`: 001 vouches in their own table, 002 `can_view` core and w
 
 - Demo data: `supabase/seed/` (invented people only). `npm run seed` then `npm run seed:verify`.
 - Tests: pgTAP in `supabase/tests/` (`supabase test db --linked`), property tests in `tests/property/` (slow, run only when privacy rules change).
+
+## Mutual connections and chat start (4 Dec 2026)
+
+* `mutual_connections(p_viewer, p_other)`: signed in only; ids connected to both. The caller must act as `p_viewer`.
+* `start_conversation(p_from, p_to)`: signed in only; accepted connections only; returns the existing two person conversation or creates one.
+* `messages` is published to Realtime; Row Level Security applies to subscribers. No screen uses these yet.
