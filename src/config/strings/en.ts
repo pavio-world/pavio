@@ -112,7 +112,6 @@ export const en = {
   "error.backHome": "Back to the start page",
   "offline.title": "You are offline",
   "offline.body": "Pavio needs a connection to show this page. Check your internet and try again.",
-  "legal.draftNotice": "This text is a draft and is waiting for legal review.",
   "legal.versionLabel": "Version",
   "legal.operatorLabel": "Operator",
   "legal.operatorValue": "Azan AI Limited, P.O. Box 19601 00100, Nairobi, Kenya",

@@ -13,9 +13,6 @@ export async function LegalPage({ doc }: { doc: keyof typeof SECTIONS }) {
   const k = (s: string) => `legal.${doc}.${s}` as StringKey;
   return (
     <main className="mx-auto w-full max-w-2xl p-4">
-      <p role="note" className="mb-4 rounded-card bg-[#FBF1DC] p-3 text-sm text-[#85550E]">
-        {t("legal.draftNotice", lang)}
-      </p>
       <h1 className="font-heading text-3xl">{t(k("title"), lang)}</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         {t("legal.versionLabel", lang)}: {version}
