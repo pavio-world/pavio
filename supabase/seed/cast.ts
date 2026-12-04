@@ -444,6 +444,17 @@ const AMINA_PUBLIC_PHOTO = `${PROFILE_IDS.amina}/gallery/market-public.webp`;
 const AMINA_CABAL_PHOTO = `${PROFILE_IDS.amina}/gallery/cabal-dinner.webp`;
 const AMINA_MARKET_PHOTO = `${PROFILE_IDS.amina}/gallery/market-breakfast.webp`;
 
+/**
+ * Sample portraits for demo people: close crops of the landing page portraits, in assets/portraits/.
+ * Wanjiru and Njoki have none: there are two women's portraits and four demo women.
+ */
+export const AVATARS: readonly { readonly profile: CastHandle; readonly file: string }[] = [
+  { profile: "amina", file: "person-2.webp" },
+  { profile: "zawadi", file: "person-4.webp" },
+  { profile: "brian", file: "person-1.webp" },
+  { profile: "otieno", file: "person-3.webp" },
+];
+
 export const ASSETS: readonly CastAsset[] = [
   { file: "breakfast-cover.webp", bucket: "public-media", path: AMINA_COVER },
   { file: "coast-update.webp", bucket: "private-media", path: AMINA_STATUS },

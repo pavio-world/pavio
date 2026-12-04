@@ -15,6 +15,7 @@ import { config } from "dotenv";
 import pg from "pg";
 import {
   ASSETS,
+  AVATARS,
   BUSINESS_DETAILS,
   CIRCLES,
   CONTENT_ITEMS,
@@ -115,6 +116,24 @@ async function uploadAssets(env: Env): Promise<void> {
   }
 }
 
+const avatarPath = (profile: CastHandle): string => `${PROFILE_IDS[profile]}/avatar/portrait.webp`;
+
+/** Uploads the sample portraits to public-media. Upsert, like the other assets. */
+async function uploadAvatars(env: Env): Promise<void> {
+  const admin = createClient(env.url, env.secretKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+  for (const avatar of AVATARS) {
+    const bytes = await readFile(new URL(`./assets/portraits/${avatar.file}`, import.meta.url));
+    const { error } = await admin.storage.from("public-media").upload(avatarPath(avatar.profile), bytes, {
+      upsert: true,
+      contentType: "image/webp",
+      cacheControl: "300",
+    });
+    if (error) throw new Error(`upload of ${avatar.file} failed: ${error.message}`);
+  }
+}
+
 const castIds = Object.values(PROFILE_IDS);
 
 async function writeData(client: pg.Client, userIds: Record<PersonHandle, string>): Promise<void> {
@@ -135,6 +154,13 @@ async function writeData(client: pg.Client, userIds: Record<PersonHandle, string
          dot_colour = excluded.dot_colour, what_i_do = excluded.what_i_do`,
       [p.id, p.type, owner, p.handle, p.displayName, p.bio, p.city, p.country, p.preferredLanguage, p.dotColour, [...p.whatIDo]],
     );
+  }
+
+  for (const a of AVATARS) {
+    await client.query("update public.profiles set avatar_path = $2 where id = $1 and avatar_path is distinct from $2", [
+      pid(a.profile),
+      avatarPath(a.profile),
+    ]);
   }
 
   for (const b of BUSINESS_DETAILS) {
@@ -315,6 +341,7 @@ export async function runSeed(): Promise<Fingerprint> {
   const env = readEnv();
   const userIds = await ensureAuthUsers(env);
   await uploadAssets(env);
+  await uploadAvatars(env);
   const client = new pg.Client({ connectionString: env.dbUrl });
   await client.connect();
   try {

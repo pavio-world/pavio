@@ -4,3 +4,8 @@ export function coverUrl(path: string | null): string | null {
   if (!path || !base || path.split("/").length !== 3) return null;
   return `${base}/storage/v1/object/public/public-media/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
+
+// A profile photo: only <profile id>/avatar/<file> in the public bucket becomes a URL.
+export function avatarUrl(path: string | null | undefined): string | null {
+  return path?.split("/")[1] === "avatar" ? coverUrl(path) : null;
+}
