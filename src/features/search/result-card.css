@@ -1,0 +1,80 @@
+/* The person card, ported from Dominic's ProfileCard.tsx. Sizes scale with the card (container query units);
+   the px floors keep text readable and buttons tappable on phones. A real stylesheet because the CSP blocks inline styles.
+   The glass is a sibling layer, not the content's parent: backdrop-filter on a parent would trap the name's stretched link. */
+.pc-wrap { container-type: inline-size; display: flex; flex-direction: column; height: 100%; font-family: var(--font-sans); }
+.pc-card {
+  --pc-top: max(23.750cqw, 112px); --pc-side: max(2.656cqw, 10px); --pc-bottom: max(3.281cqw, 12px);
+  position: relative; isolation: isolate; display: flex; flex-direction: column; flex: 1; min-height: 64.375cqw;
+  border: max(0.195cqw, 1px) solid rgb(222 206 255 / 0.8); border-radius: max(6.562cqw, 32px); color: #fff;
+  box-shadow: 0 0 0.781cqw rgb(205 185 255 / 0.55), 0 0 2.656cqw rgb(150 120 255 / 0.45), inset 0 0 1.250cqw rgb(210 190 255 / 0.35);
+}
+.pc-cover, .pc-shade { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; }
+.pc-cover { z-index: -4; object-fit: cover; object-position: 100% 0; }
+.pc-shade { z-index: -3; background: linear-gradient(180deg, transparent 34%, rgb(28 18 72 / 0.25) 55%, rgb(22 14 58 / 0.45)); }
+.pc-rim, .pc-glass { position: absolute; pointer-events: none; }
+.pc-rim {
+  z-index: -2; left: calc(var(--pc-side) - 0.625cqw); right: calc(var(--pc-side) - 0.625cqw); top: calc(var(--pc-top) - 0.469cqw); bottom: calc(var(--pc-bottom) - 1.094cqw);
+  border-radius: max(5.781cqw, 30px); border: max(0.117cqw, 1px) solid rgb(255 255 255 / 0.14);
+  background: linear-gradient(180deg, rgb(120 100 200 / 0.06), rgb(60 45 130 / 0.18)); backdrop-filter: blur(0.469cqw);
+}
+.pc-glass {
+  z-index: -1; left: var(--pc-side); right: var(--pc-side); top: var(--pc-top); bottom: var(--pc-bottom); border-radius: max(5.312cqw, 26px);
+  background:
+    radial-gradient(45% 55% at 78% 0%, rgb(255 150 110 / 0.2), transparent 70%),
+    radial-gradient(40% 60% at 0% 100%, rgb(120 90 255 / 0.18), transparent 70%),
+    linear-gradient(160deg, rgb(170 150 235 / 0.16), rgb(100 82 175 / 0.2) 42%, rgb(52 40 112 / 0.34));
+  backdrop-filter: blur(max(0.938cqw, 6px)) saturate(1.6); border: max(0.117cqw, 1px) solid rgb(236 226 255 / 0.55);
+  box-shadow: inset 0 0.117cqw 0 rgb(255 255 255 / 0.45), inset 0 0 1.719cqw rgb(170 140 255 / 0.22), 0 0 1.250cqw rgb(180 150 255 / 0.24), 0 1.875cqw 4.688cqw rgb(10 6 40 / 0.45);
+}
+.pc-panel {
+  flex: 1; display: flex; flex-direction: column;
+  margin: var(--pc-top) var(--pc-side) var(--pc-bottom);
+  padding: max(3.750cqw, 12px) max(3.438cqw, 10px) max(3.750cqw, 12px) max(3.516cqw, 10px);
+}
+.pc-row { display: flex; align-items: flex-start; padding-left: 1.328cqw; gap: max(2.812cqw, 8px); }
+.pc-avatar { position: relative; flex: none; width: max(19.688cqw, 76px); height: max(18.750cqw, 76px); }
+.pc-avatar-img {
+  width: 100%; height: 100%; border-radius: max(4.375cqw, 20px); border: max(0.352cqw, 2px) solid #fff; object-fit: cover; object-position: center 25%;
+  font-size: max(6.562cqw, 24px); box-shadow: 0 0.781cqw 2.344cqw rgb(10 6 40 / 0.45);
+}
+.pc-presence {
+  position: absolute; right: -0.312cqw; bottom: -0.312cqw; width: max(3.125cqw, 14px); height: max(3.125cqw, 14px); border-radius: 50%;
+  border: max(0.352cqw, 2px) solid #fff; background: radial-gradient(circle at 35% 30%, #4ade80, #16a34a 75%);
+}
+.pc-info { flex: 1; min-width: 0; padding-top: 0.625cqw; }
+.pc-name-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: max(2.031cqw, 4px); }
+.pc-name {
+  margin: 0; padding-top: 1.094cqw; font-family: var(--font-heading); font-size: max(10.312cqw, 26px); font-weight: 700; line-height: 0.72;
+  overflow-wrap: anywhere; text-shadow: 0 0.156cqw 0.938cqw rgb(10 6 40 / 0.25);
+}
+.pc-vouch { position: relative; z-index: 2; }
+.pc-vouch summary { display: inline-flex; align-items: center; gap: max(0.625cqw, 2px); min-height: 2.75rem; list-style: none; cursor: pointer; font-size: max(3.438cqw, 15px); font-weight: 700; }
+.pc-vouch summary::-webkit-details-marker { display: none; }
+.pc-vouch svg { width: max(4.844cqw, 18px); height: max(4.844cqw, 18px); color: #ffd76a; }
+.pc-title, .pc-location, .pc-kind { color: rgb(228 224 244 / 0.9); font-weight: 500; line-height: 1.2; }
+.pc-title { margin-top: max(0.156cqw, 2px); font-size: max(2.891cqw, 13px); }
+.pc-kind { font-size: max(2.031cqw, 11px); text-transform: uppercase; letter-spacing: 0.06em; }
+.pc-location { display: flex; align-items: center; gap: max(1.719cqw, 6px); margin-top: max(1.562cqw, 6px); font-size: max(2.734cqw, 13px); }
+.pc-location svg { flex: none; width: max(3.125cqw, 16px); height: max(3.125cqw, 16px); }
+.pc-more { position: relative; z-index: 2; flex: none; margin-right: 0.156cqw; }
+.pc-more summary { display: flex; justify-content: center; align-items: flex-start; gap: max(0.703cqw, 2px); min-height: 2.75rem; min-width: max(5.312cqw, 22px); padding-top: max(0.625cqw, 6px); list-style: none; cursor: pointer; }
+.pc-more summary::-webkit-details-marker { display: none; }
+.pc-more summary span { width: max(0.938cqw, 5px); height: max(0.938cqw, 5px); border-radius: 50%; background: #fff; }
+.pc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: max(2.891cqw, 10px); margin-top: auto; padding-top: max(2.266cqw, 12px); }
+.pc-btn {
+  position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: max(1.875cqw, 6px); min-width: 0;
+  min-height: max(8.438cqw, 44px); border-radius: max(3.438cqw, 16px); font-size: max(2.969cqw, 14px); font-weight: 700;
+}
+.pc-btn svg { flex: none; width: max(3.750cqw, 20px); height: max(3.750cqw, 20px); }
+.pc-btn-primary {
+  color: #2d1f7d; background: linear-gradient(180deg, #e1ddff, #cbc3fb 50%, #b6abf4); border: max(0.156cqw, 1px) solid rgb(255 255 255 / 0.75);
+  box-shadow: inset 0 0.156cqw 0 rgb(255 255 255 / 0.85), inset 0 -0.469cqw 1.250cqw rgb(120 100 220 / 0.25), 0 0.781cqw 2.344cqw rgb(120 100 230 / 0.35);
+}
+.pc-btn-glass {
+  color: #fff; background: linear-gradient(180deg, rgb(130 110 200 / 0.32), rgb(72 56 142 / 0.38)); border: max(0.156cqw, 1px) solid rgb(214 204 255 / 0.55);
+  box-shadow: inset 0 0.117cqw 0 rgb(255 255 255 / 0.25), 0 0.781cqw 2.344cqw rgb(10 6 40 / 0.3);
+}
+/* Phones: a slightly smaller name keeps the vouch mark beside it. */
+@container (max-width: 400px) {
+  .pc-name { font-size: 28px; }
+}

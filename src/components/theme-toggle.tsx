@@ -1,20 +1,17 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/icons";
 import { t, type Lang, type StringKey } from "@/lib/i18n";
-import { parseThemeMode, THEME_COOKIE, type ThemeMode, writeThemeCookie } from "@/features/theme/theme";
+import { writeThemeCookie } from "@/features/theme/theme";
 
-const OPTIONS: { mode: ThemeMode; label: StringKey }[] = [
-  { mode: "light", label: "theme.light" },
-  { mode: "dark", label: "theme.dark" },
-  { mode: "system", label: "theme.system" },
+const OPTIONS: { mode: "light" | "dark"; label: StringKey; icon: "sun" | "moon" }[] = [
+  { mode: "light", label: "theme.light", icon: "sun" },
+  { mode: "dark", label: "theme.dark", icon: "moon" },
 ];
 
-function readMode(): ThemeMode {
-  const m = document.cookie.match(new RegExp(`(?:^|; )${THEME_COOKIE}=([^;]*)`));
-  return parseThemeMode(m?.[1]);
-}
+// What is on screen now. A first visit follows the device (THEME_SCRIPT), so this also reflects that.
+const readShown = () => (document.documentElement.classList.contains("dark") ? "dark" : "light");
 
 const listeners = new Set<() => void>();
 const subscribe = (cb: () => void) => {
@@ -22,31 +19,31 @@ const subscribe = (cb: () => void) => {
   return () => void listeners.delete(cb);
 };
 
+// A quiet sun and moon switch. It takes its colour from its surroundings, like the language pill.
 export function ThemeToggle({ lang }: { lang: Lang }) {
-  // The server snapshot is "system", so hydration matches and the cookie value shows right after.
-  const mode = useSyncExternalStore(subscribe, readMode, () => "system" as ThemeMode);
+  // The server snapshot is "light", so hydration matches and the real value shows right after.
+  const shown = useSyncExternalStore(subscribe, readShown, () => "light" as const);
 
-  function choose(next: ThemeMode) {
+  function choose(next: "light" | "dark") {
     writeThemeCookie(next);
-    const dark = next === "dark" || (next === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
-    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.classList.toggle("dark", next === "dark");
     listeners.forEach((cb) => cb());
   }
 
   return (
-    <div role="group" aria-label={t("theme.label", lang)} className="inline-flex gap-1">
+    <div role="group" aria-label={t("theme.label", lang)} className="inline-flex self-start justify-self-start rounded-pill border border-current/25 bg-current/10">
       {OPTIONS.map((o) => (
-        <Button
+        <button
           key={o.mode}
           type="button"
-          size="sm"
-          variant={mode === o.mode ? "default" : "outline"}
-          aria-pressed={mode === o.mode}
-          className="min-h-11 min-w-11"
+          aria-label={t(o.label, lang)}
+          title={t(o.label, lang)}
+          aria-pressed={shown === o.mode}
           onClick={() => choose(o.mode)}
+          className="grid size-11 cursor-pointer place-items-center rounded-full opacity-80 aria-pressed:bg-black/20 aria-pressed:opacity-100"
         >
-          {t(o.label, lang)}
-        </Button>
+          <Icon name={o.icon} className="size-5" />
+        </button>
       ))}
     </div>
   );

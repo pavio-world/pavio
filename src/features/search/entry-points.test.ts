@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 const read = (p: string) => readFileSync(p, "utf8");
 describe("search entry points", () => {
   it("links the nav item to /search without prefetch", () => {
-    const src = read("src/app/(app)/layout.tsx");
+    const src = read("src/components/app-nav.tsx");
     expect(src).toContain('{ key: "nav.search", href: "/search" }');
     expect(src).toMatch(/<Link\s+href=\{href\}\s+prefetch=\{false\}/);
   });

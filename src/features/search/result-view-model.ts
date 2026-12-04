@@ -1,3 +1,4 @@
+import { avatarUrl } from "@/lib/supabase/public-media-url";
 import type { SearchRow } from "./types";
 
 const MAX_TAGS = 5;
@@ -14,6 +15,8 @@ export type ResultCardModel = {
   meta: string | null;
   bio: string | null;
   searchTrust: number;
+  photo?: string; // public URL; absent when the profile has no photo
+  online?: boolean; // shows the green dot. Nothing sets it yet: Pavio has no presence tracking.
 };
 
 export function excerptOf(bio: string | null): string | null {
@@ -25,7 +28,9 @@ export function excerptOf(bio: string | null): string | null {
 
 export function toResultCard(row: SearchRow): ResultCardModel {
   const tags = row.what_i_do ?? [];
+  const photo = avatarUrl(row.avatar_path);
   return {
+    ...(photo && { photo }),
     href: `/${encodeURIComponent(row.handle)}`,
     displayName: row.display_name,
     handle: row.handle,

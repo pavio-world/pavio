@@ -10,8 +10,11 @@ const selectClass =
 
 export function SearchForm({ lang, query, type = "all", city }: Props) {
   return (
-    <SearchBox lang={lang} defaultValue={query}>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <SearchBox lang={lang} defaultValue={query} compact>
+      {/* Folded away so only the search field shows; open when a filter is in use. */}
+      <details open={type !== "all" || !!city}>
+        <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-pill px-4 text-sm glass-night">{t("search.filters", lang)}</summary>
+      <div className="mt-2 grid grid-cols-1 gap-3 rounded-3xl p-3 glass sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <Label htmlFor="search-type">{t("search.type.label", lang)}</Label>
           <select id="search-type" name="type" defaultValue={type === "all" ? "" : type} className={selectClass}>
@@ -28,6 +31,7 @@ export function SearchForm({ lang, query, type = "all", city }: Props) {
           </select>
         </div>
       </div>
+      </details>
     </SearchBox>
   );
 }

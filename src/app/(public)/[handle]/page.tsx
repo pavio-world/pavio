@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
+import { AccountPanel } from "@/components/app-nav";
 import { getCardProfiles, type CardProfile } from "@/features/profiles/card-profiles";
 import { getPageRows } from "@/features/profiles/page-rows";
 import { isPrefetchRequest } from "@/features/search/decision";
@@ -59,6 +60,7 @@ export default async function ProfilePage({
   let row: Awaited<ReturnType<typeof getMyRelationships>>[number] | undefined;
   let editHref: string | null = null;
   let viewAsHref: string | null = null;
+  let account: ReactNode = null;
   if (info.userId) {
     viewer = { kind: "needs_setup" };
     const ctx = info.state === "onboarded" ? await getActingContext() : null;
@@ -78,6 +80,7 @@ export default async function ProfilePage({
       if (ctx.acting.profileId === profile.id) {
         editHref = profile.type === "person" ? "/edit" : "/business/edit";
         viewAsHref = "/view-as";
+        account = <AccountPanel ctx={ctx} pathname={`/${profile.handle}`} lang={lang} />;
       }
     }
   }
@@ -148,6 +151,7 @@ export default async function ProfilePage({
       vouchState={vouch.state}
       vouchId={vouch.vouchId}
       ring={ring}
+      account={account}
     >
       {notice && <p role="status">{t(`vouch.notice.${notice}`, lang)}</p>}
       {sections}

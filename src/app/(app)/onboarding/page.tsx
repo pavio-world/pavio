@@ -11,7 +11,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
   const safeNext = isSafeReturnPath(next) ? next : undefined;
   if (state === "onboarded") redirect("/home");
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col gap-6 p-4">
+    <main className="mx-auto flex w-full max-w-sm flex-col gap-6 p-4">
       <LanguageSwitcher lang={lang} />
       <Logo />
       <h1 className="font-heading text-2xl">

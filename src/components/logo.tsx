@@ -8,11 +8,17 @@ const SIZES = {
   icon: [200, 220],
 } as const;
 
-type Props = { variant?: keyof typeof SIZES; className?: string };
+type Props = { variant?: keyof typeof SIZES; className?: string; onImage?: boolean };
 
 // Both files are rendered and CSS shows one, so the logo needs no client JavaScript and cannot flash.
-export function Logo({ variant = "primary", className }: Props) {
+export function Logo({ variant = "primary", className, onImage = false }: Props) {
   const [width, height] = SIZES[variant];
+  if (onImage) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- see below
+      <img src={`/brand/pavio-white-${variant}.svg`} alt={site.name} width={width} height={height} className={cn("h-auto", className)} />
+    );
+  }
   const img = (theme: "light" | "dark", extra: string) => (
     // A plain img: next/image adds an inline style attribute, which the CSP blocks. The SVGs need no optimising.
     // eslint-disable-next-line @next/next/no-img-element

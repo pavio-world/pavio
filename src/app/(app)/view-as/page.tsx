@@ -40,7 +40,7 @@ export default async function ViewAsPage({
     </Button>
   );
   const shell = (children: React.ReactNode) => (
-    <main className="mx-auto flex max-w-2xl flex-col gap-4 p-4">{children}</main>
+    <main data-profile className="mx-auto flex max-w-2xl flex-col gap-4 p-4">{children}</main>
   );
   const failed = (key: Parameters<typeof t>[0]) =>
     shell(

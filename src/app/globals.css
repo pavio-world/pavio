@@ -9,13 +9,13 @@
   --color-link-on-dark: #609af8;
 
   /* Neutrals and dot colours: light values here, dark values under .dark. */
-  --color-canvas: #faf7f2;
+  --color-canvas: #eeedfd;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f1ece3;
-  --color-text: #1c1a17;
-  --color-text-secondary: #57524a;
-  --color-border: #ddd5c7;
-  --color-border-input: #8a8175;
+  --color-surface-subtle: #e6e4fb;
+  --color-text: #0f1140;
+  --color-text-secondary: #47497a;
+  --color-border: #d6d3f5;
+  --color-border-input: #7573a6;
 
   --color-dot-terracotta: #c8553d;
   --color-dot-cherry: #b3263b;
@@ -24,21 +24,21 @@
   --color-dot-lagoon: #208497;
   --color-dot-violet: #9662bc;
 
-  --radius-card: 12px;
+  --radius-card: 20px;
   --radius-pill: 9999px;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-dongle), var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }
 
 .dark {
-  --color-canvas: #151413;
-  --color-surface: #1f1d1b;
-  --color-surface-subtle: #2a2724;
-  --color-text: #f4efe6;
-  --color-text-secondary: #b5aea4;
-  --color-border: #38342f;
-  --color-border-input: #6e685f;
+  --color-canvas: #0c0b2b;
+  --color-surface: #17154a;
+  --color-surface-subtle: #221f5c;
+  --color-text: #f3f2ff;
+  --color-text-secondary: #bcb9e6;
+  --color-border: #34307a;
+  --color-border-input: #7a76c4;
 
   --color-dot-terracotta: #d17461;
   --color-dot-cherry: #e0566a;
@@ -111,5 +111,113 @@
   h3,
   h4 {
     font-family: var(--font-heading);
+    line-height: 0.9;
+  }
+  /* Dongle draws small, so headings are sized up. */
+  h1 {
+    font-size: 3rem;
+  }
+  h2 {
+    font-size: 2.25rem;
+  }
+  h3,
+  h4 {
+    font-size: 1.875rem;
+  }
+}
+
+/* Frosted light panel. */
+@utility glass {
+  background-color: color-mix(in srgb, var(--color-surface) 76%, transparent);
+  border: 1px solid color-mix(in srgb, #ffffff 55%, var(--color-border));
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 10px 30px -12px rgb(30 20 110 / 0.28);
+}
+
+/* Frosted indigo panel for use over imagery. Text on it is white in both themes. */
+@utility glass-night {
+  background-color: rgb(42 28 90 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 14px 36px -14px rgb(10 5 50 / 0.6);
+  color: #ffffff;
+}
+
+/* Clear glass for the panel on a person or page card: lightly tinted, so the picture shows through it. */
+/* Stops the floating nav's top margin from pushing the whole page down. */
+@layer components {
+  .shell {
+    display: flow-root;
+  }
+}
+
+/* Screens without their own layout sit in one glass panel below the backdrop's top edge. */
+@layer components {
+  .shell main:not([data-bare]) {
+    position: relative;
+    width: calc(100% - 1.5rem);
+    margin-inline: auto;
+    margin-block: 1rem 2rem;
+    padding: 1.25rem;
+    border-radius: 1.5rem;
+    background-color: color-mix(in srgb, var(--color-surface) 90%, transparent);
+    border: 1px solid var(--color-border);
+    backdrop-filter: blur(18px);
+  }
+}
+
+/* Page background (components/scene.tsx). Unlayered on purpose, so it wins over Scene's utilities. */
+.backdrop {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 100lvh;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+.backdrop-fade {
+  display: none;
+}
+
+/* Profile pages only: the picture eases into white, or into the dark canvas in dark mode. */
+.shell:has(main[data-profile]) .backdrop {
+  position: absolute;
+  height: 20rem;
+}
+.shell:has(main[data-profile]) .backdrop-fade {
+  display: block;
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 50%;
+  background: linear-gradient(to top, var(--color-canvas), transparent);
+}
+@media (min-width: 640px) {
+  .shell:has(main[data-profile]) .backdrop {
+    height: 26rem;
+  }
+}
+@media (min-width: 900px) {
+  /* Shift the whole picture up a little, so both the top of the arch and the skyline stay in view. */
+  .shell:has(main[data-profile]) .backdrop > :first-child {
+    bottom: auto;
+    aspect-ratio: 1672 / 941;
+    translate: 0 -8%;
+  }
+}
+
+/* The search page's own field: a see-through pill on the picture, and not shown twice on desktop. */
+.page-search form > div:first-of-type input {
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.9);
+  color: #0f1140;
+}
+.page-search form > div:first-of-type button {
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.9);
+  color: #0f1140;
+}
+@media (min-width: 1024px) {
+  .shell:has([data-nav-search]) .page-search {
+    display: none;
   }
 }

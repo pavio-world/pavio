@@ -7,7 +7,8 @@ export function AboutPanel({ bio, whatIDo, lang }: Props) {
     return <p className="mt-4 text-sm text-muted-foreground">{t("profile.tab.empty", lang)}</p>;
   }
   return (
-    <div className="mt-4 flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
+      <h2>{t("profile.aboutMe", lang)}</h2>
       {bio && <p className="whitespace-pre-line break-words">{bio}</p>}
       {whatIDo.length > 0 && (
         <section aria-labelledby="what-i-do">
