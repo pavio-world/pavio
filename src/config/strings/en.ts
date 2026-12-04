@@ -1,4 +1,5 @@
 export const en = {
+  "meta.description": "A personal page for you, your work and the people you connect with. Find people and businesses by what they do.",
   "landing.tagline": "Your place in the world.",
   "landing.signIn": "Sign in",
   "landing.createAccount": "Create Account",

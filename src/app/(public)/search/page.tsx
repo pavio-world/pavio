@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { getActingContext } from "@/features/acting-as/helper";
@@ -13,12 +14,18 @@ import { searcherIdOf } from "@/features/search/searcher";
 import { readSignedIn } from "@/features/search/signed-in";
 import { SuggestionsRow } from "@/features/search/suggestions-row";
 import { t } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
 
-export const metadata = { title: "Pavio", robots: { index: false, follow: false } };
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const [raw, lang] = await Promise.all([searchParams, getInterfaceLanguage()]);
+  const { query } = parseSearchParams(raw);
+  const name = t("search.title", lang);
+  return pageMetadata({ title: query ? `${name}: ${query}` : name, path: "/search", lang, robots: { index: false, follow: false } });
+}
 export default async function SearchPage({ searchParams }: Props) {
   const [raw, h, lang, signedIn] = await Promise.all([searchParams, headers(), getInterfaceLanguage(), readSignedIn()]);
   const request = parseSearchParams(raw);

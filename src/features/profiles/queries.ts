@@ -1,7 +1,8 @@
+import { cache } from "react";
 import { PUBLIC_PROFILE_COLUMNS } from "@/lib/supabase/columns";
 import { createClient } from "@/lib/supabase/server";
 
-export async function getPublicProfile(handle: string) {
+export const getPublicProfile = cache(async (handle: string) => {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("profiles")
@@ -10,7 +11,7 @@ export async function getPublicProfile(handle: string) {
     .maybeSingle();
   if (error) throw error;
   return data;
-}
+});
 
 export async function getRelationshipCounts(profileId: string) {
   const supabase = await createClient();
