@@ -291,8 +291,8 @@ Conventions that apply to every task:
     - Re-run the affected checks, and the reviewer again if a fix touches an action, the recorder, signing or a route. Never cut the reviews to save time.
     - _Requirements: 34.4, 35.2_
 
-- [ ] 21. Pull request
-  - [-] 21.1 Open the pull request and stop **(Dominic merges)**
+- [x] 21. Pull request
+  - [x] 21.1 Open the pull request and stop **(Dominic merges)**
     - Confirm Spec 07 is merged into `main`. If not, STOP and tell Dominic. Confirm `git status` is clean and the branch is pushed. Open `Spec 08: Stories` into `main` with the headings Summary, Spec, Tasks completed, Database changes (none, with advisor results), Tests, Reviews, Notes.
     - Include the new Swahili strings, the Privacy version decision, what was cut, the seed and eyeball result from 17.3, and a statement that no property suite was run because there is no migration.
     - Do not merge. Ask Dominic to review and merge, then stop.
