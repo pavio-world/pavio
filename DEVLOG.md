@@ -1226,3 +1226,9 @@ Files 07, 10, 11 and 20 pass. Test 75 in 15_storage fails because anon also read
 
 ## 2026-12-04 04:41 | Spec 08 stories | 18.3 Full verification run
 Typecheck, lint, build and 1195 unit tests pass. Advisors show only the baseline warnings. Client JS grew about 24 KB and the precache about 28 KiB.
+
+## 2026-12-04 04:44 | Spec 08 stories | 19.1 Decision files
+Added decisions 034 to 039 in docs/decisions. Decision 035 records the home row as designed but not built, since optional task 9 was cut.
+
+## 2026-12-04 04:44 | Spec 08 stories | 19.2 Project documents
+Updated PROGRESS, ARCHITECTURE, SECURITY, LEGAL and future-features. The docs say plainly that views are recorded but no viewer list UI exists, and that the home row helpers exist but are unused.
