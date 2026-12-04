@@ -1217,3 +1217,9 @@ Set stories to true in flags.ts after all story tests passed, and updated flags.
 
 ## 2026-12-03 18:04 | Spec 08 stories | 17.3 Seed and eyeball with active stories
 Seed and seed verify passed on the pavio project, with Amina and Kahawa Corner stories active and Zawadi expired. Dominic ran the manual sign in checks and reported ok. The home row and viewer list were not part of the check because those optional tasks are not built.
+
+## 2026-12-04 04:37 | Spec 08 stories | 18.1 Playwright
+Added tests/e2e/stories.spec.ts: sign in redirects with no-store, service worker caches neither route, robots disallows /*/stories, and a circle only story leaves no stories link. Two tests are skipped because no public active story and no demo login exist.
+
+## 2026-12-04 04:37 | Spec 08 stories | 18.2 pgTAP files
+Files 07, 10, 11 and 20 pass. Test 75 in 15_storage fails because anon also reads a seeded public gallery file, which the test did not expect. No policy change is indicated and the test was left unchanged.
