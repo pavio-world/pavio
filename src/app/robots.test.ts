@@ -69,3 +69,11 @@ describe("robots for /write and /gallery", () => {
     for (const p of ["/writer", "/gallerynews", "/notificationsx"]) expect(blocked(p)).toBe(false);
   });
 });
+describe("robots for stories", () => {
+  const rules = robots().rules;
+  const disallow = ([] as string[]).concat((Array.isArray(rules) ? rules[0] : rules).disallow ?? []);
+  it("blocks /[handle]/stories and covers /home/story through /home", () => {
+    expect(disallow).toContain("/*/stories");
+    expect("/home/story".startsWith(disallow.find((r) => r === "/home")!)).toBe(true);
+  });
+});

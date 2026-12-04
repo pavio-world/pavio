@@ -1138,3 +1138,103 @@ Blue links in the app nav pills, the More summary and the Older link now use dar
 
 ## 2026-12-03 11:22 | Spec 07 notifications | 16.1 Pull request opened
 The spec documents were committed and pushed, then pull request 10 (Spec 07: Notifications) was opened into main. It lists the cut inline Accept and Decline task, no database changes, the test results and the review findings. It is not merged, and Dominic reviews and merges it.
+
+## 2026-12-03 15:06 | Spec 08 stories | 1.1 Verify the branch and commit the prompt and spec files
+Confirmed branch spec/08-stories sits on the tip of main and that Spec 07 is merged. Committed the stories prompt and the spec files, and saved a build baseline outside the repo. Reserved handles test passes unchanged.
+
+## 2026-12-03 15:13 | Spec 08 stories | 2.1 isStoryActive
+Added isStoryActive and its boundary tests in src/features/stories. Equal, null and unparsable times count as expired.
+
+## 2026-12-03 15:13 | Spec 08 stories | 2.2 Story schema and backgrounds
+Added the story Zod schema and six background classes with a contrast test. The audience shape in content/schema.ts is now exported for reuse. The design system has no named background tokens, so pairs came from its hex values.
+
+## 2026-12-03 15:13 | Spec 08 stories | 2.4 View recording decision
+Added shouldRecordStoryView with six tests. A not onboarded viewer is treated as the signed out kind.
+
+## 2026-12-03 15:13 | Spec 08 stories | 3.1 Add the story image kind
+Added story to ImageKind with a 2048 px edge and a new image.test.ts.
+
+## 2026-12-03 15:16 | Spec 08 stories | 2.3 View model and ordering
+Added view-model.ts with the active filter, ring state, home row ordering and viewer list, plus 12 tests. The viewer list shape was my choice since the design gave no signature.
+
+## 2026-12-03 15:16 | Spec 08 stories | 3.2 Sign and sweep story paths
+pathsToSign and removeUnreferenced now cover story files, and story URLs last 120 seconds. Gallery and status paths are now also checked for a matching middle part, which changed one old test in view-models.test.ts.
+
+## 2026-12-03 15:19 | Spec 08 stories | 4.1 createStory
+Added createStory in features/stories/actions.ts with a mocked client test suite, and two new strings in en and sw. The 10 story cap is app side only, so two simultaneous posts can reach 11. The Swahili wording needs the task 14.4 review.
+
+## 2026-12-03 15:22 | Spec 08 stories | 4.2 Composer page
+Added the /home/story page and a client composer with background swatches and the audience fields, plus 12 strings in en and sw. The page redirects while the flag is off, so the 360 px check waits until the flag is on.
+
+## 2026-12-03 15:22 | Spec 08 stories | 5.1 deleteStory and getMyStoryForEdit
+Added deleteStory following deletePhoto, and the one direct content_items read in queries.ts. A bad id, a missing story and another profile's story all return the same gone message. getMyStoryForEdit has no direct test yet.
+## 2026-12-03 15:30 | Spec 08 stories | 6.1 Viewer data and seen set
+Added getStoryViewerData and getMySeenStoryIds, plus queries.test.ts (also covers getMyStoryForEdit). Every failure case returns the same { ok: false }; the seen set is read only when no id is given and the viewer is signed in and not the owner.
+
+## 2026-12-03 15:26 | Spec 08 stories | 6.2 Home row data
+Added getHomeStoryRowData with at most 20 candidate owners and one batched card lookup. It returns null while the flag is off. An owner with no profile card is dropped.
+
+## 2026-12-03 15:26 | Spec 08 stories | 7.1 StoryRing and StoryCard
+Added the ring, the story card and three story strings in en and sw, with 8 render tests. Unseen and seen rings differ by width as well as colour.
+
+## 2026-12-03 15:35 | Spec 08 stories | 7.2 Viewer route
+Added /[handle]/stories: every failure renders one NotAvailable markup (200, link to /home); a prefetch returns an empty shell with no read; only the shown story is signed (120 s). No view is recorded yet (10.1). Close is autoFocus; keys come in 7.3.
+
+## 2026-12-03 15:53 | Spec 08 stories | 7.3 Keyboard shortcuts and the delete control
+Added arrow and Escape shortcuts and an owner only delete behind ConfirmDialog in the story viewer. Escape focus return is only checkable in Playwright. Two new Swahili strings need review.
+
+## 2026-12-03 15:53 | Spec 08 stories | 8.1 Ring on ProfileHeader
+Added resolveProfileRing and a ring prop on the profile header, reusing the page rows already fetched. With no visible story the header markup is unchanged. The hidden story tests feed an empty row list because page_items already filters those rows.
+
+## 2026-12-03 15:54 | Spec 08 stories | 10.1 and 10.2 record-view and recorder tests
+Added recordStoryView, called through after() from the viewer page only, with tests for duplicates, error logging by code and a source scan for importers. Silence tests for content and View as pass unchanged.
+
+## 2026-12-03 15:57 | Spec 08 stories | 12.1 and 12.2 story renderer in the registry
+Registered a story renderer in the shared registry, so the profile page and View as use the same card. The flag off case still gives the generic card. registry.test.ts now expects six keys, an intended change.
+
+## 2026-12-03 15:58 | Spec 08 stories | 15.1 Proxy, network-only and robots
+Story viewer paths now redirect signed out visitors to sign in, send no-store and bypass the service worker cache. robots.txt disallows /*/stories. The /home/story composer needed no new entries because /home already covers it.
+
+## 2026-12-03 16:01 | Spec 08 stories | 14.1 Privacy version bump approval
+Dominic answered "bump", so site.legal.privacyVersion moves from 2026-12-03 to 2026-12-04 in task 14.2. Nothing was changed in code for this task.
+
+## 2026-12-03 16:02 | Spec 08 stories | 14.2 Privacy page line
+Added a story views section to the privacy page in en and sw and bumped privacyVersion to 2026-12-04. The acceptance flow is untouched. docs/LEGAL.md notes for requirement 22.3 are still open.
+## 2026-12-03 17:05 | Spec 08 stories | 14.3 Audit parity and list the new Swahili strings
+All 27 new story, content.error and legal keys exist in en.ts and sw.ts and the parity test passes. The Swahili strings are in .kiro/specs/08-stories/swahili-strings.md for review. Two story page titles hard coded "Pavio"; they now use site.name. The 360 px check was not done (no dev server).
+
+## 2026-12-03 17:43 | Spec 08 stories | 14.4 Swahili review
+Dominic reviewed the Swahili strings in swahili-strings.md and marked them all ok. No corrections were needed.
+
+## 2026-12-03 17:45 | Spec 08 stories | 16 Checkpoint
+Typecheck, lint and all 1160 unit tests pass with the flag off. The viewer page test failed for missing server-only and next/navigation mocks, which were added without changing story code.
+
+## 2026-12-03 17:47 | Spec 08 stories | 17.1 Silence test and acting as test
+Added silence.test.ts with nine scan rules and a two managed profile test showing profile A never sees what only B may see. The real files were already clean. Notifications and circles rules match .from() calls, since the viewer legitimately imports a notifications format helper.
+
+## 2026-12-03 17:48 | Spec 08 stories | 17.2 Turn flags.stories on
+Set stories to true in flags.ts after all story tests passed, and updated flags.test.ts. section-list.test.ts needed future expiry dates on its story rows, because an expired story is now correctly skipped. No privacy check was changed.
+
+## 2026-12-03 18:04 | Spec 08 stories | 17.3 Seed and eyeball with active stories
+Seed and seed verify passed on the pavio project, with Amina and Kahawa Corner stories active and Zawadi expired. Dominic ran the manual sign in checks and reported ok. The home row and viewer list were not part of the check because those optional tasks are not built.
+
+## 2026-12-04 04:37 | Spec 08 stories | 18.1 Playwright
+Added tests/e2e/stories.spec.ts: sign in redirects with no-store, service worker caches neither route, robots disallows /*/stories, and a circle only story leaves no stories link. Two tests are skipped because no public active story and no demo login exist.
+
+## 2026-12-04 04:37 | Spec 08 stories | 18.2 pgTAP files
+Files 07, 10, 11 and 20 pass. Test 75 in 15_storage fails because anon also reads a seeded public gallery file, which the test did not expect. No policy change is indicated and the test was left unchanged.
+
+## 2026-12-04 04:41 | Spec 08 stories | 18.3 Full verification run
+Typecheck, lint, build and 1195 unit tests pass. Advisors show only the baseline warnings. Client JS grew about 24 KB and the precache about 28 KiB.
+
+## 2026-12-04 04:44 | Spec 08 stories | 19.1 Decision files
+Added decisions 034 to 039 in docs/decisions. Decision 035 records the home row as designed but not built, since optional task 9 was cut.
+
+## 2026-12-04 04:44 | Spec 08 stories | 19.2 Project documents
+Updated PROGRESS, ARCHITECTURE, SECURITY, LEGAL and future-features. The docs say plainly that views are recorded but no viewer list UI exists, and that the home row helpers exist but are unused.
+
+## 2026-12-04 04:58 | Spec 08 stories | 20.1 to 20.4 Reviews
+Privacy review found no Critical, High or Medium issues and three Low. A security style review (semantic_reviewer, since no security-reviewer agent exists) found no Critical or High. The design review could only see signed out states because no demo login was available. No fixes were needed.
+
+## 2026-12-04 04:59 | Spec 08 stories | 21.1 Open the pull request
+Opened PR 11 Spec 08: Stories into main with all seven headings. It was not merged, since only Dominic merges. The Tasks completed section is a range summary, not a full checklist.

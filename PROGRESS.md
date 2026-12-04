@@ -2,7 +2,7 @@
 
 Short, current state for a fresh session. The full history is in `DEVLOG.md`. Update this file at the end of every task and keep it under one page.
 
-Last updated: 3 December 2026 (spec 07 task 14.2)
+Last updated: 3 December 2026 (spec 08 task 19.2)
 
 ## Where we are
 
@@ -16,10 +16,10 @@ Last updated: 3 December 2026 (spec 07 task 14.2)
 
 ## Next
 
-1. Spec 02: pull request #4 is open. Dominic runs or approves the property groups 2 and 3 (circle-privacy, visibility; search, story-label, status-replacement) and merges with a merge commit.
-2. After the merge, update local `main` and write the next spec (app foundation: Next.js, Supabase clients, auth, config, i18n, PWA shell) on its own branch.
-3. Build in the scope order from `product.md`.
-4. After the Next.js app is scaffolded, run `npx shadcn init`, map the `design-system.md` tokens into the theme, and add the shadcn skill. The shadcn MCP is already added. The `modern-web-guidance` and `emil-design-eng` skills are already in Kiro's catalogue, so nothing needs installing. See the Skills section in `AGENTS.md` for when to load them.
+1. Spec 08 (stories) on branch `spec/08-stories`: finish task 19 (decision files 034 onward are task 19.1), run the privacy and security reviews (task 20), fix Critical and High findings, then open the pull request (task 21). Spec 07 must be merged into `main` first. Then stop for Dominic to review and merge with a merge commit.
+2. Open specs 00 to 07: pull requests still waiting for Dominic are tracked in their entries below (spec 02 PR #4 needs the property groups 2 and 3 run or approved).
+3. Next spec after spec 08 follows the scope order in `product.md` (AI themes, then PWA polish; stretch features stay behind flags).
+4. Pending for Dominic: Swahili review of `.kiro/specs/08-stories/swahili-strings.md`, and the second native speaker check in `docs/LEGAL.md`.
 
 ## Open items
 
@@ -45,3 +45,4 @@ Task 16.1 (documents) is done: `docs/ARCHITECTURE.md` (routes, `features/vouches
 - **Spec 05, task 18.4 (reviews clean):** privacy and security reviews had no Critical or High findings; the design review's High (H1) was fixed in cb7f8ef and the re-review is clean. typecheck, lint, unit tests (74 files, 804 tests) and build pass. The security advisor equals the baseline (6 `anon`, 28 `authenticated`, leaked password protection, plus the 4 INFO no-policy tables). The fresh build's CSS contains `dark:text-link-on-dark`. Next: task 19.1 (open the pull request).
 - **Spec 06, task 18.2 (documents):** `docs/ARCHITECTURE.md` (routes, `features/content`, three renderers, upload and signed URL path), `docs/SECURITY.md`, `docs/LEGAL.md` (user content gap, recommended Terms line, Terms not edited) and `docs/future-features.md` (blogging after spec 06, layout polish) updated. `docs/DATABASE.md` already covered both migrations. `AGENTS.md` unchanged. Next: task 19 (reviews).
 - **Spec 07, task 14.2 (documents):** on branch `spec/07-notifications`, no migration. Tasks 1 to 13 and 14.1 are done (`/notifications` screen, header count, view recording with `after()`, Privacy line and version 2026-12-03, decisions 029 to 033). `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, `docs/LEGAL.md` (viewer visibility, retention gap still "Gap. Not decided", no browse without being seen switch) and `docs/future-features.md` (email and push, browse without being seen, retention) are updated. Decision 030 now lists the real exclusions of `shouldRecordView` (not onboarded, prefetch, any managed page); decision 029's `to` paths match the code. `AGENTS.md` unchanged (no command changed). Optional task 11 (inline Accept and Decline) was cut. Blockers: none. Next: task 15 (privacy, security and design reviews, fix Critical and High), then task 16 (open the pull request and stop for Dominic). The spec folder and `docs/kiro-prompts/07-notifications.md` are still uncommitted.
+- **Spec 08, stories, task 19.2 (documents):** on branch `spec/08-stories`, no migration. Built and live (`flags.stories` is on): composer at `/home/story`, viewer at `/[handle]/stories`, ring on the profile header, delete, seen state (view recording through `after()`), the `story` renderer in the shared registry (View as), the Privacy line and the story file signing window of 120 seconds. **Not built:** the home story row (task 9), the viewer list UI (task 11), changing the audience after posting (13.2), auto advance (13.1) and the optional property tests 2.5 to 2.9, 8.2, 8.3, 11.3 and 12.3. So views are recorded but the owner cannot see who viewed yet; the Privacy line about the viewer list is already live. All of this is in `docs/future-features.md`. `docs/DATABASE.md` and `AGENTS.md` are unchanged. Next: task 19.1 decisions, then reviews (task 20).

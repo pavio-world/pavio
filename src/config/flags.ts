@@ -1,5 +1,5 @@
 export const flags = {
-  stories: false,
+  stories: true,
   groups: false,
   chat: false,
   activity: false,

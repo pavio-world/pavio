@@ -56,9 +56,10 @@ describe("SectionList (Property 3: no private circle name or id)", () => {
   it("renders story labels without private names or circle ids", () => {
     const privateName = "the cabal";
     const circleId = "11111111-2222-3333-4444-555555555555";
+    const expires_at = "2999-01-01T00:00:00Z"; // active, so the story card renders with the flag on
     const html = render([
-      row({ content_type: "story", details: { text: "hi" }, story_label_kind: "member_label", story_label_text: "Family" }),
-      row({ item_id: "s2", content_type: "story", details: { text: "yo" }, story_label_kind: "only_for_you" }),
+      row({ content_type: "story", details: { text: "hi" }, expires_at, story_label_kind: "member_label", story_label_text: "Family" }),
+      row({ item_id: "s2", content_type: "story", details: { text: "yo" }, expires_at, story_label_kind: "only_for_you" }),
     ]);
     expect(html).toContain("Family");
     expect(html).toContain("Only for you");

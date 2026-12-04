@@ -43,7 +43,7 @@ const circleIdsSchema = z
   .refine((a) => new Set(a).size === a.length);
 
 // circleIds is required only for "circles"; for the others unknown keys are stripped.
-const withAudience = <S extends z.ZodRawShape>(shape: S) =>
+export const withAudience = <S extends z.ZodRawShape>(shape: S) =>
   z.discriminatedUnion("audience", [
     z.object({ ...shape, audience: z.literal("public") }),
     z.object({ ...shape, audience: z.literal("connections") }),

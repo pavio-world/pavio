@@ -106,3 +106,21 @@ If blogging grows further (comments, post search, series), consider moving writi
 * **Email and push notifications:** spec 07 has the in app screen and the header count only. Email (Resend) and web push for the same six types are not built. Needs a consent and unsubscribe design first (`docs/LEGAL.md` items 15 and 16).
 * **Browse without being seen:** a switch so a signed in person can visit pages without being recorded as a viewer. Not in spec 07, so every signed in visit is visible to the page owner. Needs a migration and a change to the Privacy line.
 * **Retention for profile views and notifications:** no deletion job exists. Dominic decides the limits (`docs/LEGAL.md` item 7), then an agent builds a scheduled delete.
+
+## Story follow ups (spec 08)
+
+Built in spec 08: composer, viewer, profile ring, delete, view recording, the View as renderer. Everything below is not built.
+
+**Cut from spec 08 (optional tasks):**
+* **Home story row (task 9).** A row above `/home` with an Add story entry, your own ring, then people you follow or are connected to (unseen first, capped at 20). The design is in `.kiro/specs/08-stories/design.md`. Needs no migration. The data helpers `getHomeStoryRowData` and `buildHomeStoryRow` already exist with tests; only the component and the `/home` wiring are missing. Today the only entry points are a profile ring and the composer link.
+* **Viewer list UI (task 11).** Views are already recorded. The owner needs a count and a list of who viewed, readable by the owner only. The Privacy page already says viewers are visible to the owner, so build this before real users. No migration needed if it reads `story_views` as the owner.
+* **Change the audience after posting (task 13.2).** Owner control calling `set_item_audience` as the Acting_Profile. Today a story's audience is fixed at posting; delete and repost.
+* **Auto advance with progress bars and a pause control (task 13.1).** Must stop under `prefers-reduced-motion`.
+* **Optional property tests:** 2.5 expiry boundary, 2.6 uniform active filtering, 2.7 story detail validation, 2.8 the cap of 10, 2.9 view recording decision, 8.2 acting as one profile, 8.3 no hint for a story the viewer may not see, 11.3 owner only viewer list (only if task 11 is built), 12.3 the Preview shows what `view_as` returned. Example tests cover each of these today.
+
+**Ideas not in any spec:**
+* **Video stories.**
+* **Replies to a story.** Needs a decision on who is told, because silence applies.
+* **Story archive.** Keep a person's expired stories visible to them.
+* **Deleting expired story files.** Expired stories and their `private-media` files stay in storage until the owner deletes them. A scheduled job would remove both after a retention period Dominic sets (`docs/LEGAL.md` item 7).
+

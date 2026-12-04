@@ -31,7 +31,7 @@ describe("view models", () => {
     expect(toUpdateCard(row({}), null, now).left).toEqual({ kind: "none" });
     expect(toUpdateCard(row({ audience: "public" }), null, now).left).toEqual({ kind: "left", days: 0, hours: 12 });
   });
-  it("signs only three part paths of gallery and status rows", () => {
+  it("signs only three part paths of gallery, status and story rows", () => {
     const d = (p: string) => ({ image_path: p });
     expect(
       pathsToSign([
@@ -40,7 +40,7 @@ describe("view models", () => {
         row({ content_type: "story", details: d("a/story/z.webp") }),
         row({ details: d("a/b") }),
       ]),
-    ).toEqual(["a/status/x.webp", "a/gallery/y.webp"]);
+    ).toEqual(["a/status/x.webp", "a/gallery/y.webp", "a/story/z.webp"]);
   });
   it("parses tabs", () => {
     expect(parseTab("blog")).toBe("blog");
