@@ -4,7 +4,7 @@ import { buildCsp, securityHeaders } from "@/lib/security/headers";
 import type { Database } from "@/lib/supabase/types";
 
 const ASSET_PREFIXES = ["/_next/static", "/_next/image", "/brand", "/icons", "/serwist"];
-const ASSET_FILES = ["/manifest.webmanifest", "/sw.js", "/favicon.ico", "/robots.txt", "/sitemap.xml"];
+const ASSET_FILES = ["/manifest.webmanifest", "/sw.js", "/favicon.ico", "/favicon.svg", "/robots.txt", "/sitemap.xml"];
 
 // Second guard: even if the matcher is loosened, these paths never get a session cookie.
 export function isAssetPath(pathname: string): boolean {
@@ -104,7 +104,7 @@ export const config = {
   matcher: [
     {
       source:
-        "/((?!_next/static|_next/image|brand|icons|serwist|manifest.webmanifest|sw.js|favicon.ico|robots.txt|sitemap.xml).*)",
+        "/((?!_next/static|_next/image|brand|icons|serwist|manifest.webmanifest|sw.js|favicon.ico|favicon.svg|robots.txt|sitemap.xml).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },
