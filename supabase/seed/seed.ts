@@ -29,9 +29,8 @@ import {
   type CastItemCircle,
   type PersonHandle,
 } from "./cast";
+import { assertSeedTarget } from "./guard";
 
-/** The only project the seed may write to (Req 27.11). */
-const PAVIO_PROJECT_REF = "tmglpalznmyonaynojyy";
 
 export interface Fingerprint {
   readonly counts: Readonly<Record<string, number>>;
@@ -57,13 +56,7 @@ function readEnv(): Env {
   const url = need("NEXT_PUBLIC_SUPABASE_URL");
   const secretKey = need("SUPABASE_SECRET_KEY");
   const dbUrl = need("SUPABASE_DB_URL");
-  // Target guard: stop before any write if either URL points elsewhere.
-  if (!url.includes(PAVIO_PROJECT_REF)) {
-    throw new Error(`NEXT_PUBLIC_SUPABASE_URL does not target the Pavio project (${PAVIO_PROJECT_REF}). Nothing was written.`);
-  }
-  if (!dbUrl.includes(PAVIO_PROJECT_REF)) {
-    throw new Error(`SUPABASE_DB_URL does not target the Pavio project (${PAVIO_PROJECT_REF}). Nothing was written.`);
-  }
+  assertSeedTarget(url, dbUrl);
   return { url, secretKey, dbUrl };
 }
 
