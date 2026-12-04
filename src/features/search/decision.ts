@@ -1,8 +1,9 @@
 import { hasMinLength } from "./normalise-query";
 import type { SearchRequest } from "./params";
 
+// An empty query browses the directory; a typed query needs the minimum length.
 export const shouldRunSearch = (query: string, isPrefetch: boolean): boolean =>
-  !isPrefetch && hasMinLength(query);
+  !isPrefetch && (query === "" || hasMinLength(query));
 
 export function searchMode(request: SearchRequest, isPrefetch: boolean): "empty" | "hint" | "run" {
   if (shouldRunSearch(request.query, isPrefetch)) return "run";

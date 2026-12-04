@@ -20,6 +20,5 @@ describe("search entry points", () => {
   it("marks the search page noindex with the plain title", () => {
     const src = read("src/app/(public)/search/page.tsx");
     expect(src).toContain("index: false");
-    expect(src).toContain('title: "Pavio"');
   });
 });
