@@ -7,7 +7,7 @@ begin;
 -- Same login workaround as 01_schema.test.sql: run as postgres with extensions on the path.
 set local role postgres;
 set local search_path = public, extensions;
-select plan(113);
+select plan(115);
 
 -- =============================================================================================
 -- Catalog: tables, policies, grants and function settings (Req 16.9, 22.1 to 22.3, 24.5, 24.9)
@@ -147,15 +147,19 @@ select is(current_user::text, 'authenticated', 'running as authenticated');
 select is(auth.uid(), '14140000-0000-4000-8000-000000000017'::uuid, 'auth.uid() is searcher one');
 select is_empty($$ select * from public.search_directory('a', p_searcher => '14b00000-0000-4000-8000-000000000017') $$,
   'a one letter query returns nothing');
-select is_empty($$ select * from public.search_directory('   ', p_searcher => '14b00000-0000-4000-8000-000000000017') $$,
-  'a blank query returns nothing');
-select is_empty($$ select * from public.search_directory('', p_searcher => '14b00000-0000-4000-8000-000000000017') $$,
-  'an empty query returns nothing');
-select is_empty($$ select * from public.search_directory(null, p_searcher => '14b00000-0000-4000-8000-000000000017') $$,
-  'a null query returns nothing');
+select isnt_empty($$ select * from public.search_directory('   ', p_searcher => '14b00000-0000-4000-8000-000000000017') $$,
+  'a blank query browses the directory');
+select isnt_empty($$ select * from public.search_directory('', p_searcher => '14b00000-0000-4000-8000-000000000017') $$,
+  'an empty query browses the directory');
+select isnt_empty($$ select * from public.search_directory(null, p_searcher => '14b00000-0000-4000-8000-000000000017') $$,
+  'a null query browses the directory');
+select is((select count(*)::int from public.search_directory('', 'business', p_limit => 50) where type <> 'business'), 0,
+  'browsing with a type returns only that type');
+select is((select count(*)::int from public.search_directory('', 'person', p_limit => 50) where type <> 'person'), 0,
+  'browsing people returns only people');
 set local role postgres;
 select is((select coalesce(sum(count), 0)::text from public.search_appearances where profile_id::text like '14b%'),
-  current_setting('t14.appearances'), 'short queries recorded no appearance');
+  current_setting('t14.appearances'), 'short queries and browsing recorded no appearance');
 select is((select count(*)::text from public.search_appearance_marks where searcher_profile_id::text like '14b%'),
   current_setting('t14.marks'), 'short queries recorded no mark');
 
