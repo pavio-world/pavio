@@ -1,10 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SignInForm } from "@/features/auth/sign-in-form";
 import { isSafeReturnPath } from "@/features/auth/schema";
 import { t } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
 import "@/features/auth/sign-in.css";
 
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ new?: string }> }): Promise<Metadata> {
+  const [{ new: isNew }, lang] = await Promise.all([searchParams, getInterfaceLanguage()]);
+  const creating = isNew === "1";
+  return pageMetadata({ title: t(creating ? "landing.s.foot.create" : "landing.s.foot.signIn", lang), path: creating ? "/sign-in?new=1" : "/sign-in", lang });
+}
 export default async function SignInPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; new?: string }> }) {
   const { next, error, new: isNew } = await searchParams;
   // The same email link creates the account, so "create" only changes the words on this screen.

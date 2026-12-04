@@ -14,6 +14,7 @@ import { ProfileSections } from "@/features/profiles/profile-sections";
 import { parseAll, parseTab } from "@/features/profiles/tabs";
 import { getVouchState } from "@/features/vouches/queries";
 import { t } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 import { getActingContext } from "@/features/acting-as/helper";
 import { getOnboardingInfo } from "@/features/onboarding/queries";
 import { normaliseHandle } from "@/features/profiles/handle";
@@ -27,7 +28,18 @@ import { getInterfaceLanguage } from "@/lib/i18n/server";
 import { recordView, shouldRecordView } from "@/features/notifications/record-view";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Pavio", robots: { index: false, follow: false } };
+export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
+  const lang = await getInterfaceLanguage();
+  const handle = normaliseHandle((await params).handle);
+  const profile = handle ? await getPublicProfile(handle) : null;
+  if (!profile) return pageMetadata({ title: t("error.notFoundTitle", lang), path: "/", lang, robots: { index: false, follow: false } });
+  const details = profile.business_details;
+  const category = (Array.isArray(details) ? details[0] : details)?.category;
+  const what = category || profile.what_i_do.slice(0, 3).join(", ");
+  const place = [profile.city, profile.country].filter(Boolean).join(", ");
+  const description = [what, place].filter(Boolean).join(" · ") || profile.bio?.slice(0, 160) || undefined;
+  return pageMetadata({ title: profile.display_name, description, path: `/${profile.handle}`, lang, robots: { index: false, follow: false } });
+}
 
 // No loading.tsx in this folder: notFound() must answer 404 before streaming starts.
 const noticeSchema = z.enum(["sent", "saved"]);

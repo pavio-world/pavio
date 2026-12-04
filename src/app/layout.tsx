@@ -2,6 +2,7 @@ import { SerwistProvider } from "@serwist/turbopack/react";
 import type { Metadata, Viewport } from "next";
 import { cookies, headers } from "next/headers";
 import { site } from "@/config/site";
+import { OG_IMAGE } from "@/lib/seo";
 import { Dongle, Outfit } from "next/font/google";
 import type { ReactNode } from "react";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
@@ -13,7 +14,11 @@ const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: 
 const dongle = Dongle({ subsets: ["latin"], weight: "700", variable: "--font-dongle", display: "swap" });
 
 export const metadata: Metadata = {
-  title: site.name,
+  metadataBase: new URL(`https://${site.domain}`),
+  title: { default: `${site.name} · ${site.tagline}`, template: `%s · ${site.name}` },
+  description: "A personal page for you, your work and the people you connect with. Find people and businesses by what they do.",
+  openGraph: { type: "website", siteName: site.name, images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },

@@ -1,6 +1,7 @@
 import type { en } from "./en";
 
 export const sw: Record<keyof typeof en, string> = {
+  "meta.description": "Ukurasa wa kibinafsi kwa ajili yako, kazi yako na watu unaounganisha nao. Tafuta watu na biashara kwa wanachofanya.",
   "landing.tagline": "Nafasi yako duniani.",
   "landing.signIn": "Ingia",
   "landing.createAccount": "Fungua akaunti",
