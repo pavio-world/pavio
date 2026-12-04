@@ -9,9 +9,9 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { config } from "dotenv";
 import pg from "pg";
+import { assertSeedTarget } from "./guard";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const PAVIO_PROJECT_REF = "tmglpalznmyonaynojyy";
 // shortcut: placeholder bytes, not a real image. Storage checks the declared type, not the bytes.
 const BYTES = Buffer.from("RIFF\0\0\0\0WEBPVP8 ", "latin1");
 const results: { name: string; ok: boolean; note?: string }[] = [];
@@ -34,9 +34,7 @@ async function main(): Promise<void> {
   const anonKey = need("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY");
   const secret = need("SUPABASE_SECRET_KEY");
   const dbUrl = need("SUPABASE_DB_URL");
-  if (!url.includes(PAVIO_PROJECT_REF) || !dbUrl.includes(PAVIO_PROJECT_REF)) {
-    throw new Error(`Environment does not target the Pavio project (${PAVIO_PROJECT_REF}). Nothing was written.`);
-  }
+  assertSeedTarget(url, dbUrl);
   const admin = createClient(url, secret, noSession);
   const db = new pg.Client({ connectionString: dbUrl });
   await db.connect();
