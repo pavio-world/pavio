@@ -1,5 +1,6 @@
 export const site = {
   name: "Pavio",
+  tagline: "Your place in the world",
   domain: "pavio.world",
   colours: {
     blue: "#2850F0",
