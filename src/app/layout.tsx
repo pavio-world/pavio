@@ -14,7 +14,13 @@ const dongle = Dongle({ subsets: ["latin"], weight: "700", variable: "--font-don
 
 export const metadata: Metadata = {
   title: site.name,
-  icons: { icon: "/favicon.ico", apple: "/icons/apple-touch-icon.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180" },
+  },
   appleWebApp: { capable: true, title: site.name, statusBarStyle: "default" },
 };
 
