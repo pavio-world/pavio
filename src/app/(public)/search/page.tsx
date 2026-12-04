@@ -26,6 +26,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const result = mode === "run" ? await runSearch(request, searcherIdOf(await getActingContext())) : null;
 
   const cls = "inline-flex min-h-11 items-center rounded-pill border border-border px-4 text-sm";
+  const browsing = request.query === "";
   let body = null;
   if (mode === "empty") body = <SuggestionsRow lang={lang} />;
   else if (mode === "hint") body = <p className="text-muted-foreground">{t("search.hint.short", lang)}</p>;
@@ -52,7 +53,10 @@ export default async function SearchPage({ searchParams }: Props) {
   } else if (result?.ok) {
     body = (
       <div className="flex flex-col gap-4">
-        <h2 className="font-heading text-xl break-words">{t("search.results.for", lang)} “{request.query}”</h2>
+        {browsing && request.type === "all" && <SuggestionsRow lang={lang} />}
+        <h2 className="font-heading text-xl break-words">
+          {browsing ? t(`search.browse.${request.type}`, lang) : <>{t("search.results.for", lang)} “{request.query}”</>}
+        </h2>
         <p className="text-sm">
           {t("search.results.onPage", lang)}: {result.rows.length}. {t("search.page", lang)} {request.page}
         </p>

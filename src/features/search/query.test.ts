@@ -26,7 +26,7 @@ afterEach(() => {
 
 describe("runSearch", () => {
   it("makes no database call for a short query", async () => {
-    for (const query of ["", "a", " a ", "a "]) {
+    for (const query of ["a", " a ", "a "]) {
       expect(await runSearch({ ...base, query }, null)).toEqual({ ok: true, rows: [] });
     }
     expect(createClient).not.toHaveBeenCalled();
