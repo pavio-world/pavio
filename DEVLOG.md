@@ -1223,3 +1223,6 @@ Added tests/e2e/stories.spec.ts: sign in redirects with no-store, service worker
 
 ## 2026-12-04 04:37 | Spec 08 stories | 18.2 pgTAP files
 Files 07, 10, 11 and 20 pass. Test 75 in 15_storage fails because anon also reads a seeded public gallery file, which the test did not expect. No policy change is indicated and the test was left unchanged.
+
+## 2026-12-04 04:41 | Spec 08 stories | 18.3 Full verification run
+Typecheck, lint, build and 1195 unit tests pass. Advisors show only the baseline warnings. Client JS grew about 24 KB and the precache about 28 KiB.
