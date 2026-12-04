@@ -72,7 +72,7 @@ describe("PublicProfile vouch slot and children", () => {
 });
 
 describe("ProfileHeader", () => {
-  it("leaves the bio and tags to the About tab", () => {
+  it("shows the tags as the profession line and leaves the bio to the About tab", () => {
     const html = renderToStaticMarkup(
       createElement(PublicProfile, {
         profile: { ...profile, bio: "My bio", what_i_do: ["baker"] } as typeof profile,
@@ -85,6 +85,6 @@ describe("ProfileHeader", () => {
       }),
     );
     expect(html).not.toContain("My bio");
-    expect(html).not.toContain("baker");
+    expect(html).toContain("baker");
   });
 });

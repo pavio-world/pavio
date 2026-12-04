@@ -5,74 +5,58 @@ fileMatchPattern: ["src/components/**", "src/features/**/*.tsx", "src/app/**/*.t
 
 # Pavio: design system
 
+Dominic's mockups and walkthrough (4 December 2026) are the source of truth. Where this file or an older prompt disagrees with them, they win.
+
 ## Feel
 
-Warm, personal, calm, a little nostalgic. A page, not a feed. Paper and ink, with blue for actions and identity and terracotta as a small human spark. Built for everyone.
+Atmospheric, expressive, personal. Frosted glass over a Nairobi sunset. A page of your own, not a feed. Never use a plain white navigation bar or a generic social media layout.
 
-## Colours (constant: never change shade between light and dark mode)
+## Colours
 
-| Token | Hex | Use |
-|---|---|---|
-| `brand-blue` | `#2850F0` | logo arch, primary buttons, links, active states |
-| `brand-terracotta` | `#C8553D` | the dot, small highlights only |
-| `terracotta-text` | `#A83F2B` | terracotta used as small text on light backgrounds |
-| `link-on-dark` | `#609AF8` | small blue text links in dark mode |
+`brand-blue` `#2850F0` (primary actions, active states) and `brand-terracotta` `#C8553D` (the dot) come from the logo and never change. The page is soft lavender (`canvas`), text is deep indigo, surfaces are white, with indigo equivalents in dark mode. Tokens live in `src/app/globals.css`.
 
-### Neutrals
+## Glass
 
-| Token | Light | Dark |
-|---|---|---|
-| `canvas` (page) | `#FAF7F2` | `#151413` |
-| `surface` (cards) | `#FFFFFF` | `#1F1D1B` |
-| `surface-subtle` | `#F1ECE3` | `#2A2724` |
-| `text` | `#1C1A17` | `#F4EFE6` |
-| `text-secondary` | `#57524A` | `#B5AEA4` |
-| `border` | `#DDD5C7` | `#38342F` |
-| `border-input` | `#8A8175` | `#6E685F` |
+- `glass`: frosted light panel for content cards and the mobile bottom bar.
+- `glass-night`: frosted indigo panel with white text, over imagery (identity cards, desktop navigation).
+- Cards are rounded, have a luminous border and soft shadow, and never touch each other.
 
-### Semantic
+## Backgrounds and the arch
 
-| State | Text or icon | Light tint fill |
-|---|---|---|
-| success | `#1D633E` | `#E5F2EA` |
-| warning | `#85550E` | `#FBF1DC` |
-| error | `#9E2626` | `#FBE8E8` |
-| info | `#1B4D9E` | `#E6EFFB` |
+Pavio's background fills the whole screen and stays put on every page: landing, sign in, onboarding, home, search and the rest. **Only profile pages** (and View as) fade it into the canvas (white, or dark in dark mode) where the cards begin. Mark such a page with `data-profile` on its `main`.
 
-### Dot palette (user chosen colour of the dot in their mark)
-
-Each colour has a light mode and a dark mode value; the app picks automatically. Default is Terracotta.
-
-| Key | Light | Dark |
-|---|---|---|
-| terracotta | `#C8553D` | `#D17461` |
-| cherry | `#B3263B` | `#E0566A` |
-| mustard | `#93751A` | `#AD8A1F` |
-| jade | `#348965` | `#3C9F76` |
-| lagoon | `#208497` | `#259AB1` |
-| violet | `#9662BC` | `#A77BC6` |
-
-Never offer orange (political association in Kenya) or a blue close to the brand blue.
-
-### Usage
-
-About 65% neutrals, 20% text and structure, 5 to 8% blue, under 3% terracotta and dots. Directory and search screens stay calm; profile pages may be more expressive. Never fill large cards with brand blue or terracotta. Never place terracotta text on brand blue.
+`src/components/scene.tsx` is Pavio's own background (the skyline plus the arch shaped like the logo: left leg to the bottom, right leg fading midway). The arch appears on **every background Pavio provides**, except inside person cards and on the sign in screen (Dominic's designs have none), and **never** on a picture a person or page chose.
 
 ## Type
 
-- **Dongle**: the wordmark only (use the logo files, never live text for the logo).
-- **Bricolage Grotesque**: headings.
-- **Inter**: body and interface.
+- **Dongle** (bold): headings. It draws small, so size headings up. The logo comes from the logo files, never live text.
+- **Outfit**: body and interface.
 
-## Logo files
+## Components
 
-In `public/brand/` (copied from `branding/`): `light`, `dark`, `white`, `black` versions of `primary`, `secondary`, `wordmark` and `icon`. Use `light` on light backgrounds, `dark` on dark backgrounds, `white` over photos or brand blue. `black` is for print only.
+- Person card (search and discover): an outer rounded card with a soft violet glow, filled by the skyline (`card-skyline.webp`, no arch), two across on wide screens; inside it a separate frosted panel over the lower part with a rounded square photo, name in Dongle, what they do, location, beside the name a rosette icon and the vouch count (tapping it shows "Vouched for by N people"), a green dot on the photo only when the person is really online (no presence data exists yet), a three dot menu without a box, and equal width Connect (filled lavender) and Message (outlined) buttons. No connection count, no "Online" text. Each card stands on its own on the page background: never wrap the grid of results in a panel. Exact sizes and glass come from Dominic's ProfileCard.tsx, ported to `src/features/search/result-card.css`. No verified tick: the vouch mark takes that place.
+- Profile: identity card over the cover. On phones: Update, then tabs (About, Gallery, Vouches, Blog). From `lg` up: no tabs; About, then Gallery over Vouches, then Blog, in three columns.
+- Navigation: on desktop each item floats on its own over the picture (never a bar or strip around them), with a soft white pill on the current item (never a solid blue block); on phones the logo and a notifications bell only at the top, and a glass bottom bar: Home, Search, Messages (chat bubble), Discover, Me. Me opens your own profile; on phones the account links (switch page, connections, circles, vouches, gallery, write, language, theme, sign out) sit under More there. The current bottom icon is solid and the others softer, with no background behind it.
+- Landing page: `src/features/landing/` is the reference design. Desktop is a 1672 by 941 composition scaled to the screen.
+- Home: greeting, your connections with stories, updates from your connections, listening, what's happening, important moments. No feed.
 
-## Components and accessibility
+## Words
 
-- shadcn/ui as the base, restyled with the tokens above. Rounded corners (12px cards, full pill buttons echo the arch).
-- Body text must meet WCAG AA (4.5:1). Interactive elements 3:1. Visible focus rings in brand blue.
-- Glass effect only on the View as bar and overlays such as the story viewer.
-- Touch targets at least 44px. Mobile first layouts.
-- Every string comes from `t()`; never hard code copy.
-- AI generated themes must pass a contrast check before they are applied.
+- Say "your connections" or "your network". Never call them a circle (circles are a separate feature).
+- Say "Listening", not "Listen In".
+
+## Not shown until they work
+
+Verification tick, online dot, Contact, mutual connections, "vouched for by" avatars, profile song, playlist, Listening, events, important moments. Never fake them with placeholder data on real pages. Message is shown disabled and marked as coming later.
+
+## Accessibility
+
+Body text meets WCAG AA (4.5:1), interactive elements 3:1, visible focus rings, touch targets at least 44px, every string from `t()`. No inline `style` attributes (the CSP blocks them).
+
+## Dot palette
+
+Light / dark: terracotta `#C8553D` / `#D17461` (default), cherry `#B3263B` / `#E0566A`, mustard `#93751A` / `#AD8A1F`, jade `#348965` / `#3C9F76`, lagoon `#208497` / `#259AB1`, violet `#9662BC` / `#A77BC6`. Never offer orange (political association in Kenya) or a blue close to the brand blue.
+
+## Story text backgrounds
+
+Fixed pairs of background and text, same in both themes: paper `#FAF7F2` `#1C1A17`, ink `#151413` `#F4EFE6`, dawn `#FBF1DC` `#85550E`, dusk `#2850F0` `#FFFFFF`, moss `#E5F2EA` `#1D633E`, clay `#A83F2B` `#FFFFFF`.

@@ -1238,3 +1238,45 @@ Privacy review found no Critical, High or Medium issues and three Low. A securit
 
 ## 2026-12-04 04:59 | Spec 08 stories | 21.1 Open the pull request
 Opened PR 11 Spec 08: Stories into main with all seven headings. It was not merged, since only Dominic merges. The Tasks completed section is a range summary, not a full checklist.
+
+## 4 December 2026: UI redesign outside the specs
+
+Claude applied the mockups (fonts, glass, scene and arch, navigation, profile, person card, Home). Three tests were updated for deliberate design changes: nav moved to components/app-nav.tsx, the person card now has three links to the same page, and tags now show as the profile profession line. Left uncommitted for Kiro.
+
+## 4 December 2026: landing page and phone navigation
+
+Built the landing page from Dominic's design, used its arch everywhere, moved Discover into the phone bottom bar (replacing notifications), made Me open your own profile with the account links under More, and removed the solid blue highlights. Typecheck, lint and 1195 unit tests pass; build and e2e not run. Left uncommitted.
+
+## 4 December 2026: page background
+
+The background now fills the screen on every page and only profile pages and View as fade it into the canvas. Sign in and onboarding panels fit their content. Typecheck, lint and 1195 unit tests pass; build and e2e not run. Uncommitted.
+
+## 4 December 2026: search cards
+
+Removed the panel around search results so each card stands alone, and added the clearer `glass-card` panel. Typecheck, lint and 1195 unit tests pass; build and e2e not run. Uncommitted.
+
+## 4 December 2026: search field, navigation strip, profile photos
+
+The desktop nav has no surrounding strip and its search is a real field. The search page has no panel; filters are folded. Profile photos show where a public avatar path exists (decision 040); the seed uploads four sample portraits but has not been run. Typecheck, lint and unit tests pass; build and e2e not run. Uncommitted.
+
+## 4 December 2026: person card matched to Dominic's card design
+
+No arch on cards, skyline visible above a violet panel, larger photo, text and buttons, two across, vouches as icon and number. The verified tick and online dot are not shown: Pavio has no data for either (spec 06, decision 21). Uncommitted.
+
+Card follow up: larger photo with closer sample crops, vouch rosette beside the name with a tap popup, outer and inner boxes joined, clearer glass, bolder text and menu dots. `ResultCardModel.online` draws the green dot but nothing sets it; presence needs its own spec. Uncommitted.
+
+Person card rebuilt from Dominic's ProfileCard.tsx (container query sizes, his cover picture, Dongle name). The vouch mark replaces the verified badge. His file's presence dot is only drawn when `online` is true, and nothing sets it. Uncommitted.
+
+Sign in screen ported from Dominic's SignInCard.tsx (`src/features/auth/sign-in.css`): plain skyline without the arch, frosted card with the logo, button now "Continue with email" (e2e expectation updated to match). Google still shows only when AUTH_GOOGLE_ENABLED is true. Uncommitted.
+
+Language switcher is now a small pill (globe, EN, chevron) that opens the two choices, everywhere it appears. The two e2e helpers open it first. Uncommitted.
+
+Theme control is now a sun and moon switch. A first visit still follows the device (Requirement 2.11); the separate "System" button is gone. Uncommitted.
+
+## 2026-12-04: mutual connections and chat groundwork (outside the specs, asked for by Dominic)
+
+Applied to the hosted project: migrations 20261204193419 (`public.mutual_connections`) and 20261204193420 (`public.start_conversation`, `public.messages` added to the `supabase_realtime` publication). Database only: no screen uses them yet, so do not describe messaging as a working feature.
+
+Checked with a rolled back trial on the hosted database. New file `supabase/tests/23_mutuals_chat.test.sql` and the updated `02_security_definer.test.sql` have not been run with pgTAP. The `authenticated` function warning count is now 30 (was 28). `types.ts` was edited by hand.
+
+Open point: the existing insert policy lets a conversation member keep sending after a connection is removed. Fix that before building chat screens.

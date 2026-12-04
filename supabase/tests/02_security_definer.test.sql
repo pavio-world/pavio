@@ -105,7 +105,7 @@ select is_empty(
   'every public function sets search_path'
 );
 
--- The public security definer functions are exactly these 29 (prosecdef true); try_uuid is invoker.
+-- The public security definer functions are exactly these 31 (prosecdef true); try_uuid is invoker.
 select bag_eq(
   $$ select p.proname::text from pg_catalog.pg_proc p
      where p.pronamespace = 'public'::regnamespace and p.prosecdef $$,
@@ -114,8 +114,9 @@ select bag_eq(
         'respond_to_connection', 'remove_relationship', 'my_relationships', 'add_profile_manager',
         'remove_profile_manager', 'create_content_item', 'create_vouch', 'set_item_audience',
         'item_audience', 'set_top8', 'my_received_vouches', 'record_profile_view', 'ai_can_call',
-        'in_group', 'in_conversation', 'group_linked_circle', 'ai_record_call', 'create_business'],
-  'the public security definer functions are exactly the 29 of the design'
+        'in_group', 'in_conversation', 'group_linked_circle', 'ai_record_call', 'create_business',
+        'mutual_connections', 'start_conversation'],
+  'the public security definer functions are exactly the 31 of the design'
 );
 
 -- try_uuid is the one public function that is not security definer; it is a plain invoker helper.
@@ -136,13 +137,13 @@ select bag_eq(
          'respond_to_connection', 'remove_relationship', 'my_relationships', 'add_profile_manager',
          'remove_profile_manager', 'create_content_item', 'create_vouch', 'set_item_audience',
          'item_audience', 'set_top8', 'my_received_vouches', 'record_profile_view', 'ai_can_call',
-         'in_group', 'in_conversation', 'group_linked_circle']) $$,
+         'in_group', 'in_conversation', 'group_linked_circle', 'mutual_connections', 'start_conversation']) $$,
   array['my_profile_ids', 'my_profiles', 'is_profile_owner', 'view_as', 'request_relationship',
         'respond_to_connection', 'remove_relationship', 'my_relationships', 'add_profile_manager',
         'remove_profile_manager', 'create_content_item', 'create_vouch', 'set_item_audience',
         'item_audience', 'set_top8', 'my_received_vouches', 'record_profile_view', 'ai_can_call',
-        'in_group', 'in_conversation', 'group_linked_circle'],
-  'each of the 21 authenticated only functions exists exactly once'
+        'in_group', 'in_conversation', 'group_linked_circle', 'mutual_connections', 'start_conversation'],
+  'each of the 23 authenticated only functions exists exactly once'
 );
 select is_empty(
   $$ select p.oid::regprocedure::text from pg_catalog.pg_proc p
@@ -152,7 +153,7 @@ select is_empty(
          'respond_to_connection', 'remove_relationship', 'my_relationships', 'add_profile_manager',
          'remove_profile_manager', 'create_content_item', 'create_vouch', 'set_item_audience',
          'item_audience', 'set_top8', 'my_received_vouches', 'record_profile_view', 'ai_can_call',
-         'in_group', 'in_conversation', 'group_linked_circle'])
+         'in_group', 'in_conversation', 'group_linked_circle', 'mutual_connections', 'start_conversation'])
        and (not p.prosecdef
             or not exists (select 1 from pg_catalog.unnest(p.proconfig) c where c like 'search_path=%')) $$,
   'every authenticated only function is security definer with search_path set'
@@ -165,7 +166,7 @@ select is_empty(
          'respond_to_connection', 'remove_relationship', 'my_relationships', 'add_profile_manager',
          'remove_profile_manager', 'create_content_item', 'create_vouch', 'set_item_audience',
          'item_audience', 'set_top8', 'my_received_vouches', 'record_profile_view', 'ai_can_call',
-         'in_group', 'in_conversation', 'group_linked_circle'])
+         'in_group', 'in_conversation', 'group_linked_circle', 'mutual_connections', 'start_conversation'])
        and has_function_privilege('anon', p.oid, 'execute') $$,
   'anon cannot execute any authenticated only function, view_as included'
 );
@@ -177,7 +178,7 @@ select is_empty(
          'respond_to_connection', 'remove_relationship', 'my_relationships', 'add_profile_manager',
          'remove_profile_manager', 'create_content_item', 'create_vouch', 'set_item_audience',
          'item_audience', 'set_top8', 'my_received_vouches', 'record_profile_view', 'ai_can_call',
-         'in_group', 'in_conversation', 'group_linked_circle'])
+         'in_group', 'in_conversation', 'group_linked_circle', 'mutual_connections', 'start_conversation'])
        and has_function_privilege('public', p.oid, 'execute') $$,
   'public cannot execute any authenticated only function, view_as included'
 );
@@ -189,7 +190,7 @@ select is_empty(
          'respond_to_connection', 'remove_relationship', 'my_relationships', 'add_profile_manager',
          'remove_profile_manager', 'create_content_item', 'create_vouch', 'set_item_audience',
          'item_audience', 'set_top8', 'my_received_vouches', 'record_profile_view', 'ai_can_call',
-         'in_group', 'in_conversation', 'group_linked_circle'])
+         'in_group', 'in_conversation', 'group_linked_circle', 'mutual_connections', 'start_conversation'])
        and not has_function_privilege('authenticated', p.oid, 'execute') $$,
   'authenticated can execute every authenticated only function'
 );
@@ -256,7 +257,7 @@ select bag_eq(
         'respond_to_connection', 'remove_relationship', 'my_relationships', 'add_profile_manager',
         'remove_profile_manager', 'create_content_item', 'create_vouch', 'set_item_audience',
         'item_audience', 'set_top8', 'my_received_vouches', 'record_profile_view', 'ai_can_call',
-        'in_group', 'in_conversation', 'group_linked_circle', 'create_business'],
+        'in_group', 'in_conversation', 'group_linked_circle', 'create_business', 'mutual_connections', 'start_conversation'],
   'the public security definer functions executable by authenticated equal the DR-4 authenticated allowlist'
 );
 

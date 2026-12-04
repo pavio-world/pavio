@@ -1139,6 +1139,10 @@ export type Database = {
           circle_ids: string[]
         }[]
       }
+      mutual_connections: {
+        Args: { p_other: string; p_viewer: string }
+        Returns: string[]
+      }
       my_profile_ids: { Args: never; Returns: string[] }
       my_profiles: {
         Args: never
@@ -1261,6 +1265,10 @@ export type Database = {
       set_top8: {
         Args: { p_author: string; p_vouch_ids: string[] }
         Returns: undefined
+      }
+      start_conversation: {
+        Args: { p_from: string; p_to: string }
+        Returns: string
       }
       story_label: {
         Args: { p_story_id: string; p_viewer_profile_id: string }

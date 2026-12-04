@@ -53,7 +53,7 @@ export default async function SearchPage({ searchParams }: Props) {
     body = (
       <div className="flex flex-col gap-4">
         <h2 className="font-heading text-xl break-words">{t("search.results.for", lang)} “{request.query}”</h2>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm">
           {t("search.results.onPage", lang)}: {result.rows.length}. {t("search.page", lang)} {request.page}
         </p>
         <ResultList rows={result.rows} lang={lang} />
@@ -63,11 +63,15 @@ export default async function SearchPage({ searchParams }: Props) {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4">
-      <BackHomeLink signedIn={signedIn} lang={lang} />
-      <h1 className="font-heading text-2xl">{t("search.title", lang)}</h1>
-      <SearchForm lang={lang} query={request.query} type={request.type} city={request.city} />
-      {body}
+    <main data-bare className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4">
+      <h1 className="sr-only">{t("search.title", lang)}</h1>
+      {/* Hidden on desktop when the navigation already has the search field (globals.css). */}
+      <div className="page-search flex flex-col gap-2">
+        <BackHomeLink signedIn={signedIn} lang={lang} />
+        <SearchForm lang={lang} query={request.query} type={request.type} city={request.city} />
+      </div>
+      {/* Cards stand on their own, each its own piece of glass. Messages still need a panel to be readable. */}
+      {body && <div className={result?.ok && result.rows.length > 0 ? "text-white [&_h2]:drop-shadow-md [&_h2+p]:drop-shadow-md [&_nav_a]:border-white/50 [&_nav_a]:bg-white/15 [&_nav_a]:backdrop-blur" : "rounded-3xl p-4 glass"}>{body}</div>}
     </main>
   );
 }

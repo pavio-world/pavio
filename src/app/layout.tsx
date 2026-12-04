@@ -2,19 +2,15 @@ import { SerwistProvider } from "@serwist/turbopack/react";
 import type { Metadata, Viewport } from "next";
 import { cookies, headers } from "next/headers";
 import { site } from "@/config/site";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Dongle, Outfit } from "next/font/google";
 import type { ReactNode } from "react";
 import { getInterfaceLanguage } from "@/lib/i18n/server";
 import { parseThemeMode, THEME_COOKIE, THEME_SCRIPT } from "@/features/theme/theme";
 import "./globals.css";
 
 // next/font/google downloads at build time and serves from our own origin.
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
+const dongle = Dongle({ subsets: ["latin"], weight: "700", variable: "--font-dongle", display: "swap" });
 
 export const metadata: Metadata = {
   title: site.name,
@@ -31,7 +27,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const dark = mode === "dark" ? " dark" : "";
   return (
     // suppressHydrationWarning: the theme script may add "dark" before React hydrates.
-    <html lang={lang} className={`${inter.variable} ${bricolage.variable}${dark}`} suppressHydrationWarning>
+    <html lang={lang} className={`${outfit.variable} ${dongle.variable}${dark}`} suppressHydrationWarning>
       <head>
         {/* eslint-disable-next-line react/no-danger -- constant script string from theme.ts, no user content */}
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

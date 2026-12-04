@@ -38,7 +38,8 @@ test("a seeded public post opens signed out", async ({ page, request }) => {
   expect(cc).toContain("no-store");
 });
 
-test("a signed out profile shows all four tabs and only public sections", async ({ page }) => {
+test("a signed out profile shows all four tabs and only public sections", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "desktop", "tabs are phone only; desktop shows three columns");
   const res = await page.goto("/amina");
   test.skip(res?.status() === 404, "demo account amina is not seeded");
   const nav = page.getByRole("navigation", { name: "Page sections" });
@@ -59,7 +60,8 @@ test("a signed out profile shows all four tabs and only public sections", async 
   await expect(page.getByRole("link", { name: "Edit your page" })).toHaveCount(0);
 });
 
-test("the active tab follows ?tab= and an unknown value shows About", async ({ page }) => {
+test("the active tab follows ?tab= and an unknown value shows About", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "desktop", "tabs are phone only; desktop shows three columns");
   const res = await page.goto("/amina?tab=blog");
   test.skip(res?.status() === 404, "demo account amina is not seeded");
   const nav = page.getByRole("navigation", { name: "Page sections" });

@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 async function toSwahili(page: Page) {
   await page.waitForLoadState("networkidle"); // let the switcher hydrate before clicking
+  await page.locator("[data-lang-menu]").click();
   await page.getByRole("button", { name: "Kiswahili" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "sw");
 }

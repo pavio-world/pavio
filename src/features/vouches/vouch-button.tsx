@@ -16,7 +16,7 @@ export function VouchButton({ state, handle, vouchId, lang }: Props) {
         ? [`/vouches/new?to=${encodeURIComponent(handle)}`, "vouch.button.vouch"]
         : [`/vouches/${vouchId}/edit`, "vouch.button.edit"];
   return (
-    <Button asChild variant="outline" className="h-11">
+    <Button asChild variant="outline" className="h-11 text-text">
       <Link href={href} prefetch={false}>
         {t(key as "vouch.button.vouch", lang)}
       </Link>

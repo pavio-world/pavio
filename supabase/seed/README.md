@@ -24,6 +24,10 @@ All rows have fixed ids, so a second run changes nothing. Story times and the ti
 
 The five `.webp` files in `assets/` are invented flat illustrations (gradients and simple shapes, no people, no real photos) drawn by `make-assets.ts` with `sharp`. They have no EXIF and are about 5 to 8 KB each. They are original to this project, so there is no third party licence. Regenerate with `npx tsx supabase/seed/make-assets.ts`.
 
+## Sample portraits
+
+Four demo people (Amina, Zawadi, Brian, Otieno) get a profile photo, uploaded from `assets/portraits/` (close crops of the landing page portraits) to `public-media` as `<profile id>/avatar/portrait.webp`. These come from the sample portraits Dominic supplied. Wanjiru, Njoki and the businesses keep initials.
+
 ## Rules
 
 This folder is one of the two places allowed to use the secret key (see `privacy.md`). The seed only touches the cast and never other profiles or users.

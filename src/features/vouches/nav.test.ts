@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
 describe("vouches nav link", () => {
-  const layout = read("src/app/(app)/layout.tsx");
+  const layout = read("src/components/app-nav.tsx");
 
   it("adds the Vouches item to the app shell nav", () => {
     expect(layout).toMatch(/\{\s*key:\s*"nav\.vouches",\s*href:\s*"\/vouches"\s*\}/);

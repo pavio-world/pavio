@@ -29,7 +29,7 @@ describe("ResultList markup (Property 2)", () => {
     const rows = Array.from({ length: 20 }, (_, i) => row(20 - i));
     const h = html(rows);
     expect(h.match(/<li /g)).toHaveLength(20);
-    expect([...h.matchAll(/href="([^"]+)"/g)].map((m) => m[1])).toEqual(rows.map((r) => `/${r.handle}`));
+    expect([...new Set([...h.matchAll(/href="([^"]+)"/g)].map((m) => m[1]))]).toEqual(rows.map((r) => `/${r.handle}`));
   });
 
   it("renders an empty list", () => {
@@ -39,7 +39,7 @@ describe("ResultList markup (Property 2)", () => {
   it("copes with null fields and keeps repeated handles", () => {
     const h = html([row(1), row(1)]);
     expect(h.match(/<li /g)).toHaveLength(2);
-    expect(h.match(/href="\/user1"/g)).toHaveLength(2);
+    expect(h.match(/href="\/user1"/g)).toHaveLength(6);
   });
 
   it("shows different type labels as text, translated", () => {
@@ -61,6 +61,13 @@ describe("ResultList markup (Property 2)", () => {
     for (const s of ["secret/path.png", "Kenya", "0.987654"]) expect(h).not.toContain(s);
   });
 
+  it("shows a profile photo only from a public avatar path", () => {
+    process.env.NEXT_PUBLIC_SUPABASE_URL ??= "https://example.supabase.co";
+    const h = html([row(1, { avatar_path: "00000000-0000-0000-0000-000000000001/avatar/portrait.webp" })]);
+    expect(h).toContain("/storage/v1/object/public/public-media/00000000-0000-0000-0000-000000000001/avatar/portrait.webp");
+    expect(html([row(1, { avatar_path: "x/gallery/private.webp" })])).not.toContain("<img src=\"https");
+  });
+
   it("shows the trust line only above 0, singular for 1, filled for more", () => {
     expect(html([row(1, { search_trust: 0 })])).not.toMatch(/Vouched for/);
     expect(html([row(1, { search_trust: 0 })], "sw")).not.toContain("Uthibitisho");
@@ -71,9 +78,10 @@ describe("ResultList markup (Property 2)", () => {
     expect(html([row(1, { search_trust: 3 })])).not.toContain("{n}");
   });
 
-  it("has exactly one link per card, with +N for extra tags", () => {
+  it("links only to the page (name, menu, Connect), with +N for extra tags", () => {
     const h = html([row(1, { what_i_do: ["a", "b", "c", "d", "e", "f", "g"] })]);
-    expect(h.match(/<a /g)).toHaveLength(1);
+    expect(h.match(/<a /g)).toHaveLength(3);
+    expect([...h.matchAll(/href="([^"]+)"/g)].every((m) => m[1] === "/user1")).toBe(true);
     expect(h).toContain("+2");
   });
 });

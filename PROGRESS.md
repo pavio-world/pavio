@@ -4,6 +4,16 @@ Short, current state for a fresh session. The full history is in `DEVLOG.md`. Up
 
 Last updated: 3 December 2026 (spec 08 task 19.2)
 
+## UI redesign, 4 December (uncommitted, made by Claude outside the specs)
+
+Fonts are Dongle and Outfit; glass design system, scene and arch, floating and bottom navigation, new profile, person card, search grid and Home. `design-system.md` is rewritten. Typecheck, lint and 1195 unit tests passed; **build and e2e have not been run**. Kiro: run `npm run build` and `npm run test:e2e`, check signed in screens, then make atomic commits on a branch (not `main`).
+
+Not done (needs specs): `/discover` (reserved handle migration and a browse query; the Discover link opens `/search` for now), date of birth, cover photos on cards and profiles, Message, events, Listening.
+
+Added later on 4 December (also uncommitted): the landing page from Dominic's design (`src/features/landing/`), the same arch everywhere, phone nav is Home, Search, Messages, Discover, Me with only the bell on top, account links under More on your own profile. Commit `public/brand/landing/` too. The landing page mentions Music, which is not built.
+
+Later still (uncommitted): no panel under the navigation on search, no strip around the desktop nav, and profile photos (decision 040; changes spec 04 Requirement 7.4). **Dominic must run `npm run seed`** to upload the four sample portraits to the demo profiles.
+
 ## Where we are
 
 - **Spec 00, database foundation:** tasks 1 to 46 are done on branch `spec/00-database-foundation`, except the optional property tests 35.2, 37.2, 37.3, 40.1, 40.2, 41.1, 41.2, 42.1 and 42.2 (so parent tasks 40, 41 and 42 stay unchecked). The `acts_as` and acting on writes properties (40.1, 40.2) have no property test. The pgTAP suite passes (17 files), `npm run typecheck` is clean, and every property has passed at 100 runs, but not in a single clean run: two timeouts (Properties 2 and 8) were re-run alone and passed. No rule violation was found. **Task 47 has not been run:** the privacy-reviewer agent review (47.1) and opening the pull request (47.2). No pull request exists yet.
